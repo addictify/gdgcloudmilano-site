@@ -16,6 +16,8 @@ RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data"
 
 GDG_EVENT_BASE = "https://gdg.community.dev/events/details/"
+CONTACT_EMAIL = "info@gdgcloudmilano.it"
+OLD_CONTACT_EMAIL = "gcdcmilano@gmail.com"
 
 
 def load(name):
@@ -29,6 +31,8 @@ def clean_text(text):
     # Drop the trailing "Agenda --- Hosted By ... RSVP" boilerplate added by the GDG platform.
     text = re.split(r"\n\s*(?:Agenda\s*\n\s*---|---\s*\n\s*Hosted By|Hosted By)", text)[0]
     text = re.sub(r"\n?\s*Complete your event RSVP here:.*$", "", text, flags=re.S)
+    # The old Meetup-era address is replaced with the official one.
+    text = text.replace(OLD_CONTACT_EMAIL, CONTACT_EMAIL)
     return text.strip()
 
 
