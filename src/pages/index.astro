@@ -1,0 +1,230 @@
+---
+import Base from '../layouts/Base.astro';
+import Timeline from '../components/Timeline.astro';
+import OrganizerCall from '../components/OrganizerCall.astro';
+import {
+  community,
+  REGISTRATION_URL,
+  upcomingEvents,
+  eventPath,
+  formatRange,
+  formatWeekday,
+  daysUntil,
+  heldEditions,
+  editionPath,
+  formatDate,
+  stats,
+  timeOf,
+  FOUNDED_YEAR,
+  today,
+} from '../lib/data';
+
+const next = upcomingEvents[0] ?? null;
+const nextTime = next ? timeOf(next.start) : null;
+const days = next ? daysUntil(next.date) : 0;
+const when = days === 0 ? 'oggi' : days === 1 ? 'domani' : `tra ${days} giorni`;
+const { events, editions, speakers } = stats();
+const recentEditions = heldEditions.filter((e) => e.date! < today).slice(0, 3);
+---
+
+<Base
+  title="Home"
+  description="Meetup, workshop e DevFest su Google Cloud a Milano dal 2018. Una community di developer, organizzata da volontari."
+>
+  <section class="hero">
+    <div class="wrap grid">
+      <div class="copy">
+        <h1>La community di chi lavora con Google Cloud, a Milano</h1>
+        <p>Meetup, workshop e DevFest dal {FOUNDED_YEAR}. Gli eventi sono organizzati da volontari e aperti a chiunque sviluppi, studi o sia curioso.</p>
+        <div class="btn-row">
+          <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti agli eventi</a>
+          <a class="btn btn--quiet" href="/eventi/">Guarda tutti gli eventi</a>
+        </div>
+      </div>
+
+      <aside class="next" aria-labelledby="next-title">
+        <h2 id="next-title">Prossimo evento</h2>
+        {
+          next ? (
+            <div class="stack" style="--stack:0.6rem">
+              <p class="when">
+                <strong>{formatWeekday(next.date)} {formatRange(next.date, next.endDate)}</strong>
+                {nextTime && <span>, ore {nextTime}</span>}
+                <span class="muted"> ({when})</span>
+              </p>
+              <h3>
+                <a href={eventPath(next)}>{next.title}</a>
+              </h3>
+              {next.venue && (
+                <p class="muted">
+                  {next.venue.name}, {next.venue.city}
+                </p>
+              )}
+              <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti su GDG</a>
+            </div>
+          ) : (
+            <div class="stack" style="--stack:0.75rem">
+              <p>Al momento non ci sono eventi in programma.</p>
+              <p class="muted">Il prossimo viene annunciato sul gruppo Telegram e sulla pagina GDG.</p>
+              <a class="btn btn--quiet" href={community.links.telegram} rel="noopener">Entra su Telegram</a>
+            </div>
+          )
+        }
+      </aside>
+    </div>
+  </section>
+
+  <section class="section history" aria-labelledby="history-title">
+    <div class="wrap">
+      <h2 id="history-title">{events} eventi in {new Date().getFullYear() - FOUNDED_YEAR + 1} anni</h2>
+      <p class="intro">
+        Dal primo meetup del giugno {FOUNDED_YEAR} a oggi: {editions} edizioni di DevFest e più di {Math.floor(speakers / 10) * 10} speaker sul
+        palco.
+      </p>
+      <Timeline />
+    </div>
+  </section>
+
+  <section class="section devfest" aria-labelledby="devfest-title">
+    <div class="wrap grid2">
+      <div class="stack">
+        <h2 id="devfest-title">DevFest Milano</h2>
+        <p>
+          Una giornata di talk, workshop e incontri per developer, organizzata ogni anno insieme a GDG Milano. Il
+          programma nasce da una call for speakers aperta a tutti.
+        </p>
+        <a class="btn btn--quiet" href="/devfest/">Tutte le edizioni</a>
+      </div>
+      <ul class="editions">
+        {
+          recentEditions.map((e) => (
+            <li>
+              <a href={editionPath(e)}>
+                <span class="y">{e.year}</span>
+                <span class="d">
+                  {formatDate(e.date!)}
+                  <br />
+                  <span class="muted">{e.venue?.name}, {e.venue?.city}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <OrganizerCall />
+
+  <section class="section partners" aria-labelledby="partners-title">
+    <div class="wrap">
+      <h2 id="partners-title">Chi ci ha ospitato e sostenuto</h2>
+      <ul>
+        {community.partners.map((p) => <li>{p.name}</li>)}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2rem, 5vw, 4rem);
+  }
+  .hero .grid {
+    display: grid;
+    gap: 3rem 4rem;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: end;
+  }
+  .copy > * + * {
+    margin-top: 1.5rem;
+  }
+  .copy p {
+    font-size: 1.25rem;
+    color: var(--muted);
+    max-width: 38rem;
+  }
+  .next {
+    background: var(--surface);
+    border-left: 0.4rem solid var(--blue);
+    padding: 1.5rem 1.75rem;
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+  .next h2 {
+    font-size: 1rem;
+    letter-spacing: 0;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+  .next h3 a {
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .next h3 a:hover {
+    text-decoration: underline;
+  }
+  .next .btn {
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 52rem) {
+    .hero .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .history .intro {
+    margin: 1rem 0 2.5rem;
+    color: var(--muted);
+    font-size: 1.15rem;
+  }
+
+  .devfest {
+    background: var(--surface);
+  }
+  .grid2 {
+    display: grid;
+    gap: 2.5rem 4rem;
+    grid-template-columns: 1fr 1.2fr;
+    align-items: center;
+  }
+  .editions li + li {
+    border-top: 1px solid var(--line);
+  }
+  .editions a {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    align-items: baseline;
+    gap: 1rem;
+    padding-block: 1.1rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .editions .y {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 2.6rem;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--red-ink);
+  }
+  .editions a:hover .y {
+    text-decoration: underline;
+    text-decoration-thickness: 0.06em;
+  }
+  @media (max-width: 52rem) {
+    .grid2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .partners ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 2rem;
+    margin-top: 1.5rem;
+    font-family: var(--display);
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+</style>

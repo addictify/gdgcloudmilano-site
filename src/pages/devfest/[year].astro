@@ -1,0 +1,331 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  heldEditions,
+  formatDate,
+  formatWeekday,
+  timeOf,
+  REGISTRATION_URL,
+  today,
+  type Session,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  return heldEditions.map((edition) => ({ params: { year: String(edition.year) }, props: { edition } }));
+}
+
+const { edition } = Astro.props;
+const isFuture = edition.date! >= today;
+const speakerByName = new Map(edition.speakers.map((s) => [s.name, s]));
+
+// Sessions with a track and a time become an agenda, sorted by time then track. The others are a plain list.
+const timed = edition.sessions.filter((s) => s.start && s.track);
+const hasAgenda = timed.length === edition.sessions.length && timed.length > 0;
+const trackOrder = edition.tracks ?? [];
+const ordered = [...edition.sessions].sort(
+  (a, b) =>
+    (a.start ?? '').localeCompare(b.start ?? '') ||
+    trackOrder.indexOf(a.track ?? '') - trackOrder.indexOf(b.track ?? '') ||
+    a.title.localeCompare(b.title),
+);
+const trackIndex = (t?: string) => Math.max(0, trackOrder.indexOf(t ?? ''));
+const TRACK_COLORS = ['blue', 'red', 'green', 'yellow'];
+
+const fmtSession = (s: Session) => {
+  const a = timeOf(s.start);
+  const b = timeOf(s.end);
+  return a ? (b ? `${a}–${b}` : a) : null;
+};
+
+const people = edition.speakers.filter((s) => edition.sessions.some((x) => x.speakers.includes(s.name)));
+---
+
+<Base
+  title={edition.name}
+  description={`${edition.name}, ${formatDate(edition.date!)} a ${edition.venue?.name}: programma e speaker.`}
+>
+  <article>
+    <div class="wrap page-head">
+      <p class="crumb"><a href="/devfest/">DevFest Milano</a></p>
+      <h1>{edition.name}</h1>
+      <dl class="facts">
+        <div>
+          <dt>Quando</dt>
+          <dd>
+            {formatWeekday(edition.date!)} {formatDate(edition.date!)}
+            {edition.start && `, ${edition.start}–${edition.end}`}
+          </dd>
+        </div>
+        {
+          edition.venue && (
+            <div>
+              <dt>Dove</dt>
+              <dd>
+                {edition.venue.name}, {edition.venue.address}, {edition.venue.city}
+                {edition.venue.transit && ` (${edition.venue.transit})`}
+              </dd>
+            </div>
+          )
+        }
+        <div>
+          <dt>Organizzano</dt>
+          <dd>{edition.organizers.join(', ')}</dd>
+        </div>
+        {
+          edition.sponsors && (
+            <div>
+              <dt>Sponsor</dt>
+              <dd>{edition.sponsors.map((s) => `${s.name} (${s.tier})`).join(', ')}</dd>
+            </div>
+          )
+        }
+        {
+          edition.partners && edition.partners.length > 0 && (
+            <div>
+              <dt>Partner</dt>
+              <dd>{edition.partners.join(', ')}</dd>
+            </div>
+          )
+        }
+        {
+          edition.speakersDinner && (
+            <div>
+              <dt>Cena speaker</dt>
+              <dd>
+                {formatDate(edition.speakersDinner.date)}, {edition.speakersDinner.time}, {edition.speakersDinner.venue}
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+      <div class="btn-row cta">
+        {
+          isFuture ? (
+            <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti su GDG</a>
+          ) : (
+            edition.links?.site && <a class="btn btn--quiet" href={edition.links.site} rel="noopener">Sito ufficiale dell'edizione</a>
+          )
+        }
+        {edition.links?.linkedin && <a class="btn btn--quiet" href={edition.links.linkedin} rel="noopener">DevFest su LinkedIn</a>}
+      </div>
+      {edition.publicNote && <p class="note">{edition.publicNote}</p>}
+    </div>
+
+    <section class="wrap program" aria-labelledby="prog">
+      <h2 id="prog">Programma</h2>
+      {
+        hasAgenda && trackOrder.length > 0 && (
+          <ul class="tracks" aria-label="Track">
+            {trackOrder.map((t, i) => (
+              <li>
+                <span class={`swatch ${TRACK_COLORS[i % 4]}`} aria-hidden="true" />
+                {t}
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      <ol class="sessions">
+        {
+          ordered.map((s) => {
+            const time = fmtSession(s);
+            return (
+              <li class={hasAgenda ? `with-track ${TRACK_COLORS[trackIndex(s.track) % 4]}` : undefined}>
+                {time && <span class="time">{time}</span>}
+                <div class="main">
+                  {s.track && <span class="track">{s.track}</span>}
+                  <h3>{s.title}</h3>
+                  <p class="by">{s.speakers.join(', ')}</p>
+                  {s.description && (
+                    <details>
+                      <summary>Abstract</summary>
+                      <div class="abstract">{s.description}</div>
+                    </details>
+                  )}
+                </div>
+              </li>
+            );
+          })
+        }
+      </ol>
+    </section>
+
+    <section class="wrap people" aria-labelledby="who">
+      <h2 id="who">Speaker</h2>
+      <ul>
+        {
+          people.map((p) => (
+            <li>
+              <strong>{p.name}</strong>
+              {p.tagline && <span class="muted">{p.tagline}</span>}
+              {p.links?.linkedin && (
+                <a href={p.links.linkedin} rel="noopener">
+                  LinkedIn
+                </a>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .crumb {
+    margin-bottom: 1rem;
+  }
+  .facts {
+    display: grid;
+    margin: 2rem 0 0;
+    max-width: 50rem;
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 8rem 1fr;
+    gap: 1rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+  .facts div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+  }
+  .cta {
+    margin-top: 1.75rem;
+  }
+  .note {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 0.3rem solid var(--yellow);
+  }
+
+  .program {
+    padding-block: 2rem 3rem;
+  }
+  .tracks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1rem;
+    color: var(--muted);
+  }
+  .tracks li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .swatch {
+    width: 0.9rem;
+    height: 0.9rem;
+    border-radius: 0.2rem;
+    background: var(--blue);
+  }
+  .swatch.red,
+  .with-track.red {
+    --c: var(--red);
+  }
+  .swatch.blue,
+  .with-track.blue {
+    --c: var(--blue);
+  }
+  .swatch.green,
+  .with-track.green {
+    --c: var(--green);
+  }
+  .swatch.yellow,
+  .with-track.yellow {
+    --c: var(--yellow);
+  }
+  .swatch {
+    background: var(--c);
+  }
+
+  .sessions {
+    margin-top: 1.5rem;
+  }
+  .sessions li {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    padding-block: 1.1rem;
+    border-top: 1px solid var(--line);
+  }
+  .sessions li:not(:has(.time)) {
+    grid-template-columns: 1fr;
+  }
+  .with-track {
+    border-left: 0.35rem solid var(--c);
+    padding-left: 1rem;
+  }
+  .time {
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .track {
+    display: inline-block;
+    margin-bottom: 0.2rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .sessions h3 {
+    font-size: 1.2rem;
+  }
+  .by {
+    margin-top: 0.25rem;
+    font-weight: 500;
+  }
+  details {
+    margin-top: 0.5rem;
+  }
+  summary {
+    cursor: pointer;
+    color: var(--blue-ink);
+    font-weight: 500;
+  }
+  .abstract {
+    white-space: pre-line;
+    margin-top: 0.6rem;
+    max-width: var(--measure);
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+  @media (max-width: 40rem) {
+    .sessions li {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
+    .facts div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  .people {
+    padding-bottom: 3rem;
+  }
+  .people ul {
+    margin-top: 1.25rem;
+    columns: 2 22rem;
+    column-gap: 3rem;
+  }
+  .people li {
+    break-inside: avoid;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--line);
+    display: grid;
+  }
+  .people .muted {
+    font-size: 0.93rem;
+    line-height: 1.4;
+  }
+  .people a {
+    font-size: 0.93rem;
+  }
+</style>

@@ -1,0 +1,245 @@
+@import '@fontsource-variable/bricolage-grotesque/index.css';
+@import '@fontsource-variable/figtree/index.css';
+
+:root {
+  /* GDG palette. Fills only: blue, red and green fail contrast as small text on white. */
+  --blue: #4285f4;
+  --red: #ea4335;
+  --yellow: #fbbc04;
+  --green: #34a853;
+
+  /* Text-safe variants of the same hues. */
+  --blue-ink: #1a56c4;
+  --blue-600: #1a73e8;
+  --blue-700: #1557b0;
+  --red-ink: #b3261e;
+  --green-ink: #137333;
+
+  --ink: #202124;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --surface: #f6f8fb;
+  --paper: #ffffff;
+
+  --display: 'Bricolage Grotesque Variable', 'Avenir Next', system-ui, sans-serif;
+  --body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --measure: 62ch;
+  --wrap: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --radius: 0.75rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 1.2rem + 5.4vw, 4.75rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variation-settings: 'wdth' 90;
+}
+h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+}
+h3 {
+  font-size: 1.25rem;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+  max-width: var(--measure);
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--blue-ink);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.08em;
+}
+a:hover {
+  color: var(--blue-700);
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue-600);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wrap {
+  width: min(100% - 2 * var(--gutter), var(--wrap));
+  margin-inline: auto;
+}
+
+.stack > * + * {
+  margin-top: var(--stack, 1rem);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 10;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.6rem 1rem;
+  border-radius: 0.5rem;
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Buttons. Two weights only: a filled one and an outlined one. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.35rem;
+  border-radius: 999px;
+  border: 2px solid var(--blue-600);
+  background: var(--blue-600);
+  color: #fff;
+  font: 600 1rem/1.2 var(--body);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.btn:hover {
+  background: var(--blue-700);
+  border-color: var(--blue-700);
+  color: #fff;
+}
+.btn--quiet {
+  background: transparent;
+  color: var(--blue-ink);
+}
+.btn--quiet:hover {
+  background: var(--surface);
+  color: var(--blue-700);
+}
+.btn--ink {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+.btn--ink:hover {
+  background: #000;
+  border-color: #000;
+}
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Marker used in the timeline, the legend and event rows. The shape carries the
+   meaning as well as the colour. */
+.mark {
+  --size: 0.9rem;
+  display: inline-block;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: var(--blue);
+}
+.mark--devfest {
+  background: var(--red);
+}
+.mark--online {
+  background: transparent;
+  border: 0.2rem solid var(--green);
+}
+.mark--other {
+  background: var(--yellow);
+  border-radius: 0.2rem;
+  transform: rotate(45deg) scale(0.88);
+}
+
+.page-head {
+  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+.page-head p {
+  margin-top: 1.25rem;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+.section {
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.prose p + p,
+.prose p + ul,
+.prose ul + p {
+  margin-top: 1rem;
+}
+.prose h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+}
+.prose ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+  max-width: var(--measure);
+}
+.prose li + li {
+  margin-top: 0.4rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

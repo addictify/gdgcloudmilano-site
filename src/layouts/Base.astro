@@ -1,0 +1,218 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { community, REGISTRATION_URL } from '../lib/data';
+
+interface Props {
+  title: string;
+  description?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description = community.tagline, jsonLd } = Astro.props;
+const fullTitle = Astro.url.pathname === '/' ? `${community.name}. ${community.tagline}` : `${title} | ${community.name}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const here = Astro.url.pathname;
+
+const nav = [
+  { href: '/eventi/', label: 'Eventi' },
+  { href: '/devfest/', label: 'DevFest' },
+  { href: '/chi-siamo/', label: 'Chi siamo' },
+  { href: '/organizer/', label: 'Diventa organizer' },
+];
+const isCurrent = (href: string) => here.startsWith(href);
+const year = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={community.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="it_IT" />
+    <meta name="theme-color" content="#ffffff" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+
+    <header class="site-header">
+      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="wrap inner">
+        <a href="/" class="home" aria-label={`${community.name}, home`}><Logo /></a>
+        <nav aria-label="Principale">
+          <ul>
+            {
+              nav.map((n) => (
+                <li>
+                  <a href={n.href} aria-current={isCurrent(n.href) ? 'page' : undefined}>
+                    {n.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+        <a class="btn join" href={REGISTRATION_URL} rel="noopener">Iscriviti agli eventi</a>
+      </div>
+    </header>
+
+    <main id="contenuto">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap grid">
+        <div class="about">
+          <Logo />
+          <p>
+            Community di developer su Google Cloud a Milano, attiva dal {community.history.foundedYear}. Gli eventi sono
+            organizzati da volontari.
+          </p>
+          <p class="disclaimer">{community.disclaimer}</p>
+        </div>
+        <div>
+          <h2>Seguici</h2>
+          <ul>
+            <li><a href={community.links.telegram} rel="noopener">Telegram</a></li>
+            <li><a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
+            <li><a href={community.links.instagram} rel="noopener">Instagram</a></li>
+            <li><a href={community.links.x} rel="noopener">X</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Partecipa</h2>
+          <ul>
+            <li><a href={REGISTRATION_URL} rel="noopener">Iscriviti agli eventi</a></li>
+            <li><a href="/organizer/">Diventa organizer</a></li>
+            <li><a href={community.links.devfestSite} rel="noopener">DevFest Milano</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wrap legal">
+        <p>
+          © {year} GDG Cloud Milano. Il sito non usa cookie né strumenti di tracciamento. Dati degli eventi da GDG, Meetup e
+          Sessionize.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    position: relative;
+  }
+  .bar {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 0.4rem;
+  }
+  .bar i:nth-child(1) {
+    background: var(--blue);
+  }
+  .bar i:nth-child(2) {
+    background: var(--red);
+  }
+  .bar i:nth-child(3) {
+    background: var(--yellow);
+  }
+  .bar i:nth-child(4) {
+    background: var(--green);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 2rem;
+    padding-block: 1rem;
+  }
+  .home {
+    text-decoration: none;
+    margin-right: auto;
+  }
+  nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+  }
+  nav a {
+    color: var(--ink);
+    text-decoration: none;
+    font-weight: 500;
+    padding-block: 0.3rem;
+    border-bottom: 3px solid transparent;
+  }
+  nav a:hover {
+    border-bottom-color: var(--line);
+    color: var(--ink);
+  }
+  nav a[aria-current='page'] {
+    border-bottom-color: var(--blue);
+  }
+  .join {
+    padding: 0.55rem 1.1rem;
+    font-size: 0.95rem;
+  }
+  @media (max-width: 52rem) {
+    nav {
+      order: 3;
+      width: 100%;
+    }
+    .join {
+      order: 2;
+    }
+  }
+
+  .site-footer {
+    margin-top: 2rem;
+    background: var(--surface);
+    border-top: 1px solid var(--line);
+    padding-block: 3rem 2rem;
+    font-size: 0.97rem;
+  }
+  .grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: 1.6fr 1fr 1fr;
+  }
+  .about p {
+    margin-top: 1rem;
+  }
+  .about .disclaimer {
+    color: var(--muted);
+  }
+  .site-footer h2 {
+    font-size: 1rem;
+    letter-spacing: 0;
+    margin-bottom: 0.75rem;
+  }
+  .site-footer li + li {
+    margin-top: 0.4rem;
+  }
+  .legal {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  @media (max-width: 52rem) {
+    .grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .about {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

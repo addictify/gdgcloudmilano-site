@@ -1,0 +1,110 @@
+---
+import Base from '../../layouts/Base.astro';
+import EventList from '../../components/EventList.astro';
+import { REGISTRATION_URL, upcomingEvents, pastEvents, heldEditions, allEvents, today, community } from '../../lib/data';
+
+// Past events grouped by year, newest first. DevFest has its own pages and is linked from each year.
+const byYear = new Map<number, typeof pastEvents>();
+for (const e of pastEvents) {
+  const y = Number(e.date.slice(0, 4));
+  byYear.set(y, [...(byYear.get(y) ?? []), e]);
+}
+const years = [...byYear.keys()].sort((a, b) => b - a);
+const devfestByYear = new Map(heldEditions.filter((e) => e.date! < today).map((e) => [Number(e.date!.slice(0, 4)), e]));
+---
+
+<Base
+  title="Eventi"
+  description="Tutti gli eventi di GDG Cloud Milano dal 2018: meetup, workshop, hackathon e DevFest."
+>
+  <div class="wrap page-head">
+    <h1>Eventi</h1>
+    <p>
+      Meetup, workshop, hackathon e DevFest dal 2018. Per partecipare ai prossimi eventi serve iscriversi sulla pagina GDG.
+    </p>
+    <div class="btn-row cta">
+      <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti agli eventi su GDG</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <section aria-labelledby="up">
+      <h2 id="up">In programma</h2>
+      {
+        upcomingEvents.length > 0 ? (
+          <EventList events={upcomingEvents} />
+        ) : (
+          <p class="none">
+            Nessun evento in programma. Il prossimo viene annunciato sul <a href={community.links.telegram} rel="noopener">gruppo Telegram</a> e sulla <a href={REGISTRATION_URL} rel="noopener">pagina GDG</a>.
+          </p>
+        )
+      }
+    </section>
+
+    {
+      years.map((y) => (
+        <section class="year" aria-labelledby={`y${y}`}>
+          <h2 id={`y${y}`}>{y}</h2>
+          <div>
+            {devfestByYear.get(y) && (
+              <p class="devfest-link">
+                <span class="mark mark--devfest" aria-hidden="true" />
+                <a href={`/devfest/${devfestByYear.get(y)!.year}/`}>{devfestByYear.get(y)!.name}</a>, con programma e speaker
+              </p>
+            )}
+            <EventList events={byYear.get(y)!} />
+          </div>
+        </section>
+      ))
+    }
+    <p class="count muted">{allEvents.length} eventi in archivio, più le edizioni di DevFest.</p>
+  </div>
+</Base>
+
+<style>
+  .cta {
+    margin-top: 1.5rem;
+  }
+  .none {
+    margin-top: 1rem;
+  }
+  section + section {
+    margin-top: 3.5rem;
+  }
+  .year {
+    display: grid;
+    grid-template-columns: 7rem 1fr;
+    gap: 0 1.5rem;
+  }
+  .year h2 {
+    position: sticky;
+    top: 1rem;
+    align-self: start;
+    font-size: 2.2rem;
+    padding-top: 0.6rem;
+  }
+  .devfest-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+    max-width: none;
+  }
+  .devfest-link a {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.2rem;
+  }
+  .count {
+    margin-block: 3rem 1rem;
+  }
+  @media (max-width: 40rem) {
+    .year {
+      grid-template-columns: 1fr;
+    }
+    .year h2 {
+      position: static;
+    }
+  }
+</style>

@@ -1,0 +1,69 @@
+---
+import { community } from '../lib/data';
+---
+
+<section class="call" aria-labelledby="organizer-title">
+  <div class="wrap inner">
+    <div class="lead">
+      <h2 id="organizer-title">Cerchiamo nuovi organizer</h2>
+      <p>
+        GDG Cloud Milano vive del lavoro di un piccolo gruppo di volontari. Vogliamo essere di più per organizzare più
+        meetup e un DevFest ancora migliore.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--ink" href="/organizer/">Scopri come candidarti</a>
+        <a class="btn btn--quiet" href={community.links.telegram} rel="noopener">Scrivici su Telegram</a>
+      </div>
+    </div>
+    <ul class="roles" aria-label="Di cosa ci occupiamo">
+      <li><strong>Programma.</strong> Scegliere i temi e cercare gli speaker.</li>
+      <li><strong>Sedi e partner.</strong> Trovare i posti dove incontrarci e chi ci sostiene.</li>
+      <li><strong>Comunicazione.</strong> Raccontare gli eventi su sito e social.</li>
+      <li><strong>Accoglienza.</strong> Far sentire a casa chi arriva la prima volta.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .call {
+    background: var(--yellow);
+    color: var(--ink);
+    padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .inner {
+    display: grid;
+    gap: 2.5rem 4rem;
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+  .lead > * + * {
+    margin-top: 1.25rem;
+  }
+  .lead p {
+    font-size: 1.15rem;
+  }
+  .btn--quiet {
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+  .btn--quiet:hover {
+    background: rgb(255 255 255 / 0.45);
+    color: var(--ink);
+  }
+  .roles {
+    display: grid;
+    gap: 0;
+  }
+  .roles li {
+    padding-block: 1rem;
+    border-top: 2px solid var(--ink);
+  }
+  .roles li:last-child {
+    border-bottom: 2px solid var(--ink);
+  }
+  @media (max-width: 52rem) {
+    .inner {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -1,0 +1,90 @@
+---
+import { eventPath, formatShort, formatWeekday, groupOf, KIND_LABEL, type CommunityEvent } from '../lib/data';
+
+interface Props {
+  events: CommunityEvent[];
+}
+const { events } = Astro.props;
+---
+
+<ul class="events">
+  {
+    events.map((e) => (
+      <li>
+        <span class={`mark mark--${groupOf(e.kind, e.format)}`} aria-hidden="true" />
+        <time datetime={e.date}>
+          <b>{formatShort(e.date)}</b>
+          <span>{formatWeekday(e.date)}</span>
+        </time>
+        <div class="what">
+          <a href={eventPath(e)}>{e.title}</a>
+          <p>
+            {KIND_LABEL[e.kind] ?? e.kind}
+            {e.venue ? ` a ${e.venue.name}, ${e.venue.city}` : e.format === 'online' ? ', online' : ''}
+          </p>
+        </div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .events li {
+    display: grid;
+    grid-template-columns: 1rem 6.5rem 1fr;
+    gap: 0 1.25rem;
+    align-items: baseline;
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .events .mark {
+    align-self: center;
+  }
+  time {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+  }
+  time b {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+  time span {
+    color: var(--muted);
+    font-size: 0.9rem;
+    text-transform: none;
+  }
+  .what a {
+    font-family: var(--display);
+    font-size: 1.2rem;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .what a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--blue);
+    text-decoration-thickness: 0.15em;
+  }
+  .what p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 0.15rem;
+  }
+  @media (max-width: 36rem) {
+    .events li {
+      grid-template-columns: 1rem 1fr;
+    }
+    time {
+      grid-column: 2;
+      flex-direction: row;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+    .what {
+      grid-column: 2;
+    }
+  }
+</style>

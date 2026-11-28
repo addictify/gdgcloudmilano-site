@@ -1,0 +1,74 @@
+{
+  "name": "GDG Cloud Milano",
+  "domain": "gdgcloudmilano.it",
+  "tagline": "La community di developer su Google Cloud a Milano.",
+  "description": "GDG Cloud Milano è il punto di incontro per sviluppatori, DevOps, IT Pro e Cloud Architect che lavorano con Google Cloud, dal cloud computing al machine learning. Organizziamo meetup, workshop, Cloud Study Jam, hackathon e conferenze come DevFest Milano.",
+  "mission": "Dare a tutti esperienze pratiche con le tecnologie Cloud, Data e Machine Learning.",
+  "disclaimer": "GDG Cloud Milano è un gruppo indipendente e non è collegato a Google, la società.",
+  "registrationUrl": "https://gdg.community.dev/gdg-cloud-milano/",
+  "officialSource": "https://gdg.community.dev/gdg-cloud-milano/",
+  "history": {
+    "firstEvent": {
+      "date": "2018-06-12",
+      "title": "Google Cloud Developer Community Milano First meetup - AutoML Deep Dive",
+      "venue": "Google Italia, Milano"
+    },
+    "foundedYear": 2018,
+    "foundedYearBasis": "Anno del primo meetup su Meetup ('first event of the new Google Cloud Developer Community Milan'). Da confermare con i fondatori.",
+    "formerNames": [
+      {
+        "name": "Google Cloud Developer Community Milano (GCDC Milano)",
+        "evidence": "Nome del gruppo Meetup e handle gcdcmilano su Telegram, Twitter ed email fino al 2019."
+      }
+    ],
+    "renamedToGdgCloudMilano": "tra luglio e ottobre 2019 (evento del 16 luglio 2019 chiamato '6th GDG Cloud Event', evento del 9 ottobre 2019 'GDG Cloud Milano'). Da confermare.",
+    "online2020": "Tra marzo e ottobre 2020 la community ha organizzato 4 webMeetup in streaming su YouTube.",
+    "inPersonAgain": "13 giugno 2022, primo evento in presenza dopo due anni.",
+    "tbd": [
+      "Fondatori e primi organizzatori (2018-2020): solo Daniele Occhiuto, Elena Gagliardoni ed Eleonora Beccaluva risultano host nel 2020.",
+      "DevFest Milano 2018 e 2019: nessun dettaglio recuperato.",
+      "Chi era organizzatore prima del 2021."
+    ]
+  },
+  "organizers": {
+    "officialListedOnGdgPlatform": [
+      { "name": "Davide Tresoldi", "role": "Organizer", "company": "Datwave" }
+    ],
+    "note": "Fonte ufficiale per organizer: pagina GDG Cloud Milano su gdg.community.dev. Sul sito pubblico mostrare solo chi vuole comparire.",
+    "hostsSeenOnMeetup": [
+      { "name": "Daniele Occhiuto", "years": "2020" },
+      { "name": "Elena Gagliardoni", "years": "2020" },
+      { "name": "Eleonora Beccaluva", "years": "2020" },
+      { "name": "Andrea Tiraboschi", "years": "2022-2024" },
+      { "name": "Davide Tresoldi", "years": "2022-2026" },
+      { "name": "Giovanna Galleno Málaga", "years": "2023-2024" },
+      { "name": "Matteo Rocco", "years": "2025-2026" }
+    ]
+  },
+  "links": {
+    "gdg": "https://gdg.community.dev/gdg-cloud-milano/",
+    "telegram": "https://t.me/gdgcloudmilano",
+    "linkedin": "https://www.linkedin.com/company/gdg-cloud-milano",
+    "instagram": "https://www.instagram.com/gdgcloudmilano/",
+    "x": "https://www.twitter.com/gdgcloudmilano",
+    "meetup": "https://www.meetup.com/gdg-cloud-milano/",
+    "devfestSite": "https://2026.devfestmilano.it/it/",
+    "devfestLinkedin": "https://www.linkedin.com/company/devfestmilano/",
+    "gdgMilano": "https://gdg.community.dev/gdg-milano/"
+  },
+  "partners": [
+    { "name": "Avolta", "role": "Local sponsor" },
+    { "name": "Fudeo" },
+    { "name": "Mia Platform" },
+    { "name": "Oracolo del Test" },
+    { "name": "Data Science Milan" },
+    { "name": "Sticker Mule" },
+    { "name": "AI Heroes (Synesthesia)" },
+    { "name": "Improove" }
+  ],
+  "stats": {
+    "meetupMembers": 1149,
+    "gdgPlatformMembers": 878,
+    "asOf": "2026-11-28"
+  }
+}

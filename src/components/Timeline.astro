@@ -1,0 +1,221 @@
+---
+import { GROUPS, timelineItems, formatDate, today } from '../lib/data';
+
+const items = timelineItems();
+const firstYear = Number(items[0].date.slice(0, 4));
+const lastYear = Number(items.at(-1)!.date.slice(0, 4));
+const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
+const months = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+
+const byCell = new Map<string, typeof items>();
+for (const item of items) {
+  const key = item.date.slice(0, 7);
+  byCell.set(key, [...(byCell.get(key) ?? []), item]);
+}
+const cellKey = (y: number, m: number) => `${y}-${String(m + 1).padStart(2, '0')}`;
+const DEFAULT_CAPTION = 'Ogni segno è un evento. Passa sopra un segno o selezionalo per vedere quale.';
+---
+
+<figure class="timeline">
+  <div class="head" aria-hidden="true">
+    <span></span>
+    <div class="months">
+      {months.map((m) => <span><b>{m}</b><i>{m[0]}</i></span>)}
+    </div>
+  </div>
+
+  {
+    years.map((y, row) => (
+      <div class="row" style={`--row:${row}`}>
+        <span class="year">{y}</span>
+        <div class="months">
+          {months.map((_, m) => {
+            const here = byCell.get(cellKey(y, m)) ?? [];
+            return (
+              <div class="cell">
+                {here.length === 0 && <span class="empty" aria-hidden="true" />}
+                {here.map((item) => (
+                  <a
+                    class={`dot mark mark--${item.group}`}
+                    href={item.href}
+                    aria-label={`${formatDate(item.date)}: ${item.title}`}
+                    data-caption={`${formatDate(item.date)}. ${item.title}`}
+                    data-future={item.date >= today ? '' : undefined}
+                  />
+                ))}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    ))
+  }
+
+  <figcaption id="timeline-caption" data-default={DEFAULT_CAPTION} aria-live="polite">{DEFAULT_CAPTION}</figcaption>
+
+  <ul class="legend">
+    {
+      GROUPS.map((g) => (
+        <li>
+          <span class={`mark mark--${g.id}`} aria-hidden="true" />
+          {g.label}
+        </li>
+      ))
+    }
+  </ul>
+</figure>
+
+<script>
+  const caption = document.getElementById('timeline-caption');
+  if (caption) {
+    const fallback = caption.dataset.default ?? '';
+    document.querySelectorAll<HTMLAnchorElement>('.timeline .dot').forEach((dot) => {
+      const show = () => (caption.textContent = dot.dataset.caption ?? '');
+      const reset = () => (caption.textContent = fallback);
+      dot.addEventListener('pointerenter', show);
+      dot.addEventListener('focus', show);
+      dot.addEventListener('pointerleave', reset);
+      dot.addEventListener('blur', reset);
+    });
+  }
+</script>
+
+<style>
+  .timeline {
+    --label: 3.4rem;
+    margin: 0;
+  }
+  .head,
+  .row {
+    display: grid;
+    grid-template-columns: var(--label) 1fr;
+    align-items: center;
+  }
+  .months {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+  }
+  .head {
+    margin-bottom: 0.25rem;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .head span {
+    text-align: center;
+  }
+  .head i {
+    display: none;
+    font-style: normal;
+  }
+  .head b {
+    font-weight: 500;
+  }
+  .row {
+    border-top: 1px solid var(--line);
+    min-height: 3.1rem;
+  }
+  .year {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .cell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0;
+    min-height: 3rem;
+  }
+  .empty {
+    width: 0.25rem;
+    height: 0.25rem;
+    border-radius: 50%;
+    background: var(--line);
+  }
+
+  .dot {
+    --size: 1.05rem;
+    position: relative;
+    text-decoration: none;
+    transition: transform 0.12s;
+  }
+  /* Bigger touch and pointer target than the visible mark. */
+  .dot::after {
+    content: '';
+    position: absolute;
+    inset: -0.4rem;
+  }
+  .dot:hover,
+  .dot:focus-visible {
+    transform: scale(1.35);
+  }
+  .dot.mark--other:hover,
+  .dot.mark--other:focus-visible {
+    transform: rotate(45deg) scale(1.2);
+  }
+  .dot.mark--devfest {
+    --size: 1.5rem;
+  }
+  .dot[data-future] {
+    box-shadow: 0 0 0 0.2rem #fff, 0 0 0 0.35rem var(--ink);
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    min-height: 3.2em;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--line);
+    font-weight: 500;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.5rem;
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 40rem) {
+    .timeline {
+      --label: 2.6rem;
+    }
+    .head b {
+      display: none;
+    }
+    .head i {
+      display: inline;
+    }
+    .dot {
+      --size: 0.8rem;
+    }
+    .dot.mark--devfest {
+      --size: 1.15rem;
+    }
+    .cell {
+      gap: 0.2rem;
+    }
+  }
+
+  /* One orchestrated moment: the years fill in from the first to the last. */
+  @media (prefers-reduced-motion: no-preference) {
+    .row .dot {
+      animation: pop 0.45s both;
+      animation-delay: calc(var(--row) * 70ms + 150ms);
+    }
+    @keyframes pop {
+      from {
+        opacity: 0;
+        translate: 0 0.5rem;
+      }
+    }
+  }
+</style>

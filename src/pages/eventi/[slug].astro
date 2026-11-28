@@ -1,0 +1,214 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  allEvents,
+  eventSlug,
+  formatRange,
+  formatWeekday,
+  timeOf,
+  isUpcoming,
+  groupOf,
+  KIND_LABEL,
+  FORMAT_LABEL,
+  REGISTRATION_URL,
+  community,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  return allEvents.map((event) => ({ params: { slug: eventSlug(event) }, props: { event } }));
+}
+
+const { event } = Astro.props;
+const upcoming = isUpcoming(event);
+const start = timeOf(event.start);
+const end = timeOf(event.end);
+const sameDay = !event.endDate;
+const where = event.venue
+  ? [event.venue.name, event.venue.address, event.venue.city].filter(Boolean).join(', ')
+  : event.format === 'online'
+    ? 'Online'
+    : null;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: event.title,
+  startDate: event.start ?? event.date,
+  ...(event.end ? { endDate: event.end } : {}),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode:
+    event.format === 'online'
+      ? 'https://schema.org/OnlineEventAttendanceMode'
+      : event.format === 'hybrid'
+        ? 'https://schema.org/MixedEventAttendanceMode'
+        : 'https://schema.org/OfflineEventAttendanceMode',
+  ...(event.venue
+    ? {
+        location: {
+          '@type': 'Place',
+          name: event.venue.name,
+          address: [event.venue.address, event.venue.city].filter(Boolean).join(', '),
+        },
+      }
+    : {}),
+  organizer: { '@type': 'Organization', name: community.name, url: 'https://gdgcloudmilano.it' },
+};
+---
+
+<Base title={event.title} description={`${KIND_LABEL[event.kind]} di GDG Cloud Milano, ${formatRange(event.date, event.endDate)}.`} jsonLd={jsonLd}>
+  <article class="wrap page-head">
+    <p class="crumb"><a href="/eventi/">Eventi</a></p>
+    <h1>{event.title}</h1>
+
+    <dl class="facts">
+      <div>
+        <dt>Quando</dt>
+        <dd>
+          {sameDay && `${formatWeekday(event.date)} `}{formatRange(event.date, event.endDate)}
+          {sameDay && start && `, ${start}${end ? `–${end}` : ''}`}
+        </dd>
+      </div>
+      {
+        where && (
+          <div>
+            <dt>Dove</dt>
+            <dd>{where}</dd>
+          </div>
+        )
+      }
+      <div>
+        <dt>Tipo</dt>
+        <dd>
+          <span class={`mark mark--${groupOf(event.kind, event.format)}`} aria-hidden="true"></span>
+          {KIND_LABEL[event.kind] ?? event.kind}, {FORMAT_LABEL[event.format]?.toLowerCase()}
+        </dd>
+      </div>
+      {
+        event.partners.length > 0 && (
+          <div>
+            <dt>Con</dt>
+            <dd>{event.partners.join(', ')}</dd>
+          </div>
+        )
+      }
+    </dl>
+
+    {
+      upcoming ? (
+        <div class="btn-row cta">
+          <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti su GDG</a>
+        </div>
+      ) : (
+        <p class="past muted">
+          Questo evento si è già tenuto. <a href="/eventi/">Guarda gli eventi in programma</a> o <a href={REGISTRATION_URL} rel="noopener">iscriviti su GDG</a> per i prossimi.
+        </p>
+      )
+    }
+
+    {
+      event.note && <p class="note">{event.note}</p>
+    }
+
+    {
+      event.speakers.length > 0 && (
+        <section class="speakers" aria-labelledby="sp">
+          <h2 id="sp">Speaker</h2>
+          <ul>
+            {event.speakers.map((s) => (
+              <li>
+                <strong>{s.name}</strong>
+                {s.role && <span class="muted">{s.role}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      event.description && (
+        <details class="original">
+          <summary>Descrizione originale (può contenere istruzioni di registrazione non più valide)</summary>
+          <div class="text">{event.description}</div>
+        </details>
+      )
+    }
+  </article>
+</Base>
+
+<style>
+  .crumb {
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-size: clamp(2rem, 1rem + 4vw, 3.5rem);
+    max-width: 22ch;
+  }
+  .facts {
+    display: grid;
+    gap: 0;
+    margin: 2rem 0 0;
+    max-width: 44rem;
+  }
+  .facts div {
+    display: grid;
+    grid-template-columns: 6rem 1fr;
+    gap: 1rem;
+    padding-block: 0.8rem;
+    border-top: 1px solid var(--line);
+  }
+  .facts div:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  dt {
+    color: var(--muted);
+  }
+  dd {
+    margin: 0;
+  }
+  dd .mark {
+    --size: 0.7rem;
+    margin-right: 0.4rem;
+  }
+  .cta {
+    margin-top: 1.75rem;
+  }
+  .past {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+  }
+  .note {
+    margin-top: 1.5rem;
+    padding-left: 1rem;
+    border-left: 0.3rem solid var(--yellow);
+  }
+  .speakers {
+    margin-top: 3rem;
+  }
+  .speakers ul {
+    margin-top: 1rem;
+    max-width: 44rem;
+  }
+  .speakers li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--line);
+  }
+  .original {
+    margin-top: 3rem;
+    max-width: 44rem;
+  }
+  .original summary {
+    cursor: pointer;
+    font-weight: 600;
+    padding-block: 0.6rem;
+  }
+  .text {
+    white-space: pre-line;
+    margin-top: 0.75rem;
+    color: var(--muted);
+    font-size: 0.97rem;
+  }
+</style>

@@ -1,0 +1,106 @@
+---
+import Base from '../../layouts/Base.astro';
+import { heldEditions, missingEditions, editionPath, formatDate, community, today } from '../../lib/data';
+---
+
+<Base
+  title="DevFest Milano"
+  description="Tutte le edizioni di DevFest Milano dal 2022: programma, speaker e sedi."
+>
+  <div class="wrap page-head">
+    <h1>DevFest Milano</h1>
+    <p>
+      La conferenza annuale per developer, con talk e workshop. Dal 2024 la organizzano insieme GDG Cloud Milano e GDG
+      Milano.
+    </p>
+    <div class="btn-row cta">
+      <a class="btn btn--quiet" href={community.links.devfestSite} rel="noopener">Sito di DevFest Milano 2026</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <ol class="editions">
+      {
+        heldEditions.map((e) => (
+          <li>
+            <a href={editionPath(e)}>
+              <span class="y">{e.year}</span>
+              <span class="body">
+                <strong>{formatDate(e.date!)}{e.date! >= today && ' (prossima edizione)'}</strong>
+                <span>
+                  {e.venue?.name}, {e.venue?.city}
+                </span>
+                <span class="muted">
+                  {e.sessions.length} sessioni e {e.speakers.length} speaker
+                  {e.theme ? `. Tema: ${e.theme.toLowerCase()}` : ''}
+                </span>
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ol>
+
+    {
+      missingEditions.length > 0 && (
+        <aside class="memory">
+          <h2>Hai partecipato al DevFest {missingEditions.map((e) => e.year).sort().join(' o al ')}?</h2>
+          <p>
+            Non abbiamo ancora ricostruito il programma delle prime edizioni milanesi. Se hai foto, ricordi o il nome di un talk,
+            <a href={community.links.telegram} rel="noopener">scrivici su Telegram</a>.
+          </p>
+        </aside>
+      )
+    }
+  </div>
+</Base>
+
+<style>
+  .cta {
+    margin-top: 1.5rem;
+  }
+  .editions li {
+    border-top: 1px solid var(--line);
+  }
+  .editions a {
+    display: grid;
+    grid-template-columns: minmax(6rem, 9rem) 1fr;
+    gap: 1.5rem;
+    align-items: baseline;
+    padding-block: 1.5rem;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .editions .y {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(2.6rem, 6vw, 4.2rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--red-ink);
+  }
+  .editions a:hover .y {
+    text-decoration: underline;
+    text-decoration-thickness: 0.05em;
+  }
+  .body {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .body strong {
+    font-family: var(--display);
+    font-size: 1.3rem;
+  }
+  .memory {
+    margin-top: 3rem;
+    padding: 1.5rem 1.75rem;
+    background: var(--surface);
+    border-left: 0.4rem solid var(--yellow);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    max-width: 44rem;
+  }
+  .memory h2 {
+    font-size: 1.4rem;
+    margin-bottom: 0.5rem;
+  }
+</style>

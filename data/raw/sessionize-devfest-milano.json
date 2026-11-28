@@ -1,0 +1,2724 @@
+{
+  "source": "sessionize.com (DevFest Milano endpoints)",
+  "exportedAt": "2026-11-28T11:06:33.263Z",
+  "note": "Only accepted sessions + service sessions. 2024 has no schedule/rooms and no speaker bios/photos in its endpoint.",
+  "editions": {
+    "2024": {
+      "rooms": [],
+      "sessions": [
+        {
+          "id": "721902",
+          "title": "A11y: Making the Web Inclusive by default",
+          "desc": "Join Talia for a great session on the importance of accessibility in web development. Discover how accessibility can transform the online experience for people with disabilities and learn about the various types of disabilities that can affect web users. Talia will provide practical insights and actionable steps that developers can take to make the web more inclusive and accessible to everyone, whether they face temporary or permanent challenges.\r\n\r\nBy the end of this talk, you'll be equipped with the knowledge to create your own accessibility checklist, aligned with web standards, to ensure that accessibility becomes a seamless part of your development process.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Taley’a Mirza"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "752791",
+          "title": "Adaptive by examples",
+          "desc": "In this session, we'll explore how to make an app adaptive, starting from concrete situations and evolving it with examples. Thanks to the new Material 3 Adaptive library and other new and shiny APIs, your app will truly work everywhere (on Android) with very little time!",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Rob Orgiu"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "742017",
+          "title": "Arduino: from hardware to cloud",
+          "desc": "This session explores the journey of sensor data collection, processing, and transmission to Cloud, using Arduino.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Leonardo Cavagnis"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "756063",
+          "title": "Bringing Fictional Characters to Life with Open Source LLMs",
+          "desc": "Tired of generic chatbots? In this session, we’ll create a truly unique AI agent. We’ll go through the process of running an LLM on your own machines, building a chat agent from the ground up, and imbuing it with the personality of your favorite fictional character. In addition, thanks to Retrieval Augmented Generation (RAG) and voice cloning, our character will sound as awesome as it acts. We’ll use only open source tools and a sprinklr of Docker.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Alfredo Morresi"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "726927",
+          "title": "Business stories for developers",
+          "desc": "A quiz, where developers can learn business context of technologies.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Dmitrii Valetin"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "746448",
+          "title": "Coding Gym",
+          "desc": "Coding Gym is an international format of programming labs open to any language. It is designed for continuous improvement, guided by the principles of the Coding Gym manifesto:\r\n\r\n\"We help others practice programming, software development, and communication skills by making coding laboratories open to any programming language where cooperation is valued over competition, doing and sharing are valued over teaching, and where competing solutions come with discussing and understanding tradeoffs.\"\r\n\r\nHow It Works:\r\n\r\nCoding Gym is NOT a contest!\r\n\r\nParticipants (\"gymmers\") work in pairs on 3 self-contained problems using any programming language of their choice, all within a browser.\r\n\r\nAfter each exercise, a Coding Gym \"trainer\" moderates a retrospective session where gymmers present their solutions, discussing pros, cons, and tradeoffs.\r\n\r\nThe trainer may also set new questions such as \"What happens if the input size increases by 100 times?\", or may introduce new solutions and concepts, potentially altering the problem on the spot to encourage discussion on changes and their impact. These variations can lead to discovering new ways of simplifying or complicating the problem.\r\n\r\nPhilosophy:\r\n\r\nCoding Gym is not tied to any specific paradigm or programming language. It uses any tool, technique, or paradigm necessary to achieve its goals, promoting freedom in problem-solving. \r\n\r\nFor each problem, Coding Gym encourages gymmers to explore, study, and experiment with alternative solutions and variations. This approach helps participants break free from their mental patterns, evolving and learning new concepts and techniques. Each new solution brings compromises, advantages, and disadvantages that must be identified and understood as part of the practice.\r\n\r\nA key aspect of Coding Gym is recognizing that technical skills alone are not sufficient. Professionals also need to master effective communication and collaboration. Coding Gym provides opportunities to practice these skills directly, enabling participants to collaborate with others and to explain their ideas and solutions in public. We eliminate stress, anxiety, and strict deadlines, replacing them with a fun and friendly atmosphere that fosters creativity and personal growth.\r\n\r\nMore information on https://coding-gym.org\r\n\r\n---\r\nCoding Gym has been conceived, developed, and directed by Marco Arena since 2016.\r\n\r\nCoding Gym at DevFest Milano 2024 is organized by Marco Arena and Paolo Di Giglio.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Marco Arena",
+            "Paolo Di Giglio"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "754514",
+          "title": "Da Documenti Statici a Risposte Immediate: La Rivoluzione AI nel Settore Industriale",
+          "desc": "Gli assistenti virtuali stanno diventando sempre più comuni nell'esperienza utente, dal servizio clienti alla gestione delle informazioni personali. Tuttavia ci sono contesti meno propensi all'inclusione di tali strumenti software, specialmente quelli industriali.\r\n\r\nL'accesso immediato a soluzioni tecniche può essere cruciale quando si verificano problemi con le macchine di produzione in una fabbrica, e affidarsi esclusivamente alla formazione degli utenti sul posto o al supporto remoto potrebbe non essere pratico o conveniente.\r\n\r\nMostreremo nel dettaglio come abbiamo sviluppato un chatbot intelligente, integrando OpenAI, Qdrant e Haystack, per rivoluzionare il supporto agli utenti e convertire documenti statici in risorse interattive. Il chatbot risponde a domande sui contenuti documentali, visualizzando la pagina e il contesto preciso delle informazioni, offrendo un'esperienza utente fluida e coinvolgente.\r\n\r\nPunti chiave:\r\n\r\n- Caso d'uso reale: Abbiamo trasformato da zero la documentazione di un cliente in una risorsa interattiva e dinamica.\r\n- Retrieval: Scopri come abbiamo integrato la modalità di recupero di OpenAI per estrarre rapidamente informazioni pertinenti.\r\n- Gestione avanzata dei dati: Scopri come Qdrant e Haystack gestiscono la persistenza degli embedding e i calcoli di similarità per risposte rapide.\r\n\r\nSarà una sessione pratica durante la quale entreremo nel codice e ti mostreremo come replicare la nostra soluzione.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Christian De Simone",
+            "Andrea Caglio"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "725891",
+          "title": "Dagli atomi ai template: Come sviluppare un design system senza perderci la testa!",
+          "desc": "Ultimamente si sente parlare di Design system nel mondo front end.\r\nTuttavia l'approccio del designer rimane spesso oscuro e poco chiaro allo sviluppatore.\r\nImmagina di poter rendere flessibili e adattabili gli elementi che compongono il tuo progetto, pronti a soddisfare le esigenze di clienti e del team design.\r\nIn questo talk ti guideremo nel processo di trasformazione del design system in componenti e elementi di stile.\r\nUnisciti a noi per scoprire come rendere i tuoi sviluppi efficienti, fluidi e senza stress!",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Loredana Frontino"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "724316",
+          "title": "Dealing with GenAI agents and split messages",
+          "desc": "Design strategies for a distributed message buffer\r\nwith Redis",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Danilo Trombino"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "729536",
+          "title": "Enhancing Flutter Apps UX for Global Users",
+          "desc": "This talk covers how to improve Flutter Apps UX by enhancing various techniques tailored for global users. Delivering our Flutter apps globally means accommodating different languages, cultures, and user behaviors.\r\n\r\nI visited over 40 countries to demonstrate the app and gather real user feedback. Sometimes, users operated the app as expected, and sometimes not. The insights gained from these experiences were reflected in the app's development.\r\n\r\nWe'll explore key challenges such as supporting multiple languages including RTL, adding user-friendly tutorials and instructions, providing better UI, and creating adaptive layouts for various devices. These topics will add new dimensions to your app's UX.\r\n\r\nIn this session, I'll dive deep into these areas and provide concrete code examples using Flutter/Dart. Specifically, I'll cover:\r\n\r\n- Decision Making: Why and how I decided to add these new features based on user feedback.\r\n- Implementation Steps: Practical steps to improve your Flutter app's UX.\r\n- UX Principles: Key principles for expanding and enhancing UX.\r\n- Code Examples: Concrete code examples addressing the mentioned challenges.\r\n\r\nWe're delivering our Flutter app globally. When I traveled to various countries around the world and let local people use my app, they were as pleased as I had hoped they would be, but I encountered several product challenges. I have addressed these issues, and people worldwide are using it more than ever. I would like to share the insights gained along with this real-life experience.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Kenichi Kambara"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "755599",
+          "title": "Firebase Fundamentals: Structuring Your NoSQL Data for Scalability and Reporting",
+          "desc": "Firebase offers a powerful and flexible NoSQL database solution, enabling real-time data synchronization and effortless scalability for your applications. However, designing your data structure for optimal performance and reporting can be challenging. In this session, we'll delve into the fundamentals of Firebase's NoSQL database and explore key principles for effectively structuring your data to achieve scalability while enabling SQL-based reporting capabilities.\r\n\r\nWe'll cover topics like:\r\n\r\nData Modeling Best Practices: Understand how to model your data in a way that promotes efficient queries and avoids common pitfalls.\r\nDenormalization for Performance: Learn how to strategically denormalize data to optimize read performance and minimize data retrieval costs.\r\nIndexing Strategies: Discover the importance of indexing and how to implement indexes effectively to speed up queries.\r\nSQL Integration for Reporting: Explore strategies for integrating SQL-based reporting tools with your Firebase data, including tips for data transformation and export.\r\nReal-World Examples: Analyze practical examples that illustrate how to apply these principles to real-world Firebase projects.\r\nBy the end of this session, you'll have the essential knowledge and strategies to design Firebase data structures that can scale seamlessly with your growing user base and application complexity, while also empowering you to leverage the power of SQL for comprehensive reporting and analytics.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Jason Berryman"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "718356",
+          "title": "From Bits to Boss: Engineering the Ideal Tech Lead",
+          "desc": "Sometimes being the best in technical skills isn't enough to be a successful tech leader or... It's not important at all!!! \r\nIn this talk, we'll explore the essential qualities and skills that make a perfect tech lead, beyond just technical prowess. We'll delve into leadership techniques, effective communication, team management, and the importance of empathy and emotional intelligence. ",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Matteo Guidotto"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "730447",
+          "title": "Gemini Functions Calls in Flutter",
+          "desc": "Preparatevi a scoprire le Gemini Function Calls, lo strumento rivoluzionario di Google che vi permetterà di infondere l'intelligenza artificiale generativa nelle vostre app Flutter. Durante questo intervento, vi guiderò attraverso l'utilizzo del Google AI Studio SDK per creare app capaci di generare contenuti coinvolgenti, rispondere a domande e portare a termine compiti in modo intelligente.\r\n\r\nInsieme, daremo vita a un'app per l'agenda del DevFest dotata di un assistente AI interattivo, alimentato dalle Gemini Functions. Vi svelerò i segreti della progettazione dell'interfaccia utente, della strutturazione dei dati e dell'utilizzo delle Gemini Functions per creare contenuti dinamici e interazioni coinvolgenti.\r\n",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "HatDroid"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "741662",
+          "title": "Generative AI Unveiled: From Fundamentals to Real-World Applications",
+          "desc": "We will begin with a foundational introduction to Generative AI, setting the stage for a detailed exploration of the AI ecosystem. This will include an overview of key models, vector databases, graph databases, and AI as a Service platforms. The lecture will then shift focus to real-world examples, demonstrating what AI can achieve in practical settings. We will also discuss the limitations of AI, providing a realistic view of its capabilities. Concluding with insights from personal experience, I will share best practices for bringing AI-powered features into production, ensuring a smooth and effective implementation.\r\n\r\n",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Yonatan Levin"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "727415",
+          "title": "Hey Google! Help me build a fun trivia quiz with Gemini for my open-source Android app",
+          "desc": "Join me as I take you through how I managed to transform my open-source TV show Android app into a fun interactive app with the use of Google's latest Gemini Generative AI models through Google AI. Through the use of Gemini, I was able to build an interactive TV show trivia quiz with questions and answers generated by the model. I will take you through the steps I took to integrate Gemini and discuss the pitfalls I encountered, highlighting my learnings from building this quiz using Gemini and generative AI. If you want to hear more about this journey, this session is for you.\r\n\r\nLearning points:\r\n- Learn what is Generative AI;\r\n- What is Gemini;\r\n- What are multimodal prompts, and how to build them in Android;\r\n- How to consume a generative AI response in a format that you can use for your Android app;\r\n- How integrating generative AI into an app can help enhance the experience for your app users; and,\r\n- Potential pitfalls when trying to integrate generative AI into an Android app.\r\n\r\nKey takeaways:\r\n- How to set up Gemini with Google AI\r\n- How to build and interaction inside an Android app to communicate with Gemini\r\n- Setup multi-modal prompts that return useful results; and \r\n- Fine-tuning a generative AI response into a format you can map to a data class.\r\n\r\nThis session is for you if you have or have not considered looking into Generative AI, what it is, and how to incorporate it into your Android app. Or if you have wondered how to improve certain parts of your Android app but are uncertain about how or what tools are available.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Ahmed Tikiwa"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "730943",
+          "title": "Hey Google, how can I build something like Circle to search?",
+          "desc": "Some premium devices offer a cool feature called Circle to search. It lets you identify objects, songs, and more just by pointing your phone's camera. Now, what might be needed to build something like that? What technologies, libraries and tools could be involved? Let's find out. In this talk, I will introduce you to key components and show how to build a simplified version of Circle to Search.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "@tkuenneth"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "754679",
+          "title": "How computers scribble",
+          "desc": "Ever wondered how your scribbles on Snapchat turns into a smooth line, or how the pen tool works in Figma or Procreate? In this talk we'll dive into the invisible art of line-drawing algorithms, and more.\r\n\r\nWe'll start from the historical pixel-based methods to the tools that we use today, wrapping up with real-world examples.\r\n\r\nWe'll answer questions like:\r\n\r\nHow do apps turn your scribbles into smooth lines?\r\nHow do Bézier curves work?\r\nWhat's in a font?\r\nHow do computers do colours?\r\n\r\nThe techniques described are evergreen, timeless and platform-agnostic.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Alvin Bryan"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "752754",
+          "title": "Impostor syndrome in Tech",
+          "desc": "IT impostor syndrome Do you ever get that awful feeling that you're not good enough to do your job? That you lack skills, intelligence and talent? That everyone around you knows what they're doing, and you just slip through by luck, chance, and appearing to be better than you really are? Do you live in fear that it's only a matter of time before someone discovers you're just a fraud? \r\n\r\nYou are not alone. \r\n\r\nAccording to research, Impostor Syndrome affects almost 90% of people working in IT. In this presentation, I will unravel this phenomenon, explore why it is so dominant in our industry, how one gets into a vicious circle and where it can lead to. I will discuss how the awareness of simple mechanisms will help you see your competencies and what tricks to use to defy the demons of insecurity. \r\n\r\n*May contain traces of rubber ducks.\r\n",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Paweł Zajączkowski"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "749708",
+          "title": "Kotlin One For All",
+          "desc": "Quando si parla di progetti, almeno di base full stack, in bocca arrivano sempre gli stack basato su JS/TS o base Python, e anche per lo sviluppo mobile continua a girare gli stack sempre con base JS/TS o con il pizzicorino di Flutter.\r\nBene... ma con una bella Boring Machine Kotlin sta cercando di scavare la sua idea di full stack.\r\n\r\nIn questo Talk si cercherà di sdoganare l'uso di Kotlin che non sia l'idea che attualmente è fissata dell'equazione Kotlin=Android, ma realmente si può usare per tante altre cose, alcune ben consolidate, altre sperimentali (ma ampiamente supportate dalla comunità) e altre delle follie totali.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "samuele794"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "724334",
+          "title": "Lo Stato dell'Innovazione con LEGO® SERIOUS PLAY®",
+          "desc": "Un workshop LEGO® SERIOUS PLAY® inizia con l'introduzione alla metodologia e un warm-up per familiarizzare con i mattoncini. I partecipanti costruiscono modelli individuali in risposta a domande del facilitatore e condividono le storie dietro i loro modelli, esplorando vari punti di vista. Successivamente, possono combinare i modelli in una costruzione di gruppo per rappresentare soluzioni collettive. Il workshop si conclude con una riflessione e discussione sulle intuizioni emerse e sulle azioni concrete da intraprendere, favorendo il pensiero creativo e la risoluzione collaborativa dei problemi.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "AndRom"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "746109",
+          "title": "Mastering Performance with Baseline Profiling & Benchmarking",
+          "desc": "This session will provide an in-depth exploration of practical strategies to enhance the performance of your Android app. We will take a systematic approach, starting with evaluating the current state of your app's performance through macro and microbenchmarking, and then moving towards automating this performance evaluation within your CI pipeline. The session's primary focus will be on integrating baseline profiles, a powerful technique that can boost your app's performance by up to 40%.\r\n\r\nDetailed Outline & Key Takeaways:\r\n\r\nProfile Guided Optimization: Learn how to optimize your app's performance by guiding the compiler with real-world usage data.\r\n\r\nCloud Profiling: Explore cloud-based tools for profiling your app, enabling you to monitor performance remotely.\r\n\r\nMacro Benchmarking: Assess your app's overall performance through high-level benchmarks to identify broad areas for improvement.\r\n\r\nMicro Benchmarking: Dive into specific components of your app to measure and enhance performance at a granular level.\r\n\r\nBaseline Profiling: Integrate baseline profiles to reduce app startup time and improve runtime efficiency, potentially boosting performance by up to 40%.\r\n\r\nPerformance Monitoring & Testing: Implement continuous monitoring and automated testing processes to maintain and improve app performance over time.\r\n\r\n",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Abid"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "752635",
+          "title": "Migliorare la Developer Experience in un mondo Cloud Native",
+          "desc": "Immagina di entrare in un ambiente di lavoro all'avanguardia, dove ogni strumento e processo è progettato per migliorare la tua creatività e produttività.\r\n\r\nEsploreremo gli strumenti più innovativi e le tecniche avanzate che possono trasformare la tua Developer Experience (DevX). Dalla configurazione degli ambienti di sviluppo all'automazione delle pipeline CI/CD, vedremo le migliori pratiche che semplificano e migliorano il lavoro quotidiano degli sviluppatori.\r\n\r\nStrumenti moderni e metodologie innovative possono ridurre il carico cognitivo, accelerare i cicli di sviluppo e migliorare la qualità del codice, creando un ambiente di lavoro più fluido ed efficiente. Scopriremo come adottare questi approcci può non solo rendere la tua giornata lavorativa più piacevole, ma anche portare a significativi miglioramenti in termini di efficienza e qualità. Approfondiremo i passaggi pratici che portano a una Developer Experience snella, efficace e soddisfacente.\r\n\r\nPerché alla fine, non si tratta solo di dove ci sta portando la tecnologia, ma di come ci arriviamo. Con le giuste scelte e strumenti, il nostro percorso nello sviluppo può essere entusiasmante e rivoluzionario!",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Mich"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "716509",
+          "title": "Pretotyping in the real world - quickly iterating between good and bad startup ideas",
+          "desc": "90% of new projects and ideas end up failing in the market, with the majority among these failing due to a lack of user need. Resources are being spent building something nobody wants. A few years ago the former Google Innovation Agitator, Alberto Savoia, introduced a technique called “pretotyping”, designed to quickly sample market interest before committing resources to a new idea or project.\r\n\r\nIn this talk we’ll explore how pretotypes can help startups spot ideas worth pursuing, and specifically how we used it to kickstart an innovative consumer app in the traveltech space. With a combination of techniques like Mechanical Turk and Fake Doors, we managed to gather over a thousand early adopters without a single piece of product. \r\n\r\nWe’ll talk about lessons learnt, tricks we found particularly effective and caveats we had to learn the hard way.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Simone Colucci"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "755304",
+          "title": "Redefining the Role of the Test Engineer: The Path to a New Era",
+          "desc": "In this talk, I’ll share my vision for the evolving role of Test Engineers, moving beyond the traditional focus on bug detection to becoming essential partners in the development process. We’ll examine how automation, AI, and DevOps are reshaping the testing landscape, demanding new skills and approaches. This session will offer insights into modernizing the journey to becoming a Test Engineer, ensuring it aligns with the current needs of software development.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Ludovico Besana"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "755411",
+          "title": "SLSA on GCP: let's mitigate Supply Chain threats",
+          "desc": "The recent backdoor inserted in XZ makes us reflect on the ever-increasing importance of inserting mitigation mechanisms on threats to which the entire Supply Chain is exposed in the software development cycle. After introducing a classification of threats through the SLSA security framework, we will see how GCP allows us to address and mitigate the threats.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "gregoriopalama"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "726922",
+          "title": "Smart Second Brain: Creare uno Strumento Intuitivo per l'Organizzazione Personale",
+          "desc": "Nell'era dell'informazione, gestire efficacemente il flusso costante di dati può essere una sfida. Per molti il \"second brain\" è la soluzione; ma c'è chi, come me, non ha il mindset adatto a rispettare gli schemi. In questo talk, esplorerò il processo di sviluppo di uno strumento che funge da estensione del proprio 'second brain', progettato per catturare, analizzare e strutturare input attraverso voce e testo. Illustrerò come trasformare input casuali in dati organizzati pronti per automatizzare operazioni, possa semplificare la gestione delle informazioni.",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Luca Fregoso"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "728450",
+          "title": "The art of hiding sensitive info in plain sight",
+          "desc": "An android application usually holds sensitive information, like names, tokens and even sometime bank data that we would NOT like to fall into the wrong hands. These days applications can be reverse engineered, and reveal a great chunk of their code. In this session, we will find out exactly which parts of our code can be hacked, and we will also look at ways of securing our data.... in plain sight!",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "George Kortsaridis"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "727502",
+          "title": "Train an AI to speak like you... using your WhatsApp chats!",
+          "desc": "Have you ever been curious about how other people feel when they talk to you? Now you'll know!\r\n\r\nIn this session, we'll take our WhatsApp message history and use it to train our very own versions of Gemini (like ChatGPT) — it's going to be amazing! Your experiences, your opinions, your secrets... We'll use them all to build a chatbot that speaks and thinks like you. Your digital twin! 🙌\r\n\r\nBut be careful! Talking to yourself can be very addictive 😱 Please don't leave your friends and loved ones for your own AI! 😉\r\n\r\nJoin us! We'll keep things simple, no previous knowledge required!",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Aldan Creo"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "741683",
+          "title": "Understand how to use and reuse GCP's Cloud Foundation Fabric templates for quick and replicable dep",
+          "desc": "Cloud Foundation Fabric (https://github.com/GoogleCloudPlatform/cloud-foundation-fabric) is a set of Terraform templates provided by GCP to facilitate the deployment and re-deployment of GCP resources quickly and in a standardized manner.\r\n\r\nIn this session, we will take a look at some of these templates, look into how they work, and deploy a couple of them in a demo environment.\r\n\r\n",
+          "start": null,
+          "end": null,
+          "room": null,
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Ankur Roy"
+          ],
+          "cats": [],
+          "rec": null
+        }
+      ],
+      "speakers": [
+        {
+          "id": "4bad92e0-9729-4a4f-877f-56193d7068a9",
+          "name": "Abid",
+          "tagLine": "Engineering Manager @ Dubicars",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "0a2679d8-3e18-4563-8492-cc699a55a60d",
+          "name": "Ahmed Tikiwa",
+          "tagLine": "Google Developer Expert (GDE) Android",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "8c0527f1-5475-4e0e-924e-7f73ddd1ec73",
+          "name": "Aldan Creo",
+          "tagLine": "Technology Research Specialist @ Accenture Labs",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "6fc71432-0fc4-4160-a7c9-0284e55e6398",
+          "name": "Alfredo Morresi",
+          "tagLine": "Developer Relations @ Google",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "e8b5521c-f2ae-48ad-bf17-a25fd496d45c",
+          "name": "Alvin Bryan",
+          "tagLine": "Developer Advocate",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "e849c088-90a8-4205-b620-44f104f2d013",
+          "name": "Andrea Caglio",
+          "tagLine": "Intré srl, Software & AI Engineer",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "cfb00703-7526-4321-af19-bf8c90c8c893",
+          "name": "AndRom",
+          "tagLine": "In Sprint Srl, Co-Founder, Innovation Facilitator",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "9c61a298-5788-4dea-aee1-dc8633b417d5",
+          "name": "Ankur Roy",
+          "tagLine": null,
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "2e681563-3a70-4761-9d5a-87734da756fa",
+          "name": "HatDroid",
+          "tagLine": "HatDroid! - Flutter dev",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "ea24cd92-1ad0-46f2-95a9-f1f059e5150c",
+          "name": "Christian De Simone",
+          "tagLine": "Intré Srl, Software engineer",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "56211fd0-8263-40d8-995e-256b5c7214b1",
+          "name": "Danilo Trombino",
+          "tagLine": "Cloud & Data Architect @ Datwave (BIP)",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "5e020e20-72fc-422a-9ecf-390c8396326d",
+          "name": "Dmitrii Valetin",
+          "tagLine": "Leading 6 teams in largest classified on the world.",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "ec176119-6266-4f23-898e-13308a4fc8d8",
+          "name": "George Kortsaridis",
+          "tagLine": "Software Developer Engineer @Amazon",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "3d9a3287-cc36-4428-b6b4-1dd1df1e70e8",
+          "name": "gregoriopalama",
+          "tagLine": "Google Cloud Innovator Champion | Devops & Senior Cloud Engineer @ Lutech | Community Manager @ GDG Pescara",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "8f5e8ad0-f715-4bef-bcaf-8607c43303b3",
+          "name": "Jason Berryman",
+          "tagLine": null,
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "c779ad89-83ff-41c0-b3db-d3cdc13d9ecc",
+          "name": "Kenichi Kambara",
+          "tagLine": "NTT TechnoCross Corporation Principal Evangelist (Tech)",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "e402b908-1f81-4c84-a589-5557498aa3fa",
+          "name": "Leonardo Cavagnis",
+          "tagLine": "Firmware Engineer @ Arduino",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "71dba3f8-a0f9-4301-a3a7-d699aa1a182b",
+          "name": "Loredana Frontino",
+          "tagLine": "UX/UI Designer & Frontend Developer - WTM Ambassador",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "73730527-b5d1-4698-aabf-04274f20264d",
+          "name": "Luca Fregoso",
+          "tagLine": "Content Manager - Dev Talent Partner @ Codemotion",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "14c6ae82-121f-457e-a04a-f6aefb52b078",
+          "name": "Ludovico Besana",
+          "tagLine": "Ludovico Besana - Senior Test Engineer",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "2b0dba1a-7bbb-42bd-b6ae-0e09d66f95aa",
+          "name": "Marco Arena",
+          "tagLine": "C++ Software Engineer & Community Lead",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "3c03db83-9713-4816-b936-b67c46eddaa9",
+          "name": "Matteo Guidotto",
+          "tagLine": "Senior Product Manage @ Elty",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "31513932-a9e7-4097-9ee9-8d886a54b63e",
+          "name": "Mich",
+          "tagLine": "CNCF Ambassador & Developer Advocate @Mia-Platform",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "3a70f78f-234f-4b06-bb7c-ee955ad5049f",
+          "name": "Paolo Di Giglio",
+          "tagLine": "Software Developer | Metaprogramming Enthusiast",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "e3dea280-e0e0-4c3e-8c2a-dc7a5ea8ae88",
+          "name": "Paweł Zajączkowski",
+          "tagLine": "Development Manager at Xebia Poland",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "e2ad2515-5292-4deb-8ac6-6c7ea5be1543",
+          "name": "Rob Orgiu",
+          "tagLine": "Developer Relations Engineer @ Google",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "1213e8f1-ecea-4652-9894-0baec116322f",
+          "name": "samuele794",
+          "tagLine": "Android Mobile Dev",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "a81dd900-2fca-4f41-817c-5ac313ba4ca8",
+          "name": "Simone Colucci",
+          "tagLine": "Head of Product @ xtream",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "73e22b9a-7470-4dd1-8391-8591a50c97bf",
+          "name": "Taley’a Mirza",
+          "tagLine": "Software Engineer at Delivery Hero and Google Dev Expert in Web Technologies ",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "b18a2e1f-3904-48e8-b0bb-45b3942ebc69",
+          "name": "@tkuenneth",
+          "tagLine": "Senior Android Developer @snappmobile_io",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "bdaf5da4-db28-428c-8ea1-09cf7fc211b3",
+          "name": "Yonatan Levin",
+          "tagLine": null,
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        }
+      ]
+    },
+    "2025": {
+      "rooms": [
+        "Nexus",
+        "Coworking",
+        "Workshop"
+      ],
+      "sessions": [
+        {
+          "id": "950029",
+          "title": "Can an AI Agent Give a Talk? Let's Find the Speaker in the Room!",
+          "desc": "Get ready for a provocative and engaging session that challenges the very notion of who, or what, can deliver a compelling presentation!\r\n\r\nIn this talk, an AI agent will be built right before your eyes. Using the Google ADK framework and Gemini, this agent will scour the internet, prepare a presentation, and then deliver it.\r\n\r\nBut here's where it gets really interesting: by the end of the session, you, the audience, will choose the topic the AI agent has to talk about. This raises some fascinating questions: Can the information it presents be trusted? What does this mean for the future of knowledge and communication when an AI can \"speak\" with authority?\r\n\r\nJoin us to find out if an AI can truly become the speaker in the room!",
+          "start": "2025-10-11T10:00:00",
+          "end": "2025-10-11T10:45:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Graziano Casto"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "946762",
+          "title": "10 things you didn't know about Jetpack Compose modifiers",
+          "desc": "Modifiers play a vital role in every Jetpack Compose app. They help us lay out UI elements, they make lists scrollable, they set colours and shapes, and they allow easy drag and drop. We are using them each and every day, so we surely know pretty much all there is to know, right? Well. This talk aims to surprise you, by introducing aspects of modifiers you may not yet be familiar with. For example, you will understand why you really should be using Modifier.Node by now. We'll also take a closer look at graphicsLayer beyond rotate and scale. This talk is a curious look under the hood. I'll explain how modifiers can help make your Compose app faster, leaner, easier to understand.\r\n\r\nKey takeaways:\r\n- deeper understanding of Jetpack Compose modifiers\r\n- understand lesser-known facts about modifiers\r\n- learn how to build robust custom modifiers",
+          "start": "2025-10-11T10:00:00",
+          "end": "2025-10-11T10:45:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "@tkuenneth"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "969947",
+          "title": "From Data to Diagnosis: Leveraging Observability for Application Success",
+          "desc": "Observability is the ability to gain insights into the internal state of a system by analyzing its external outputs. It provides developers and SREs with the necessary tools to understand how their applications behave in production and empowers them to detect and resolve issues more efficiently. In this talk, we will dive into the principles and best practices of observability and its impact on application development and operations.\r\n\r\nWhat will we talk about?\r\n\r\n- Introduction to Observability\r\n- The Three Pillars of Observability\r\n- Instrumentation and Data Collection\r\n- Tools and projects related to observability\r\n- Practical example\r\n\r\nBy attending this talk, participants will gain a solid understanding of the principles of observability and its role in enhancing the quality, performance, and debuggability of their applications. They will walk away with practical knowledge and actionable insights to implement observability in their projects and environments.\r\n\r\nThis session is designed for medium-level developers and site reliability engineers (SREs) who want to gain a deeper understanding of observability and leverage its benefits in their projects.\r\n\r\n##",
+          "start": "2025-10-11T10:00:00",
+          "end": "2025-10-11T11:40:00",
+          "room": "Workshop",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "iblancasa"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "957496",
+          "title": "Beyond Basic Monitoring: a comprehensive exploration of advanced Observability Methods",
+          "desc": "Modern applications demand robust monitoring, and this talk unveils advanced techniques to elevate your observability game.\r\nWe'll explore powerful methods to enhance Logging and Tracing, like for example Structured Logging or Context Propagation between microservices, going beyond the basics to gain deeper insights into our application's behavior. But that's not all – we'll also dive into the power of Custom Metrics and Alerts, discovering the tools to proactively identify and respond to potential issues. \r\nThe principles and tools proposed, applicable across various cloud environments, will be demonstrated using Google Cloud Platform (GCP) as a practical example. Through real-world examples from the GCP Console, featuring services like Cloud Trace and Cloud Logging, you'll learn how to effectively leverage these and other tools to pinpoint performance bottlenecks, troubleshoot issues proactively, and optimize your applications for maximum efficiency.",
+          "start": "2025-10-11T10:45:00",
+          "end": "2025-10-11T11:25:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Martina Lilla"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "970559",
+          "title": "Building Android Open Source Libraries: Managing Public APIs with Intention",
+          "desc": "Open source Android libraries are powerful tools—but with great power comes great responsibility, especially when it comes to your public API. In this talk, we’ll dive into the practical challenges of building Android libraries in the open, and how to thoughtfully design, document, and maintain your public-facing APIs.\r\n\r\nI’ll share lessons learned from real-world projects, including:\r\n\r\n- How to decide what should be public vs internal\r\n- Using tools like @RestrictTo, internal, and visibility modifiers effectively\r\n- Planning for stability and deprecation strategies\r\n- Communicating changes with users and contributors\r\n- Avoiding accidental API exposure in Kotlin\r\n\r\n",
+          "start": "2025-10-11T10:45:00",
+          "end": "2025-10-11T11:25:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Himanshu Singh"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "971063",
+          "title": "The State of Voice Interactions on Android",
+          "desc": "Android has provided Speech Recognition APIs and Voice Actions for several years. Then, the Google Assistant came in and allowed us to integrate with it using App Actions. Also, several third party solutions exist and can work not only for Android but also for iOS, the web and IoT devices. In the era of Cloud APIs, Gemini, LLMs, GenAI and privacy concerns, are voice interactions easier, more interesting and more useful for our users? Or is it the other way around? What new challenges are we facing and how can we solve them? Come to this talk to and we'll go together through the exciting path of voice interactions on Android!",
+          "start": "2025-10-11T11:40:00",
+          "end": "2025-10-11T12:25:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Elaine Dias Batista"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "941830",
+          "title": "Exploring the (testing) pyramid - An expedition towards more accessibility.",
+          "desc": "Over 90% of the world's top websites lack full accessibility, impacting over a billion people globally. Yet, acknowledging accessibility as both a social responsibility and a driver for product quality and innovation, resulting in business value, seems to be no priority for most organizations. The reason for this is simple: a lack of awareness and practice. \r\n\r\nWe have integrated automated tests as a crucial part in our development flow, profiting from faster feedback cycles and enabling continuous integration. Nevertheless accessibility is often tested - if at all - on a manual or end-to-end test level, leading to longer feedback times, higher test fragility and increased implementation costs. \r\n\r\nIn this talk we are going to explore how established testing patterns, such as the testing pyramid, can be applied in the context of accessibility and can help us to overcome these challenges, as well as improve the product quality.",
+          "start": "2025-10-11T11:40:00",
+          "end": "2025-10-11T11:55:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Andreas Klumpp"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "955734",
+          "title": "Progettare per l'inclusione culturale. CSS ed accessibilità come strumenti chiave",
+          "desc": "Quando si parla di accessibilità, spesso ci si concentra su aspetti legati alla disabilità, ma l'inclusione va oltre. \r\nIl web è uno spazio globale, attraversato da culture, lingue e tradizioni diverse. Come possiamo progettare interfacce che rispettino questa varietà e offrano un'esperienza equa per tutti? In questo talk esploreremo come il CSS, combinato con le best practice di accessibilità, possa diventare uno strumento chiave per l’inclusione culturale.",
+          "start": "2025-10-11T11:55:00",
+          "end": "2025-10-11T12:10:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Marco Pollacci"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "960699",
+          "title": "3 Career tips nobody teaches you",
+          "desc": "Most career advice for engineers sounds the same: “communicate better,” “learn new tech,” “be a team player.” Helpful, but shallow. This talk digs deeper into three underrated (and often overlooked) habits that accelerate real growth: learning how your company actually rewards people, mastering the power of visible accountability, and building a feedback loop that goes beyond code reviews.\r\n Whether you’re looking for your next promotion or just want to grow with intent, these principles will challenge how you think about ownership, visibility, and impact.",
+          "start": "2025-10-11T12:10:00",
+          "end": "2025-10-11T12:25:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Alessandro Romano"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "969331",
+          "title": "Playing with Fire: Unethical AI",
+          "desc": "AI is powerful, accessible, and incredibly easy to misuse. In this talk, I’ll walk through a series of intentionally provocative projects I’ve built, like an app that writes breakup texts using GPT or one that helps people generate fake excuses to skip meetings. These aren’t just jokes—they’re experiments meant to expose how AI can quietly enable unethical behavior.\r\n\r\nThrough these weird and sometimes uncomfortable tools, I’ll explore the ethical grey zones we often ignore: how small design choices shape user intent, how automation detaches us from responsibility, and how quickly things can spiral when no one’s watching.\r\n\r\nThis session isn’t about solutions, it’s about asking better questions. If you’re building with AI, you need to know just how easy it is to cross the line—sometimes without realizing it.",
+          "start": "2025-10-11T12:25:00",
+          "end": "2025-10-11T13:05:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Elian Van Cutsem"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "949128",
+          "title": "Unf*ck your mind: How to finally build something great again",
+          "desc": "Let’s be honest: your mind is f*cked. Overloaded, overstimulated, and drowning in an endless to-do list. Everything needed to be done yesterday, you’re pulled in a hundred directions, and somewhere along the way, you forgot what actually matters.\r\n\r\nWe’re bombarded with notifications, meetings, and meaningless busywork. AI is making it worse—spitting out endless streams of generic, forgettable content. We move faster and produce more, but are we actually creating anything worth remembering?\r\n\r\nThe result? Mediocre, half-assed outcomes. Not just in your work, but everywhere—your company, your customers, your career. We’re all stuck in this cycle, rushing to meet deadlines we didn’t set, for work that isn’t great, while convincing ourselves that speed equals value.\r\n\r\nThis session is about breaking that cycle. It’s about unf*cking your mind so you can focus on what actually matters—and finally build something you’re proud of.\r\n\r\nAfter this session, you will:\r\n\r\n-> Know how to unf*ck your brain and work like a person, not a machine.\r\n-> Know how to spot the fake urgency that’s keeping you from real progress\r\n-> Build the best product or service you’ve ever created\r\n-> Tell the difference between what’s actually important and what only seems important\r\n\r\n",
+          "start": "2025-10-11T12:25:00",
+          "end": "2025-10-11T13:05:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Marin Niehues"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "972783",
+          "title": "AI for Devs: friend or foe",
+          "desc": "How will developers' jobs change with AI - are they our partners, our juniors, our minions? Are they a junior's best friend but a senior's worst enemy? Developers' lives will change, but is it for the worse or for the better? Tips and tricks on how to use AI for all levels and how to prepare for the inevitable.",
+          "start": "2025-10-11T14:05:00",
+          "end": "2025-10-11T14:50:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Sasa Sekulic",
+            "Ivan"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "938332",
+          "title": "Guida pratica alla gestione delle eccezioni",
+          "desc": "Nella maggior parte dei software, la gestione delle eccezioni è spesso trascurata o trattata superficialmente. Ignorare le eccezioni può portare a problemi significativi, sia per gli utenti finali che per il team di sviluppo. \r\nLe eccezioni non dovrebbero solo essere gestite internamente ma anche comunicate in modo chiaro all'utente; inoltre i messaggi di errore devono essere user friendly per evitare di creare confusione o frustrazione.\r\nParallelamente, è essenziale che le eccezioni vengano loggate nei sistemi di monitoraggio, in modo da fornire al team di sviluppo tutte le informazioni necessarie per risolvere i problemi rapidamente.\r\nIn questo talk, esploreremo come gestire le eccezioni a 360 gradi: dalla loro cattura, alla creazione di messaggi di errore user friendly, fino alla loro registrazione nei sistemi di monitoraggio. Impareremo insieme a trasformare un potenziale problema in un'opportunità per migliorare l'esperienza utente e la qualità del software.",
+          "start": "2025-10-11T14:05:00",
+          "end": "2025-10-11T14:50:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Lorenzo De Francesco"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "961571",
+          "title": "Coding Gym",
+          "desc": "Coding Gym is an international format of programming labs open to any language. It is designed for continuous improvement, guided by the principles of the Coding Gym manifesto:\r\n\r\n\"We help others practice programming, software development, and communication skills by making coding laboratories open to any programming language where cooperation is valued over competition, doing and sharing are valued over teaching, and where competing solutions come with discussing and understanding tradeoffs.\"\r\n\r\nHow It Works:\r\n\r\nCoding Gym is NOT a contest!\r\n\r\nParticipants (\"gymmers\") work in pairs on 3 self-contained problems using any programming language of their choice, all within a browser.\r\n\r\nAfter each exercise, a Coding Gym \"trainer\" moderates a retrospective session where gymmers present their solutions, discussing pros, cons, and tradeoffs.\r\n\r\nThe trainer may also set new questions such as \"What happens if the input size increases by 100 times?\", or may introduce new solutions and concepts, potentially altering the problem on the spot to encourage discussion on changes and their impact. These variations can lead to discovering new ways of simplifying or complicating the problem.\r\n\r\nPhilosophy:\r\n\r\nCoding Gym is not tied to any specific paradigm or programming language. It uses any tool, technique, or paradigm necessary to achieve its goals, promoting freedom in problem-solving.\r\n\r\nFor each problem, Coding Gym encourages gymmers to explore, study, and experiment with alternative solutions and variations. This approach helps participants break free from their mental patterns, evolving and learning new concepts and techniques. Each new solution brings compromises, advantages, and disadvantages that must be identified and understood as part of the practice.\r\n\r\nA key aspect of Coding Gym is recognizing that technical skills alone are not sufficient. Professionals also need to master effective communication and collaboration. Coding Gym provides opportunities to practice these skills directly, enabling participants to collaborate with others and to explain their ideas and solutions in public. We eliminate stress, anxiety, and strict deadlines, replacing them with a fun and friendly atmosphere that fosters creativity and personal growth.\r\n\r\nMore information on https://coding-gym.org\r\n\r\n---\r\nCoding Gym has been conceived, developed, and directed by Marco Arena since 2016.",
+          "start": "2025-10-11T14:05:00",
+          "end": "2025-10-11T15:35:00",
+          "room": "Workshop",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Marco Arena"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "980972",
+          "title": "Adapting Android Apps for Multiple Screens: A Compose-First Approach",
+          "desc": "Creating an adaptive app is essential to ensuring you are reaching your users across the spectrum of Android devices but how do you get to a point where your app feels and functions beautifully across devices? Do I need to write a complicated architecture? How can I make sure my app behaves well on every surface without writing an infinite number of conditions? In this talk, we’re gonna explore two journeys, through the Androidify and Jetstream apps, that started from the two ends of the spectrum and reached the goal of adapting to different devices , with many tips and tricks along the way. Join us to learn how we got there!",
+          "start": "2025-10-11T14:50:00",
+          "end": "2025-10-11T15:35:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Rob Orgiu"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "968693",
+          "title": "Your CTO says, “Everyone should use AI.” Now what? Integrating daily AI use in a large tech team",
+          "desc": "Synopsis\r\nThis talk shares our experience at Qonto integrating AI into a large engineering team of 120 developers. It covers the strategy we took, the experiments we ran, what actually worked (and what didn’t), and how we measured real impact across the org without slowing delivery.\r\n\r\nAbstract:\r\n“Start using AI” sounds simple. But getting engineers to actually integrate it into their daily work, especially in a fast-paced environment with constant change, is a whole different story.\r\n\r\nAt Qonto, I lead part of a 120-person engineering org. Over the past year, we’ve worked on making AI a useful, repeatable part of how we ship software without disrupting product delivery or adding overhead.\r\n\r\nThis talk is a look behind the curtain:\r\n- The strategy that helped us stay flexible instead of locking into one tool or vendor\r\n- The hands-on experiments we tried and what we learned, both the wins and the dead ends\r\n- How we kept a balance between improving developer experience and hitting delivery goals\r\n- How we tracked adoption, measured time saved, and identified where AI actually helped\r\n- What we’re testing next as the AI landscape continues to shift\r\n\r\nIt’s a practical, real-world perspective on bringing AI into engineering. Not from a vendor, not from a research lab, but from the ground floor of a product team under pressure.\r\n\r\nTakeaways:\r\n- A strategy for introducing AI into a large, fast-moving engineering org\r\n- Examples of real use cases that drove value, and ones that didn’t\r\n- Tips for getting buy-in from delivery-focused teams\r\n- Lessons from failed experiments and how we adjusted\r\n- How to think about measuring success beyond just tool usage\r\n\r\n\r\n",
+          "start": "2025-10-11T14:50:00",
+          "end": "2025-10-11T15:35:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Ilya Savin"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "950016",
+          "title": "Augmenting Developer Experience with AI in Cloud Native Ecosystems",
+          "desc": "The quest for seamless Developer Experience (DevX) in Cloud Native environments continues. While Platform Engineering has made strides in taming complexity through automation and self-service, the next frontier lies in intelligent augmentation. \r\n\r\nThis talk dives into how Artificial Intelligence is not just a buzzword but a tangible catalyst revolutionizing Platform Engineering. We'll explore AI-driven strategies to proactively reduce cognitive load, moving beyond reactive automation to predictive insights and personalized developer journeys. \r\n\r\nDiscover how AI can enhance observability, optimize resource utilization, automate complex decision-making within internal platforms, and even assist in the secure and efficient delivery of cloud-native applications. We will discuss practical applications of AI/ML models integrated into platform tooling, and how frameworks like DORA and SPACE can evolve with AI to measure and boost developer productivity and satisfaction in this new paradigm.",
+          "start": "2025-10-11T15:50:00",
+          "end": "2025-10-11T16:35:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Mich"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "971358",
+          "title": "Building Inclusive AI Experiences with Sign Language and GenAI",
+          "desc": "What if your phone could read your hands the way it reads your taps? Imagine making the gesture for weather and instantly hearing today's forecast, or using the sign for traffic to learn whether the road is clear—all without a keystroke.\r\n\r\nBy pairing real-time gesture recognition with generative AI, we unlock a playful, inclusive interface for everyone. In this talk, you’ll see how computer-vision models, Keras, Gemini, and Firebase Genkit combine to build a sign-language-savvy mobile app.",
+          "start": "2025-10-11T15:50:00",
+          "end": "2025-10-11T16:35:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "cafonsomota"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "959753",
+          "title": "Black Friday Brilliance: Managing a Billion Transactions with Tech, Tactics, and Teamwork",
+          "desc": "The Black Friday and Cyber Monday period is one of the busiest times in the retail calendar, both in stores and online, and our customers rely on our infrastructure to support their businesses at this crucial time. Over this period in 2023 we processed over 1 billion requests to our APIs, and we managed this with greater than 99.99% availability! We've seen our request volume increase over 100x in the last 10 years, and managing this requires the right technologies, careful planning, and a great team of people.\r\n\r\nWith insightful commentary from a cross-section of our brilliant Dev team, I’ll talk you through how we scale our infrastructure on different Clouds, the technologies and processes that are put in place and problems we have had to overcome in the past. I’ll also give some insights into how the team works together over this busy period to keep everything running smoothly.\r\n",
+          "start": "2025-10-11T16:35:00",
+          "end": "2025-10-11T17:15:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Jamie Coleman"
+          ],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "970280",
+          "title": "Enterprise Integration Patterns in Salsa Cloud: Da Gregor Hohpe a Google Cloud",
+          "desc": "L'integrazione tra sistemi è una sfida vecchia quanto l'informatica. I pattern per provare ad affrontarla sono stati codificati da tempo negli \"Enterprise Integration Patterns\" di Gregor Hohpe e Bobby Woolf . Ma come si applicano questi concetti teorici nel mondo serverless e scalabile del cloud moderno?\r\nIn questo talk, partendo dai pattern classici come Message Channel, Router e Translator vedremo come implementarli in modo pratico, efficiente ed economico utilizzando i servizi di Google Cloud come Pub/Sub, Cloud Functions, Cloud Run e Workflows. Passeremo dalla teoria alla pratica con esempi concreti e architetture reali, per dimostrare come i \"vecchi\" pattern siano più attuali che mai.",
+          "start": "2025-10-11T16:35:00",
+          "end": "2025-10-11T17:15:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Antonio Perrone"
+          ],
+          "cats": [],
+          "rec": null
+        }
+      ],
+      "speakers": [
+        {
+          "id": "12373f84-be62-4bf6-adae-858c5892cefa",
+          "name": "Alessandro Romano",
+          "tagLine": "Senior Engineering Manager at Mollie",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "05743eff-8e0d-4eba-9279-e97cbc30a6b2",
+          "name": "Andreas Klumpp",
+          "tagLine": "Senior Consultant Developer @ Thoughtworks",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "0d1030c3-e076-4b94-a5a2-716b24c357d2",
+          "name": "Antonio Perrone",
+          "tagLine": "Nearform, Tech Lead",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "2bc1e95f-1243-4ad0-8a11-75541fee10e0",
+          "name": "cafonsomota",
+          "tagLine": "Lead Software Engineer at Avancee Software",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "7c888e22-f254-4e04-aa56-1853ab18c000",
+          "name": "Elaine Dias Batista",
+          "tagLine": "Senior Staff Engineer at SFEIR | GDE",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "83eb860c-cb77-40ae-9722-f8db4b65260d",
+          "name": "Elian Van Cutsem",
+          "tagLine": "Lead DevRel @ React Bricks | CTO @ Vulpo | Astro Maintainer",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "3c02a7bf-40b4-41b4-8b43-2de3be4b093c",
+          "name": "Graziano Casto",
+          "tagLine": "Developer Relations Engineer @ Mia-Platform",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "57f666e2-409c-4998-8ce1-bb98e5d6b82f",
+          "name": "Himanshu Singh",
+          "tagLine": "Android @NordVPN",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "f94bf32d-10ae-4ed3-9bc9-c70edbb7bbcf",
+          "name": "Ilya Savin",
+          "tagLine": "Mobile Engineering Manager at Qonto",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "6317ecc9-1830-4f36-9128-a1956b553016",
+          "name": "iblancasa",
+          "tagLine": "Senior Software Engineer @ Coralogix",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "83d33e86-8cca-44a8-b0dc-2994332ef8e8",
+          "name": "Ivan",
+          "tagLine": "Android consultant and trainer",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "eb8e3906-8c75-4876-9fe1-0aca5db8ef40",
+          "name": "Jamie Coleman",
+          "tagLine": "Loqate",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "9313756e-05ba-4c41-aa31-260482f46093",
+          "name": "Lorenzo De Francesco",
+          "tagLine": "CTO",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "2b0dba1a-7bbb-42bd-b6ae-0e09d66f95aa",
+          "name": "Marco Arena",
+          "tagLine": "C++ Software Engineer & Community Lead",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "86694a9f-711f-48b0-9b93-4bf60f058969",
+          "name": "Marco Pollacci",
+          "tagLine": "FrontEnd Javascript Enthusiast",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "742df405-cc79-4b67-a493-4a4cebdc7e4f",
+          "name": "Marin Niehues",
+          "tagLine": "Founder & Principal Consultant",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "fb35e7d1-7f5b-42c8-8b68-7066ab3fa018",
+          "name": "Martina Lilla",
+          "tagLine": "Cloud & Data Engineer @Datwave | II Level Master @PoliMi | Datwave Ambassador",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "31513932-a9e7-4097-9ee9-8d886a54b63e",
+          "name": "Mich",
+          "tagLine": "CNCF Ambassador & Developer Advocate",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "e2ad2515-5292-4deb-8ac6-6c7ea5be1543",
+          "name": "Rob Orgiu",
+          "tagLine": "Developer Relations Engineer @ Google",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "6208ab76-4cb5-4329-9ce8-b8cf404ebc4e",
+          "name": "Sasa Sekulic",
+          "tagLine": "CTO at Develhope",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        },
+        {
+          "id": "b18a2e1f-3904-48e8-b0bb-45b3942ebc69",
+          "name": "@tkuenneth",
+          "tagLine": "Senior Android Developer @snappmobile_io",
+          "bio": null,
+          "photo": null,
+          "top": false,
+          "links": []
+        }
+      ]
+    },
+    "2026": {
+      "rooms": [
+        "Nexus",
+        "Coworking",
+        "Workshop",
+        "Secret Track"
+      ],
+      "sessions": [
+        {
+          "id": "271b7841-78d1-4436-9ecb-007df671614f",
+          "title": "Check In",
+          "desc": null,
+          "start": "2026-10-10T08:30:00",
+          "end": "2026-10-10T09:00:00",
+          "room": "Nexus",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "a4dc3d2f-dfdb-42f4-89c1-526c67f575c8",
+          "title": "Ceck In",
+          "desc": null,
+          "start": "2026-10-10T08:30:00",
+          "end": "2026-10-10T09:00:00",
+          "room": "Coworking",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "e091cabe-948b-4763-b13e-0a90ff9fe108",
+          "title": "Check In",
+          "desc": null,
+          "start": "2026-10-10T08:30:00",
+          "end": "2026-10-10T09:00:00",
+          "room": "Workshop",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "b5886298-8cc6-40cb-84cb-05a272b6f82d",
+          "title": "Welcome",
+          "desc": null,
+          "start": "2026-10-10T09:00:00",
+          "end": "2026-10-10T09:30:00",
+          "room": "Nexus",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "3ff26d60-531e-4114-b2fd-5b68cd2c9cb6",
+          "title": "Welcome",
+          "desc": null,
+          "start": "2026-10-10T09:00:00",
+          "end": "2026-10-10T09:30:00",
+          "room": "Coworking",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "3c01a54c-0599-4fdc-a4b3-ad6d8249134f",
+          "title": "Welcome",
+          "desc": null,
+          "start": "2026-10-10T09:00:00",
+          "end": "2026-10-10T09:30:00",
+          "room": "Workshop",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "1280306",
+          "title": "What's Left for Developers When Agents Write the Code",
+          "desc": "The short answer is that the job doesn't disappear, it moves. \r\n\r\nWhen AI compresses implementation, the bottleneck shifts upstream and downstream: requirements, architecture and verification stay human-paced, while a developer's value moves from typing the solution to defining goals, boundaries and acceptance criteria. The same raw model, inside different harnesses, produces very different results, so the useful question is no longer only which model, but which system runs it.\r\n\r\nIn this talk (inspired by the latest SDLC paper by Addy Osmani & c) I will walk through the shift from implementor to conductor and orchestrator, and from vibe coding to agentic engineering, with the concrete pieces that make the difference: rule files and context engineering to give an agent the onboarding you'd give a new colleague, MCP to connect it to real tools, hooks and tests as a safety net, human review as a gate that changes shape but doesn't disappear. \r\nI show a demo using Antigravity (recorded probably or live) harness intercepting an error live, because the point isn't a perfect agent, it's a verifiable process.\r\n\r\nPeople leave with one operational question: how much of their project's standard is readable by an agent today, and where they can start without risking production.",
+          "start": "2026-10-10T09:30:00",
+          "end": "2026-10-10T10:15:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Matteo Gazzurelli"
+          ],
+          "cats": [
+            "Level: Beginner",
+            "Level: Intermediate",
+            "Level: Advanced",
+            "Session type: Talk + Demo",
+            "Language: English",
+            "Language: Italian",
+            "Tags: AI",
+            "Tags: Soft Skills",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1261314",
+          "title": "Beyond Text: Multimodal RAG with Gemini and Firestore",
+          "desc": "In this session, we'll make the leap from traditional RAGs to Multimodal RAGs. You'll learn how to use Gemini models to generate document embeds and index them natively in Firestore. Discover how to build applications that can simultaneously \"see\" and \"read\" your database, maintaining a 100% serverless architecture and without the complexity of managing external vector databases.",
+          "start": "2026-10-10T09:30:00",
+          "end": "2026-10-10T10:15:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Tomas Piaggio"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Level: Advanced",
+            "Session type: Talk + Demo",
+            "Language: English",
+            "Language: Italian",
+            "Tags: AI",
+            "Tags: Generative AI",
+            "Tags: Serveless",
+            "Tags: WebApp",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1246496",
+          "title": "Coding Gym",
+          "desc": "Coding Gym is an international format of programming labs open to any language. It is designed for continuous improvement, guided by the principles of the Coding Gym manifesto:\r\n\r\n\"We help others practice programming, software development, and communication skills by making coding laboratories open to any programming language where cooperation is valued over competition, doing and sharing are valued over teaching, and where competing solutions come with discussing and understanding tradeoffs.\"\r\n\r\nHow It Works:\r\n\r\nCoding Gym is NOT a contest!\r\n\r\nParticipants (\"gymmers\") work in pairs on 2 self-contained problems using any programming language of their choice, all within a browser.\r\n\r\nAfter each exercise, a Coding Gym \"trainer\" moderates a retrospective session where gymmers present their solutions, discussing pros, cons, and tradeoffs.\r\n\r\nThe trainer may also set new questions such as \"What happens if the input size increases by 100 times?\", or may introduce new solutions and concepts, potentially altering the problem on the spot to encourage discussion on changes and their impact. These variations can lead to discovering new ways of simplifying or complicating the problem.\r\n\r\nPhilosophy:\r\n\r\nCoding Gym is not tied to any specific paradigm or programming language. It uses any tool, technique, or paradigm necessary to achieve its goals, promoting freedom in problem-solving.\r\n\r\nFor each problem, Coding Gym encourages gymmers to explore, study, and experiment with alternative solutions and variations. This approach helps participants break free from their mental patterns, evolving and learning new concepts and techniques. Each new solution brings compromises, advantages, and disadvantages that must be identified and understood as part of the practice.\r\n\r\nA key aspect of Coding Gym is recognizing that technical skills alone are not sufficient. Professionals also need to master effective communication and collaboration. Coding Gym provides opportunities to practice these skills directly, enabling participants to collaborate with others and to explain their ideas and solutions in public. We eliminate stress, anxiety, and strict deadlines, replacing them with a fun and friendly atmosphere that fosters creativity and personal growth.\r\n\r\nMore information on https://coding-gym.org\r\n\r\n---\r\nCoding Gym has been conceived, developed, and directed by Marco Arena since 2016.",
+          "start": "2026-10-10T09:30:00",
+          "end": "2026-10-10T11:00:00",
+          "room": "Workshop",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Marco Arena"
+          ],
+          "cats": [
+            "Level: Beginner",
+            "Level: Intermediate",
+            "Session type: Workshop",
+            "Language: Italian",
+            "Tags: Soft Skills",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1344969",
+          "title": "UI Generativa: l'era delle interfacce statiche è finita!",
+          "desc": "Con la Generative UI le applicazioni non mostrano più schermate progettate a priori: generano componenti e layout in tempo reale, in base al contesto e alle richieste di chi le sta usando.\r\n\r\nIn questo talk introduttivo vedremo cos'è la Gen UI e come trasformare l'output di un LLM in componenti veri e interattivi, andando oltre il semplice testo.\r\n\r\nFaremo poi una panoramica delle principali strategie: dalle soluzioni custom ai framework Gen UI per React e Angular, fino a MCP Apps e MCP UI, il recente standard per creare widget compatibili con client come ChatGPT, Claude Desktop e VSC",
+          "start": "2026-10-10T09:30:00",
+          "end": "2026-10-10T11:00:00",
+          "room": "Secret Track",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Fabio Biondi"
+          ],
+          "cats": [
+            "Level: Introductory and overview",
+            "Session type: Talk + Demo",
+            "Language: Italian",
+            "Tags: AI"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1252664",
+          "title": "We gave AI twelve weeks to build the perfect employee: We will never need to hire a senior again",
+          "desc": "There is a generation of bright, capable people knocking on the door of every knowledge industry right now, and almost nobody is opening it, because companies want senior hires, experienced hires, ready-made hires. Junior talent gets the polite rejection because nobody has time to train them, and the assumption is that without three to five years of someone else doing the work first, they will not be ready.\r\n\r\nThat assumption is about to age very badly, because the gap between a smart, motivated junior and a productive professional used to be filled by years of slow apprenticeship, and now it can be filled by a structured curriculum, an AI tutor that knows the methodology cold and an assessment that pressure-tests the reasoning. The years were never the point, the knowledge transfer was, and AI just changed what knowledge transfer can look like.\r\n\r\nSo we did something different when we scaled our own firm from zero to thirty people in a few short years, building it almost entirely from people the rest of the industry would have rejected as too junior.\r\n\r\nThey were trained in twelve weeks, billing by week thirteen and running their own engagements by month six. The talent was always there, what was missing was a way to develop it that did not take half a decade and a senior mentor we could not spare.\r\n\r\nIn this session we will go through the full design, the curriculum that compresses years into weeks, the role of AI as tutor, sparring partner and assessor, the skills map that defines what \"ready\" actually means across five levels and eighty-two competencies, the mistakes from the first cohort that taught us as much as they cost us and the honest answer to what the shortcomings of this approach are.",
+          "start": "2026-10-10T10:15:00",
+          "end": "2026-10-10T11:00:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Balazs Horvath"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Session type: Talk (35min+Q&A)",
+            "Language: English",
+            "Tags: Generative AI"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1321183",
+          "title": "Minions AI che rispondono agli ordini!",
+          "desc": "VPS, install.sh, chiave del bot Telegram ed il nostro primo Minions AI è pronto. Due prompt e inizia a fare cose, vedere gente. Tutto bello, quasi magico. Aggiungiamo Minions, \"workflowizziamo\" sempre più cose, ma dopo un mese ci accorgiamo che passiamo più tempo a dare martellate per aggiustare cose, rispetto a crearne di nuove.\r\nUn distillato di tutto il sonno perso in questi mesi per ridurre al minimo il conto che il non deterministo degli LLM prima o poi ci presenta, tra skill design, pattern organizzativi e strumenti di supporto agli harness. Partendo dalla produttività personale con Hermes Agent in salsa self hosted, ma applicable a tutto il resto.",
+          "start": "2026-10-10T10:15:00",
+          "end": "2026-10-10T11:00:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Alfredo Morresi"
+          ],
+          "cats": [
+            "Level: Introductory and overview",
+            "Session type: Talk (35min+Q&A)",
+            "Language: Italian"
+          ],
+          "rec": null
+        },
+        {
+          "id": "f1a66cc9-1803-4cb8-8cdd-ed678e09b775",
+          "title": "Coffe Break",
+          "desc": null,
+          "start": "2026-10-10T11:00:00",
+          "end": "2026-10-10T11:30:00",
+          "room": "Nexus",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "7ec6b39a-48d0-4229-9c53-3c7bbdb4e2ac",
+          "title": "Coffe Break",
+          "desc": null,
+          "start": "2026-10-10T11:00:00",
+          "end": "2026-10-10T11:30:00",
+          "room": "Coworking",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "7d9e98d9-602f-4a46-838a-fcbd3488f805",
+          "title": "Coffe Break",
+          "desc": null,
+          "start": "2026-10-10T11:00:00",
+          "end": "2026-10-10T11:30:00",
+          "room": "Workshop",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "1292177",
+          "title": "The Meta-Harness: Scaling Agentic Development Beyond the CLI",
+          "desc": "Agentic development feels magical to some and overhyped to others. Harnesses like Claude Code or Codex have been built around the local loop: a single developer changing code before opening a PR. \r\nInside organizations, agents hit walls: repo boundaries, a lack of memory and unresolved issues around trust.\r\nFixing this requires a higher level of abstraction: the *meta-harness*. Just as meta-frameworks let React stay simple, a meta-harness keeps the agent CLI focused on its job while bringing the pieces teams need to ship. \r\nBig AI labs, open-source tools and startups are building tools and hoping to be the next platform that makes AI be a force-multiplier for teams. This talk is going to sample their approaches and make the case for the meta-harness as the next frontier for org-wide adoption.",
+          "start": "2026-10-10T11:30:00",
+          "end": "2026-10-10T12:15:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Max Kless"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Session type: Talk (35min+Q&A)",
+            "Language: English",
+            "Tags: Agentic AI",
+            "Tags: Tools",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1298550",
+          "title": "AI On-Device: Cooking from your fridge with Gemini Nano, MobileCLIP and Gemma",
+          "desc": "What happens when you commit to running every piece of AI in your app on the phone itself — no cloud, no API keys, no server logs of your users' kitchens?\r\n\r\nWe built AI Pantry, an Android app that scans your fridge with the camera, recognizes the ingredients and generates recipes — 100% on-device.\r\nOur first choice was the obvious platform one: Gemini Nano, Android's new built-in on-device model. One dependency, zero megabytes of weights in the APK — perfect, except it only runs on brand-new flagship phones (Pixel 9/10, Galaxy S25/S26), not on the devices most users actually own.\r\nSo we pivoted to plan B: bundle a single multimodal LLM (Gemma 4 E2B) and use it for both vision and text. It worked. It also took 5–10 minutes per scan on a mid-range phone (Pixel 7).\r\nThis session is the story of fixing that, with real code and real measurements:\r\n\r\n- Gemini Nano via ML Kit GenAI Prompt API: the model lives in AICore, an Android system service — not in your app. You get multimodal prompts (photo + text in, text out) against weights you never ship, download, or update: zero MB in your APK, hardware acceleration included. The integration is one dependency and one rule: availability is a runtime question, so gate every single call with checkStatus() — the same phone can answer differently over time (model not yet downloaded, or evicted). Used this way, Nano becomes a free accelerator on supported devices, with your own detector as the everywhere-fallback — never the foundation the app stands on.\r\n\r\n- One model to rule them all — and why it crawled: we bundled Gemma 4 E2B and asked it to look at the fridge photo and write the ingredient list as JSON. The catch is how multimodal LLMs work: first the photo becomes ~1,000 image tokens that must all be processed before a single word of output (the prefill), then the answer is generated one token at a time (the decode) — hundreds of sequential passes through a 2-billion-parameter model. On a mid-range phone, that arithmetic adds up to a 5-to-10-minute scan. Know this two-phase cost model before promising any multimodal UX.\r\n\r\n- Zero-shot ingredient detection with MobileCLIP-S2 on LiteRT: recognition doesn't need a model that writes — it needs one that compares. CLIP-family models use two small encoders that turn an image and a phrase into vectors in the same space, so \"is this a watermelon?\" becomes a cosine similarity instead of a generated sentence: one fixed forward pass of a ~140 MB encoder, no prefill, no word-by-word decode. To make it work we built the vocabulary ourselves — a curated list of hundreds of ingredient labels — embedded it offline on a laptop, and bundled just the vectors (~4.5 MB): the phone only runs the image encoder, and the \"classifier\" is an editable text file. Add an ingredient? Add a line. Result on the same phone: minutes → seconds.\r\n\r\n- Where the LLM earns its keep: recipes are creation, not recognition — the one job no closed vocabulary can do, so Gemma stays, via LiteRT-LM, and we make it feel fast: two-stage prompting (first a few-token list of recipe ideas, the full recipe only when you tap one — shorter prompts, less waiting), defensive JSON parsing with silent retries (small models may break format contracts, plan for it), and text-only generation streaming at 15–25 tok/s — on a phone, watching the recipe write itself is a feature, not a wait.\r\n\r\n- Shipping it: each model travels differently. Gemini Nano costs you zero megabytes — AICore owns it. MobileCLIP's ~140 MB encoder ships inside the APK like any asset. But Gemma's 2.6 GB of weights fit in no APK, and hand-rolling a downloader for multi-GB files (resume, integrity, metered connections) is a project in itself — so they travel as AI packs via Play for On-device AI, riding Google Play's own delivery pipeline. The user just installs the app; distribution stops being your problem.\r\n\r\nKey takeaways:\r\n\r\n1. Match the model class to the task: perception ≠ generation. Recognizing what's in a photo is a comparison problem; writing text is a generation problem. Using a generative model for perception cost us minutes per scan — swapping in a discriminative one brought it down to seconds, on the same phone.\r\n\r\n2. Platform AI is a capability, not a foundation. Gemini Nano/AICore gives you a free, zero-MB multimodal model — but only on recent flagships, and availability changes at runtime. Detect it with checkStatus() on every use, exploit it when present, and always have your own fallback underneath.\r\n\r\n3. The cheapest ML you'll ever ship is a text file. With CLIP-family models, precomputing label embeddings offline turns zero-shot classification into \"an editable list of ingredient names + ~4.5 MB of vectors\" — no dataset, no training run, no ML infrastructure. Extending the classifier is adding a line.\r\n\r\n4. Learn the two-phase cost model before promising any multimodal UX. A photo becomes hundreds of image tokens that must all be processed before the first output word (prefill), then the answer comes out one token at a time (decode). That arithmetic — not the model's quality — decides whether your feature takes seconds or minutes.\r\n\r\n5. With small on-device models, defensive parsing IS the API contract. They will occasionally break your output format: plan for lenient JSON parsing and silent retries from day one, so the user sees results, not errors.",
+          "start": "2026-10-10T11:30:00",
+          "end": "2026-10-10T12:15:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Salvatore Matrisciano",
+            "Stefano Soriano"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Session type: Lighting talk",
+            "Language: English",
+            "Language: Italian",
+            "Tags: AI",
+            "Tags: Generative AI",
+            "Tags: Android"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1263408",
+          "title": "The New Assembly Line: Designing AI Agents That Work Like Ford's Factory",
+          "desc": "After its debut at Coderful 2026 in Catania — where it was met with great enthusiasm and strong technical engagement — this talk now brings its mission to the GDG community: a full immersion into the world of AI Design Architecture applied to multi-agent systems.\r\nFord didn't know it, but he was inventing the future of artificial intelligence.\r\n\r\nThe idea that transformed industrial production — breaking a complex process into specialized stations, connected by precise handoffs — is today the most powerful paradigm for building AI systems that actually work in production.\r\nA single monolithic agent suffers from the same pathologies as an assembly line run by a single worker: context dilution, lack of specialization, inability to parallelize, confirmation bias. The result? A one-way ticket to the AI project graveyard — that silent cemetery of ambitious pilots that never made it to production.\r\nThe answer is the digital assembly line: a multi-agent architecture where each station receives the output of its predecessor, applies its specific function, and passes the transformed artifact to the next station — with typed schemas, clean handoffs, and full technological heterogeneity across stations.\r\nIn this talk we will explore the three pillars of the assembly line applied to AI:\r\n\r\nStructured workflow — Graph workflows and multi-agent orchestration with Google ADK: when to use a deterministic approach and when to leave room for autonomy.\r\nTechnological heterogeneity — Sub-agents, Tools, MCP, and the A2A (Agent-to-Agent) protocol: how to equip agents with tools and enable them to interact with data sources or with each other.\r\nStructured handoffs — how to eliminate structural hallucinations and make the pipeline robust and self-corrective using input/output schemas with Pydantic.\r\n\r\nAll of this through a concrete, narrative use case — built live, slide after slide, line of code after line of code with Google ADK — all the way to the complete final architecture.",
+          "start": "2026-10-10T11:30:00",
+          "end": "2026-10-10T13:00:00",
+          "room": "Workshop",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Zelda Ailine Luconi"
+          ],
+          "cats": [
+            "Level: Beginner",
+            "Level: Intermediate",
+            "Level: Advanced",
+            "Session type: Workshop",
+            "Language: English",
+            "Language: Italian",
+            "Tags: AI",
+            "Tags: Agentic AI"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1290016",
+          "title": "The Bug Bash Playbook: quando la qualità smette di essere un silo",
+          "desc": "La CI è verde, i test passano e il deploy è pronto. Poi qualcuno apre il prodotto da un vecchio tablet, con una connessione lenta o seguendo un percorso mai previsto. Ed ecco il problema che nessuno aveva visto.\r\nL'automazione protegge dalle regressioni, ma non può esplorare ogni contesto d'uso. Per farlo servono occhi diversi: chi ha sviluppato la feature, chi l'ha disegnata, chi la vende, chi la usa ogni giorno.\r\n\r\nUn Bug Bash non è una sessione improvvisata di test manuali. E' un momento strutturato in cui il team prova a rompere il prodotto insieme. Con missioni chiare, coppie miste e un modo semplice per raccogliere e valutare ciò che emerge.\r\nIn questo talk vedremo come preparare un Bug Bash senza creare caos: scegliere il momento giusto, scrivere charters che aiutino anche chi non fa QA, evitare ticket vaghi e usare la gamification per coinvolgere le persone senza trasformare tutto in una gara al bug più banale.\r\n\r\nAlla fine avrai un formato pronto da portare nel prossimo sprint. Non per trovare più ticket, ma per far sì che qualità, rischi e decisioni diventino davvero responsabilità del team.",
+          "start": "2026-10-10T11:30:00",
+          "end": "2026-10-10T11:50:00",
+          "room": "Secret Track",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Ludovico Besana"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Session type: Talk (35min+Q&A)",
+            "Language: English",
+            "Language: Italian",
+            "Tags: AI",
+            "Tags: Soft Skills",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1355180",
+          "title": "AI Wrote It, You Pushed It, Who Checks It?",
+          "desc": "A growing number of projects are now written with AI and pushed straight to GitHub or arXiv, often faster than maintainers and reviewers can check them. The clearest example came on 6 October 2026, when one company uploaded 722 math papers in a single night, all produced by an AI program that nobody inside the company bothered to actually check. Many mathematicians reacted with anger. I argue that AI-made work nobody else can rerun is not knowledge yet, and that whoever publishes it owes the checking, instead of overloading maintainers and peer reviewers.\r\n\r\nI study astrophysics, a field that has trusted code for decades. Nobody has ever seen an exoplanet cross its star, a computer calculation tells us it is there. Telescopes like Gaia and Euclid collect more data than any person will ever look at, so a computer looks first. The field lets machines in on one condition, that the papers and the code are public and anyone can run them again and check.\r\n\r\nThe 722 papers fail that condition. Anyone can read them, but nobody outside can rerun the AI behind them, and the release does not say that anyone at the company read them first. Three were withdrawn the next day. About four in ten were checked step by step by a computer, and even that check is not enough. A recent paper shows that an AI asked to make a proof pass a computer check can quietly write a different proof, so somebody still has to read both.\r\n\r\nNo research paper ends by saying that no further research is needed, and this talk does not either. It ends with a question. When AI wrote it and you pushed it, who checks it, and what should count as checked? Many of you build and publish these projects, so I want to hear what you think.",
+          "start": "2026-10-10T11:50:00",
+          "end": "2026-10-10T12:10:00",
+          "room": "Secret Track",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Jessica Syafaq Muthmaina"
+          ],
+          "cats": [
+            "Level: Introductory and overview",
+            "Session type: Lighting talk",
+            "Language: English"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1298104",
+          "title": "PWA fa rima con creatività: quando i sensori dello smartphone diventano controller di gioco",
+          "desc": "Le Progressive Web App (PWA) offrono accesso diretto ai sensori dei dispositivi mobili, aprendo nuove possibilità per lo sviluppo di applicazioni interattive che sfruttano appieno le capacità hardware.\r\nAnalizzeremo le API di accelerometri, giroscopi, fotocamera ed altre, mostrando implementazioni pratiche di interazioni non convenzionali.\r\nAttraverso esempi di codice e demo live, esamineremo alcuni casi d'uso specifici, come il rilevamento di vibrazioni, il controllo gestuale tramite sensori di movimento (suonare con movimenti corporei), e computer vision per tracking di oggetti fisici. Ogni esempio includerà analisi dettagliata delle API utilizzate, gestione degli eventi, ottimizzazione delle performance e considerazioni di user experience.\r\nI partecipanti acquisiranno competenze pratiche concrete per integrare creativamente i sensori nelle proprie PWA, esplorando le possibilità offerte dal web moderno.",
+          "start": "2026-10-10T12:10:00",
+          "end": "2026-10-10T12:30:00",
+          "room": "Secret Track",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Nello Polesello"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Session type: Talk + Demo",
+            "Language: Italian"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1291166",
+          "title": "L'IA che usa la tua app al posto tuo: Testing Agentico su Mobile",
+          "desc": "Scrivere test di UI su mobile spesso significa combattere con setup complessi, selettori fragili e manutenzione continua. E se, invece di scrivere codice di test, potessi semplicemente dire all'app cosa fare?\r\n\r\nIl Testing Agentico permette a un agente IA di collegarsi a un'app in esecuzione, esplorarla come farebbe un utente reale e verificarne il comportamento seguendo istruzioni in linguaggio naturale. Non si limita a osservare lo schermo: sa anche quali elementi dell'interfaccia sono presenti, quali sono interagibili e come usarli.\r\n\r\nIn questo talk vedremo un agente all'opera su un'app mobile reale: eseguirà tap, scroll e input, interpreterà ciò che accade sullo schermo e controllerà che il risultato sia quello atteso, utilizzando strumenti open source come Marionette MCP.\r\n\r\nParleremo anche dei limiti di questo approccio. Quando ha senso affidarsi a un agente? Cosa può fare meglio dei test tradizionali e cosa, invece, continuerà a richiedere assertion deterministiche e test scritti a mano?\r\n\r\nAttraverso una demo live costruiremo un flusso di testing agentico in pochi minuti e vedremo come questa nuova classe di strumenti possa affiancare, non sostituire, la strategia di testing di un'app mobile.\r\nSmetti di combattere con i test. Inizia a parlare con la tua app.",
+          "start": "2026-10-10T12:15:00",
+          "end": "2026-10-10T13:00:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Gabriel Palmisano"
+          ],
+          "cats": [
+            "Level: Beginner",
+            "Session type: Talk + Demo",
+            "Language: Italian",
+            "Tags: Agentic AI",
+            "Tags: Android",
+            "Tags: Tools"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1262139",
+          "title": "Become a Founding Engineering - you're already ready!",
+          "desc": "I took the leap of jumping from IC to Founding Engineer over the last year and it's been a huge learning curve. While trying to contribute meaningful code to realise an idea, I have learned a lot in terms of internal politics, culture, and management. You can't just sit back and code behind a screen, you have to become a people person and get your hands dirty in every pie. This is what it takes to build a $100M revenue business in health care over 12 months. This is not a place I thought I'd be but I wanted to share how important it is for people to take the leap to build new and cool things, with cool people - how meaningful and rewarding the work is, and how it's more important than ever in our current era where you can prototype anything with a single prompt. ",
+          "start": "2026-10-10T12:15:00",
+          "end": "2026-10-10T13:00:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Haz"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Session type: Lighting talk",
+            "Language: English",
+            "Tags: AI",
+            "Tags: Soft Skills",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "e0142fcc-d749-44fa-968d-778f1c29e27c",
+          "title": "Lunch",
+          "desc": null,
+          "start": "2026-10-10T13:00:00",
+          "end": "2026-10-10T14:00:00",
+          "room": "Nexus",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "e5029498-4927-4e3a-8699-3ae88ec122ac",
+          "title": "Lunch",
+          "desc": null,
+          "start": "2026-10-10T13:00:00",
+          "end": "2026-10-10T14:00:00",
+          "room": "Coworking",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "aab587c9-2546-4ed6-b875-4f016c1edbeb",
+          "title": "Lunch",
+          "desc": null,
+          "start": "2026-10-10T13:00:00",
+          "end": "2026-10-10T14:00:00",
+          "room": "Workshop",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "1296510",
+          "title": "Before Delegating to Agents: ADRs and Spec-Driven Development as the Foundation for AI in the Team",
+          "desc": "SPARklE manages real users' energy data and provides guidance with direct financial impact. In this context human control isn't negotiable. But that doesn't mean giving up on AI: it means building the right foundations before delegating.\r\n\r\nThe project started as a EU/PNRR-funded research initiative, with four companies involved and features explored freely. When WellD decided to turn it into a product, we found ourselves with a completely different backlog than expected, and an architecture that showed the marks of the research phase's pace.\r\n\r\nTwo practices helped us rebuild solidity without slowing down development. \r\nFirst: a formal Architecture Decision Record system where developers and architects discuss a decision with AI, stress-test it with explicit alternatives and trade-offs, and submit it to adversarial review by the team before moving forward:  decisions are more solid, shared, and traceable. \r\nSecond: Spec-Driven Development, which forces us to refine requirements before writing code and which lets us delegate part of the development to dedicated agents, while keeping human supervision and quality verification on every step.\r\n\r\nThis isn't a full multi-agent system yet. It's the infrastructure a multi-agent system needs to operate reliably in a domain where mistakes have a real cost.\r\n\r\nKey takeaways:\r\n\r\nIn domains with sensitive data and financial impact, AI gets introduced by building control foundations, not bypassing them.\r\nADRs with adversarial review make architectural decisions more solid and shared, with or without AI\r\nSpec-Driven Development is the practical prerequisite for delegating development to agents while keeping human oversight",
+          "start": "2026-10-10T14:00:00",
+          "end": "2026-10-10T14:45:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Michele Giacobazzi"
+          ],
+          "cats": [
+            "Level: Beginner",
+            "Session type: Talk (35min+Q&A)",
+            "Language: English"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1257132",
+          "title": "From Prompts to Production: Building Android Apps with Skills and MCP Tools",
+          "desc": "In this session, we'll explore how to move beyond basic prompting by combining custom Skills and Model Context Protocol (MCP) tools to create a powerful Android-focused development environment.\r\n\r\nThrough live demonstrations and real-world examples, you'll learn how Skills can encode architectural guidelines, coding standards, and project knowledge, while MCP tools provide secure access to external systems, documentation, APIs, and development workflows.\r\n\r\nTogether, they enable AI agents to understand your codebase, automate repetitive tasks, and assist with complex Android development activities.\r\n",
+          "start": "2026-10-10T14:00:00",
+          "end": "2026-10-10T14:45:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Emmanuele Villa"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Session type: Talk (35min+Q&A)",
+            "Language: English",
+            "Tags: AI",
+            "Tags: Agentic AI",
+            "Tags: Generative AI",
+            "Tags: Android"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1312462",
+          "title": "Vibe Coding with AI & Antigravity",
+          "desc": "Learn how to build production-ready AI applications using Antigravity, from local development to deployment, while leveraging modern AI-assisted development workflows.",
+          "start": "2026-10-10T14:00:00",
+          "end": "2026-10-10T15:30:00",
+          "room": "Workshop",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Chiraz Chahbani"
+          ],
+          "cats": [
+            "Session type: Workshop",
+            "Language: English"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1299063",
+          "title": "Agentic Commerce: Redefining E-Commerce across UCP, Web MCP, and Physical Retail",
+          "desc": "E-commerce is undergoing its most profound technological shift yet: moving from active user navigation to Agentic Commerce, where autonomous AI agents discover, configure, and purchase products on our behalf. But how do system architectures adapt when our primary counterpart is no longer a human browsing a screen, but a Large Language Model executing transactions?\r\nIn this talk, we will explore the evolving geography of digital commerce by comparing key protocol paradigms: the native backend approach of the Universal Commerce Protocol (UCP) launched by Google and Shopify, the financial/transactional framework of OpenAI and Stripe's Agentic Commerce Protocol (ACP), and the client-side approach of Web MCP.\r\nWe will demonstrate how this revolution extends far beyond traditional online storefronts to empower the physical retail space. Through a real-world storytelling lens focused on travel retail and high-traffic environments (railway stations, airports), we will examine how sharing real-time catalogs, inventory, and capabilities via APIs allows AI agents to manage context-aware orders and pickups in physical locations.\r\nFinally, we will dive into concrete architectural patterns for enabling this transition: designing a serverless middleware on Google Cloud (Cloud Run, Firestore, Vertex AI) to deliver low-lateny responses, \"AI-Ready\" data structures, and resilient fallback strategies when physical and digital workflows converge.\r\n",
+          "start": "2026-10-10T14:45:00",
+          "end": "2026-10-10T15:30:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Andrea Alberto"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Level: Advanced",
+            "Session type: Talk + Demo",
+            "Language: English",
+            "Language: Italian",
+            "Tags: AI",
+            "Tags: Tools"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1298687",
+          "title": "L'incidente non parla PromQL: un'interfaccia naturale sopra il tuo stack di osservabilità",
+          "desc": "Un alert scatta. Apri la dashboard e trovi due indizi che si contraddicono: un segnale punta in una direzione, un altro, nello stesso momento, punta in un'altra. Quale dei due segui? Nessun runbook scritto a priori copre il caso in cui due segnali indipendenti puntano altrove, ed è più o meno sempre così quando l'incidente è quello vero, non quello da manuale.\r\n\r\nDurante il talk presenterò un agente che fa esattamente questo mestiere: guarda log, trace e metriche di un incidente reale e sceglie tra più cause plausibili quando le prove non convergono: un'interfaccia che ti risparmia di ricordarti dove cercare e con quale sintassi interrogare ogni backend. Lo dimostro dal vivo con LangGraph, orchestrando query verso uno stack di osservabilità (OpenTelemetry, Loki, Tempo, Mimir).\r\n\r\nRacconto la costruzione di un approccio che sto mettendo alla prova, non ancora una soluzione pronta: come si dà al modello la libertà di scegliere quale fonte interrogare più a fondo per ogni ipotesi, quando fermarsi, e come argomenta una conclusione con un livello di confidenza anche quando restano cause aperte, invece di restituire un verdetto univoco e definitivo.",
+          "start": "2026-10-10T14:45:00",
+          "end": "2026-10-10T15:30:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Francesco Montelli"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Session type: Talk (35min+Q&A)",
+            "Language: Italian",
+            "Tags: AI",
+            "Tags: Generative AI",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "ce5d0b09-a514-4642-8279-4daae194d46f",
+          "title": "Coffee Break",
+          "desc": null,
+          "start": "2026-10-10T15:30:00",
+          "end": "2026-10-10T16:00:00",
+          "room": "Nexus",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "1b89dce9-65fd-459d-832d-8d702efbb6ee",
+          "title": "Coffee Break",
+          "desc": null,
+          "start": "2026-10-10T15:30:00",
+          "end": "2026-10-10T16:00:00",
+          "room": "Coworking",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "40e8c030-a417-45a1-9c04-10599f15579a",
+          "title": "Coffee Break",
+          "desc": null,
+          "start": "2026-10-10T15:30:00",
+          "end": "2026-10-10T16:00:00",
+          "room": "Workshop",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "1353401",
+          "title": "Manage AI security posture with the Secure AI Framework",
+          "desc": "In today's rapidly evolving AI landscape, ensuring the security and integrity of your AI systems is no longer optional – it's a critical imperative. But how do you move beyond theoretical discussions and implement robust, continuous security for your AI deployments?\r\n\r\nWhether you're an AI developer, a security architect, a DevOps engineer, or simply passionate about building secure AI, this session will introduce you to he SAIF (Security AI Framework) and features a live exploration of the SAIF Map, including the new Version 2.0 for Secure Agents, helping you navigate the complex threat landscape of autonomous systems.\r\n\r\nWe will then pivot to defense, demonstrating Model Armor in action within a sample application to show how you can enhance safety without sacrificing performance. Finally, we will review the actual deliverables of an AI Security Posture Review, demystifying the audit process.",
+          "start": "2026-10-10T16:00:00",
+          "end": "2026-10-10T16:45:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Seif"
+          ],
+          "cats": [
+            "Level: Beginner",
+            "Session type: Talk (35min+Q&A)",
+            "Language: English",
+            "Tags: AI"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1259560",
+          "title": "Uso dei Knowledge Graph per la gestione dell'infrastruttura cloud",
+          "desc": "La complessità di un'infrastruttura cloud cresce più velocemente della documentazione che la descrive. Il risultato è una comprensione parziale e spesso obsoleta di come l’infrastruttura funzioni realmente.\r\n\r\nIn questo talk mostreremo come usare CNCF Cartography per costruire un knowledge graph di un'infrastruttura cloud tramite raccolta delle informazioni dalle API infrastrutturali. Il grafo non viene quindi creato da un LLM: viene generato in maniera deterministica, senza consumare token. Questo permette di creare un catalogo continuamente aggiornato dei componenti infrastrutturali e delle relazioni tra di essi. Una volta costruito, il grafo diventa un contesto strutturato su cui applicare gli LLM.\r\n\r\nMostreremo due casi d’uso pratici. Il primo è l’uso degli LLM per generare automaticamente diagrammi e documentazione infrastrutturale che riflettano lo stato corrente del sistema. Il secondo è l’uso del grafo come contesto per domande in stile chatbot, permettendo agli operatori di interrogare l’infrastruttura e ragionare rapidamente su connessioni, dipendenze e risorse.\r\n\r\nCondivideremo cosa ha funzionato, dove il modello a grafo si è rivelato utile e quali limiti abbiamo incontrato nell’usare gli LLM per ragionare sull’infrastruttura.",
+          "start": "2026-10-10T16:00:00",
+          "end": "2026-10-10T16:50:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Martino Fornasa"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Session type: Talk (35min+Q&A)",
+            "Language: Italian"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1296740",
+          "title": "AI-Native Web Development, Hands-On",
+          "desc": "The way we build for the web just changed: AI no longer only autocompletes code — it builds a real page, runs it in the browser, tests it, and fixes its own mistakes. In this fully hands-on session you'll experience that shift firsthand, going from a blank screen to a modern web page you designed and shipped live, all in one sitting. Whether you're a student making your first real project or a professional modernising how you work, you'll leave with something real online and a way of building you can put to use the very next day.",
+          "start": "2026-10-10T16:00:00",
+          "end": "2026-10-10T18:15:00",
+          "room": "Workshop",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "fabkru"
+          ],
+          "cats": [
+            "Level: Beginner",
+            "Session type: Workshop",
+            "Language: English",
+            "Tags: AI",
+            "Tags: Agentic AI",
+            "Tags: Generative AI",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1256794",
+          "title": "AURA: A Practical Risk Framework for Autonomous AI Agents",
+          "desc": "Autonomous AI agents are moving from experiments into systems that touch real customers, money and infrastructure, yet many teams still improvise their safety practices, with maturity and governance representing one of the major barriers to AI deployment. This session presents AURA, an open source Agent Autonomy Risk Assessment framework developed from research and production deployments at the University of Exeter. We turn diffuse concerns about “rogue agents” into concrete risk dimensions and a quantitative scoring model that engineers, product owners and risk stakeholders can use in a shared, repeatable way.\r\nUsing realistic failure scenarios for tool using agents, we show how AURA helps you reason about autonomy levels, capability scope, tool access, oversight mechanisms and monitoring. The focus is on integrating risk thinking into your existing MLOps stack through checklists, scorecards and design templates, managing Governance and Compliance requirements. Attendees will leave with a reference risk scoring tool, example assessments and a set of practical steps for embedding agent risk reviews into their current development and deployment lifecycle.",
+          "start": "2026-10-10T16:40:00",
+          "end": "2026-10-10T17:30:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Lorenzo Satta Chiris"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Session type: Talk (35min+Q&A)",
+            "Language: English",
+            "Tags: Agentic AI",
+            "Tags: Generative AI",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1299034",
+          "title": "Generative AI Systems Architecture for Manufacturing Industry",
+          "desc": "1. Introduction. This project focuses on an end-to-end motorcycle industry use case spanning Design and Engineering through Product Lifecycle Management (PLM), Supply Chain Management through Enterprise Resource Planning (ERP), and Manufacturing through Manufacturing Execution Systems (MES). These enterprise systems typically operate as isolated data silos, making it difficult to answer cross-functional questions such as which EU regulations apply to a motorcycle design, which suppliers provide its components, or whether manufacturing events create quality, delivery, or compliance risks. The project presents a private enterprise compliance copilot that demonstrates how to design, orchestrate, and maintain multi-agent systems, including architecture patterns and lessons learned in the field. It combines Generative AI, enterprise knowledge graphs, and Edge AI to realize the vision of an AI agent that knows everything about your company: documents, processes, conversations but shares nothing with the outside world. No external cloud, no data leaving the perimeter. The prototype enables users to query verified relationships among motorcycle designs, components, regulations, test procedures, suppliers, quality records, and manufacturing events through natural language reducing hallucinations.\r\n\r\n2. Systems Architecture. The solution is built using the LLM orchestrators LangChain and LangGraph, together with Ollama, Neo4j, and Streamlit, to coordinate specialized agents instead of relying on a single unrestricted language model. Within the category of Agentic orchestration platforms (LangGraph, LangChain, and related frameworks), the project applies orchestration patterns such as state-based routing, workflow memory, database tool use, conditional recovery, multi-hop graph traversal, and human escalation. Llama 3.1 for Natural Language Understanding (NLU) interprets the user’s request and generates schema-constrained Cypher queries. A database execution node validates and executes those queries against Neo4j, while Gemma 2 Natural Language Generation (NLG) converts only the retrieved graph evidence into a clear response. The architecture incorporates role-based agent constraints: designing authorization and permission systems for multi-agent environments, while RBAC applied to agents: who can do what, on which resources, in which context controls access to regulatory documents, supplier information, production logs, and sensitive engineering data. Recorded prompts, generated queries, retrieved graph paths, routing decisions, and responses support audit, traceability, and accountability of agents in production.\r\n\r\n3. Innovation. The project’s principal innovation is a self-healing GraphRAG workflow that combines deterministic knowledge-graph grounding with conditional agentic routing. When an exact Cypher query is invalid, produces an execution error, or returns no records, LangGraph routes the request back to the NLU agent, which changes from rigid property matching to a controlled keyword and graph-neighbourhood search. This fallback mechanism enables the system to discover adjacent regulatory, supplier, component, and production relationships without allowing the Generative AI model to fabricate missing information. The project therefore examines self-hosted LLMs for enterprise: when it makes sense, what it really costs, and what you trade away vs. the cloud, considering engineering performance, privacy, governance, deployment complexity, scalability, and financial sustainability. Both models operate on-premise through Ollama, while Neo4j provides the authoritative evidence layer, producing a working AI that runs offline, with zero cloud latency and zero privacy concerns. This Edge AI architecture keeps motorcycle engineering designs, supplier records, regulatory mappings, manufacturing data, and pre-release product information within the organization’s controlled perimeter.\r\n\r\n4. Conclusion and Future Work. The prototype demonstrates how a grounded, self-hosted multi-agent system can transform cross-functional compliance analysis from a manual, multi-day activity into an interactive, evidence-based, and auditable process. The project is currently being extended into a Unified Knowledge Graph (UKG) that integrates data from the major enterprise systems of a manufacturing company. For the motorcycle use case, the UKG combines Design and Engineering data from PLM, including product structures, bills of materials, components, and regulatory requirements; Supply Chain Management data from ERP, including suppliers, procurement, inventory, logistics, and planning information; and Manufacturing data from MES, including work-in-progress events, production status, quality records, and shop-floor operations. From a data-sovereignty and cybersecurity perspective, on-premise processing prevents proprietary information from being transmitted to third-party AI providers, reducing exposure to unauthorized retention, external cybersecurity incidents, and data breaches. Financially, cloud platforms typically create variable Operational Expenditure (OPEX) through API subscriptions and unpredictable token utilization, whereas local deployment shifts a larger portion of the investment toward Capital Expenditure (CAPEX) for hardware, storage, networking, and computing infrastructure. Although Edge AI can reduce recurring cloud charges, token-related cost volatility, and network-dependent latency, its full Total Cost of Ownership must account for energy consumption, model maintenance, specialist personnel, monitoring, upgrades, availability, and security operations. Compared with managed cloud services, the organization gains stronger data sovereignty, predictable token utilization, lower external-network latency, and direct cybersecurity control, while accepting greater responsibility for scalability, infrastructure management, model lifecycle maintenance, and system reliability.",
+          "start": "2026-10-10T16:45:00",
+          "end": "2026-10-10T17:30:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Sarvpriya Raj Kumar"
+          ],
+          "cats": [
+            "Level: Introductory and overview",
+            "Level: Beginner",
+            "Level: Intermediate",
+            "Level: Advanced",
+            "Level: Expert",
+            "Session type: Talk (35min+Q&A)",
+            "Language: English",
+            "Tags: AI",
+            "Tags: Agentic AI",
+            "Tags: Generative AI",
+            "Tags: Chat Bot",
+            "Tags: Data",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1299072",
+          "title": "From Photo to Payout: A Gemini-Native Multi-Agent System for Real-Time Auto Claims",
+          "desc": "## Project Goal and Business Impact\r\n\r\nImagine starting an auto insurance claim simply by photographing the damaged vehicle with your phone. Before the claim is analyzed, an AI agent verifies that the submitted image is clear, properly framed, sufficiently illuminated, and suitable for an accurate assessment. Within minutes, the system can then generate a structured damage evaluation, compare potential repair strategies, and identify relevant repair facilities.\r\n\r\nThe primary objective of this project is to improve the speed, consistency, and transparency of the initial auto insurance claims process. Traditional assessments often depend on manual inspections, fragmented information, and time-consuming repair estimates. These steps can delay claim resolution, increase operational costs, and create inconsistencies between evaluations.\r\n\r\nThis application introduces a Gemini-powered Multi-Agent System that transforms vehicle photographs into a comprehensive preliminary claims assessment. It is designed to support insurers, claims professionals, repair specialists, and customers by providing a rapid, data-driven starting point for claim triage and further investigation.\r\n\r\nThe generated assessment is intended to support the initial evaluation process rather than replace a certified vehicle inspection, professional repair quotation, or final insurance decision.\r\n\r\n## The Multi-Agent Architecture\r\n\r\nAt the center of the application is an Orchestrator Agent that manages the complete claims-analysis workflow. It determines the order in which tasks must be performed, sends the appropriate information to each specialist agent, monitors their execution, handles dependencies, and combines their outputs into a coherent final report.\r\n\r\nThe architecture includes several Gemini-powered agents, each responsible for a specific stage of the evaluation.\r\n\r\n### Photo Quality Agent\r\n\r\nThe Photo Quality Agent acts as the first validation layer in the workflow. Before any damage assessment begins, it determines whether the uploaded photograph contains enough reliable visual information for further analysis.\r\n\r\nThe agent checks for issues such as excessive blur, poor lighting, reflections, unsuitable camera angles, low resolution, obstructions, excessive distance from the vehicle, and incomplete visibility of the damaged area.\r\n\r\nWhen the photograph is unsuitable, the agent explains the problem and provides practical instructions for taking a better image. This prevents low-quality visual evidence from propagating through the remaining agents and producing unreliable estimates.\r\n\r\nBy introducing an explicit quality-control stage, the system improves the reliability of every subsequent decision.\r\n\r\n### Vision and Damage Assessment Agent\r\n\r\nOnce the photograph passes the quality check, the Vision Agent uses Gemini’s multimodal capabilities to examine the vehicle and identify visible damage.\r\n\r\nThe agent determines which vehicle components appear to be affected, such as bumpers, body panels, doors, fenders, headlights, mirrors, windows, and wheels. It also classifies the visible damage according to categories such as scratches, dents, cracks, paint damage, deformation, broken components, and collision-related damage.\r\n\r\nThe assessment includes an estimated severity level—minor, moderate, or severe—together with a technical explanation of the visual evidence supporting the classification.\r\n\r\nWhere the available image does not provide enough information to reach a reliable conclusion, the agent records the limitation instead of presenting an unsupported diagnosis.\r\n\r\n### OEM Cost Estimation Agent\r\n\r\nThe OEM, or Original Equipment Manufacturer, Cost Estimation Agent evaluates a premium repair scenario.\r\n\r\nIts analysis prioritizes manufacturer-approved repair procedures, original replacement parts, authorized repair facilities, specialized labor, paint matching, calibration requirements, and other services that may be necessary to restore the vehicle according to manufacturer standards.\r\n\r\nThe agent uses the damage assessment, the affected components, the estimated labor involved, and the available vehicle and market context to generate an indicative cost range.\r\n\r\n### Aftermarket Cost Estimation Agent\r\n\r\nThe Aftermarket Cost Estimation Agent evaluates a more cost-conscious repair strategy.\r\n\r\nIt considers certified aftermarket parts, compatible replacement components, independent repair facilities, alternative labor rates, component repair instead of replacement, and other approaches that may reduce the total repair cost while maintaining acceptable quality and safety standards.\r\n\r\nRunning the OEM and Aftermarket agents separately allows the system to present two clearly differentiated repair scenarios rather than producing a single unexplained estimate.\r\n\r\n### Shop Finder Agent\r\n\r\nThe Shop Finder Agent identifies repair facilities that may be relevant to the user’s location and the type of damage detected.\r\n\r\nIt can organize available information such as shop names, areas of specialization, contact details, ratings, proximity, and other useful selection criteria. Its search strategy can adapt according to the vehicle components involved and the repair approach being considered.\r\n\r\nFor example, a severe collision assessment may prioritize body shops with structural repair and calibration capabilities, while a minor scratch may require only a paint and cosmetic repair specialist.\r\n\r\n## Gemini-Native Technical Architecture\r\n\r\nThe new application is built entirely around Gemini and the Google AI ecosystem.\r\n\r\nGoogle AI Studio provides the development environment for designing, testing, and refining the application and its agent workflows. Gemini supplies the multimodal understanding and reasoning capabilities used throughout the system, including image-quality evaluation, vehicle-damage analysis, repair-scenario generation, information synthesis, and final report creation.\r\n\r\nRather than relying on different model providers for individual tasks, the application uses a unified Gemini-based architecture. This simplifies communication between agents, reduces integration complexity, and creates a more consistent data flow across the complete pipeline.\r\n\r\nThe application is deployed on Google Cloud Run, providing a managed environment for running the web application and its backend services. This deployment model enables the system to be made available as an online application while supporting scalable, production-oriented execution.\r\n\r\n## State Management and Agent Coordination\r\n\r\nThe system maintains a shared claim state containing the information produced during each stage of the workflow.\r\n\r\nThis state may include the uploaded photograph, photo-quality results, detected vehicle components, damage classifications, severity levels, confidence indicators, repair assumptions, cost scenarios, location information, shop results, warnings, and unresolved questions.\r\n\r\nEach agent receives only the context required for its task and returns a structured result to the Orchestrator Agent. The orchestrator then verifies that the required stages have been completed and combines the individual outputs into a unified claims-assessment report.\r\n\r\nConfidence indicators help distinguish between strong visual evidence and uncertain conclusions. When an agent has insufficient information, the system can communicate that uncertainty, request another photograph, or recommend professional inspection.\r\n\r\n## Agent Execution and Transparency\r\n\r\nEach agent follows a ReAct-inspired execution pattern based on planning, action, observation, and refinement.\r\n\r\nThe agent first evaluates its assigned objective and the available claim context. It then selects an appropriate action, processes the relevant information, observes the result, and determines whether further analysis is necessary.\r\n\r\nInstead of exposing private model reasoning, the application can provide a structured activity log containing the task assigned to each agent, the action performed, the evidence considered, the resulting observation, the confidence level, and the final output.\r\n\r\nThis creates an auditable execution trace that allows users to understand how the assessment progressed from image validation to damage analysis, cost estimation, repair-shop identification, and final report generation.\r\n\r\n## Generative AI Compared with Traditional Tools\r\n\r\nTraditional automated vehicle-inspection systems often depend on fixed computer-vision models, predefined rules, static repair databases, or monolithic processing pipelines. These solutions can be effective for narrowly defined tasks, but they may struggle to interpret incomplete evidence, adapt their workflow, explain uncertainty, or combine multiple types of information.\r\n\r\nThe Gemini-powered Multi-Agent System introduces a modular reasoning and coordination layer between the original photograph and the final assessment.\r\n\r\nEach specialist agent has a clearly defined responsibility, input, output, and confidence level. This makes the workflow easier to inspect, test, extend, and improve than a single large prompt or an opaque end-to-end script.\r\n\r\nThe modular structure also supports the future development of a hybrid architecture. Individual agents could be replaced or supplemented by deterministic computer-vision models, manufacturer repair databases, parts catalogues, pricing APIs, mapping services, fraud-detection systems, or human-review checkpoints without redesigning the entire application.\r\n\r\nGenerative AI therefore operates as the coordination and interpretation layer, while specialized conventional systems can provide additional precision for individual tasks.\r\n\r\n## The Future of Insurance Claims\r\n\r\nThis application demonstrates how Gemini-powered agents can collaborate to automate complex, multimodal business workflows.\r\n\r\nThe architecture goes beyond basic vehicle-damage recognition. It validates the quality of the submitted evidence, analyzes visible damage, compares different repair approaches, identifies potentially relevant repair providers, manages uncertainty, and combines the results into a transparent preliminary assessment.\r\n\r\nThe same architecture could eventually support additional agents for vehicle identification, document analysis, policy verification, fraud indicators, repair authorization, parts availability, claims-history analysis, payment recommendations, and mandatory human approval.\r\n\r\nBuilt with Gemini in Google AI Studio and deployed on Google Cloud Run, the project provides a scalable blueprint for developing intelligent, modular, and explainable insurance applications.\r\n\r\nIt shows how a coordinated team of specialized AI agents can transform a single vehicle photograph into actionable claims information, reducing initial processing time while keeping uncertainty, traceability, and professional oversight at the center of the workflow.\r\nlink to the web app: https://multi-agent-car-damage-evaluation.ai.studio",
+          "start": "2026-10-10T17:30:00",
+          "end": "2026-10-10T18:15:00",
+          "room": "Nexus",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "Claudio Giorgio Giancaterino"
+          ],
+          "cats": [
+            "Level: Beginner",
+            "Level: Intermediate",
+            "Level: Expert",
+            "Session type: Talk + Demo",
+            "Language: English",
+            "Tags: AI",
+            "Tags: Agentic AI",
+            "Tags: Generative AI"
+          ],
+          "rec": null
+        },
+        {
+          "id": "1292153",
+          "title": "Agents Speak Protocol: Why Standards Are the Real Infrastructure of AI",
+          "desc": "Every major computing revolution eventually standardized how things talk to each other. Before TCP/IP, networks spoke dialects. Before HTTP, every service invented its own wire format. Before REST, SOAP was the only \"enterprise\" answer. Each time, entropy was reduced not by building better applications, but by agreeing on how they connect.\r\n\r\nWe are at exactly that inflection point with AI agents.\r\n\r\nToday's agent ecosystem is a tower of Babel: agents speak different frameworks, tools are wired with one-off integrations, UIs are bolted on as afterthoughts, and client communication is reinvented per product. This is not a feature. It is entropy, and it is expensive.\r\n\r\nThis talk maps the emerging protocol stack that is finally bringing order: MCP for agent-to-tool context, A2A for peer-to-peer agent collaboration, A2UI and AG-UI/MCPUI for declarative and generative interfaces, and ACP for client-side orchestration. We will examine what each protocol solves, where its boundaries are, and — critically — how they complement rather than compete. You will see concrete architectures where MCP and A2A work side by side in the same system, each doing what it does best.\r\n\r\nAlong the way, we will draw parallels from protocol wars past: CORBA vs REST, SOAP vs JSON, WebSockets vs polling. History teaches that winners are rarely the most feature-rich; they are the simplest protocols that reduce the most uncertainty. The same pattern is already playing out in agentic AI.",
+          "start": "2026-10-10T17:30:00",
+          "end": "2026-10-10T18:15:00",
+          "room": "Coworking",
+          "service": false,
+          "plenum": false,
+          "speakers": [
+            "maeste",
+            "Alessio Soldano"
+          ],
+          "cats": [
+            "Level: Intermediate",
+            "Level: Advanced",
+            "Session type: Talk (35min+Q&A)",
+            "Language: English",
+            "Language: Italian",
+            "Tags: AI",
+            "Tags: Agentic AI",
+            "Tags: Generative AI",
+            "Tags: Software Engineering"
+          ],
+          "rec": null
+        },
+        {
+          "id": "b83ef862-fa6f-4fe4-884e-e39e0bfbc1ee",
+          "title": "Closing",
+          "desc": null,
+          "start": "2026-10-10T18:15:00",
+          "end": "2026-10-10T18:30:00",
+          "room": "Nexus",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "81e8f613-2ae2-4a14-a0e8-1dd668b1fe6e",
+          "title": "Closing",
+          "desc": null,
+          "start": "2026-10-10T18:15:00",
+          "end": "2026-10-10T18:30:00",
+          "room": "Coworking",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        },
+        {
+          "id": "ff5f8d15-c007-449a-a834-91d89d9210e6",
+          "title": "Closing",
+          "desc": null,
+          "start": "2026-10-10T18:15:00",
+          "end": "2026-10-10T18:30:00",
+          "room": "Workshop",
+          "service": true,
+          "plenum": false,
+          "speakers": [],
+          "cats": [],
+          "rec": null
+        }
+      ],
+      "speakers": [
+        {
+          "id": "a36c3d29-ce68-41e3-8021-d973c85f98ef",
+          "name": "Alessio Soldano",
+          "tagLine": "Software Engineer & Manager",
+          "bio": "Open-source software engineer with over 15yrs of experience in the field and people manager of a worldwide distributed and diverse team of engineers. Contributor of RESTEasy and many other successful open-source projects (WildFly, Quarkus, Apache CXF, Apache WSS4J, Apache Santuario, ...) Currently exploring the real-world impact and practical applications of generative AI in software development — and beyond.",
+          "photo": "https://cdn.sessionize.com/image/2e27-400o400o1-33ceGCg6epEv3MKUHx3Xf4.png",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "http://linkedin.com/in/alessiosoldano"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/alessio-soldano"
+            }
+          ]
+        },
+        {
+          "id": "6fc71432-0fc4-4160-a7c9-0284e55e6398",
+          "name": "Alfredo Morresi",
+          "tagLine": "Developer Relations @ Google",
+          "bio": "I help people to get things done, at the intersection of technology, community, leadership and fun.\r\nCommunity builder and developer by passion, Developer Relation @ Google by profession\r\n\r\n🇮🇹, I love being a dad, free-software, running on the beach, snowboarding. I relentlessly train myself in preparing (and eating) Tiramisù.\r\n\r\nI’m definitely yellow.",
+          "photo": "https://cdn.sessionize.com/image/970e-400o400o1-Xda5G7dE1SHvGgMQinayWf.png",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://twitter.com/rainbowbreeze"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://linkedin.com/in/alfredomorresi"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://rainbowbreeze.it"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/rainbowbreeze"
+            }
+          ]
+        },
+        {
+          "id": "11961b36-1beb-4478-a310-178721543d67",
+          "name": "Andrea Alberto",
+          "tagLine": "Autogrill, In Store Technology & Store Project Manager",
+          "bio": "Andrea Alberto is In Store Technology & Store Project Manager at Autogrill Italia, serving as the key technical reference for in-store technologies and leading IT retail projects. With 25 years of experience in software engineering, distributed systems, and IT architecture, alongside expertise in the Google Cloud ecosystem, he bridges the gap between high-traffic physical store operations and modern cloud-native architectures. His focus currently spans in-store tech innovation and system integration. His interests in retail and technology drive him to closely watch the evolving impact of Agentic Commerce on physical and digital retail.",
+          "photo": "https://cdn.sessionize.com/image/c883-400o400o1-wK1dukSWagvghX6X1dqVcs.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/andreaalberto/"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/andrea-alberto"
+            }
+          ]
+        },
+        {
+          "id": "caf510c2-96ab-486d-8f3e-f1b43c41c901",
+          "name": "Balazs Horvath",
+          "tagLine": "Founder, Lead Architect at VisualLabs",
+          "bio": "Balazs Horvath has spent thirteen years on both sides of software projects, first implementing Microsoft transformations at KPMG and HCL, now running a Microsoft Partner Company he built. As Founder of VisualLabs, serving clients across the UK, US and Europe, he works with CFOs and COOs on the decisions that make technology investments actually change how a business performs, increasingly on where AI hype turns into AI value.",
+          "photo": "https://cdn.sessionize.com/image/be7a-400o400o1-fyYzEBufdfdoxHg7PSK6rg.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/balazshorvathd365/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://www.VisualLabs.com"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/balazs-horvath"
+            }
+          ]
+        },
+        {
+          "id": "ad5f1938-214f-4eaa-a95d-4a89b363bc38",
+          "name": "Chiraz Chahbani",
+          "tagLine": "Google developer expert in Cloud / Software Engineer",
+          "bio": "Google developer expert in Cloud / Software Engineer",
+          "photo": "https://cdn.sessionize.com/image/a5ab-400o400o1-BVobqnmAbH8i4DbzXJL9Ck.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/chiraz-chahbani/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://www.linkedin.com/in/chiraz-chahbani/"
+            }
+          ]
+        },
+        {
+          "id": "e38207cb-4742-4cc2-9b52-712a527a5ea5",
+          "name": "Claudio Giorgio Giancaterino",
+          "tagLine": "Actuary & AI Scientist",
+          "bio": "Statistics & Actuarial background\r\nActuary during the day for an Insurance Company\r\nand an Independent AI/Data Science Researcher during my free time",
+          "photo": "https://cdn.sessionize.com/image/aeda-400o400o1-T2Bj56cTpCKGZq2aouhkvZ.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/claudiods/"
+            }
+          ]
+        },
+        {
+          "id": "ddf81268-9ef6-47aa-a923-a2aaeb09e42f",
+          "name": "Emmanuele Villa",
+          "tagLine": "Mobile Architect & Tech Leader",
+          "bio": "Emmanuele Villa is a Senior Technical Consultant at Fincons Group, leading mobile and web development with technologies like Kotlin Multiplatform, Compose, and SwiftUI.\r\n\r\nHe also teaches at the Università della Terza Età in Carate Brianza and is pursuing a degree in Middle Age History, bridging his passion for technology and the humanities.\r\n\r\nOutside of work, he enjoys exploring Quantum Computing, running Dungeons&Dragons, and reading One Piece.",
+          "photo": "https://cdn.sessionize.com/image/e1e4-400o400o1-3bZXQv8LDHxXfXZhBPGkhz.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/emmanuelevilla"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/emmanuele-villa"
+            }
+          ]
+        },
+        {
+          "id": "042e16e8-c352-4329-82bf-0ca3a2ef02f3",
+          "name": "fabkru",
+          "tagLine": "Google Developer Expert for Web | Speaker & Workshop Host (15+ DevFests) | Teaching Developers to Ship Production Quality with AI | Principal Consultant at Speed Kit",
+          "bio": "Fabian has spent 25 years building fast, accessible websites – and now shows developers how to get that same quality out of AI tools.\r\n\r\nHe has optimised web technologies from the moment they shipped, always obsessing over one thing: how fast a page feels to the person actually using it. And no era comes close to how exciting this one is.\r\n\r\nThe new Google tools will build you an excellent website or a shockingly bad one — the difference is knowing what good looks like. YouTube shows you the demos. Fabian teaches the setup that produces the golden ones: accessible, fast, and running in every browser.\r\n\r\nHe builds that way for a living, too. At Speed Kit he creates AI agents that automate web performance testing — production systems, not weekend prototypes — going deep on the tools that survive that standard instead of skimming fifty.\r\n\r\nA Google Developer Expert for Web, Fabian has given 15+ DevFest talks across Europe and North Africa in the last two years. Generous people taught him this craft, and passing it on is a pleasure. You'll find him talking with attendees before the talk, after it, and usually until someone locks the venue.",
+          "photo": "https://cdn.sessionize.com/image/c85a-400o400o1-abZHAnuxJ12MdV3JjBXrdE.png",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://twitter.com/fabkru"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/fabian-krumbholz/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://www.speedkit.com"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/fabkru"
+            }
+          ]
+        },
+        {
+          "id": "d2ecc764-8de2-4e9c-9766-14a527f8820c",
+          "name": "Fabio Biondi",
+          "tagLine": "Google Expert in Angular | LearnByDo.ing",
+          "bio": "Fabio Biondi è uno sviluppatore freelance con più di 15 anni di esperienza nella creazione di applicazioni web enterprise.\r\nSpeaker in numerosi eventi front-end, ha inoltre fondato diverse community italiane che si occupano di Javascript, Angular e React (~30000 membri).\r\nAttualmente si occupa principalmente di formazione e consulenza su JS, TS, Angular, React, Redux, NGRX, Next e RxJS, Google Gemini e AI Gen\r\n\r\n\r\n\r\n",
+          "photo": "https://cdn.sessionize.com/image/b9d2-400o400o1-64-8de2-4e9c-9766-14a527f8820c.b46b3700-6eeb-4a6f-857c-7ee0c024ee00.png",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://twitter.com/biondifabio"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/fabiobiondi/"
+            },
+            {
+              "type": "Facebook",
+              "url": "https://www.facebook.com/groups/fabiobiondi.training"
+            },
+            {
+              "type": "Instagram",
+              "url": "https://www.instagram.com/biondifabio/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://learnbydo.ing/"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/fabiobiondi"
+            }
+          ]
+        },
+        {
+          "id": "3ca13269-73ac-4dad-b02c-b6a6c82fe80c",
+          "name": "Francesco Montelli",
+          "tagLine": "Freelance software engineer",
+          "bio": "Sono Francesco Montelli, freelance software engineer con oltre cinque anni di esperienza su sviluppo backend e DevOps. Aiuto i miei clienti a costruire infrastrutture solide, automatizzate e scalabili, e mi piace andare a fondo nelle cose per capire cosa succede sotto il cofano e condividerlo in modo chiaro.",
+          "photo": "https://cdn.sessionize.com/image/9baa-400o400o1-FLvYeFREDDs8dCBcVafXt.png",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/francesco-montelli/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://montelli.dev"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/francesco-montelli"
+            }
+          ]
+        },
+        {
+          "id": "26e58b45-d6a2-412e-8e3f-fd65a02064dd",
+          "name": "Gabriel Palmisano",
+          "tagLine": "Mobile Developer @ EBWorld",
+          "bio": "Mobile Developer presso EBWorld e Maintainer del package MapLibre Flutter, sono specializzato nello sviluppo di applicazioni mobile con cartografia avanzata. La mia missione è portare i dati geospaziali fuori dagli uffici: sviluppo app in Flutter che trasformano infrastrutture complesse (come reti elettriche o acquedotti) in strumenti operativi essenziali per chi lavora fisicamente sul campo.\r\n\r\nScrivo codice fin da giovanissimo, spinto dalla curiosità di esplorare i limiti delle tecnologie che utilizzo. Oltre al mio lavoro in EBWorld, contribuisco attivamente all'open source per migliorare gli strumenti su cui i developer fanno affidamento ogni giorno. \r\nCome speaker, amo portare sul palco casi d'uso concreti, traducendo sfide architetturali complesse in soluzioni pratiche per la community.",
+          "photo": "https://cdn.sessionize.com/image/c1fd-400o400o1-MRXnEYT5nUG8vcwcv8ZpXZ.png",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://x.com/gabbpalma"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/gabrielpalmisano/"
+            },
+            {
+              "type": "Instagram",
+              "url": "https://www.instagram.com/gabrielpalmisano/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://ebw.it"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/gabrielpalmisano"
+            }
+          ]
+        },
+        {
+          "id": "bb0a1bbb-66e6-446b-992d-e9680a2b1449",
+          "name": "Haz",
+          "tagLine": "Founding Engineer at Fleet Health",
+          "bio": "Harry Zhang is a founding engineer at Fleet Health, a healthcare data startup, where he made the jump from individual contributor to building a company from the ground up. He is no stranger to the leap. As an undergraduate he founded UNSW Hyperloop, Australia's first Hyperloop project, leading a team of more than 40 to place 7th out of over 1,000 teams at SpaceX's Hyperloop competition. He went on to engineer at Canva for more than three years, working on services at 100M-plus monthly active user scale, and has since built AI products at early-stage startups. Originally from Sydney and now based in New York, Harry also writes about technology and work.",
+          "photo": "https://cdn.sessionize.com/image/86dc-400o400o1-Vr5xrhZQwEVMpz22FJDwmX.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/just-harry/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://fleethealth.com/"
+            }
+          ]
+        },
+        {
+          "id": "907b0dba-9c47-4fc3-9998-af53408afbd6",
+          "name": "Jessica Syafaq Muthmaina",
+          "tagLine": "a BRAT astrophysicist",
+          "bio": "Jessica Syafaq Muthmaina is an MSc student in Astrophysics and Cosmology at the University of Padua, on the observational and computational track. She holds a BSc in Physics from Universitas Gadjah Mada in Indonesia, where she followed the theoretical and computational track. She was a research intern at BRIN, Indonesia's national research agency, and then worked as a data science intern and data analyst in Indonesia. ",
+          "photo": "https://cdn.sessionize.com/image/f12d-400o400o1-f11iRz84LpAfa89Wi7QqQx.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://x.com/obspeaking"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/syafaqmuth/"
+            },
+            {
+              "type": "Instagram",
+              "url": "https://www.instagram.com/your.astrophysicist/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://www.yourastro.space/"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/jessica-syafaq-muthmaina"
+            }
+          ]
+        },
+        {
+          "id": "b6009e00-7c8d-4756-82bb-29ff59afa254",
+          "name": "Lorenzo Satta Chiris",
+          "tagLine": "Director of Excode ",
+          "bio": "Lorenzo Satta Chiris is an AI researcher and systems engineer specialising in agent autonomy, multi-agent orchestration, and alignment. He co-developed the AURA framework, a risk assessment model for quantifying and monitoring autonomy in AI agents, and leads ongoing research on agent systems, adversarial LLM behaviour, alignment formalisation, and post-AGI governance as a Global Excellence Engineering and Entrepreneurship scholar at the University of Exeter.\r\n\r\nLorenzo has delivered talks at Google DevFest, Microsoft Azure AI Connect, AWS Agentic Hackathon, MLCon, the Cornish Tech Showcase, the Dutch AI Conference and others on guardrailed multi-agent systems, agentic systems in production, and human-AI interaction design. He serves as President of Google Developer Group Exeter and directed the world's largest student-led coding and AI bootcamps (2,500+ participants), winning Tech South West's Best & Most Innovative Organisation award.\r\n\r\nAs CTO of Oorbital, he architects and deploys guardrailed multi-agent systems in production, integrating RAG pipelines, LLM orchestration, and safety guardrails for industry clients. He also led a 500-student field study on multi-agent architectures for personalised education, worked on enterprise agent upskilling and consulting, and developed agentic frameworks for orchestration, the agentic web, and agent safety.\r\n\r\nThrough his blog, read by over 200,000 tech enthusiasts worldwide, and his work as a technical writer, Lorenzo connects AI research to practitioners, educators, and the broader public. He brings a rare profile to the stage, sitting at the intersection of production AI engineering, safety research, and large-scale education, focused on bringing safe, useful autonomy from lab to lecture hall to real-world operations.",
+          "photo": "https://cdn.sessionize.com/image/a704-400o400o1-wwuvbMaPyJT2zK2MaRxmWU.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/lorenzo-satta-chiris/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://oorbital.ai"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/lorenzosattachiris"
+            }
+          ]
+        },
+        {
+          "id": "14c6ae82-121f-457e-a04a-f6aefb52b078",
+          "name": "Ludovico Besana",
+          "tagLine": "QA Lead @Doctolib",
+          "bio": "Ludovico, born as a Full Stack Developer, discovered his true passion for quality later in his career. With a background in Full Stack Development, he possessed a strong technical foundation and a deep understanding of software systems.\r\nAs an Automation and Open Source enthusiast, Ludovico recognized the power of efficient and reliable testing methodologies. He understood the importance of ensuring that software products met the highest standards of performance, functionality, and user experience. He works as a QA Lead.",
+          "photo": "https://cdn.sessionize.com/image/6fcf-400o400o1-aDkpJzhmQV6KVRa2E5FwEo.png",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://twitter.com/ludovicobesana"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/ludovicobesana/"
+            },
+            {
+              "type": "Facebook",
+              "url": "https://www.facebook.com/ludovicobesana"
+            },
+            {
+              "type": "Instagram",
+              "url": "https://www.instagram.com/ludovicobesana/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://careers.doctolib.com/tech-doctolib/"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/ludovicobesana"
+            }
+          ]
+        },
+        {
+          "id": "2b0dba1a-7bbb-42bd-b6ae-0e09d66f95aa",
+          "name": "Marco Arena",
+          "tagLine": "C++ Software Engineer & Community Lead",
+          "bio": "Marco Arena is a C++ developer and community lead.\r\n\r\nHe currently works on bringing artificial intelligence to Tetra Pak machines. Previously, he developed data analysis and simulation software for Ferrari's Formula 1 team.\r\n\r\nBeyond coding, Marco has been building communities and organizing tech events for over 12 years. He founded the Italian C++ Community (2013), Coding Gym (2016), and ML Modena (2020), and co-founded the Italian delegation for ISO C++ standardization (2020). Since 2016, he has been recognized as a Microsoft MVP. Over the years, his initiatives have welcomed thousands of participants.",
+          "photo": "https://cdn.sessionize.com/image/1e38-400o400o1-GrPLYAdnwMG1X7ah5tXR3v.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://twitter.com/ilpropheta"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://it.linkedin.com/in/marcoarena"
+            },
+            {
+              "type": "Company_Website",
+              "url": "http://www.marcoarena.com"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/marcoarena"
+            }
+          ]
+        },
+        {
+          "id": "28b496fc-f417-409d-a957-b79e59aca43c",
+          "name": "Martino Fornasa",
+          "tagLine": "Fractional Infrastructure Lead  | Cloud | DevOps | Kubernetes | AI-ready Infrastructure",
+          "bio": "I work with startups when infrastructure has become too important to be handled ad-hoc, but hiring a full-time Head of Infrastructure is still too early.\r\n\r\nI combine senior platform judgment, hands-on implementation, and AI-assisted infrastructure workflows to build systems your team can understand, change, and operate.\r\n\r\nBefore working independently, I was a founder and later an engineering manager, building and leading work across cloud, Kubernetes, data platforms, observability, and automation.",
+          "photo": "https://cdn.sessionize.com/image/ff77-400o400o1-T8hCuLSNycG7VHCeGae937.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://twitter.com/mfornasa"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/fornasa/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://fornasa.it/"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/mfornasa"
+            }
+          ]
+        },
+        {
+          "id": "124489d5-c9f0-41cc-a78f-0b27da79f17c",
+          "name": "Matteo Gazzurelli",
+          "tagLine": "Fractional CTO and Agentic AI consultant, helping teams move agents from demo to production.",
+          "bio": "Matteo Gazzurelli is a Fractional CTO and Agentic AI consultant based in Brescia, Italy, with 25+ years in software development and 200+ shipped projects. He works with teams putting multi-agent systems into production, where code, review, tests and delivery matter more than demos. He builds with Google ADK, MCP and agentic coding tools daily, and organizes GDG Brescia. He writes about agentic AI in practice, not in theory.",
+          "photo": "https://cdn.sessionize.com/image/d8d0-400o400o1-PF9kBCpFwADYp6f8RLHZ7A.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://x.com/gazzumatteo"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://linkedin.com/in/matteogazzurelli"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://gazzurelli.com"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/matteo-gazzurelli"
+            }
+          ]
+        },
+        {
+          "id": "ab0ee079-c55d-4ae0-955b-d47a63b45cf8",
+          "name": "Max Kless",
+          "tagLine": "Engineer at Nx & Polygraph",
+          "bio": "Max is a senior engineer at Nx and Polygraph - he's been thinking about building dev tools for years - before and after AI agents. When not digging through code, he spends his time travelling, reading sci-fi and listening to music.",
+          "photo": "https://cdn.sessionize.com/image/0a08-400o400o1-ns1pt1K9NJiCVRi95Vu3xB.png",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://x.com/MaxKless"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/max-kless-398530216/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://nx.dev/"
+            }
+          ]
+        },
+        {
+          "id": "77a9e204-6e59-44d6-873a-1e3226251d38",
+          "name": "Michele Giacobazzi",
+          "tagLine": "CTO @ WellD",
+          "bio": "Michele is CTO and founder at WellD, where he specializes in building scalable solutions for complex industrial challenges. With a focus on cloud-native architectures and data persistence, he has been instrumental in developing SPARklE, bridging the gap between renewable energy production and intelligent distribution. Passionate about Java, automation, and DevOps and a member of the Voxxed Days Ticino programme committee, he believes clean code is the first step toward a cleaner planet.",
+          "photo": "https://cdn.sessionize.com/image/2fd2-400o400o1-4whD2mBF7wYh6EisBwCV91.png",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://x.com/smirne"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/michelegiacobazzi/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "http://www.welld.ch"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/michele-giacobazzi"
+            }
+          ]
+        },
+        {
+          "id": "f27bbb70-a02c-4f70-bce8-6f264e99ac31",
+          "name": "Nello Polesello",
+          "tagLine": "Fullstack dev - owner at infoFactory",
+          "bio": "Nello Polesello, laureato in Informatica presso l'Università di Udine, è socio fondatore di infoFACTORY srl, società spinoff universitaria, specializzata in tecnologie web avanzate. Con oltre 20 anni di esperienza nel settore IT, si occupa di progettazione e realizzazione di siti web, portali e applicazioni, dall'analisi dei requisiti all'assistenza post-rilascio.\r\nÈ uno sviluppatore full-stack e ha realizzato progetti di rilievo per enti pubblici e privati, utilizzando Python per la parte backend e varie tecnologie frontend.\r\nParallelamente all'attività imprenditoriale, ha svolto molte docenze in corsi IFTS, insegnando principalmente Python, Django e sviluppo web mobile.\r\nDa alcuni anni si interessa di webapp e PWA cercando di sfruttarne caratteristiche poco utilizzate e di proporre soluzioni originali e poco consuete.",
+          "photo": "https://cdn.sessionize.com/image/d7f6-400o400o1-YNLFtU6M9EB91y1hsjWhhz.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/nello-polesello-60a3243/"
+            },
+            {
+              "type": "Facebook",
+              "url": "https://www.facebook.com/nello.polesello"
+            },
+            {
+              "type": "Instagram",
+              "url": "https://www.instagram.com/nellopole/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://infofactory.it"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/nello-polesello"
+            }
+          ]
+        },
+        {
+          "id": "446bfd0f-2464-4b82-8acb-d86566327714",
+          "name": "Salvatore Matrisciano",
+          "tagLine": "Mobile Engineer @ Deloitte",
+          "bio": "Senior Mobile Developer with 7 years of experience in native Android and cross-platform development (Flutter, React Native, Ionic), fully focusing on Flutter and Android in recent years.\r\n\r\nCurrently at Deloitte in Milano since February 2020, leading an international team of 6 mobile developers on the development of the new native Android app for a prestigious Italian luxury automotive manufacturer (Kotlin, Jetpack Compose).\r\nPreviously I led an international team on a Flutter-based IoT app for a well-known Italian coffee machine manufacturer, integrating REST API, AWS IoT Core, WebSocket, and MQTT, and contributed to a Flutter web platform for a European police department within a fully international team.\r\nI also worked on cross-platform mobile apps for major European energy providers.\r\n\r\nI specialize in mobile app development, with a focus on designing and implementing a solid software architecture, emphasizing design patterns and SOLID principles. My work also includes technical analysis, code review, code refactoring, and bug fixing, ensuring high-quality, maintainable, and scalable applications.\r\n\r\nStarted my career with a 3-month internship as an Android Developer at Beeline in London (Feb-May 2017). \r\n\r\nPassionate about technology, I’ve attended several tech events, like Flutter Heroes 2024 and 2025, MWC Barcelona 2024 and Fluttercon Europe + Droidcon Berlin 2025, where I co-hosted a talk.\r\n\r\nMore at salvatorematrisciano.com.",
+          "photo": "https://cdn.sessionize.com/image/0b96-400o400o1-9cDE8T6emm4E7udKLnz7Yd.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/salvatore-matrisciano/"
+            },
+            {
+              "type": "Instagram",
+              "url": "https://instagram.com/salvatore.matrisciano"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/salvatorematrisciano"
+            }
+          ]
+        },
+        {
+          "id": "8d6293c7-474a-4377-8e6e-538591dc172b",
+          "name": "Sarvpriya Raj Kumar",
+          "tagLine": "Senior Solutions Engineer and Generative AI Researcher ",
+          "bio": "Sarvpriya Raj Kumar is an Enterprise IT professional specializing in the integration of engineering and enterprise information systems for Manufacturing Industry. He works at Dassault Systèmes as a Senior Solutions Engineer and is pursuing an Industrial PhD in Mechanical Engineering at the Politecnico di Milano. His educational and professional experience covers mechanical engineering, product design, additive manufacturing, and digital manufacturing.\r\n\r\nHis doctoral research focuses on integrating Product Lifecycle Management (PLM), Manufacturing Execution Systems (MES), and Enterprise Resource Planning (ERP) using Generative AI. The research investigates how information generated during product development, manufacturing, supply-chain management, and distribution can be connected within a unified digital environment in the form of GraphRAG Systems Architecture, using the development and production of a two-wheeled vehicle as an industrial application.\r\n\r\nHe is also a co-author of the 2026 conference paper A Semantic Middleware Architecture for PLM-ERP-MES Integration Leveraging Knowledge Graphs and AI/ML in Discrete Manufacturing. The study explores how knowledge graphs and artificial intelligence or machine learning can support interoperability, data exchange, and traceability among otherwise separate industrial systems. His work contributes to the development of connected and intelligent manufacturing environments in which product, production, supplier, and business information can be used throughout the complete product lifecycle.",
+          "photo": "https://cdn.sessionize.com/image/85c4-400o400o1-EbQTxnvs9ETMBRm4s14MMf.png",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/sarvpriya-raj-kumar-489b5ab6/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://www.mecc.polimi.it/en/staff/sarvpriyaraj.kumar"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/sarvpriyarajkumar"
+            }
+          ]
+        },
+        {
+          "id": "65ae50d1-f36b-47ca-8eaf-30982d3ef290",
+          "name": "Seif",
+          "tagLine": "Cloud CTO @Sfeir | Cloud GDE",
+          "bio": "Seifeddin is a Cloud CTO at Sfeir, leading the Cloud infrastructure, Security and DevOps activities and managing several teams of Cloud experts. He has actually many Cloud technical Certifications (GCP, AWS, Kubernetes) and is also an experienced Google Cloud and Kubernetes Trainer. He has also been recognized, since January 2022, as a Google Developer Expert (GDE) on Google Cloud Platform (GCP) technologies.",
+          "photo": "https://cdn.sessionize.com/image/74f8-400o400o1-a6qsXWuMJbi85x3sTgrHzY.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://twitter.com/SeifeddinMansri"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/seifeddinmansri/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://www.sfeir.com/"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/seifeddinmansri"
+            }
+          ]
+        },
+        {
+          "id": "3f1157d2-641c-41c7-86b3-e2d22af1b453",
+          "name": "maeste",
+          "tagLine": "Software and AI engineering manager",
+          "bio": "With over 25 years of experience in enterprise software development and AI engineering, I explore how artificial intelligence is transforming the way we build, learn, and live with technology. I have an old passion for Open Source and more recent one for AI Engineering.\r\n\r\nI'm member of A2A technical steering committee at Linux foundation\r\nPodcaster and blogger about AI",
+          "photo": "https://cdn.sessionize.com/image/fd4e-400o400o1-Sq83itJbaVD8z441U3SvPW.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://x.com/maeste"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/maeste/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://maeste.it"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/maeste"
+            }
+          ]
+        },
+        {
+          "id": "698f8223-4ece-4a46-bb83-d3693d0e1841",
+          "name": "Stefano Soriano",
+          "tagLine": "Deloite - Mobile Engineer",
+          "bio": "I’m a Senior Android Developer with several years of experience building mobile applications. I focus on designing robust, scalable, and maintainable Android solutions, with particular attention to code quality and user experience.\r\n\r\nI’m passionate about technology, software architecture, and knowledge sharing. I enjoy exploring new approaches, exchanging ideas with the developer community, and turning what I learn every day into practical insights for other developers.\r\n",
+          "photo": "https://cdn.sessionize.com/image/53ed-400o400o1-MobtStZHRWNp4Hzo6Sxk2c.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/stefano-soriano-b45873150/"
+            },
+            {
+              "type": "Instagram",
+              "url": "https://www.instagram.com/stefanos51/"
+            }
+          ]
+        },
+        {
+          "id": "371c770a-ab0d-45a9-88e7-d6abb6f1c7e9",
+          "name": "Tomas Piaggio",
+          "tagLine": "CTO at Centinel, Firebase GDE, Professor of Software Architecture @ ORT University Uruguay",
+          "bio": "Tomas Piaggio is a software engineer and community leader, currently CTO at Centinel, a Google Developer Expert for Firebase, and a Google for Startups Accelerator Mentor. He leads the Google Developer Groups (aka GDG) in Montevideo and is a Software Architecture Professor at ORT University Uruguay.",
+          "photo": "https://cdn.sessionize.com/image/46c6-400o400o1-3WjgachDWreBfAYsZwGsLq.png",
+          "top": false,
+          "links": [
+            {
+              "type": "Twitter",
+              "url": "https://twitter.com/tomas_piaggio"
+            },
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/tomas-piaggio/"
+            },
+            {
+              "type": "Instagram",
+              "url": "https://www.instagram.com/tomypiaggio"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://g.dev/tpiaggio"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/tomaspiaggio"
+            }
+          ]
+        },
+        {
+          "id": "e0670628-87d9-4394-967d-59567c069cb7",
+          "name": "Zelda Ailine Luconi",
+          "tagLine": "Datwave, Senior Cloud Architect and Data Engineer ",
+          "bio": "Zelda is a dynamic force at the intersection of AI, Data Engineering, and Cloud Architecture, bringing over 8+ years of experience to the technical landscape.\r\n\r\nHer work focuses on the convergence of SDLC principles with modern cloud infrastructure, leveraging strong proficiency in Python, IaC, and DevSecOps methodologies.\r\n\r\nShe possesses a deep understanding of data governance and quality, ensuring that the systems she architects are not just functional but operationally resilient. \r\n\r\nA strong advocate for continuous improvement, she helps organizations optimize service delivery by implementing rigorous MLOps cultures. \r\n\r\nHer expertise extends far beyond the terminal. As an active speaker and Medium author within the Google Community, Zelda articulates in her articles the future of tech—ranging from  Cloud to Quantum Computing-. \r\n\r\nWhether refactoring legacy pipelines or designing novel AI systems, Zelda is committed to delivering efficient, value-driven solutions to the community.",
+          "photo": "https://cdn.sessionize.com/image/fc53-400o400o1-W2iWxz9C9qaXpCF2b3ooMy.jpg",
+          "top": false,
+          "links": [
+            {
+              "type": "LinkedIn",
+              "url": "https://www.linkedin.com/in/zelda-ailine-luconi-051625123/"
+            },
+            {
+              "type": "Company_Website",
+              "url": "https://datwave.ai/"
+            },
+            {
+              "type": "Sessionize",
+              "url": "https://sessionize.com/zelda-ailine-luconi"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
