@@ -42,4 +42,3 @@ Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main` e ogni
 
 - DevFest Milano 2018 e 2019 (vedi `todo` in `data/devfest.json`).
 - Conferma di anno di fondazione e data del cambio di nome (`data/community.json`, `history`).
-- Contatto per chi vuole candidarsi come organizer: oggi Telegram e LinkedIn. Se serve un indirizzo email o un form, va aggiunto in `src/pages/organizer.astro`.

@@ -82,8 +82,9 @@ const year = new Date().getFullYear();
           <p class="disclaimer">{community.disclaimer}</p>
         </div>
         <div>
-          <h2>Seguici</h2>
+          <h2>Contatti</h2>
           <ul>
+            <li><a href={`mailto:${community.links.email}`}>{community.links.email}</a></li>
             <li><a href={community.links.telegram} rel="noopener">Telegram</a></li>
             <li><a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
             <li><a href={community.links.instagram} rel="noopener">Instagram</a></li>

@@ -49,8 +49,12 @@ import { community } from '../lib/data';
 
     <aside aria-labelledby="come" class="how">
       <h2 id="come">Come candidarti</h2>
-      <p>Scrivici su Telegram o su LinkedIn. Presentati in due righe e dicci cosa ti piacerebbe fare. Poi ci sentiamo per conoscerci.</p>
+      <p>
+        Scrivici via email, su Telegram o su LinkedIn. Presentati in due righe e dicci cosa ti piacerebbe fare. Poi ci
+        sentiamo per conoscerci.
+      </p>
       <ul class="links">
+        <li><a href={`mailto:${community.links.email}`}>{community.links.email}</a></li>
         <li><a href={community.links.telegram} rel="noopener">Telegram</a></li>
         <li><a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
         <li><a href={community.links.instagram} rel="noopener">Instagram</a></li>
