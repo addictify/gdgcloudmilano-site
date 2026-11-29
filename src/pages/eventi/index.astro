@@ -49,7 +49,10 @@ const devfestByYear = new Map(heldEditions.filter((e) => e.date! < today).map((e
             {devfestByYear.get(y) && (
               <p class="devfest-link">
                 <span class="mark mark--devfest" aria-hidden="true" />
-                <a href={`/devfest/${devfestByYear.get(y)!.year}/`}>{devfestByYear.get(y)!.name}</a>, con programma e speaker
+                <span>
+                  <a href={`/devfest/${devfestByYear.get(y)!.year}/`}>{devfestByYear.get(y)!.name}</a>
+                  {', con programma e speaker'}
+                </span>
               </p>
             )}
             <EventList events={byYear.get(y)!} />
@@ -67,6 +70,9 @@ const devfestByYear = new Map(heldEditions.filter((e) => e.date! < today).map((e
   }
   .none {
     margin-top: 1rem;
+  }
+  #up {
+    margin-bottom: 0.75rem;
   }
   section + section {
     margin-top: 3.5rem;
@@ -95,6 +101,9 @@ const devfestByYear = new Map(heldEditions.filter((e) => e.date! < today).map((e
     font-family: var(--display);
     font-weight: 700;
     font-size: 1.2rem;
+  }
+  .devfest-link span {
+    display: block;
   }
   .count {
     margin-block: 3rem 1rem;

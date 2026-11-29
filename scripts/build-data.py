@@ -120,8 +120,10 @@ OVERRIDES = {
                       note="Workshop 'Road to HACK', preparazione a GDG AI HACK 2025. In presenza solo su invito, online aperto a tutti."),
     "307343228": dict(kind="watch-party", language="en", partners=["GDG Milano"]),
     "308757750": dict(kind="meetup", language="en",
+                      title="Feedback-Directed Cross-Layer Optimization of Cloud-Based Functional Actor Applications",
                       venue=dict(name="Talent Garden Isola", address="Piazza Città di Lombardia 1", city="Milano")),
-    "311539345": dict(kind="meetup", language="en", partners=["Mollie"], speakers=[("Marco Roggerini", "Platform Engineer @ Mollie")]),
+    "311539345": dict(kind="meetup", language="en", partners=["Mollie"],
+                      title="Reducing Manual Tasks with AI: How Mollie Automated Domain Certificate Validation using Google Vertex AI", speakers=[("Marco Roggerini", "Platform Engineer @ Mollie")]),
     "313542928": dict(kind="meetup", language="it", partners=["GDG Milano"]),
     "314539540": dict(kind="meetup", language="en", partners=["Avolta / Autogrill"],
                       venue=dict(name="Autogrill HQ, Innovation Hub", address="Strada 5", city="Rozzano")),
@@ -152,6 +154,12 @@ EXTRA_EVENTS = [
 ]
 
 
+def tidy_title(title):
+    """'[webMeetup #1] GDG Cloud Milano - Live Code' -> 'Live Code (webMeetup #1)'."""
+    m = re.match(r"^\[webMeetup #(\d+)\]\s*GDG Cloud Milano\s*-\s*(.*)$", title.strip())
+    return f"{m.group(2)} (webMeetup #{m.group(1)})" if m else title.strip()
+
+
 def build_events():
     raw = load("meetup-gdg-cloud-milano.json")
     events = []
@@ -168,7 +176,7 @@ def build_events():
         end = ev["endTime"]
         item = {
             "id": f"meetup-{eid}",
-            "title": ev["title"].strip(),
+            "title": ov.get("title") or tidy_title(ev["title"]),
             "date": start[:10],
             "start": start,
             "end": end,
@@ -335,7 +343,7 @@ def build_devfest():
              status="to-research", todo="Come 2018."),
         dict(year=2022, id="devfest-2022", name="DevFest Milano 2022", date="2023-01-21", start="09:00", end="15:30",
              timezone="Europe/Rome", status="past",
-             publicNote="Edizione 2022 svolta sabato 21 gennaio 2023, in due track parallele (Talk e Workshop).",
+             publicNote="L'edizione 2022 si è tenuta a gennaio 2023, in due track parallele: Talk e Workshop.",
              venue=dict(name="Novotel Milano Nord Ca' Granda", address="Viale Suzzani 13", city="Milano"),
              organizers=["GDG Cloud Milano", "GDGSC Pavia", "GDG Milano"], partners=["Fudeo"], tracks=["Talk", "Workshop"],
              cfp=dict(opened="2022-12-23", closed="2023-01-12", url="https://sessionize.com/devfest-milano-2022"),

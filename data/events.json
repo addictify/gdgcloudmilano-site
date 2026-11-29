@@ -291,7 +291,7 @@
   },
   {
     "id": "meetup-269630367",
-    "title": "[webMeetup #1] GDG Cloud Milano - Live Code: CI/CD con Gitlab-CI e Kubernetes",
+    "title": "Live Code: CI/CD con Gitlab-CI e Kubernetes (webMeetup #1)",
     "date": "2020-03-31",
     "start": "2020-03-31T18:30:00+02:00",
     "end": "2020-03-31T20:30:00+02:00",
@@ -313,7 +313,7 @@
   },
   {
     "id": "meetup-270058159",
-    "title": "[webMeetup #2] GDG Cloud Milano - AI Platform & AutoML with Demo",
+    "title": "AI Platform & AutoML with Demo (webMeetup #2)",
     "date": "2020-04-21",
     "start": "2020-04-21T18:30:00+02:00",
     "end": "2020-04-21T20:00:00+02:00",
@@ -337,7 +337,7 @@
   },
   {
     "id": "meetup-270361353",
-    "title": "[webMeetup #3] GDG Cloud Milano - DevOps, Questo Sconosciuto",
+    "title": "DevOps, Questo Sconosciuto (webMeetup #3)",
     "date": "2020-05-05",
     "start": "2020-05-05T18:30:00+02:00",
     "end": "2020-05-05T20:00:00+02:00",
@@ -359,7 +359,7 @@
   },
   {
     "id": "meetup-273751711",
-    "title": "[webMeetup #4] GDG Cloud Milano - Gestire microservizi con Anthos Service Mesh",
+    "title": "Gestire microservizi con Anthos Service Mesh (webMeetup #4)",
     "date": "2020-10-27",
     "start": "2020-10-27T18:30:00+01:00",
     "end": "2020-10-27T19:30:00+01:00",
@@ -923,7 +923,7 @@
   },
   {
     "id": "meetup-308757750",
-    "title": "Feedback-Directed Cross-Layer Optimization of Cloud-Based Functional Actor Appli",
+    "title": "Feedback-Directed Cross-Layer Optimization of Cloud-Based Functional Actor Applications",
     "date": "2025-07-03",
     "start": "2025-07-03T18:30:00+02:00",
     "end": "2025-07-03T20:00:00+02:00",
@@ -944,7 +944,7 @@
   },
   {
     "id": "meetup-311539345",
-    "title": "Reducing Manual Tasks with AI: How Mollie Automated Domain Certificate Validatio",
+    "title": "Reducing Manual Tasks with AI: How Mollie Automated Domain Certificate Validation using Google Vertex AI",
     "date": "2025-11-07",
     "start": "2025-11-07T18:30:00+01:00",
     "end": "2025-11-07T21:00:00+01:00",

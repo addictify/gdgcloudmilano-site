@@ -64,8 +64,8 @@ import { heldEditions, missingEditions, editionPath, formatDate, community, toda
   }
   .editions a {
     display: grid;
-    grid-template-columns: minmax(6rem, 9rem) 1fr;
-    gap: 1.5rem;
+    grid-template-columns: 11rem 1fr;
+    gap: 1rem;
     align-items: baseline;
     padding-block: 1.5rem;
     color: var(--ink);
@@ -90,6 +90,12 @@ import { heldEditions, missingEditions, editionPath, formatDate, community, toda
   .body strong {
     font-family: var(--display);
     font-size: 1.3rem;
+  }
+  @media (max-width: 40rem) {
+    .editions a {
+      grid-template-columns: 1fr;
+      gap: 0.25rem;
+    }
   }
   .memory {
     margin-top: 3rem;

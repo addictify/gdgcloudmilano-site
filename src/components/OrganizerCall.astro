@@ -7,8 +7,7 @@ import { community } from '../lib/data';
     <div class="lead">
       <h2 id="organizer-title">Cerchiamo nuovi organizer</h2>
       <p>
-        GDG Cloud Milano vive del lavoro di un piccolo gruppo di volontari. Vogliamo essere di più per organizzare più
-        meetup e un DevFest ancora migliore.
+        GDG Cloud Milano è gestita da un piccolo gruppo di volontari. Per organizzare più meetup servono altre persone.
       </p>
       <div class="btn-row">
         <a class="btn btn--ink" href="/organizer/">Scopri come candidarti</a>
@@ -16,10 +15,10 @@ import { community } from '../lib/data';
       </div>
     </div>
     <ul class="roles" aria-label="Di cosa ci occupiamo">
-      <li><strong>Programma.</strong> Scegliere i temi e cercare gli speaker.</li>
-      <li><strong>Sedi e partner.</strong> Trovare i posti dove incontrarci e chi ci sostiene.</li>
-      <li><strong>Comunicazione.</strong> Raccontare gli eventi su sito e social.</li>
-      <li><strong>Accoglienza.</strong> Far sentire a casa chi arriva la prima volta.</li>
+      <li>Scegliere i temi e cercare gli speaker.</li>
+      <li>Trovare le sedi e le aziende che ci sostengono.</li>
+      <li>Raccontare gli eventi su sito e social.</li>
+      <li>Accogliere chi arriva per la prima volta.</li>
     </ul>
   </div>
 </section>
@@ -29,6 +28,9 @@ import { community } from '../lib/data';
     background: var(--yellow);
     color: var(--ink);
     padding-block: clamp(3rem, 7vw, 5rem);
+  }
+  .call :focus-visible {
+    outline-color: var(--ink);
   }
   .inner {
     display: grid;

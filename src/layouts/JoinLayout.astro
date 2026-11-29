@@ -46,6 +46,13 @@ const { title, description, heading, intro, tone } = Astro.props;
     --bg: var(--green-ink);
     --on: #fff;
   }
+  .hero--yellow :global(:focus-visible) {
+    outline-color: var(--ink);
+  }
+  .hero--blue :global(:focus-visible),
+  .hero--green :global(:focus-visible) {
+    outline-color: #fff;
+  }
   .hero :global(h1),
   .hero :global(p) {
     color: var(--on);

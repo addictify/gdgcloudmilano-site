@@ -17,6 +17,7 @@ const DEFAULT_CAPTION = 'Ogni segno è un evento. Passa sopra un segno o selezio
 ---
 
 <figure class="timeline">
+  <a class="skip" href="#timeline-end">Salta la linea del tempo</a>
   <div class="head" aria-hidden="true">
     <span></span>
     <div class="months">
@@ -51,7 +52,7 @@ const DEFAULT_CAPTION = 'Ogni segno è un evento. Passa sopra un segno o selezio
     ))
   }
 
-  <figcaption id="timeline-caption" data-default={DEFAULT_CAPTION} aria-live="polite">{DEFAULT_CAPTION}</figcaption>
+  <figcaption id="timeline-caption" data-default={DEFAULT_CAPTION}>{DEFAULT_CAPTION}</figcaption>
 
   <ul class="legend">
     {
@@ -63,6 +64,7 @@ const DEFAULT_CAPTION = 'Ogni segno è un evento. Passa sopra un segno o selezio
       ))
     }
   </ul>
+  <span id="timeline-end"></span>
 </figure>
 
 <script>
@@ -84,6 +86,21 @@ const DEFAULT_CAPTION = 'Ogni segno è un evento. Passa sopra un segno o selezio
   .timeline {
     --label: 3.4rem;
     margin: 0;
+  }
+  .skip {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .skip:focus {
+    position: static;
+    display: inline-block;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    margin-bottom: 0.75rem;
   }
   .head,
   .row {
