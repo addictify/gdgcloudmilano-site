@@ -1,126 +1,57 @@
 ---
-import Base from '../layouts/Base.astro';
+import JoinLayout from '../layouts/JoinLayout.astro';
 import { community } from '../lib/data';
 ---
 
-<Base
+<JoinLayout
   title="Diventa organizer"
   description="GDG Cloud Milano cerca nuovi organizer volontari per meetup, workshop e DevFest. Scopri cosa si fa e come candidarti."
+  heading="Diventa organizer di GDG Cloud Milano"
+  intro="Gli eventi nascono dal lavoro di un piccolo gruppo di volontari. Cerchiamo persone che vogliano costruire la community insieme a noi."
+  tone="yellow"
 >
-  <div class="hero">
-    <div class="wrap page-head">
-      <h1>Diventa organizer di GDG Cloud Milano</h1>
-      <p>
-        Gli eventi nascono dal lavoro di un piccolo gruppo di volontari. Cerchiamo persone che vogliano costruire la
-        community insieme a noi.
-      </p>
-      <div class="btn-row cta">
-        <a class="btn btn--ink" href={community.links.telegram} rel="noopener">Scrivici su Telegram</a>
-        <a class="btn btn--quiet" href={community.links.linkedin} rel="noopener">Scrivici su LinkedIn</a>
-      </div>
-    </div>
-  </div>
+  <Fragment slot="actions">
+    <a class="btn btn--ink" href={`mailto:${community.links.email}`}>Scrivici via email</a>
+    <a class="btn btn--quiet" href={community.links.telegram} rel="noopener">Scrivici su Telegram</a>
+  </Fragment>
 
-  <div class="wrap body">
-    <section class="prose" aria-labelledby="cosa">
-      <h2 id="cosa">Cosa fa un organizer</h2>
-      <ul>
-        <li>Sceglie i temi dei meetup e costruisce il programma del DevFest.</li>
-        <li>Cerca gli speaker e legge le proposte arrivate dalla call for speakers.</li>
-        <li>Trova le sedi e parla con le aziende che vogliono sostenerci.</li>
-        <li>Racconta gli eventi su sito, Telegram, LinkedIn e Instagram.</li>
-        <li>Accoglie le persone agli eventi, soprattutto chi viene per la prima volta.</li>
-      </ul>
+  <h2 id="cosa">Cosa fa un organizer</h2>
+  <ul>
+    <li>Sceglie i temi dei meetup e costruisce il programma del DevFest.</li>
+    <li>Cerca gli speaker e legge le proposte arrivate dalla call for speakers.</li>
+    <li>Trova le sedi e parla con le aziende che vogliono sostenerci.</li>
+    <li>Racconta gli eventi su sito, Telegram, LinkedIn e Instagram.</li>
+    <li>Accoglie le persone agli eventi, soprattutto chi viene per la prima volta.</li>
+  </ul>
 
-      <h2>Chi cerchiamo</h2>
-      <p>
-        Non servono anni di esperienza né un ruolo particolare. Servono costanza, voglia di collaborare e interesse per
-        Google Cloud, il cloud e l'AI. Ci piacciono profili diversi: developer, cloud engineer, persone di dati e machine
-        learning, designer, chi si occupa di comunicazione, studenti.
-      </p>
+  <h2>Chi cerchiamo</h2>
+  <p>
+    Non servono anni di esperienza né un ruolo particolare. Servono costanza, voglia di collaborare e interesse per
+    Google Cloud, il cloud e l'AI. Ci piacciono profili diversi: developer, cloud engineer, persone di dati e machine
+    learning, designer, chi si occupa di comunicazione, studenti.
+  </p>
 
-      <h2>Cosa devi sapere</h2>
-      <ul>
-        <li>Gli organizer sono volontari. Non c'è un compenso.</li>
-        <li>Il tempo lo decidi tu: ci organizziamo in base a quanto ciascuno può dare.</li>
-        <li>GDG Cloud Milano è un gruppo indipendente, non collegato a Google, la società.</li>
-      </ul>
-    </section>
+  <h2>Cosa devi sapere</h2>
+  <ul>
+    <li>Gli organizer sono volontari. Non c'è un compenso.</li>
+    <li>Il tempo lo decidi tu: ci organizziamo in base a quanto ciascuno può dare.</li>
+    <li>GDG Cloud Milano è un gruppo indipendente, non collegato a Google, la società.</li>
+  </ul>
 
-    <aside aria-labelledby="come" class="how">
-      <h2 id="come">Come candidarti</h2>
-      <p>
-        Scrivici via email, su Telegram o su LinkedIn. Presentati in due righe e dicci cosa ti piacerebbe fare. Poi ci
-        sentiamo per conoscerci.
-      </p>
-      <ul class="links">
-        <li><a href={`mailto:${community.links.email}`}>{community.links.email}</a></li>
-        <li><a href={community.links.telegram} rel="noopener">Telegram</a></li>
-        <li><a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
-        <li><a href={community.links.instagram} rel="noopener">Instagram</a></li>
-      </ul>
-      <p class="muted small">
-        Vuoi solo partecipare agli eventi? <a href={community.registrationUrl} rel="noopener">Iscriviti su GDG</a>.
-      </p>
-    </aside>
-  </div>
-</Base>
-
-<style>
-  .hero {
-    background: var(--yellow);
-  }
-  .hero p {
-    color: var(--ink);
-  }
-  .cta {
-    margin-top: 1.75rem;
-  }
-  .hero .btn--quiet {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-  .hero .btn--quiet:hover {
-    background: rgb(255 255 255 / 0.45);
-  }
-  .body {
-    display: grid;
-    gap: 3rem 5rem;
-    grid-template-columns: 1.5fr 1fr;
-    align-items: start;
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
-  }
-  .prose h2:first-child {
-    margin-top: 0;
-  }
-  .how {
-    position: sticky;
-    top: 1.5rem;
-    background: var(--surface);
-    border-left: 0.4rem solid var(--yellow);
-    border-radius: 0 var(--radius) var(--radius) 0;
-    padding: 1.5rem 1.75rem;
-  }
-  .how h2 {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
-  }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.25rem;
-    margin-block: 1rem;
-    font-weight: 600;
-  }
-  .small {
-    font-size: 0.95rem;
-  }
-  @media (max-width: 52rem) {
-    .body {
-      grid-template-columns: 1fr;
-    }
-    .how {
-      position: static;
-    }
-  }
-</style>
+  <Fragment slot="aside">
+    <h2 id="come">Come candidarti</h2>
+    <p>
+      Scrivici via email, su Telegram o su LinkedIn. Presentati in due righe e dicci cosa ti piacerebbe fare. Poi ci
+      sentiamo per conoscerci.
+    </p>
+    <ul class="links">
+      <li><a href={`mailto:${community.links.email}`}>{community.links.email}</a></li>
+      <li><a href={community.links.telegram} rel="noopener">Telegram</a></li>
+      <li><a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
+      <li><a href={community.links.instagram} rel="noopener">Instagram</a></li>
+    </ul>
+    <p class="muted small">
+      Vuoi solo partecipare agli eventi? <a href={community.registrationUrl} rel="noopener">Iscriviti su GDG</a>.
+    </p>
+  </Fragment>
+</JoinLayout>

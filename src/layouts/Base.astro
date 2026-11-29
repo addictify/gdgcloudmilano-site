@@ -19,6 +19,8 @@ const nav = [
   { href: '/devfest/', label: 'DevFest' },
   { href: '/chi-siamo/', label: 'Chi siamo' },
   { href: '/organizer/', label: 'Diventa organizer' },
+  { href: '/speaker/', label: 'Proponi un talk' },
+  { href: '/sponsor/', label: 'Sponsor e sedi' },
 ];
 const isCurrent = (href: string) => here.startsWith(href);
 const year = new Date().getFullYear();
@@ -96,6 +98,8 @@ const year = new Date().getFullYear();
           <ul>
             <li><a href={REGISTRATION_URL} rel="noopener">Iscriviti agli eventi</a></li>
             <li><a href="/organizer/">Diventa organizer</a></li>
+            <li><a href="/speaker/">Proponi un talk</a></li>
+            <li><a href="/sponsor/">Sponsor e sedi</a></li>
             <li><a href={community.links.devfestSite} rel="noopener">DevFest Milano</a></li>
           </ul>
         </div>

@@ -173,6 +173,17 @@ ol {
   background: #000;
   border-color: #000;
 }
+/* White button for the blue and green hero bands. */
+.btn--light {
+  background: #fff;
+  border-color: #fff;
+  color: var(--ink);
+}
+.btn--light:hover {
+  background: #f1f3f4;
+  border-color: #f1f3f4;
+  color: var(--ink);
+}
 .btn-row {
   display: flex;
   flex-wrap: wrap;

@@ -1,0 +1,114 @@
+---
+// Shared layout for the "get involved" pages: organizer, speaker, sponsor.
+// A coloured hero, a prose column and a sticky "how to" card. Each page gets its own tone.
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  heading: string;
+  intro: string;
+  tone: 'yellow' | 'blue' | 'green';
+}
+
+const { title, description, heading, intro, tone } = Astro.props;
+---
+
+<Base title={title} description={description}>
+  <div class={`hero hero--${tone}`}>
+    <div class="wrap page-head">
+      <h1>{heading}</h1>
+      <p>{intro}</p>
+      <div class="btn-row cta"><slot name="actions" /></div>
+    </div>
+  </div>
+
+  <div class={`wrap body body--${tone}`}>
+    <section class="prose"><slot /></section>
+    <aside class="how"><slot name="aside" /></aside>
+  </div>
+</Base>
+
+<style>
+  .hero {
+    --on: var(--ink);
+    background: var(--bg);
+    color: var(--on);
+  }
+  .hero--yellow {
+    --bg: var(--yellow);
+  }
+  .hero--blue {
+    --bg: var(--blue-700);
+    --on: #fff;
+  }
+  .hero--green {
+    --bg: var(--green-ink);
+    --on: #fff;
+  }
+  .hero :global(h1),
+  .hero :global(p) {
+    color: var(--on);
+  }
+  .cta {
+    margin-top: 1.75rem;
+  }
+  .hero :global(.btn--quiet) {
+    border-color: currentColor;
+    color: var(--on);
+  }
+  .hero :global(.btn--quiet:hover) {
+    background: rgb(255 255 255 / 0.22);
+    color: var(--on);
+  }
+
+  .body {
+    display: grid;
+    gap: 3rem 5rem;
+    grid-template-columns: 1.5fr 1fr;
+    align-items: start;
+    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .how {
+    position: sticky;
+    top: 1.5rem;
+    background: var(--surface);
+    border-left: 0.4rem solid var(--accent);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 1.5rem 1.75rem;
+  }
+  .body--yellow {
+    --accent: var(--yellow);
+  }
+  .body--blue {
+    --accent: var(--blue);
+  }
+  .body--green {
+    --accent: var(--green);
+  }
+  .how :global(h2) {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+  .how :global(.links) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin-block: 1rem;
+    font-weight: 600;
+  }
+  .how :global(.small) {
+    font-size: 0.95rem;
+  }
+  @media (max-width: 52rem) {
+    .body {
+      grid-template-columns: 1fr;
+    }
+    .how {
+      position: static;
+    }
+  }
+</style>

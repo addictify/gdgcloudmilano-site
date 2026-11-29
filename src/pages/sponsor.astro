@@ -1,0 +1,80 @@
+---
+import JoinLayout from '../layouts/JoinLayout.astro';
+import { community, edition } from '../lib/data';
+
+const devfest2026 = edition(2026);
+const devfest2025 = edition(2025);
+
+// Built as plain strings: Astro trims the whitespace around inline expressions.
+const sponsorNames = (devfest2026?.sponsors ?? []).map((s) => `${s.name} (${s.tier})`);
+const sponsorText = sponsorNames.length > 1 ? `${sponsorNames.slice(0, -1).join(', ')} e ${sponsorNames.at(-1)}` : sponsorNames.join('');
+const audienceText =
+  `Developer, cloud engineer, persone di dati e AI, studenti. Il DevFest 2025 ha avuto ${devfest2025?.rsvp} iscrizioni e tre track. ` +
+  `Il DevFest 2026 ha avuto ${devfest2026?.rsvp} iscrizioni per ${devfest2026?.seats} posti e quattro track in parallelo. ` +
+  `Il gruppo conta ${community.stats.meetupMembers} iscritti su Meetup e ${community.stats.gdgPlatformMembers} sulla piattaforma GDG.`;
+---
+
+<JoinLayout
+  title="Sponsor e sedi"
+  description="GDG Cloud Milano cerca aziende che sostengano meetup e DevFest, ospitino un evento o collaborino come partner."
+  heading="Sostieni GDG Cloud Milano"
+  intro="Meetup e DevFest esistono grazie ad aziende che ci danno una sede, finanziano la giornata o ci aiutano a far conoscere gli eventi. Se vuoi incontrare la community dei developer su Google Cloud, scrivici."
+  tone="green"
+>
+  <Fragment slot="actions">
+    <a class="btn btn--light" href={`mailto:${community.links.email}?subject=Sponsor%20e%20sedi`}>Scrivici via email</a>
+    <a class="btn btn--quiet" href="/devfest/">Guarda i DevFest passati</a>
+  </Fragment>
+
+  <h2>Come puoi aiutarci</h2>
+  <ul>
+    <li>
+      <strong>Sponsor del DevFest.</strong> {`Nel 2026 hanno sostenuto la giornata ${sponsorText}.`}
+    </li>
+    <li>
+      <strong>Una sede per un meetup.</strong> Gli incontri serali hanno bisogno di una sala per qualche decina di persone. Ci hanno
+      ospitato Google, BIP, Mia-Platform, Talent Garden, Randstad Box e Avolta.
+    </li>
+    <li>
+      <strong>Partner di community.</strong> Abbiamo organizzato eventi con Data Science Milan, MongoDB User Group Milano,
+      GenAI Italy, Oracolo del Test e GDG on Campus PoliMi.
+    </li>
+    <li>
+      <strong>Speaker dalla tua azienda.</strong> Se i tuoi team hanno qualcosa da raccontare, <a href="/speaker/">proponi un talk</a>.
+    </li>
+  </ul>
+
+  <h2>Chi incontri</h2>
+  <p>{audienceText}</p>
+
+  <h2>Cosa devi sapere</h2>
+  <ul>
+    <li>Non abbiamo un listino pubblico: scrivici e costruiamo insieme la proposta.</li>
+    <li>GDG Cloud Milano è organizzata da volontari.</li>
+    <li>GDG Cloud Milano è un gruppo indipendente, non collegato a Google, la società.</li>
+  </ul>
+
+  <Fragment slot="aside">
+    <h2>Come contattarci</h2>
+    <p>Scrivici via email. Dicci chi siete e se vi interessa una sede, una sponsorizzazione o una collaborazione.</p>
+    <ul class="links">
+      <li><a href={`mailto:${community.links.email}?subject=Sponsor%20e%20sedi`}>{community.links.email}</a></li>
+      <li><a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
+    </ul>
+    <p class="muted small">Chi ci ha già sostenuto:</p>
+    <ul class="partners">
+      {community.partners.map((p) => <li>{p.name}</li>)}
+    </ul>
+  </Fragment>
+</JoinLayout>
+
+<style>
+  .partners {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1rem;
+    margin-top: 0.4rem;
+    font-weight: 600;
+    font-size: 0.97rem;
+  }
+</style>

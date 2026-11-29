@@ -114,6 +114,24 @@ const recentEditions = heldEditions.filter((e) => e.date! < today).slice(0, 3);
     </div>
   </section>
 
+  <section class="section involve" aria-labelledby="involve-title">
+    <div class="wrap">
+      <h2 id="involve-title">Vuoi essere parte degli eventi?</h2>
+      <div class="two">
+        <div class="col col--speaker stack">
+          <h3>Proponi un talk</h3>
+          <p>Racconta cosa hai costruito a un meetup o al DevFest. Il DevFest ha ogni anno una call for speakers aperta a tutti.</p>
+          <a class="btn btn--quiet" href="/speaker/">Scopri come proporti</a>
+        </div>
+        <div class="col col--sponsor stack">
+          <h3>Sostienici o ospitaci</h3>
+          <p>Sponsorizza il DevFest, metti a disposizione una sala o organizza un evento insieme a noi.</p>
+          <a class="btn btn--quiet" href="/sponsor/">Scopri come collaborare</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <OrganizerCall />
 
   <section class="section partners" aria-labelledby="partners-title">
@@ -214,6 +232,26 @@ const recentEditions = heldEditions.filter((e) => e.date! < today).slice(0, 3);
   }
   @media (max-width: 52rem) {
     .grid2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .involve .two {
+    display: grid;
+    gap: 2rem 4rem;
+    grid-template-columns: 1fr 1fr;
+    margin-top: 2rem;
+  }
+  .involve .col {
+    --stack: 0.9rem;
+    padding-top: 1.25rem;
+    border-top: 0.4rem solid var(--blue);
+  }
+  .involve .col--sponsor {
+    border-top-color: var(--green);
+  }
+  @media (max-width: 52rem) {
+    .involve .two {
       grid-template-columns: 1fr;
     }
   }
