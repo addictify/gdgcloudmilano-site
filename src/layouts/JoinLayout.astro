@@ -1,6 +1,4 @@
 ---
-// Shared layout for the "get involved" pages: organizer, speaker, sponsor.
-// A coloured hero, a prose column and a sticky "how to" card. Each page gets its own tone.
 import Base from './Base.astro';
 
 interface Props {
@@ -8,20 +6,36 @@ interface Props {
   description: string;
   heading: string;
   intro: string;
-  tone: 'yellow' | 'blue' | 'green';
+  tone: 'amber' | 'blue' | 'green';
 }
 
 const { title, description, heading, intro, tone } = Astro.props;
+const here = Astro.url.pathname;
+
+const tabs = [
+  { href: '/speaker/', label: 'Propose a talk' },
+  { href: '/sponsor/', label: 'Sponsors and venues' },
+  { href: '/organizer/', label: 'Become an organizer' },
+];
 ---
 
 <Base title={title} description={description}>
-  <div class={`hero hero--${tone}`}>
-    <div class="wrap page-head">
+  <section class="hero-band">
+    <div class="wrap page-head join-head">
+      <nav class="filter-rail" aria-label="Get involved sections">
+        {
+          tabs.map((t) => (
+            <a class="tab-pill" href={t.href} aria-current={here.startsWith(t.href) ? 'page' : undefined}>
+              {t.label}
+            </a>
+          ))
+        }
+      </nav>
       <h1>{heading}</h1>
       <p>{intro}</p>
       <div class="btn-row cta"><slot name="actions" /></div>
     </div>
-  </div>
+  </section>
 
   <div class={`wrap body body--${tone}`}>
     <section class="prose"><slot /></section>
@@ -30,65 +44,63 @@ const { title, description, heading, intro, tone } = Astro.props;
 </Base>
 
 <style>
-  .hero {
-    --on: var(--ink);
-    background: var(--bg);
-    color: var(--on);
+  .join-head {
+    display: grid;
+    gap: 0.85rem;
+    justify-items: start;
   }
-  .hero--yellow {
-    --bg: var(--yellow);
+  .join-head p {
+    margin-top: 0;
   }
-  .hero--blue {
-    --bg: var(--blue-700);
-    --on: #fff;
+  .tab-pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.2rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--graphite-border);
+    color: var(--graphite-muted);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
   }
-  .hero--green {
-    --bg: var(--green-ink);
-    --on: #fff;
+  .tab-pill:hover {
+    color: #ffffff;
+    border-color: rgb(255 255 255 / 0.36);
   }
-  .hero--yellow :global(:focus-visible) {
-    outline-color: var(--ink);
-  }
-  .hero--blue :global(:focus-visible),
-  .hero--green :global(:focus-visible) {
-    outline-color: #fff;
-  }
-  .hero :global(h1),
-  .hero :global(p) {
-    color: var(--on);
+  .tab-pill[aria-current='page'] {
+    background: #ffffff;
+    border-color: #ffffff;
+    color: var(--ink);
   }
   .cta {
-    margin-top: 1.75rem;
-  }
-  .hero :global(.btn--quiet) {
-    border-color: currentColor;
-    color: var(--on);
-  }
-  .hero :global(.btn--quiet:hover) {
-    background: rgb(255 255 255 / 0.22);
-    color: var(--on);
+    margin-top: 0.35rem;
   }
 
   .body {
     display: grid;
-    gap: 3rem 5rem;
-    grid-template-columns: 1.5fr 1fr;
+    gap: 2.25rem 3.5rem;
+    grid-template-columns: 7fr 5fr;
     align-items: start;
-    padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
   }
   .prose :global(h2:first-child) {
     margin-top: 0;
   }
   .how {
     position: sticky;
-    top: 1.5rem;
+    top: 5rem;
     background: var(--surface);
-    border-left: 0.4rem solid var(--accent);
-    border-radius: 0 var(--radius) var(--radius) 0;
-    padding: 1.5rem 1.75rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--accent);
+    border-radius: 0.85rem;
+    padding: 1.4rem;
+    display: grid;
+    gap: 0.75rem;
   }
-  .body--yellow {
-    --accent: var(--yellow);
+  .body--amber {
+    --accent: var(--amber);
   }
   .body--blue {
     --accent: var(--blue);
@@ -97,20 +109,35 @@ const { title, description, heading, intro, tone } = Astro.props;
     --accent: var(--green);
   }
   .how :global(h2) {
-    font-size: 1.5rem;
-    margin-bottom: 0.75rem;
+    font-size: 1.15rem;
+    margin: 0;
+  }
+  .how :global(p) {
+    font-size: 0.88rem;
   }
   .how :global(.links) {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.25rem;
-    margin-block: 1rem;
+    display: grid;
+    gap: 0.45rem;
+    margin: 0.25rem 0;
+  }
+  .how :global(.links a) {
+    display: block;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-family: var(--mono);
+    font-size: 0.8rem;
     font-weight: 600;
+    text-decoration: none;
+  }
+  .how :global(.links a:hover) {
+    border-color: var(--blue-600);
   }
   .how :global(.small) {
-    font-size: 0.95rem;
+    font-size: 0.8rem;
   }
-  @media (max-width: 52rem) {
+  @media (max-width: 48rem) {
     .body {
       grid-template-columns: 1fr;
     }

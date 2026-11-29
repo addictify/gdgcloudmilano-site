@@ -1,9 +1,18 @@
 ---
 import Base from '../../layouts/Base.astro';
 import EventList from '../../components/EventList.astro';
-import { REGISTRATION_URL, upcomingEvents, pastEvents, heldEditions, allEvents, today, community } from '../../lib/data';
+import {
+  REGISTRATION_URL,
+  upcomingEvents,
+  pastEvents,
+  heldEditions,
+  allEvents,
+  today,
+  community,
+  GROUPS_EN,
+  formatDateEn,
+} from '../../lib/data';
 
-// Past events grouped by year, newest first. DevFest has its own pages and is linked from each year.
 const byYear = new Map<number, typeof pastEvents>();
 for (const e of pastEvents) {
   const y = Number(e.date.slice(0, 4));
@@ -11,109 +20,317 @@ for (const e of pastEvents) {
 }
 const years = [...byYear.keys()].sort((a, b) => b - a);
 const devfestByYear = new Map(heldEditions.filter((e) => e.date! < today).map((e) => [Number(e.date!.slice(0, 4)), e]));
+const totalArchive = allEvents.length + heldEditions.length;
 ---
 
 <Base
-  title="Eventi"
-  description="Tutti gli eventi di GDG Cloud Milano dal 2018: meetup, workshop, hackathon e DevFest."
+  title="Events"
+  description="All GDG Cloud Milano events since 2018: meetups, workshops, hackathons, and DevFest Milano."
 >
-  <div class="wrap page-head">
-    <h1>Eventi</h1>
-    <p>
-      Meetup, workshop, hackathon e DevFest dal 2018. Per partecipare ai prossimi eventi serve iscriversi sulla pagina GDG.
-    </p>
-    <div class="btn-row cta">
-      <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti agli eventi su GDG</a>
+  <section class="hero-band">
+    <div class="wrap page-head">
+      <h1>All events</h1>
+      <p>
+        {allEvents.length} meetups, workshops, hackathons and watch parties, plus {heldEditions.length} editions of DevFest
+        Milano, since 2018. All of them are free to attend.
+      </p>
     </div>
-  </div>
+  </section>
 
-  <div class="wrap">
-    <section aria-labelledby="up">
-      <h2 id="up">In programma</h2>
-      {
-        upcomingEvents.length > 0 ? (
-          <EventList events={upcomingEvents} />
-        ) : (
-          <p class="none">
-            Nessun evento in programma. Il prossimo viene annunciato sul <a href={community.links.telegram} rel="noopener">gruppo Telegram</a> e sulla <a href={REGISTRATION_URL} rel="noopener">pagina GDG</a>.
-          </p>
-        )
-      }
-    </section>
+  <section class="filter-bar" aria-label="Filter events">
+    <div class="wrap filter-inner">
+      <div class="filter-rail" role="group" aria-label="Event format filter">
+        <button type="button" class="filter-chip" data-ev-filter="all" aria-pressed="true">
+          All ({totalArchive})
+        </button>
+        {
+          GROUPS_EN.map((g) => (
+            <button type="button" class="filter-chip" data-ev-filter={g.id} aria-pressed="false">
+              <span class={`mark mark--${g.id}`} aria-hidden="true" />
+              {g.label}
+            </button>
+          ))
+        }
+      </div>
 
+      <label class="search-box">
+        <span class="sr-only">Search events</span>
+        <input
+          id="events-search"
+          type="search"
+          placeholder="Search by title, speaker or venue"
+          autocomplete="off"
+        />
+      </label>
+    </div>
+  </section>
+
+  <div class="wrap archive" data-events-archive>
     {
-      years.map((y) => (
-        <section class="year" aria-labelledby={`y${y}`}>
-          <h2 id={`y${y}`}>{y}</h2>
-          <div>
-            {devfestByYear.get(y) && (
-              <p class="devfest-link">
-                <span class="mark mark--devfest" aria-hidden="true" />
-                <span>
-                  <a href={`/devfest/${devfestByYear.get(y)!.year}/`}>{devfestByYear.get(y)!.name}</a>
-                  {', con programma e speaker'}
-                </span>
-              </p>
-            )}
-            <EventList events={byYear.get(y)!} />
+      upcomingEvents.length > 0 && (
+        <section class="year-block" data-year-section aria-labelledby="up">
+          <div class="year-col">
+            <h2 id="up" class="up-title">Upcoming</h2>
+            <span class="mono year-count" data-year-count>{upcomingEvents.length}</span>
+          </div>
+          <div class="list-col">
+            <EventList events={upcomingEvents} />
           </div>
         </section>
-      ))
+      )
     }
-    <p class="count muted">{allEvents.length} eventi in archivio, più le edizioni di DevFest.</p>
+
+    {
+      years.map((y) => {
+        const list = byYear.get(y)!;
+        const df = devfestByYear.get(y);
+        return (
+          <section class="year-block" data-year-section aria-labelledby={`y${y}`}>
+            <div class="year-col">
+              <h2 id={`y${y}`} class="mono">{y}</h2>
+              <span class="mono year-count" data-year-count>{list.length + (df ? 1 : 0)}</span>
+            </div>
+            <div class="list-col">
+              {df && (
+                <a
+                  class="devfest-card"
+                  href={`/devfest/${df.year}/`}
+                  data-event-item
+                  data-group="devfest"
+                  data-search={`${df.name} ${df.date} ${df.venue?.name ?? ''} devfest`.toLowerCase()}
+                >
+                  <span class="mark mark--devfest" aria-hidden="true" />
+                  <span class="mono df-date">{formatDateEn(df.date!)}</span>
+                  <div class="df-what">
+                    <strong>{df.name}</strong>
+                    <span>Annual conference at {df.venue?.name}, {df.venue?.city}, with {df.sessions.length} sessions</span>
+                  </div>
+                  </a>
+              )}
+              <EventList events={list} />
+            </div>
+          </section>
+        );
+      })
+    }
+
+    <p id="events-empty" class="empty-msg" hidden>
+      No events match your search. <a href={REGISTRATION_URL} rel="noopener">Check upcoming events on GDG</a> or{' '}
+      <a href={community.links.telegram} rel="noopener">join us on Telegram</a>.
+    </p>
   </div>
 </Base>
 
+<script>
+  const archive = document.querySelector<HTMLElement>('[data-events-archive]');
+  const searchInput = document.getElementById('events-search') as HTMLInputElement | null;
+  const emptyMsg = document.getElementById('events-empty');
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-ev-filter]');
+
+  if (archive) {
+    let activeFilter = 'all';
+    let query = '';
+
+    const apply = () => {
+      let totalVisible = 0;
+      archive.querySelectorAll<HTMLElement>('[data-year-section]').forEach((sec) => {
+        let secCount = 0;
+        sec.querySelectorAll<HTMLElement>('[data-event-item]').forEach((item) => {
+          const g = item.dataset.group ?? '';
+          const s = item.dataset.search ?? '';
+          const match = (activeFilter === 'all' || g === activeFilter) && (!query || s.includes(query));
+          item.hidden = !match;
+          if (match) secCount += 1;
+        });
+        // Hide empty ul wrappers cleanly
+        sec.querySelectorAll<HTMLElement>('.events').forEach((ul) => {
+          const hasVisible = ul.querySelector('[data-event-item]:not([hidden])') !== null;
+          ul.hidden = !hasVisible;
+        });
+        const countEl = sec.querySelector<HTMLElement>('[data-year-count]');
+        if (countEl) countEl.textContent = String(secCount);
+        sec.hidden = secCount === 0;
+        totalVisible += secCount;
+      });
+      if (emptyMsg) emptyMsg.hidden = totalVisible > 0;
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.evFilter ?? 'all';
+        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        apply();
+      });
+    });
+
+    searchInput?.addEventListener('input', () => {
+      query = searchInput.value.trim().toLowerCase();
+      apply();
+    });
+  }
+</script>
+
 <style>
-  .cta {
-    margin-top: 1.5rem;
-  }
-  .none {
-    margin-top: 1rem;
-  }
-  #up {
-    margin-bottom: 0.75rem;
-  }
-  section + section {
-    margin-top: 3.5rem;
-  }
-  .year {
-    display: grid;
-    grid-template-columns: 7rem 1fr;
-    gap: 0 1.5rem;
-  }
-  .year h2 {
-    position: sticky;
-    top: 1rem;
-    align-self: start;
-    font-size: 2.2rem;
-    padding-top: 0.6rem;
-  }
-  .devfest-link {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
+  .filter-bar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
     padding-block: 1rem;
-    border-top: 1px solid var(--line);
+  }
+  .filter-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.25rem;
+  }
+  .filter-rail .mark {
+    --size: 0.55rem;
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .search-box input {
+    width: 18rem;
+    max-width: 100%;
+    min-height: 2.35rem;
+    padding: 0.45rem 0.85rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 0.85rem/1.2 var(--body);
+  }
+  .search-box input:focus {
+    outline: 2px solid var(--blue-600);
+    outline-offset: 1px;
+  }
+
+  .archive {
+    padding-block: clamp(1.75rem, 4vw, 3.25rem);
+    display: grid;
+    gap: 2.25rem;
+  }
+  .year-block {
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 0.75rem 2rem;
+    align-items: start;
+  }
+  .year-block[hidden] {
+    display: none;
+  }
+  .year-col {
+    position: sticky;
+    top: 5rem;
+    display: grid;
+    gap: 0.15rem;
+  }
+  .year-col h2 {
+    font-size: 1.5rem;
+  }
+  .up-title {
+    color: var(--green-ink);
+  }
+  .year-count {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .list-col {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .events[hidden] {
+    display: none;
+  }
+  .devfest-card {
+    display: grid;
+    grid-template-columns: 0.85rem 6.25rem 1fr auto;
+    gap: 0.35rem 1rem;
+    align-items: center;
+    padding: 0.95rem 1.25rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--red);
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .devfest-card[hidden] {
+    display: none;
+  }
+  .devfest-card:hover {
+    background: var(--surface);
+  }
+  .devfest-card .mark {
+    --size: 0.7rem;
+  }
+  .df-date {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .df-what {
+    display: grid;
+    gap: 0.12rem;
+  }
+  .df-what strong {
+    font-size: 0.95rem;
+  }
+  .df-what span {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .arrow {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .empty-msg {
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    color: var(--muted);
     max-width: none;
   }
-  .devfest-link a {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: 1.2rem;
-  }
-  .devfest-link span {
-    display: block;
-  }
-  .count {
-    margin-block: 3rem 1rem;
-  }
-  @media (max-width: 40rem) {
-    .year {
+
+  @media (max-width: 48rem) {
+    .filter-inner {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .search-box,
+    .search-box input {
+      width: 100%;
+    }
+    .year-block {
       grid-template-columns: 1fr;
     }
-    .year h2 {
+    .year-col {
       position: static;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .devfest-card {
+      grid-template-columns: 0.75rem 1fr;
+      padding: 0.85rem 1rem;
+      gap: 0.2rem 0.75rem;
+    }
+    .devfest-card .mark {
+      margin-top: 0.25rem;
+    }
+    .df-date {
+      grid-column: 2;
+      font-size: 0.8rem;
+    }
+    .df-what {
+      grid-column: 2;
+    }
+    .devfest-card .arrow {
+      display: none;
     }
   }
 </style>

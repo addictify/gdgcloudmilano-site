@@ -2,17 +2,18 @@
 import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
 import OrganizerCall from '../components/OrganizerCall.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
 import {
   community,
   REGISTRATION_URL,
   upcomingEvents,
   eventPath,
-  formatRange,
-  formatWeekday,
+  formatDateEn,
+  formatRangeEn,
+  formatWeekdayEn,
   daysUntil,
   heldEditions,
   editionPath,
-  formatDate,
   stats,
   timeOf,
   FOUNDED_YEAR,
@@ -22,90 +23,212 @@ import {
 const next = upcomingEvents[0] ?? null;
 const nextTime = next ? timeOf(next.start) : null;
 const days = next ? daysUntil(next.date) : 0;
-const when = days === 0 ? 'oggi' : days === 1 ? 'domani' : `tra ${days} giorni`;
-const { events, editions, speakers } = stats();
-const recentEditions = heldEditions.filter((e) => e.date! < today).slice(0, 3);
+const when = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`;
+
+const { events, speakers } = stats();
+const speakerRounded = Math.floor(speakers / 10) * 10;
+// Meetup and GDG memberships overlap, so we show a rounded floor instead of the sum.
+const communitySize = Math.floor((community.stats.meetupMembers + community.stats.gdgPlatformMembers) / 500) * 500;
+
+const pastEditions = heldEditions.filter((e) => e.date! < today);
+const rsvpEditions = [...pastEditions].filter((e) => typeof e.rsvp === 'number').reverse();
+const maxRsvp = Math.max(...rsvpEditions.map((e) => e.rsvp ?? 0), 1);
+const latestEdition = pastEditions[0] ?? heldEditions[0];
 ---
 
 <Base
   title="Home"
-  description="Meetup, workshop e DevFest su Google Cloud a Milano dal 2018. Una community di developer, organizzata da volontari."
+  description="Meetups, workshops, hackathons, and DevFest Milano on Google Cloud since 2018. An independent developer community run by volunteers."
 >
-  <section class="hero">
-    <div class="wrap grid">
-      <div class="copy">
-        <h1>La community di chi lavora con Google Cloud, a Milano</h1>
-        <p>Meetup, workshop e DevFest dal {FOUNDED_YEAR}. Gli eventi sono organizzati da volontari e aperti a chiunque sia interessato a Google Cloud.</p>
-        <div class="btn-row">
-          <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti agli eventi</a>
-          <a class="btn btn--quiet" href="/eventi/">Guarda tutti gli eventi</a>
+  <section class="hero-band">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <span class="pill pill--dark">
+          <span class="live-dot" aria-hidden="true"></span>
+          <span class="label-desktop">Google Cloud community in Milan, since {FOUNDED_YEAR}</span>
+          <span class="label-mobile">Milan, since {FOUNDED_YEAR}</span>
+        </span>
+
+        <h1 class="hero-title-desktop">The Google Cloud developer community in Milan</h1>
+        <h1 class="hero-title-mobile">Google Cloud developers in Milan</h1>
+
+        <p class="hero-sub">
+          Free meetups, workshops and hackathons, plus the annual DevFest Milano. Run by volunteers since {FOUNDED_YEAR}.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn" href="/eventi/">See all events</a>
+          <a class="btn btn--ghost-dark" href={latestEdition ? editionPath(latestEdition) : '/devfest/'}>
+            DevFest {latestEdition?.year ?? ''}
+          </a>
         </div>
       </div>
 
-      <aside class="next" aria-labelledby="next-title">
-        <h2 id="next-title">Prossimo evento</h2>
+      <aside class="next-card" aria-labelledby="next-title">
         {
           next ? (
-            <div class="stack" style="--stack:0.6rem">
-              <p class="when">
-                <strong>{formatWeekday(next.date)} {formatRange(next.date, next.endDate)}</strong>
-                {nextTime && <span>, ore {nextTime}</span>}
-                <span class="muted"> ({when})</span>
-              </p>
-              <h3>
+            <>
+              <div class="next-top mono">
+                <span id="next-title" class="next-kicker">
+                  Next event: {formatRangeEn(next.date, next.endDate)}
+                </span>
+                <span class="next-badge">{when}</span>
+              </div>
+
+              <h2 class="next-heading">
                 <a href={eventPath(next)}>{next.title}</a>
-              </h3>
-              {next.venue && (
-                <p class="muted">
-                  {next.venue.name}, {next.venue.city}
-                </p>
-              )}
-              <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti su GDG</a>
-            </div>
+              </h2>
+
+              <div class="next-meta">
+                {next.speakers.length > 0 && (
+                  <span><strong>Speaker:</strong> {next.speakers.map((s) => s.name).join(', ')}</span>
+                )}
+                {next.venue && (
+                  <span><strong>Venue:</strong> {next.venue.name}, {next.venue.city}</span>
+                )}
+              </div>
+
+              <div class="next-foot">
+                <span class="mono next-note">
+                  {`${nextTime ? `${formatWeekdayEn(next.date)}, ${nextTime}. ` : ''}Free to attend`}
+                </span>
+                <a class="btn btn--light next-btn" href={eventPath(next)}>Details</a>
+              </div>
+            </>
           ) : (
-            <div class="stack" style="--stack:0.75rem">
-              <p>Al momento non ci sono eventi in programma.</p>
-              <p class="muted">Il prossimo viene annunciato sul gruppo Telegram e sulla pagina GDG.</p>
-              <a class="btn btn--quiet" href={community.links.telegram} rel="noopener">Entra su Telegram</a>
-            </div>
+            <>
+              <div class="next-top mono">
+                <span id="next-title" class="next-kicker">Next event</span>
+              </div>
+              <p class="next-empty">No event is scheduled yet. We announce new events on Telegram and on our GDG page.</p>
+              <div class="next-foot">
+                <a class="btn btn--light next-btn" href={community.links.telegram} rel="noopener">Join Telegram</a>
+              </div>
+            </>
           )
         }
       </aside>
     </div>
   </section>
 
-  <section class="section history" aria-labelledby="history-title">
+  <section class="kpi-strip" aria-label="Community numbers">
+    <div class="wrap kpi-grid">
+      <div class="kpi-cell">
+        <strong class="mono">{events}</strong>
+        <span class="kpi-desc">events since {FOUNDED_YEAR}</span>
+      </div>
+      <div class="kpi-cell">
+        <strong class="mono">{speakerRounded}+</strong>
+        <span class="kpi-desc">speakers on our stages</span>
+      </div>
+      <div class="kpi-cell">
+        <strong class="mono">{communitySize.toLocaleString('en-US')}+</strong>
+        <span class="kpi-desc">enthusiasts in our community</span>
+      </div>
+      <div class="kpi-cell">
+        <strong class="mono kpi-peak">{latestEdition?.rsvp ?? maxRsvp}</strong>
+        <span class="kpi-desc">registrations for DevFest {latestEdition?.year ?? ''}</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Timeline -->
+  <section class="section" aria-labelledby="history-title">
     <div class="wrap">
-      <h2 id="history-title">{events} eventi in {new Date().getFullYear() - FOUNDED_YEAR + 1} anni</h2>
-      <p class="intro">
-        Dal primo meetup del giugno {FOUNDED_YEAR} a oggi: {editions} edizioni di DevFest e più di {Math.floor(speakers / 10) * 10} speaker sul
-        palco.
-      </p>
+      <div class="sec-head">
+        <h2 id="history-title">Every event since {FOUNDED_YEAR}</h2>
+      </div>
       <Timeline />
     </div>
   </section>
 
-  <section class="section devfest" aria-labelledby="devfest-title">
-    <div class="wrap grid2">
-      <div class="stack">
+  <!-- DevFest Milano Flagship Showcase -->
+  <section class="section devfest-band" aria-labelledby="devfest-title">
+    <div class="wrap df-grid">
+      <div class="df-copy">
         <h2 id="devfest-title">DevFest Milano</h2>
-        <p>
-          Una giornata di talk e workshop per developer. Dal 2024 la organizziamo insieme a GDG Milano. Il programma nasce
-          da una call for speakers aperta a tutti.
+        <p class="df-lead">
+          Our annual conference: a full day of talks and workshops. The program comes from an open call for speakers
+          reviewed by a committee. GDG Cloud Milano and GDG Milano have organized it together since 2024.
         </p>
-        <a class="btn btn--quiet" href="/devfest/">Tutte le edizioni</a>
-      </div>
-      <ul class="editions">
+
         {
-          recentEditions.map((e) => (
+          rsvpEditions.length > 0 && (
+            <div class="chart-card">
+              <div class="chart-head mono">
+                <span>Registrations per edition</span>
+                <span class="chart-delta">{rsvpEditions[0].rsvp} in {rsvpEditions[0].year}, {rsvpEditions.at(-1)!.rsvp} in {rsvpEditions.at(-1)!.year}</span>
+              </div>
+              <svg viewBox={`0 0 ${rsvpEditions.length * 64} 96`} class="chart-svg" aria-label="DevFest registrations by year">
+                {rsvpEditions.map((ed, i) => {
+                  const x = 16 + i * 64;
+                  const h = Math.round(((ed.rsvp ?? 0) / maxRsvp) * 56);
+                  const y = 72 - h;
+                  const isLast = i === rsvpEditions.length - 1;
+                  return (
+                    <>
+                      <rect
+                        x={x}
+                        y={y}
+                        width="32"
+                        height={h}
+                        rx="4"
+                        fill={isLast ? '#d93025' : 'rgb(203 213 225 / 0.38)'}
+                      />
+                      <text
+                        x={x + 16}
+                        y={y - 6}
+                        text-anchor="middle"
+                        font-size="10"
+                        font-family="monospace"
+                        font-weight="700"
+                        fill={isLast ? '#fca5a5' : '#e2e8f0'}
+                      >
+                        {ed.rsvp}
+                      </text>
+                      <text
+                        x={x + 16}
+                        y="88"
+                        text-anchor="middle"
+                        font-size="10"
+                        font-family="monospace"
+                        fill="#cbd2dc"
+                      >
+                        {ed.year}
+                      </text>
+                    </>
+                  );
+                })}
+              </svg>
+            </div>
+          )
+        }
+
+        <div class="btn-row">
+          <a class="btn btn--light" href={latestEdition ? editionPath(latestEdition) : '/devfest/'}>
+            See DevFest {latestEdition?.year ?? ''}
+          </a>
+          <a class="btn btn--ghost-dark" href="/devfest/">All editions</a>
+        </div>
+      </div>
+
+      <ul class="df-list">
+        {
+          pastEditions.map((e, idx) => (
             <li>
               <a href={editionPath(e)}>
-                <span class="y">{e.year}</span>
-                <span class="d">
-                  {formatDate(e.date!)}
-                  <br />
-                  <span class="muted">{e.venue?.name}, {e.venue?.city}</span>
-                </span>
+                <div class="df-main">
+                  <span class={`df-year mono ${idx === 0 ? 'is-latest' : ''}`}>{e.year}</span>
+                  <div>
+                    <strong>{e.venue?.name}, {e.venue?.city}</strong>
+                    <span class="mono df-date">{formatDateEn(e.date!)}</span>
+                  </div>
+                </div>
+                <div class="df-tags mono">
+                  {e.rsvp && <span>{e.rsvp} registrations</span>}
+                  {e.tracks && <span>{e.tracks.length} tracks</span>}
+                  <span>{e.sessions.length} talks</span>
+                </div>
               </a>
             </li>
           ))
@@ -114,155 +237,401 @@ const recentEditions = heldEditions.filter((e) => e.date! < today).slice(0, 3);
     </div>
   </section>
 
-  <section class="section involve" aria-labelledby="involve-title">
-    <div class="wrap">
-      <h2 id="involve-title">Vuoi essere parte degli eventi?</h2>
-      <div class="two">
-        <div class="col col--speaker stack">
-          <h3>Proponi un talk</h3>
-          <p>Racconta cosa hai costruito a un meetup o al DevFest. Le proposte per il DevFest arrivano da una call aperta a tutti.</p>
-          <a class="btn btn--quiet" href="/speaker/">Scopri come proporti</a>
-        </div>
-        <div class="col col--sponsor stack">
-          <h3>Sostienici o ospitaci</h3>
-          <p>Sponsorizza il DevFest, metti a disposizione una sala o organizza un evento insieme a noi.</p>
-          <a class="btn btn--quiet" href="/sponsor/">Scopri come collaborare</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <OrganizerCall />
 
-  <section class="section partners" aria-labelledby="partners-title">
-    <div class="wrap">
-      <h2 id="partners-title">Chi ci ha ospitato e sostenuto</h2>
-      <ul>
-        {community.partners.map((p) => <li>{p.name}</li>)}
-      </ul>
+  <!-- Milan Ecosystem & Real Logos -->
+  <section class="section ecosystem" aria-labelledby="partners-title">
+    <div class="wrap eco-grid">
+      <div class="eco-intro">
+        <h2 id="partners-title">Hosts, sponsors and partners</h2>
+        <p class="muted">
+          Companies host our meetups and sponsor DevFest Milano, and partner communities organize events with us.
+        </p>
+      </div>
+      <div class="eco-wall">
+        <PartnerLogos mode="ecosystem" />
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
-  .hero {
-    padding-block: clamp(2.5rem, 7vw, 6rem) clamp(2rem, 5vw, 4rem);
-  }
-  .hero .grid {
+  /* Hero */
+  .hero-inner {
     display: grid;
-    gap: 3rem 4rem;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 7fr 5fr;
+    gap: 3rem;
     align-items: end;
+    padding-block: 4.25rem;
   }
-  .copy > * + * {
-    margin-top: 1.5rem;
-  }
-  .copy p {
-    font-size: 1.25rem;
-    color: var(--muted);
-    max-width: 38rem;
-  }
-  .next {
-    background: var(--surface);
-    border-left: 0.4rem solid var(--blue);
-    padding: 1.5rem 1.75rem;
-    border-radius: 0 var(--radius) var(--radius) 0;
-  }
-  .next h2 {
-    font-size: 1rem;
-    letter-spacing: 0;
-    color: var(--muted);
-    font-weight: 600;
-    margin-bottom: 0.75rem;
-  }
-  .next h3 a {
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .next h3 a:hover {
-    text-decoration: underline;
-  }
-  .next .btn {
-    margin-top: 0.5rem;
-  }
-  @media (max-width: 52rem) {
-    .hero .grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .history .intro {
-    margin: 1rem 0 2.5rem;
-    color: var(--muted);
-    font-size: 1.15rem;
-  }
-
-  .devfest {
-    background: var(--surface);
-  }
-  .grid2 {
+  .hero-copy {
     display: grid;
-    gap: 2.5rem 4rem;
-    grid-template-columns: 1fr 1.2fr;
-    align-items: center;
+    gap: 1.15rem;
+    justify-items: start;
   }
-  .editions li + li {
-    border-top: 1px solid var(--line);
+  .live-dot {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: var(--green);
   }
-  .editions a {
-    display: grid;
-    grid-template-columns: 6rem 1fr;
-    align-items: baseline;
-    gap: 1rem;
-    padding-block: 1.1rem;
-    text-decoration: none;
-    color: var(--ink);
+  .label-mobile,
+  .hero-title-mobile {
+    display: none;
   }
-  .editions .y {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: 2.6rem;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    color: var(--red-ink);
+  .hero-sub {
+    color: var(--graphite-muted);
+    font-size: 1.05rem;
+    line-height: 1.55;
   }
-  .editions a:hover .y {
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
-  }
-  @media (max-width: 52rem) {
-    .grid2 {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .involve .two {
-    display: grid;
-    gap: 2rem 4rem;
-    grid-template-columns: 1fr 1fr;
-    margin-top: 2rem;
-  }
-  .involve .col {
-    --stack: 0.9rem;
-    padding-top: 1.25rem;
-    border-top: 0.4rem solid var(--blue);
-  }
-  .involve .col--sponsor {
-    border-top-color: var(--green);
-  }
-  @media (max-width: 52rem) {
-    .involve .two {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  .partners ul {
+  .hero-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem 2rem;
-    margin-top: 1.5rem;
-    font-family: var(--display);
-    font-size: 1.25rem;
+    gap: 0.65rem;
+    padding-top: 0.25rem;
+  }
+
+  .next-card {
+    background: var(--graphite-card);
+    border: 1px solid var(--graphite-border);
+    border-left: 4px solid var(--blue);
+    border-radius: 0.85rem;
+    padding: 1.35rem;
+    backdrop-filter: blur(8px);
+    display: grid;
+    gap: 0.75rem;
+  }
+  .next-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+  }
+  .next-kicker {
+    color: #93c5fd;
     font-weight: 600;
+  }
+  .next-badge {
+    padding: 0.15rem 0.45rem;
+    border-radius: 0.35rem;
+    background: rgb(24 128 56 / 0.22);
+    color: var(--green-soft);
+    font-weight: 600;
+  }
+  .next-heading {
+    font-size: 1.125rem;
+    line-height: 1.3;
+  }
+  .next-heading a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+  .next-heading a:hover {
+    text-decoration: underline;
+  }
+  .next-meta {
+    display: grid;
+    gap: 0.25rem;
+    font-size: 0.82rem;
+    color: var(--graphite-muted);
+  }
+  .next-meta strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .next-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .next-note {
+    font-size: 0.8rem;
+    color: var(--graphite-muted);
+  }
+  .next-btn {
+    min-height: 2.15rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8rem;
+  }
+  .next-empty {
+    font-size: 0.88rem;
+    color: var(--graphite-muted);
+  }
+
+  /* KPI Strip */
+  .kpi-strip {
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .kpi-cell {
+    display: grid;
+    gap: 0.25rem;
+    padding: 1.75rem 1.25rem;
+  }
+  .kpi-cell:first-child {
+    padding-left: 0;
+  }
+  .kpi-cell:last-child {
+    padding-right: 0;
+  }
+  .kpi-cell + .kpi-cell {
+    border-left: 1px solid var(--line);
+  }
+  .kpi-cell strong {
+    font-size: 2.15rem;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .kpi-peak {
+    color: var(--red);
+  }
+  .kpi-desc {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* Timeline section */
+  .sec-head {
+    margin-bottom: 1.5rem;
+  }
+  .sec-head h2 {
+    margin-top: 0.35rem;
+  }
+
+  /* DevFest Showcase Band */
+  .devfest-band {
+    background: var(--graphite-showcase);
+    color: var(--graphite-ink);
+  }
+  .devfest-band :focus-visible {
+    outline-color: #ffffff;
+  }
+  .df-grid {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .df-copy {
+    display: grid;
+    gap: 1rem;
+  }
+  .df-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--red-soft);
+  }
+  .df-eyebrow .mark {
+    --size: 0.55rem;
+  }
+  .df-lead {
+    font-size: 0.92rem;
+    color: var(--graphite-muted);
+  }
+  .chart-card {
+    padding: 1rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--graphite-border);
+    background: rgb(255 255 255 / 0.05);
+  }
+  .chart-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: var(--graphite-muted);
+    margin-bottom: 0.65rem;
+  }
+  .chart-delta {
+    color: var(--red-soft);
+    font-weight: 700;
+  }
+  .chart-svg {
+    width: 100%;
+    height: 6rem;
+    overflow: visible;
+  }
+
+  .df-list {
+    border-radius: 0.85rem;
+    border: 1px solid var(--graphite-border);
+    background: rgb(255 255 255 / 0.07);
+    overflow: hidden;
+  }
+  .df-list li + li {
+    border-top: 1px solid rgb(255 255 255 / 0.14);
+  }
+  .df-list a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.05rem 1.25rem;
+    color: var(--graphite-ink);
+    text-decoration: none;
+    transition: background-color 0.14s;
+  }
+  .df-list a:hover {
+    background: rgb(255 255 255 / 0.06);
+  }
+  .df-main {
+    display: flex;
+    align-items: baseline;
+    gap: 1rem;
+  }
+  .df-year {
+    font-size: 1.45rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .df-year.is-latest {
+    color: var(--red-soft);
+  }
+  .df-main strong {
+    display: block;
+    font-size: 0.9rem;
+  }
+  .df-date {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--graphite-muted);
+    margin-top: 0.1rem;
+  }
+  .df-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+  }
+  .df-tags span {
+    padding: 0.2rem 0.5rem;
+    border-radius: 0.35rem;
+    border: 1px solid rgb(255 255 255 / 0.22);
+    color: var(--graphite-ink);
+  }
+
+  /* Ecosystem */
+  .ecosystem {
+    background: var(--surface);
+  }
+  .eco-grid {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .eco-intro {
+    display: grid;
+    gap: 0.5rem;
+  }
+  .eco-intro p:last-child {
+    font-size: 0.85rem;
+    margin-top: 0.35rem;
+  }
+
+  /* Compact Mobile Top & Responsive Layouts */
+  @media (max-width: 48rem) {
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+      padding-block: 1.15rem 1.25rem;
+    }
+    .hero-copy {
+      gap: 0.65rem;
+    }
+    .label-desktop,
+    .hero-title-desktop {
+      display: none;
+    }
+    .label-mobile,
+    .hero-title-mobile {
+      display: inline;
+    }
+    .hero-title-mobile {
+      font-size: 1.5rem;
+      line-height: 1.12;
+    }
+    .hero-sub {
+      font-size: 0.82rem;
+      line-height: 1.4;
+    }
+    .hero-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      padding-top: 0.1rem;
+    }
+    .hero-actions .btn {
+      min-height: 2.35rem;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.8rem;
+    }
+    .next-card {
+      padding: 0.85rem;
+      gap: 0.45rem;
+    }
+    .next-top {
+      font-size: 0.8rem;
+    }
+    .next-heading {
+      font-size: 0.9rem;
+    }
+    .next-meta {
+      font-size: 0.8rem;
+    }
+    .next-foot {
+      padding-top: 0.45rem;
+    }
+    .next-btn {
+      min-height: 1.95rem;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+    }
+
+    .kpi-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .kpi-cell {
+      padding: 0.95rem 0.75rem;
+    }
+    .kpi-cell:first-child {
+      padding-left: 0;
+    }
+    .kpi-cell:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .kpi-cell:nth-child(even) {
+      padding-right: 0;
+      border-left: 1px solid var(--line);
+    }
+    .kpi-cell:nth-child(1),
+    .kpi-cell:nth-child(2) {
+      border-bottom: 1px solid var(--line);
+    }
+    .kpi-cell strong {
+      font-size: 1.55rem;
+    }
+
+    .df-grid,
+    .eco-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+    .df-list a {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.9rem 1rem;
+    }
   }
 </style>

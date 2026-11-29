@@ -1,32 +1,41 @@
-@import '@fontsource-variable/bricolage-grotesque/index.css';
-@import '@fontsource-variable/figtree/index.css';
+@import '@fontsource-variable/inter/index.css';
 
 :root {
-  /* GDG palette. Fills only: blue, red and green fail contrast as small text on white. */
-  --blue: #4285f4;
-  --red: #ea4335;
-  --yellow: #fbbc04;
-  --green: #34a853;
-
-  /* Text-safe variants of the same hues. */
-  --blue-ink: #1a56c4;
-  --blue-600: #1a73e8;
-  --blue-700: #1557b0;
-  --red-ink: #b3261e;
-  --green-ink: #137333;
-
-  --ink: #202124;
-  --muted: #5f6368;
-  --line: #dadce0;
-  --surface: #f6f8fb;
+  /* Architectural Graphite (Proposta C): 90% architectural neutrals, 8% cobalt actions, 2% GDG signals. */
   --paper: #ffffff;
+  --surface: #f6f7f9;
+  --ink: #181c24;
+  --muted: #525a66;
+  --line: #e2e5ea;
 
-  --display: 'Bricolage Grotesque Variable', 'Avenir Next', system-ui, sans-serif;
-  --body: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --graphite: #2f3540;
+  --graphite-showcase: #383f4c;
+  --graphite-nav: rgb(47 53 64 / 0.95);
+  --graphite-ink: #f8fafc;
+  --graphite-muted: #cbd2dc;
+  --graphite-card: rgb(255 255 255 / 0.08);
+  --graphite-border: rgb(255 255 255 / 0.18);
 
-  --measure: 62ch;
-  --wrap: 72rem;
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --blue: #1a73e8;
+  --blue-600: #2563eb;
+  --blue-700: #1d4ed8;
+  --blue-ink: #1a56db;
+  --red: #d93025;
+  --red-ink: #b91c1c;
+  --red-soft: #fca5a5;
+  --green: #188038;
+  --green-ink: #137333;
+  --green-soft: #86efac;
+  --amber: #f9ab00;
+  --amber-ink: #b45309;
+
+  --display: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --body: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+  --mono: var(--body);
+
+  --measure: 64ch;
+  --wrap: 65rem;
+  --gutter: clamp(1rem, 3.5vw, 2.5rem);
   --radius: 0.75rem;
 }
 
@@ -38,7 +47,7 @@
 
 html {
   -webkit-text-size-adjust: 100%;
-  scroll-padding-top: 1rem;
+  scroll-padding-top: 4.5rem;
 }
 
 body {
@@ -46,8 +55,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--body);
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  font-size: 1rem;
+  line-height: 1.6;
   text-rendering: optimizeLegibility;
 }
 
@@ -56,24 +65,21 @@ h2,
 h3 {
   font-family: var(--display);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
   margin: 0;
   text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(2.5rem, 1.2rem + 5.4vw, 4.75rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
-  font-variation-settings: 'wdth' 90;
+  font-size: clamp(1.75rem, 1.1rem + 2.5vw, 2.75rem);
 }
 h2 {
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem);
+  font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2rem);
 }
 h3 {
-  font-size: 1.25rem;
-  line-height: 1.25;
+  font-size: 1.125rem;
+  line-height: 1.28;
   letter-spacing: -0.01em;
 }
 
@@ -95,7 +101,7 @@ a:hover {
 :focus-visible {
   outline: 3px solid var(--blue-600);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 img,
@@ -124,32 +130,150 @@ ol {
   color: var(--muted);
 }
 
+.mono {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.eyebrow,
+.subhead {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;
   top: -4rem;
-  z-index: 10;
+  z-index: 60;
   background: var(--ink);
   color: #fff;
   padding: 0.6rem 1rem;
   border-radius: 0.5rem;
+  text-decoration: none;
 }
 .skip-link:focus {
-  top: 1rem;
+  top: 0.75rem;
 }
 
-/* Buttons. Two weights only: a filled one and an outlined one. */
+/* Architectural Graphite band shared by Hero and inner page headers */
+.hero-band {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--graphite);
+  background-image: radial-gradient(rgb(203 213 225 / 0.16) 1px, transparent 1px);
+  background-size: 20px 20px;
+  color: var(--graphite-ink);
+  border-bottom: 1px solid var(--graphite-border);
+}
+.hero-band::before {
+  content: '';
+  position: absolute;
+  top: -6rem;
+  left: 30%;
+  width: 32rem;
+  height: 20rem;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgb(203 213 225 / 0.16), transparent 70%);
+  filter: blur(42px);
+  pointer-events: none;
+}
+.hero-band > * {
+  position: relative;
+  z-index: 1;
+}
+.hero-band :focus-visible {
+  outline-color: #ffffff;
+}
+.hero-band .eyebrow {
+  color: var(--graphite-muted);
+}
+.hero-band a:not(.btn) {
+  color: var(--graphite-ink);
+}
+
+/* Pill badge */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.pill--dark {
+  background: rgb(255 255 255 / 0.1);
+  border-color: var(--graphite-border);
+  color: #e2e8f0;
+}
+
+/* Horizontal filter rail (single-line scrollable on mobile) */
+.filter-rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+@media (max-width: 48rem) {
+  .filter-rail {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    white-space: nowrap;
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+  .filter-rail::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.filter-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+  font: 500 0.8rem/1 var(--body);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.filter-chip:hover {
+  color: var(--ink);
+  border-color: #cbd5e1;
+}
+.filter-chip[aria-pressed='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+/* Buttons */
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.8rem 1.35rem;
-  border-radius: 999px;
-  border: 2px solid var(--blue-600);
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.6rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 0.65rem;
+  border: 1px solid var(--blue-600);
   background: var(--blue-600);
   color: #fff;
-  font: 600 1rem/1.2 var(--body);
+  font: 600 0.875rem/1.2 var(--body);
   text-decoration: none;
+  cursor: pointer;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
 .btn:hover {
@@ -157,43 +281,54 @@ ol {
   border-color: var(--blue-700);
   color: #fff;
 }
-.btn--quiet {
-  background: transparent;
-  color: var(--blue-ink);
-}
-.btn--quiet:hover {
-  background: var(--surface);
-  color: var(--blue-700);
-}
 .btn--ink {
   background: var(--ink);
   border-color: var(--ink);
+  color: #fff;
 }
 .btn--ink:hover {
-  background: #000;
-  border-color: #000;
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fff;
 }
-/* White button for the blue and green hero bands. */
 .btn--light {
-  background: #fff;
-  border-color: #fff;
+  background: #ffffff;
+  border-color: #ffffff;
   color: var(--ink);
 }
 .btn--light:hover {
-  background: #f1f3f4;
-  border-color: #f1f3f4;
+  background: #f1f5f9;
+  border-color: #f1f5f9;
+  color: var(--ink);
+}
+.btn--ghost-dark {
+  background: transparent;
+  border-color: rgb(255 255 255 / 0.6);
+  color: #f8fafc;
+}
+.btn--ghost-dark:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.85);
+  color: #ffffff;
+}
+.btn--quiet {
+  background: var(--paper);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.btn--quiet:hover {
+  background: var(--surface);
   color: var(--ink);
 }
 .btn-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.65rem;
 }
 
-/* Marker used in the timeline, the legend and event rows. The shape carries the
-   meaning as well as the colour. */
+/* Precision GDG Markers (shape + color for accessibility) */
 .mark {
-  --size: 0.9rem;
+  --size: 0.7rem;
   display: inline-block;
   flex: none;
   width: var(--size);
@@ -206,26 +341,27 @@ ol {
 }
 .mark--online {
   background: transparent;
-  border: 0.2rem solid var(--green);
+  border: 2.5px solid var(--green);
 }
 .mark--other {
-  background: var(--yellow);
-  border: 0.12rem solid var(--ink);
-  border-radius: 0.2rem;
-  transform: rotate(45deg) scale(0.88);
+  background: var(--amber);
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  transform: rotate(45deg) scale(0.86);
 }
 
 .page-head {
-  padding-block: clamp(2.5rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: clamp(1.25rem, 4vw, 3.25rem);
 }
 .page-head p {
-  margin-top: 1.25rem;
-  font-size: 1.2rem;
-  color: var(--muted);
+  margin-top: 0.75rem;
+  color: var(--graphite-muted);
+  font-size: clamp(0.88rem, 0.85rem + 0.35vw, 1.05rem);
 }
 
 .section {
-  padding-block: clamp(3rem, 7vw, 5.5rem);
+  padding-block: clamp(2.25rem, 5vw, 4.75rem);
+  border-bottom: 1px solid var(--line);
 }
 
 .prose p + p,
@@ -234,8 +370,8 @@ ol {
   margin-top: 1rem;
 }
 .prose h2 {
-  margin-top: 2.5rem;
-  margin-bottom: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 0.85rem;
 }
 .prose ul {
   list-style: disc;
@@ -254,4 +390,10 @@ ol {
     transition: none !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Decorative event marks on the dark bands: a light edge keeps them above 3:1. */
+.hero-band .mark,
+.devfest-band .mark {
+  box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85);
 }

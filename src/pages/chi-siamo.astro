@@ -1,142 +1,234 @@
 ---
 import Base from '../layouts/Base.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
 import { community, REGISTRATION_URL } from '../lib/data';
 
 const milestones = [
-  { when: 'Giugno 2018', what: 'Primo meetup, su AutoML, negli uffici Google di Milano. La community si chiama ancora Google Cloud Developer Community Milano.' },
-  { when: '2019', what: 'Il gruppo diventa GDG Cloud Milano. Gli incontri si fanno in hub e coworking, anche con gli Aperitech di Codemotion.' },
-  { when: '2020', what: 'Quattro webMeetup in streaming su YouTube, da Kubernetes e GitLab CI ad AutoML e Anthos.' },
-  { when: 'Giugno 2022', what: 'Si torna in presenza dopo due anni, in Torre Liberty.' },
-  { when: 'Gennaio 2023', what: 'DevFest Milano 2022, con GDGSC Pavia e GDG Milano.' },
-  { when: '2024', what: 'GDG Cloud Milano e GDG Milano organizzano insieme DevFest Milano. Nello stesso anno nasce il primo hackathon per studenti.' },
-  { when: 'Ottobre 2026', what: 'DevFest Milano 2026 al Randstad Box, con quattro track in parallelo.' },
+  { when: 'Jun 2018', what: "First meetup, on AutoML, at Google's Milan office. The group is still called Google Cloud Developer Community Milano." },
+  { when: '2019', what: "The group becomes GDG Cloud Milano. Meetups move to hubs and coworking spaces, including Codemotion's Aperitech evenings." },
+  { when: '2020', what: 'Four webMeetups streamed on YouTube, from Kubernetes and GitLab CI to AutoML and Anthos.' },
+  { when: 'Jun 2022', what: 'Back in person after two years, at Torre Liberty.' },
+  { when: 'Jan 2023', what: 'DevFest Milano 2022, with GDGSC Pavia and GDG Milano.' },
+  { when: '2024', what: 'GDG Cloud Milano and GDG Milano organize DevFest Milano together. The first student hackathon runs the same year.' },
+  { when: 'Oct 2026', what: 'DevFest Milano 2026 at Randstad Box, with four parallel tracks.' },
 ];
+
+const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? '')
+    .join('');
 ---
 
-<Base title="Chi siamo" description="GDG Cloud Milano è la community di developer su Google Cloud a Milano, attiva dal 2018.">
-  <div class="wrap page-head">
-    <h1>Chi siamo</h1>
-    <p>{community.description}</p>
-  </div>
-
-  <div class="wrap two">
-    <section class="prose" aria-labelledby="mission">
-      <h2 id="mission">Cosa facciamo</h2>
-      <p>{community.mission}</p>
-      <ul>
-        <li>Meetup serali con speaker di aziende e community, in presenza e online.</li>
-        <li>Workshop e Cloud Study Jam, con laptop e laboratori pratici.</li>
-        <li>Hackathon con GDG on Campus PoliMi.</li>
-        <li>DevFest Milano, la conferenza annuale, insieme a GDG Milano.</li>
-      </ul>
-      <p>
-        Siamo un gruppo indipendente. Non siamo collegati a Google, la società, anche se partecipiamo al programma Google
-        Developer Groups.
-      </p>
-      <div class="btn-row cta">
-        <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti agli eventi su GDG</a>
-        <a class="btn btn--quiet" href="/organizer/">Diventa organizer</a>
-      </div>
-    </section>
-
-    <section aria-labelledby="storia">
-      <h2 id="storia">La nostra storia</h2>
-      <ol class="history">
-        {
-          milestones.map((m) => (
-            <li>
-              <b>{m.when}</b>
-              <span>{m.what}</span>
-            </li>
-          ))
-        }
-      </ol>
-    </section>
-  </div>
-
-  <section class="wrap section" aria-labelledby="team">
-    <h2 id="team">Organizer</h2>
-    <p class="intro">
-      Gli organizer sono volontari. L'elenco ufficiale è sulla <a href={REGISTRATION_URL} rel="noopener">pagina GDG Cloud Milano</a>.
-    </p>
-    <ul class="people">
-      {
-        community.organizers.officialListedOnGdgPlatform.map((p) => (
-          <li>
-            <strong>{p.name}</strong>
-            <span class="muted">{p.role}, {p.company}</span>
-          </li>
-        ))
-      }
-    </ul>
-    <p class="join">
-      Vuoi darci una mano? <a href="/organizer/">Stiamo cercando nuovi organizer</a>.
-    </p>
+<Base
+  title="About"
+  description="GDG Cloud Milano is an independent Google Cloud developer community in Milan, active since 2018."
+>
+  <section class="hero-band">
+    <div class="wrap page-head">
+      <h1>About GDG Cloud Milano</h1>
+      <p>{community.description}</p>
+    </div>
   </section>
 
-  <section class="wrap section partners" aria-labelledby="partner">
-    <h2 id="partner">Partner e sedi</h2>
-    <p>Grazie a chi ci ha ospitato e sostenuto in questi anni.</p>
-    <ul>
-      {community.partners.map((p) => <li>{p.name}</li>)}
-    </ul>
+  <section class="section">
+    <div class="wrap two">
+      <div class="col-left">
+        <div class="prose" aria-labelledby="mission">
+          <h2 id="mission">What we do</h2>
+          <p>{community.mission}</p>
+          <ul class="activity-list">
+            <li>Evening meetups with speakers from companies and communities, in person and online.</li>
+            <li>Workshops and Cloud Study Jams with hands-on labs.</li>
+            <li>Hackathons with GDG on Campus PoliMi.</li>
+            <li>DevFest Milano, our annual conference, with GDG Milano.</li>
+          </ul>
+          <p class="muted">
+            All our events are free. We are an independent group and are not affiliated with Google, the company, although
+            we take part in the Google Developer Groups program.
+          </p>
+          <div class="btn-row cta">
+            <a class="btn" href={REGISTRATION_URL} rel="noopener">Register for events</a>
+            <a class="btn btn--quiet" href="/organizer/">Become an organizer</a>
+          </div>
+        </div>
+
+        <section class="organizers" aria-labelledby="team">
+          <h2 id="team">Organizers</h2>
+          <p class="muted small">
+            The official list is on the <a href={REGISTRATION_URL} rel="noopener">GDG Cloud Milano page</a>.
+          </p>
+          <ul class="people">
+            {
+              community.organizers.officialListedOnGdgPlatform.map((p) => (
+                <li class="org-card">
+                  <div class="org-left">
+                    <div class="avatar mono" aria-hidden="true">{initialsOf(p.name)}</div>
+                    <div>
+                      <strong>{p.name}</strong>
+                      <span class="muted">{p.role}, {p.company}</span>
+                    </div>
+                  </div>
+                  <a class="join-link" href="/organizer/">Join the team</a>
+                </li>
+              ))
+            }
+          </ul>
+        </section>
+      </div>
+
+      <section aria-labelledby="storia">
+        <h2 id="storia">Our history</h2>
+        <ol class="history">
+          {
+            milestones.map((m) => (
+              <li>
+                <b class="mono">{m.when}</b>
+                <span>{m.what}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </section>
+    </div>
+  </section>
+
+  <section class="section partners-band" aria-labelledby="partner">
+    <div class="wrap">
+      <div class="eco-head">
+        <h2 id="partner">Hosts, sponsors and partners</h2>
+      </div>
+      <PartnerLogos mode="ecosystem" />
+    </div>
   </section>
 </Base>
 
 <style>
   .two {
     display: grid;
-    gap: 3rem 5rem;
+    gap: 2.5rem 3.5rem;
     grid-template-columns: 1fr 1fr;
     align-items: start;
   }
+  .col-left {
+    display: grid;
+    gap: 2.25rem;
+  }
   .prose h2,
-  section > h2 {
+  section > h2,
+  .organizers h2 {
     margin-top: 0;
-    margin-bottom: 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .activity-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 1rem;
+  }
+  .activity-list li {
+    padding: 0.75rem 0.95rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    font-size: 0.88rem;
   }
   .cta {
-    margin-top: 2rem;
+    margin-top: 1.25rem;
+  }
+
+  .small {
+    font-size: 0.84rem;
+    margin-bottom: 0.85rem;
+  }
+  .people {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .org-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .org-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .avatar {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 0.55rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .org-left strong {
+    display: block;
+    font-size: 0.92rem;
+  }
+  .org-left span {
+    display: block;
+    font-size: 0.8rem;
+  }
+  .join-link {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .history {
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: var(--paper);
+    overflow: hidden;
   }
   .history li {
     display: grid;
-    grid-template-columns: 8rem 1fr;
-    gap: 1rem;
-    padding-block: 0.9rem;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.75rem 1rem;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.86rem;
+  }
+  .history li + li {
     border-top: 1px solid var(--line);
   }
   .history b {
-    font-family: var(--display);
+    font-size: 0.8rem;
+    color: var(--blue-ink);
+    padding-top: 0.15rem;
   }
-  .intro,
-  .join {
-    margin-top: 0.75rem;
+
+  .partners-band {
+    background: var(--surface);
   }
-  .people {
-    margin-top: 1.5rem;
-    max-width: 36rem;
+  .eco-head {
+    margin-bottom: 1.5rem;
   }
-  .people li {
-    display: grid;
-    padding-block: 0.8rem;
-    border-top: 1px solid var(--line);
+  .eco-head h2 {
+    margin-top: 0.35rem;
   }
-  .partners ul {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 2rem;
-    margin-top: 1.25rem;
-    font-family: var(--display);
-    font-size: 1.2rem;
-    font-weight: 600;
-  }
-  @media (max-width: 52rem) {
+
+  @media (max-width: 48rem) {
     .two {
       grid-template-columns: 1fr;
+      gap: 2rem;
     }
     .history li {
       grid-template-columns: 1fr;
-      gap: 0;
+      gap: 0.15rem;
+      padding: 0.85rem 1rem;
     }
   }
 </style>

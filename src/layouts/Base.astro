@@ -10,24 +10,28 @@ interface Props {
 }
 
 const { title, description = community.tagline, jsonLd } = Astro.props;
-const fullTitle = Astro.url.pathname === '/' ? `${community.name}. ${community.tagline}` : `${title} | ${community.name}`;
+const fullTitle = Astro.url.pathname === '/' ? `${community.name} | Google Cloud developer community in Milan` : `${title} | ${community.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const here = Astro.url.pathname;
 
 const nav = [
-  { href: '/eventi/', label: 'Eventi' },
+  { href: '/eventi/', label: 'Events' },
   { href: '/devfest/', label: 'DevFest' },
-  { href: '/chi-siamo/', label: 'Chi siamo' },
-  { href: '/organizer/', label: 'Diventa organizer' },
-  { href: '/speaker/', label: 'Proponi un talk' },
-  { href: '/sponsor/', label: 'Sponsor e sedi' },
+  { href: '/chi-siamo/', label: 'About' },
 ];
+const joinLinks = [
+  { href: '/speaker/', label: 'Propose a talk', hint: 'Meetups and the DevFest call for speakers' },
+  { href: '/sponsor/', label: 'Sponsors and venues', hint: 'Host or support events' },
+  { href: '/organizer/', label: 'Become an organizer', hint: 'Join the volunteer team' },
+];
+
 const isCurrent = (href: string) => here.startsWith(href);
+const isJoinActive = joinLinks.some((j) => here.startsWith(j.href));
 const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="it">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,18 +45,20 @@ const year = new Date().getFullYear();
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="it_IT" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:locale" content="en_US" />
+    <meta name="theme-color" content="#2f3540" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <a class="skip-link" href="#contenuto">Vai al contenuto</a>
+    <a class="skip-link" href="#contenuto">Skip to content</a>
 
     <header class="site-header">
-      <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="wrap inner">
-        <a href="/" class="home" aria-label={`${community.name}, home`}><Logo /></a>
-        <nav aria-label="Principale">
+        <a href="/" class="home" aria-label={`${community.name}, home`}>
+          <Logo tone="light" />
+        </a>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
           <ul>
             {
               nav.map((n) => (
@@ -63,9 +69,71 @@ const year = new Date().getFullYear();
                 </li>
               ))
             }
+            <li class="dropdown-wrap">
+              <button
+                type="button"
+                class="nav-trigger"
+                aria-expanded="false"
+                aria-controls="join-dropdown"
+                data-active={isJoinActive ? 'true' : undefined}
+              >
+                Get involved <span aria-hidden="true">&#9662;</span>
+              </button>
+              <div id="join-dropdown" class="dropdown" hidden>
+                {
+                  joinLinks.map((j) => (
+                    <a href={j.href} aria-current={isCurrent(j.href) ? 'page' : undefined}>
+                      <strong>{j.label}</strong>
+                      <span>{j.hint}</span>
+                    </a>
+                  ))
+                }
+              </div>
+            </li>
           </ul>
         </nav>
-        <a class="btn join" href={REGISTRATION_URL} rel="noopener">Iscriviti agli eventi</a>
+
+        <a class="btn btn--light join-cta" href={REGISTRATION_URL} rel="noopener">Register for events</a>
+
+        <button
+          type="button"
+          class="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-drawer"
+        >
+          Menu
+        </button>
+      </div>
+
+      <div id="mobile-drawer" class="mobile-drawer" hidden>
+        <div class="wrap drawer-inner">
+          <nav aria-label="Mobile navigation">
+            <ul class="drawer-links">
+              <li><a href="/" aria-current={here === '/' ? 'page' : undefined}>Home</a></li>
+              <li><a href="/eventi/" aria-current={isCurrent('/eventi/') ? 'page' : undefined}>Events</a></li>
+              <li><a href="/devfest/" aria-current={isCurrent('/devfest/') ? 'page' : undefined}>DevFest Milano</a></li>
+              <li><a href="/chi-siamo/" aria-current={isCurrent('/chi-siamo/') ? 'page' : undefined}>About</a></li>
+            </ul>
+          </nav>
+
+          <div class="drawer-section">
+            <p class="eyebrow">Get involved</p>
+            <div class="drawer-cards">
+              {
+                joinLinks.map((j) => (
+                  <a href={j.href} aria-current={isCurrent(j.href) ? 'page' : undefined}>
+                    <span>{j.label}</span>
+                  </a>
+                ))
+              }
+            </div>
+          </div>
+
+          <div class="drawer-actions">
+            <a class="btn" href={REGISTRATION_URL} rel="noopener">Register for events</a>
+            <a class="btn btn--ghost-dark" href={community.links.telegram} rel="noopener">Telegram group</a>
+          </div>
+        </div>
       </div>
     </header>
 
@@ -76,148 +144,306 @@ const year = new Date().getFullYear();
     <footer class="site-footer">
       <div class="wrap grid">
         <div class="about">
-          <Logo />
+          <Logo tone="dark" />
           <p>
-            Community di developer su Google Cloud a Milano, attiva dal {community.history.foundedYear}. Gli eventi sono
-            organizzati da volontari.
+            An independent Google Cloud developer community in Milan, active since {community.history.foundedYear}. Volunteers
+            organize our events, and they are free to attend.
           </p>
           <p class="disclaimer">{community.disclaimer}</p>
         </div>
         <div>
-          <h2>Contatti</h2>
+          <h2>Explore</h2>
           <ul>
-            <li><a href={`mailto:${community.links.email}`}>{community.links.email}</a></li>
-            <li><a href={community.links.telegram} rel="noopener">Telegram</a></li>
-            <li><a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
-            <li><a href={community.links.instagram} rel="noopener">Instagram</a></li>
-            <li><a href={community.links.x} rel="noopener">X</a></li>
+            <li><a href="/eventi/">Events</a></li>
+            <li><a href="/devfest/">DevFest Milano</a></li>
+            <li><a href="/chi-siamo/">About</a></li>
+            <li><a href={community.links.devfestSite} rel="noopener">DevFest 2026 site</a></li>
           </ul>
         </div>
         <div>
-          <h2>Partecipa</h2>
+          <h2>Get involved</h2>
           <ul>
-            <li><a href={REGISTRATION_URL} rel="noopener">Iscriviti agli eventi</a></li>
-            <li><a href="/organizer/">Diventa organizer</a></li>
-            <li><a href="/speaker/">Proponi un talk</a></li>
-            <li><a href="/sponsor/">Sponsor e sedi</a></li>
-            <li><a href={community.links.devfestSite} rel="noopener">DevFest Milano</a></li>
+            <li><a href={REGISTRATION_URL} rel="noopener">Register for events</a></li>
+            <li><a href="/speaker/">Propose a talk</a></li>
+            <li><a href="/sponsor/">Sponsors and venues</a></li>
+            <li><a href="/organizer/">Become an organizer</a></li>
+            <li><a href={`mailto:${community.links.email}`}>{community.links.email}</a></li>
+            <li><a href={community.links.telegram} rel="noopener">Telegram</a> · <a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
           </ul>
         </div>
       </div>
-      <div class="wrap legal">
-        <p>
-          © {year} GDG Cloud Milano. Il sito non usa cookie né strumenti di tracciamento. Dati degli eventi da GDG, Meetup e
-          Sessionize.
-        </p>
+      <div class="wrap legal mono">
+        <span>© {year} GDG Cloud Milano. No cookies, no tracking.</span>
+        <span>Event data from GDG, Meetup and Sessionize.</span>
       </div>
     </footer>
+
+    <script>
+      const menuBtn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+      const drawer = document.getElementById('mobile-drawer');
+      const joinBtn = document.querySelector<HTMLButtonElement>('.nav-trigger');
+      const dropdown = document.getElementById('join-dropdown');
+
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener('click', () => {
+          const open = menuBtn.getAttribute('aria-expanded') === 'true';
+          menuBtn.setAttribute('aria-expanded', String(!open));
+          menuBtn.textContent = open ? 'Menu' : 'Close';
+          drawer.hidden = open;
+        });
+      }
+
+      if (joinBtn && dropdown) {
+        const closeDropdown = () => {
+          joinBtn.setAttribute('aria-expanded', 'false');
+          dropdown.hidden = true;
+        };
+        joinBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const open = joinBtn.getAttribute('aria-expanded') === 'true';
+          joinBtn.setAttribute('aria-expanded', String(!open));
+          dropdown.hidden = open;
+        });
+        document.addEventListener('click', (e) => {
+          if (!dropdown.hidden && !dropdown.contains(e.target as Node) && e.target !== joinBtn) {
+            closeDropdown();
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeDropdown();
+        });
+      }
+    </script>
   </body>
 </html>
 
 <style>
   .site-header {
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--graphite-nav);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--graphite-border);
+    color: var(--graphite-ink);
   }
-  .bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    height: 0.4rem;
-  }
-  .bar i:nth-child(1) {
-    background: var(--blue);
-  }
-  .bar i:nth-child(2) {
-    background: var(--red);
-  }
-  .bar i:nth-child(3) {
-    background: var(--yellow);
-  }
-  .bar i:nth-child(4) {
-    background: var(--green);
+  .site-header :focus-visible {
+    outline-color: #ffffff;
   }
   .inner {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 0.75rem 2rem;
-    padding-block: 1rem;
+    justify-content: space-between;
+    gap: 1.5rem;
+    height: 4rem;
   }
   .home {
     text-decoration: none;
-    margin-right: auto;
+    display: inline-flex;
+    align-items: center;
   }
-  nav ul {
+  .desktop-nav {
+    margin-inline: auto 0;
+  }
+  .desktop-nav ul {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1.5rem;
+    align-items: center;
+    gap: 1.75rem;
   }
-  nav a {
+  .desktop-nav a,
+  .nav-trigger {
+    color: var(--graphite-muted);
+    text-decoration: none;
+    font: 500 0.875rem/1 var(--body);
+    padding-block: 0.45rem;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: color 0.15s, border-color 0.15s;
+  }
+  .desktop-nav a:hover,
+  .nav-trigger:hover {
+    color: #ffffff;
+  }
+  .desktop-nav a[aria-current='page'],
+  .nav-trigger[data-active='true'] {
+    color: #ffffff;
+    border-bottom-color: var(--blue-600);
+  }
+  .dropdown-wrap {
+    position: relative;
+  }
+  .dropdown {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.5rem);
+    width: 15.5rem;
+    padding: 0.45rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 18px 36px rgb(15 23 42 / 0.22);
+    z-index: 50;
+  }
+  .dropdown a {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 0;
     color: var(--ink);
     text-decoration: none;
-    font-weight: 500;
-    padding-block: 0.45rem;
-    border-bottom: 3px solid transparent;
   }
-  nav a:hover {
-    border-bottom-color: var(--line);
+  .dropdown a:hover,
+  .dropdown a[aria-current='page'] {
+    background: var(--surface);
     color: var(--ink);
   }
-  nav a[aria-current='page'] {
-    border-bottom-color: var(--blue);
+  .dropdown strong {
+    font-size: 0.82rem;
+    font-weight: 600;
   }
-  .join {
-    padding: 0.55rem 1.1rem;
-    font-size: 0.95rem;
+  .dropdown span {
+    font-size: 0.8rem;
+    color: var(--muted);
   }
-  @media (max-width: 52rem) {
-    nav {
-      order: 3;
-      width: 100%;
+  .join-cta {
+    min-height: 2.25rem;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.8rem;
+  }
+
+  .menu-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    min-height: 2rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid rgb(255 255 255 / 0.26);
+    background: transparent;
+    color: #ffffff;
+    font: 600 0.8rem/1 var(--body);
+    cursor: pointer;
+  }
+
+  .mobile-drawer {
+    background: var(--graphite);
+    border-top: 1px solid var(--graphite-border);
+    padding-block: 1rem 1.25rem;
+  }
+  .drawer-inner {
+    display: grid;
+    gap: 1rem;
+  }
+  .drawer-links li + li {
+    border-top: 1px solid rgb(255 255 255 / 0.12);
+  }
+  .drawer-links a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: #f8fafc;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.92rem;
+  }
+  .drawer-links a[aria-current='page'] {
+    color: #93c5fd;
+  }
+  .drawer-section .eyebrow {
+    color: var(--graphite-muted);
+    margin-bottom: 0.5rem;
+  }
+  .drawer-cards {
+    display: grid;
+    gap: 0.4rem;
+  }
+  .drawer-cards a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.6rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--graphite-border);
+    background: var(--graphite-card);
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+  .drawer-actions {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 48rem) {
+    .inner {
+      height: 3rem;
     }
-    .join {
-      order: 2;
+    .desktop-nav,
+    .join-cta {
+      display: none;
+    }
+    .menu-toggle {
+      display: inline-flex;
     }
   }
 
   .site-footer {
-    margin-top: 2rem;
-    background: var(--surface);
-    border-top: 1px solid var(--line);
-    padding-block: 3rem 2rem;
-    font-size: 0.97rem;
+    background: var(--paper);
+    padding-block: clamp(2rem, 5vw, 3.5rem) 1.5rem;
+    font-size: 0.85rem;
+    color: var(--muted);
   }
   .grid {
     display: grid;
-    gap: 2.5rem;
-    grid-template-columns: 1.6fr 1fr 1fr;
+    gap: 2rem;
+    grid-template-columns: 1.5fr 1fr 1fr;
   }
   .about p {
-    margin-top: 1rem;
+    margin-top: 0.75rem;
+    line-height: 1.55;
   }
   .about .disclaimer {
-    color: var(--muted);
+    opacity: 0.85;
+    font-size: 0.8rem;
   }
   .site-footer h2 {
-    font-size: 1rem;
-    letter-spacing: 0;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink);
     margin-bottom: 0.75rem;
   }
   .site-footer li + li {
-    margin-top: 0.4rem;
+    margin-top: 0.45rem;
+  }
+  .site-footer a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .site-footer a:hover {
+    color: var(--ink);
+    text-decoration: underline;
   }
   .legal {
-    margin-top: 2.5rem;
-    padding-top: 1.25rem;
+    margin-top: 2rem;
+    padding-top: 1rem;
     border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: 0.9rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    font-size: 0.8rem;
   }
-  @media (max-width: 52rem) {
+  @media (max-width: 48rem) {
     .grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .about {
-      grid-column: 1 / -1;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
     }
   }
 </style>

@@ -6,10 +6,12 @@ Run: python3 -I scripts/build-data.py
 Raw files are never edited by hand. Everything curated (speakers of Meetup
 events, DevFest 2022/2023 agendas, edition metadata) lives in this script.
 """
+import datetime
 import html
 import json
 import pathlib
 import re
+from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 RAW = ROOT / "data" / "raw"
@@ -18,6 +20,10 @@ OUT = ROOT / "data"
 GDG_EVENT_BASE = "https://gdg.community.dev/events/details/"
 CONTACT_EMAIL = "info@gdgcloudmilano.it"
 OLD_CONTACT_EMAIL = "gcdcmilano@gmail.com"
+GDG_EXPORT = "gdg-community-gdg-cloud-milano.json"
+# The platform spells this chapter out; the rest of the site calls it PoliMi.
+CHAPTER_ALIASES = {"GDG on Campus Polytechnic University of Milan": "GDG on Campus PoliMi"}
+MONTHS_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
 
 def load(name):
@@ -154,10 +160,203 @@ EXTRA_EVENTS = [
 ]
 
 
+EMOJI = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F\u200d]+")
+
+
 def tidy_title(title):
     """'[webMeetup #1] GDG Cloud Milano - Live Code' -> 'Live Code (webMeetup #1)'."""
-    m = re.match(r"^\[webMeetup #(\d+)\]\s*GDG Cloud Milano\s*-\s*(.*)$", title.strip())
-    return f"{m.group(2)} (webMeetup #{m.group(1)})" if m else title.strip()
+    title = EMOJI.sub("", title).strip()
+    m = re.match(r"^\[webMeetup #(\d+)\]\s*GDG Cloud Milano\s*-\s*(.*)$", title)
+    return f"{m.group(2)} (webMeetup #{m.group(1)})" if m else title
+
+
+# --------------------------------------------------------------------------
+# gdg.community.dev export (official chapter page): extra events, RSVP counts
+# --------------------------------------------------------------------------
+
+
+class _HtmlText(HTMLParser):
+    BLOCKS = {"p", "div", "br", "li", "ul", "ol", "h1", "h2", "h3", "h4", "h5", "h6"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.parts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.BLOCKS:
+            self.parts.append("\n")
+        if tag == "li":
+            self.parts.append("- ")
+
+    def handle_endtag(self, tag):
+        if tag in self.BLOCKS - {"br"}:
+            self.parts.append("\n")
+
+    def handle_data(self, data):
+        self.parts.append(data)
+
+
+def html_to_text(markup):
+    parser = _HtmlText()
+    parser.feed(markup or "")
+    text = "".join(parser.parts).replace("\xa0", " ")
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r" *\n *", "\n", text)
+    return re.sub(r"\n{3,}", "\n\n", text).strip() or None
+
+
+def _day(iso):
+    return datetime.date.fromisoformat(iso)
+
+
+def gdg_slug(url):
+    return url.split("/details/")[1].strip("/").split("/")[0]
+
+
+def chapter(name):
+    return CHAPTER_ALIASES.get(name, name)
+
+
+def it_date(day, with_year=True):
+    y, m, d = (int(x) for x in day.split("-"))
+    return f"{d} {MONTHS_IT[m - 1]}" + (f" {y}" if with_year else "")
+
+
+def guess_language(title, description):
+    text = f" {title} {description or ''} ".lower()
+    it = sum(text.count(w) for w in (" il ", " di ", " per ", " della ", " che ", " con ", " una ", " nel "))
+    en = sum(text.count(w) for w in (" the ", " and ", " to ", " of ", " with ", " is ", " your ", " you "))
+    return "it" if it > en else "en"
+
+
+def load_gdg():
+    path = RAW / GDG_EXPORT
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
+def merge_gdg(events, export):
+    """Attach gdgUrl and RSVP stats, fix moved dates and add events missing from Meetup."""
+    by_slug, by_meetup = {}, {}
+    for g in export["events"]:
+        by_slug[gdg_slug(g["url"])] = g
+        m = re.search(r"/events/(\d+)", g.get("meetupUrl") or "")
+        if m:
+            by_meetup[m.group(1)] = g
+    raw_meetup = {e["id"]: e for e in load("meetup-gdg-cloud-milano.json")["events"]}
+    used = set()
+
+    def match(e):
+        if e["id"].startswith("meetup-"):
+            mid = e["id"].split("-", 1)[1]
+            if mid in by_meetup:
+                return by_meetup[mid]
+            found = re.search(r"gdg\.community\.dev/events/details/([^/\s)\]]+)", raw_meetup[mid]["description"])
+            if found and found.group(1) in by_slug:
+                return by_slug[found.group(1)]
+        if e.get("source", "").startswith("gdg:") and e["source"][4:] in by_slug:
+            return by_slug[e["source"][4:]]
+        # Last resort: same title (or one contains the other) within a few days.
+        norm = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower()).strip()
+        for g in export["events"]:
+            a, b = norm(g["title"]), norm(e["title"])
+            near = abs((_day(g["start"][:10]) - _day(e["date"])).days) <= 3
+            if g["id"] not in used and near and min(len(a), len(b)) > 15 and (a in b or b in a):
+                return g
+        return None
+
+    for e in events:
+        g = match(e)
+        if not g:
+            continue
+        used.add(g["id"])
+        e["gdgUrl"] = g["url"]
+        apply_stats(e, g)
+        if e["id"].startswith("meetup-") and g["start"][:10] != e["date"]:
+            e["note"] = (f"Inizialmente previsto il {it_date(e['date'])} (data ancora su Meetup), "
+                         f"poi spostato al {it_date(g['start'][:10], with_year=g['start'][:4] != e['date'][:4])}.")
+            e["date"], e["start"], e["end"] = g["start"][:10], g["start"], g["end"]
+        if g["isCohosted"]:
+            host = chapter(g["hostChapter"])
+            e["cohosted"], e["hostChapter"] = True, host
+            if host not in e["partners"]:
+                e["partners"].append(host)
+        if not e.get("description"):
+            e["description"] = html_to_text(g["description"])
+
+    # Events that exist only on the chapter page. DevFest has its own pages, so skip it.
+    covered = {e["id"] for e in events}
+    for g in export["events"]:
+        if g["id"] in used or "devfest" in g["title"].lower():
+            continue
+        # Mirror of a Meetup event we already cover (or deliberately dropped as a duplicate).
+        mid = re.search(r"/events/(\d+)", g.get("meetupUrl") or "")
+        if mid and mid.group(1) in raw_meetup:
+            continue
+        host = chapter(g["hostChapter"])
+        title = tidy_title(g["title"])
+        description = html_to_text(g["description"])
+        venue = {k: g["venue"].get(k) for k in ("name", "address", "city") if g["venue"].get(k)} or None
+        kind = "watch-party" if "watch party" in title.lower() else "hackathon" if "road to hack" in title.lower() else "cross-community"
+        item = {
+            "id": "gdg-" + gdg_slug(g["url"]).split("-presents-", 1)[-1],
+            "title": title,
+            "date": g["start"][:10],
+            "start": g["start"],
+            "end": g["end"],
+            "kind": kind,
+            "format": "online" if g["audience"] == "VIRTUAL" else "in-person",
+            "status": "past" if g["completed"] else "upcoming",
+            "venue": None if g["audience"] == "VIRTUAL" else venue,
+            "language": guess_language(title, description),
+            "speakers": [dict(name=sp["name"], role=" @ ".join(x for x in (sp.get("title"), sp.get("company")) if x) or None)
+                         for sp in g["speakers"]],
+            "partners": [host] if g["isCohosted"] else [],
+            "note": f"Co-organizzato con {host}." if g["isCohosted"] else None,
+            "description": description,
+            "source": "gdg:" + gdg_slug(g["url"]),
+            "gdgUrl": g["url"],
+        }
+        if g["isCohosted"]:
+            item["cohosted"], item["hostChapter"] = True, host
+        apply_stats(item, g)
+        if item["id"] not in covered:
+            events.append(item)
+
+
+def apply_stats(item, g):
+    """RSVP counts from the platform. Meetup-era counts of 0 or 1 are placeholders, so they are left out."""
+    s = g["stats"]
+    if s["attendees"] > 1:
+        item["stats"] = {"registered": s["attendees"]}
+        if s["checkins"] > 0:
+            item["stats"]["checkins"] = s["checkins"]
+
+
+def merge_gdg_editions(editions, export):
+    by_date = {g["start"][:10]: g for g in export["events"] if "devfest" in g["title"].lower()}
+    for ed in editions:
+        g = by_date.get(ed.get("date"))
+        if not g:
+            continue
+        ed["rsvp"] = g["stats"]["attendees"]
+        if g["stats"]["checkins"] > 0:
+            ed["checkins"] = g["stats"]["checkins"]
+        if g["isCohosted"]:
+            ed["hostChapter"] = chapter(g["hostChapter"])
+
+
+def gdg_totals(export):
+    done = [g for g in export["events"] if g["completed"]]
+    own = [g for g in done if not g["isCohosted"]]
+    # Registrations count only finished events with a real attendee list (placeholders of 0 or 1 are skipped).
+    total = lambda rows, key: sum(g["stats"][key] for g in rows if g["stats"]["attendees"] > 1)
+    return {
+        "own": len(own), "cohosted": sum(1 for g in export["events"] if g["isCohosted"]),
+        "registrationsOwn": total(own, "attendees"), "checkinsOwn": total(own, "checkins"),
+        "registrationsAll": total(done, "attendees"), "checkinsAll": total(done, "checkins"),
+        "note": "Da gdg.community.dev (registrati e check-in). Check-in registrati sulla piattaforma solo dal 2023 circa.",
+        "asOf": export["exportedAt"][:10],
+    }
 
 
 def build_events():
@@ -201,6 +400,9 @@ def build_events():
         item.setdefault("speakers", [])
         item.setdefault("partners", [])
         events.append(item)
+    export = load_gdg()
+    if export:
+        merge_gdg(events, export)
     events.sort(key=lambda e: e["date"])
     return events
 
@@ -394,6 +596,13 @@ def main():
     events = build_events()
     (OUT / "events.json").write_text(json.dumps(events, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     editions = build_devfest()
+    export = load_gdg()
+    if export:
+        merge_gdg_editions(editions, export)
+        community_path = OUT / "community.json"
+        community = json.loads(community_path.read_text(encoding="utf-8"))
+        community["stats"]["gdgPlatformEvents"] = gdg_totals(export)
+        community_path.write_text(json.dumps(community, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (OUT / "devfest.json").write_text(json.dumps(editions, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"events.json: {len(events)} events")
     for e in editions:

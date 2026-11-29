@@ -1,71 +1,123 @@
 ---
-import { community } from '../lib/data';
+// Unified 3-pillar "Get Involved" section replacing the former full-bleed yellow banner.
 ---
 
-<section class="call" aria-labelledby="organizer-title">
-  <div class="wrap inner">
-    <div class="lead">
-      <h2 id="organizer-title">Cerchiamo nuovi organizer</h2>
-      <p>
-        GDG Cloud Milano è gestita da un piccolo gruppo di volontari. Per organizzare più meetup servono altre persone.
-      </p>
-      <div class="btn-row">
-        <a class="btn btn--ink" href="/organizer/">Scopri come candidarti</a>
-        <a class="btn btn--quiet" href={community.links.telegram} rel="noopener">Scrivici su Telegram</a>
-      </div>
+<section class="section contribute" aria-labelledby="contribute-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="contribute-title">Get involved</h2>
     </div>
-    <ul class="roles" aria-label="Di cosa ci occupiamo">
-      <li>Scegliere i temi e cercare gli speaker.</li>
-      <li>Trovare le sedi e le aziende che ci sostengono.</li>
-      <li>Raccontare gli eventi su sito e social.</li>
-      <li>Accogliere chi arriva per la prima volta.</li>
-    </ul>
+
+    <div class="pillars">
+      <a class="pillar pillar--blue" href="/speaker/">
+        <div>
+          <h3>Propose a talk or workshop</h3>
+          <p>
+            Share what you have built: real architectures, trade-offs and what went wrong. We take talks, lightning
+            talks and workshops.
+          </p>
+        </div>
+        <span class="cta">Submit a proposal</span>
+      </a>
+
+      <a class="pillar pillar--green" href="/sponsor/">
+        <div>
+          <h3>Sponsor or host a meetup</h3>
+          <p>
+            Offer a venue in Milan for an evening meetup, or support DevFest Milano and meet a community of 2,000+
+            enthusiasts.
+          </p>
+        </div>
+        <span class="cta">Partner with us</span>
+      </a>
+
+      <a class="pillar pillar--amber" href="/organizer/">
+        <div>
+          <h3>Become an organizer</h3>
+          <p>
+            Help choose meetup topics, review proposals for the call for speakers, find venues and welcome first-timers.
+          </p>
+        </div>
+        <span class="cta">See what we need</span>
+      </a>
+    </div>
   </div>
 </section>
 
 <style>
-  .call {
-    background: var(--yellow);
-    color: var(--ink);
-    padding-block: clamp(3rem, 7vw, 5rem);
+  .head {
+    margin-bottom: 1.75rem;
   }
-  .call :focus-visible {
-    outline-color: var(--ink);
+  .head h2 {
+    margin-top: 0.4rem;
   }
-  .inner {
+  .pillars {
     display: grid;
-    gap: 2.5rem 4rem;
-    grid-template-columns: 1.1fr 1fr;
-    align-items: start;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
   }
-  .lead > * + * {
-    margin-top: 1.25rem;
-  }
-  .lead p {
-    font-size: 1.15rem;
-  }
-  .btn--quiet {
-    border-color: var(--ink);
+  .pillar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1.25rem;
+    padding: 1.5rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    background: var(--paper);
     color: var(--ink);
+    text-decoration: none;
+    transition: box-shadow 0.16s, transform 0.16s;
   }
-  .btn--quiet:hover {
-    background: rgb(255 255 255 / 0.45);
-    color: var(--ink);
+  .pillar:hover {
+    box-shadow: 0 10px 24px rgb(15 23 42 / 0.06);
+    transform: translateY(-2px);
   }
-  .roles {
-    display: grid;
-    gap: 0;
+  .pillar--blue {
+    --accent: var(--blue);
+    --cta: var(--blue-ink);
   }
-  .roles li {
-    padding-block: 1rem;
-    border-top: 2px solid var(--ink);
+  .pillar--green {
+    --accent: var(--green);
+    --cta: var(--green-ink);
   }
-  .roles li:last-child {
-    border-bottom: 2px solid var(--ink);
+  .pillar--amber {
+    --accent: var(--amber);
+    --cta: var(--amber-ink);
   }
-  @media (max-width: 52rem) {
-    .inner {
+  .code {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cta);
+    margin-bottom: 0.5rem;
+  }
+  .pillar h3 {
+    margin-bottom: 0.5rem;
+  }
+  .pillar p {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .cta {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--cta);
+  }
+
+  @media (max-width: 48rem) {
+    .head {
+      margin-bottom: 1.1rem;
+    }
+    .pillars {
       grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+    .pillar {
+      padding: 1.15rem;
+      gap: 0.9rem;
     }
   }
 </style>

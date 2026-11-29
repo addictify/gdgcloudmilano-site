@@ -1,76 +1,74 @@
 ---
 import JoinLayout from '../layouts/JoinLayout.astro';
+import PartnerLogos from '../components/PartnerLogos.astro';
 import { community, edition } from '../lib/data';
 
 const devfest2026 = edition(2026);
 const devfest2025 = edition(2025);
 
-// Built as plain strings: Astro trims the whitespace around inline expressions.
 const sponsorNames = (devfest2026?.sponsors ?? []).map((s) => `${s.name} (${s.tier})`);
-const sponsorText = sponsorNames.length > 1 ? `${sponsorNames.slice(0, -1).join(', ')} e ${sponsorNames.at(-1)}` : sponsorNames.join('');
+const sponsorText =
+  sponsorNames.length > 1
+    ? `${sponsorNames.slice(0, -1).join(', ')} and ${sponsorNames.at(-1)}`
+    : sponsorNames.join('');
 const audienceText =
-  `Developer, cloud engineer, persone di dati e AI, studenti. Il DevFest 2025 ha avuto ${devfest2025?.rsvp} iscrizioni e tre track. ` +
-  `Il DevFest 2026 ha avuto ${devfest2026?.rsvp} iscrizioni per ${devfest2026?.seats} posti e quattro track in parallelo. ` +
-  `Il gruppo conta ${community.stats.meetupMembers} iscritti su Meetup e ${community.stats.gdgPlatformMembers} sulla piattaforma GDG.`;
+  `Developers, cloud engineers, data and AI people and students: a community of 2,000+ enthusiasts. ` +
+  `DevFest Milano 2025 had ${devfest2025?.rsvp} registrations and three tracks. ` +
+  `DevFest Milano 2026 had ${devfest2026?.rsvp} registrations for ${devfest2026?.seats} seats and four parallel tracks.`;
 ---
 
 <JoinLayout
-  title="Sponsor e sedi"
-  description="GDG Cloud Milano cerca aziende che sostengano meetup e DevFest, ospitino un evento o collaborino come partner."
-  heading="Sostieni GDG Cloud Milano"
-  intro="Meetup e DevFest esistono grazie ad aziende che ci danno una sede, finanziano la giornata o ci aiutano a far conoscere gli eventi. Se vuoi incontrare la community dei developer su Google Cloud, scrivici."
+  title="Sponsors and venues"
+  description="Support GDG Cloud Milano by sponsoring DevFest Milano or hosting an evening meetup in Milan."
+  heading="Sponsors and venues"
+  intro="Our meetups and DevFest Milano exist because companies give us a room, fund the day or help us reach developers."
   tone="green"
 >
   <Fragment slot="actions">
-    <a class="btn btn--light" href={`mailto:${community.links.email}?subject=Sponsor%20e%20sedi`}>Scrivici via email</a>
-    <a class="btn btn--quiet" href="/devfest/">Guarda i DevFest passati</a>
+    <a class="btn btn--light" href={`mailto:${community.links.email}?subject=Sponsors%20and%20venues`}>Get in touch</a>
+    <a class="btn btn--ghost-dark" href="/devfest/">Past DevFest editions</a>
   </Fragment>
 
-  <h2>Come puoi aiutarci</h2>
+  <h2>Ways to partner</h2>
   <ul>
+    <li>Sponsor DevFest Milano. {`In 2026, the day was supported by ${sponsorText}.`}</li>
     <li>
-      <strong>Sponsor del DevFest.</strong> {`Nel 2026 hanno sostenuto la giornata ${sponsorText}.`}
+      Host a meetup. Evening meetups need a room for a few dozen people. Google, BIP, Mia-Platform, Talent Garden,
+      Randstad Box and Avolta have hosted us.
     </li>
     <li>
-      <strong>Una sede per un meetup.</strong> Gli incontri serali hanno bisogno di una sala per qualche decina di persone. Ci hanno
-      ospitato Google, BIP, Mia-Platform, Talent Garden, Randstad Box e Avolta.
+      Partner as a community. We have organized events with Data Science Milan, MongoDB User Group Milano, GenAI Italy,
+      Oracolo del Test and GDG on Campus PoliMi.
     </li>
-    <li>
-      <strong>Partner di community.</strong> Abbiamo organizzato eventi con Data Science Milan, MongoDB User Group Milano,
-      GenAI Italy, Oracolo del Test e GDG on Campus PoliMi.
-    </li>
-    <li>
-      <strong>Speaker dalla tua azienda.</strong> Se i tuoi team hanno qualcosa da raccontare, <a href="/speaker/">proponi un talk</a>.
-    </li>
+    <li>Send a speaker. If your teams have something to share, <a href="/speaker/">propose a talk</a>.</li>
   </ul>
 
-  <h2>Chi incontri</h2>
+  <h2>Who you will meet</h2>
   <p>{audienceText}</p>
 
-  <h2>Condizioni</h2>
-  <p>Non abbiamo un listino pubblico. Scrivici e costruiamo insieme la proposta.</p>
+  <h2>Packages</h2>
+  <p>We do not publish a price list. Email us and we will build a proposal together.</p>
+
+  <div class="eco-inline">
+    <h2>Previous hosts and partners</h2>
+    <PartnerLogos mode="ecosystem" />
+  </div>
 
   <Fragment slot="aside">
-    <h2>Come contattarci</h2>
-    <p>Scrivici via email. Dicci chi siete e se vi interessa una sede, una sponsorizzazione o una collaborazione.</p>
+    <h2>Contact us</h2>
+    <p>Email us and tell us who you are and whether you are interested in a venue, a sponsorship or a collaboration.</p>
     <ul class="links">
-      <li><a href={`mailto:${community.links.email}?subject=Sponsor%20e%20sedi`}>{community.links.email}</a></li>
+      <li><a href={`mailto:${community.links.email}?subject=Sponsors%20and%20venues`}>{community.links.email}</a></li>
       <li><a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
-    </ul>
-    <p class="muted small">Chi ci ha già sostenuto:</p>
-    <ul class="partners">
-      {community.partners.map((p) => <li>{p.name}</li>)}
     </ul>
   </Fragment>
 </JoinLayout>
 
 <style>
-  .partners {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem 1rem;
-    margin-top: 0.4rem;
-    font-weight: 600;
-    font-size: 0.97rem;
+  .eco-inline {
+    margin-top: 2.25rem;
+  }
+  .eco-inline h2 {
+    margin-bottom: 1rem;
   }
 </style>

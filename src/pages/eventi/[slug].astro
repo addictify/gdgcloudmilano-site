@@ -3,13 +3,13 @@ import Base from '../../layouts/Base.astro';
 import {
   allEvents,
   eventSlug,
-  formatRange,
-  formatWeekday,
+  formatRangeEn,
+  formatWeekdayEn,
   timeOf,
   isUpcoming,
   groupOf,
-  KIND_LABEL,
-  FORMAT_LABEL,
+  KIND_LABEL_EN,
+  FORMAT_LABEL_EN,
   REGISTRATION_URL,
   community,
 } from '../../lib/data';
@@ -23,6 +23,7 @@ const upcoming = isUpcoming(event);
 const start = timeOf(event.start);
 const end = timeOf(event.end);
 const sameDay = !event.endDate;
+const group = groupOf(event.kind, event.format);
 const where = event.venue
   ? [event.venue.name, event.venue.address, event.venue.city].filter(Boolean).join(', ')
   : event.format === 'online'
@@ -55,160 +56,263 @@ const jsonLd = {
 };
 ---
 
-<Base title={event.title} description={`${KIND_LABEL[event.kind]} di GDG Cloud Milano, ${formatRange(event.date, event.endDate)}.`} jsonLd={jsonLd}>
-  <article class="wrap page-head">
-    <p class="crumb"><a href="/eventi/">Eventi</a></p>
-    <h1>{event.title}</h1>
-
-    <dl class="facts">
-      <div>
-        <dt>Quando</dt>
-        <dd>
-          {sameDay && `${formatWeekday(event.date)} `}{formatRange(event.date, event.endDate)}
-          {sameDay && start && `, ${start}${end ? `–${end}` : ''}`}
-        </dd>
-      </div>
-      {
-        where && (
-          <div>
-            <dt>Dove</dt>
-            <dd>{where}</dd>
-          </div>
-        )
-      }
-      <div>
-        <dt>Tipo</dt>
-        <dd>
-          <span class={`mark mark--${groupOf(event.kind, event.format)}`} aria-hidden="true"></span>
-          {KIND_LABEL[event.kind] ?? event.kind}, {FORMAT_LABEL[event.format]?.toLowerCase()}
-        </dd>
-      </div>
-      {
-        event.partners.length > 0 && (
-          <div>
-            <dt>Con</dt>
-            <dd>{event.partners.join(', ')}</dd>
-          </div>
-        )
-      }
-    </dl>
-
-    {
-      upcoming ? (
-        <div class="btn-row cta">
-          <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti su GDG</a>
+<Base
+  title={event.title}
+  description={`${KIND_LABEL_EN[event.kind] ?? event.kind} by GDG Cloud Milano, ${formatRangeEn(event.date, event.endDate)}.`}
+  jsonLd={jsonLd}
+>
+  <article>
+    <section class="hero-band">
+      <div class="wrap page-head head-inner">
+        <a class="crumb" href="/eventi/">All events</a>
+        <div class="badges">
+          <span class="pill pill--dark">
+            <span class={`mark mark--${group}`} aria-hidden="true"></span>
+            {KIND_LABEL_EN[event.kind] ?? event.kind}
+          </span>
+          {
+            upcoming ? (
+              <span class="pill pill--live">Upcoming</span>
+            ) : (
+              <span class="pill pill--dark">Past event</span>
+            )
+          }
         </div>
-      ) : (
-        <p class="past muted">
-          Questo evento si è già tenuto. <a href="/eventi/">Guarda gli eventi in programma</a> o <a href={REGISTRATION_URL} rel="noopener">iscriviti su GDG</a> per i prossimi.
+        <h1>{event.title}</h1>
+      </div>
+    </section>
+
+    <div class="wrap detail-grid">
+      <div class="main-col">
+        <dl class="facts">
+          <div>
+            <dt class="mono">Date</dt>
+            <dd>
+              {sameDay && `${formatWeekdayEn(event.date)}, `}{formatRangeEn(event.date, event.endDate)}
+              {sameDay && start && `, ${start}${end ? `–${end}` : ''}`}
+            </dd>
+          </div>
+          {
+            where && (
+              <div>
+                <dt class="mono">Venue</dt>
+                <dd>{where}</dd>
+              </div>
+            )
+          }
+          <div>
+            <dt class="mono">Format</dt>
+            <dd>
+              {KIND_LABEL_EN[event.kind] ?? event.kind}, {(FORMAT_LABEL_EN[event.format] ?? event.format).toLowerCase()}
+            </dd>
+          </div>
+          {
+            event.partners.length > 0 && (
+              <div>
+                <dt class="mono">With</dt>
+                <dd>{event.partners.join(', ')}</dd>
+              </div>
+            )
+          }
+        </dl>
+
+        {event.note && <p class="note">{event.note}</p>}
+
+        {
+          event.speakers.length > 0 && (
+            <section class="speakers" aria-labelledby="sp">
+              <h2 id="sp">Speakers</h2>
+              <ul>
+                {event.speakers.map((s) => (
+                  <li>
+                    <strong>{s.name}</strong>
+                    {s.role && <span class="muted">{s.role}</span>}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          event.description && (
+            <details class="original" open={upcoming}>
+              <summary>Original event description</summary>
+              <div class="text">{event.description}</div>
+            </details>
+          )
+        }
+      </div>
+
+      <aside class="side-card">
+        <h2>{upcoming ? 'Attend this event' : 'Come to the next one'}</h2>
+        <p class="muted">
+          {
+            upcoming
+              ? 'Attendance is free, but seats are limited. Register on the official GDG chapter page.'
+              : 'This event has already taken place. Follow our GDG chapter to hear about the next ones.'
+          }
         </p>
-      )
-    }
-
-    {
-      event.note && <p class="note">{event.note}</p>
-    }
-
-    {
-      event.speakers.length > 0 && (
-        <section class="speakers" aria-labelledby="sp">
-          <h2 id="sp">Speaker</h2>
-          <ul>
-            {event.speakers.map((s) => (
-              <li>
-                <strong>{s.name}</strong>
-                {s.role && <span class="muted">{s.role}</span>}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      event.description && (
-        <details class="original">
-          <summary>Descrizione originale (può contenere istruzioni di registrazione non più valide)</summary>
-          <div class="text">{event.description}</div>
-        </details>
-      )
-    }
+        <div class="side-actions">
+          <a class="btn" href={REGISTRATION_URL} rel="noopener">
+            {upcoming ? 'Register on GDG' : 'Follow us on GDG'}
+          </a>
+          <a class="btn btn--quiet" href="/eventi/">See all events</a>
+        </div>
+      </aside>
+    </div>
   </article>
 </Base>
 
 <style>
-  .crumb {
-    margin-bottom: 1rem;
+  .head-inner {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
   }
-  h1 {
-    font-size: clamp(2rem, 1rem + 4vw, 3.5rem);
-    max-width: 22ch;
+  .crumb {
+    font-size: 0.8rem;
+    color: var(--graphite-muted);
+    text-decoration: none;
+  }
+  .crumb:hover {
+    text-decoration: underline;
+  }
+  .badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+  .badges .mark {
+    --size: 0.55rem;
+  }
+  .pill--live {
+    background: rgb(24 128 56 / 0.22);
+    border-color: rgb(134 239 172 / 0.35);
+    color: var(--green-soft);
+  }
+  .head-inner h1 {
+    max-width: 24ch;
+  }
+
+  .detail-grid {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: 2.5rem 3.5rem;
+    align-items: start;
+    padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
   }
   .facts {
-    display: grid;
-    gap: 0;
-    margin: 2rem 0 0;
-    max-width: 44rem;
+    margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: var(--paper);
+    overflow: hidden;
   }
   .facts div {
     display: grid;
-    grid-template-columns: 6rem 1fr;
-    gap: 1rem;
-    padding-block: 0.8rem;
+    grid-template-columns: 7rem 1fr;
+    gap: 0.75rem 1.25rem;
+    padding: 0.95rem 1.25rem;
+  }
+  .facts div + div {
     border-top: 1px solid var(--line);
   }
-  .facts div:last-child {
-    border-bottom: 1px solid var(--line);
-  }
   dt {
+    font-size: 0.8rem;
     color: var(--muted);
+    padding-top: 0.15rem;
   }
   dd {
     margin: 0;
-  }
-  dd .mark {
-    --size: 0.7rem;
-    margin-right: 0.4rem;
-  }
-  .cta {
-    margin-top: 1.75rem;
-  }
-  .past {
-    margin-top: 1.5rem;
-    font-size: 1rem;
+    font-size: 0.92rem;
+    font-weight: 500;
   }
   .note {
-    margin-top: 1.5rem;
-    padding-left: 1rem;
-    border-left: 0.3rem solid var(--yellow);
+    margin-top: 1.25rem;
+    padding: 0.85rem 1rem;
+    border-left: 3px solid var(--amber);
+    background: var(--surface);
+    border-radius: 0 0.5rem 0.5rem 0;
+    font-size: 0.88rem;
   }
   .speakers {
-    margin-top: 3rem;
+    margin-top: 2rem;
+  }
+  .speakers h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.85rem;
   }
   .speakers ul {
-    margin-top: 1rem;
-    max-width: 44rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    overflow: hidden;
   }
   .speakers li {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 1rem;
-    padding-block: 0.7rem;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding: 0.8rem 1.15rem;
+    font-size: 0.9rem;
+  }
+  .speakers li + li {
     border-top: 1px solid var(--line);
   }
   .original {
-    margin-top: 3rem;
-    max-width: 44rem;
+    margin-top: 2rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    padding: 0.9rem 1.15rem;
+    background: var(--surface);
   }
   .original summary {
     cursor: pointer;
     font-weight: 600;
-    padding-block: 0.6rem;
+    font-size: 0.88rem;
   }
   .text {
     white-space: pre-line;
-    margin-top: 0.75rem;
+    margin-top: 0.85rem;
     color: var(--muted);
-    font-size: 0.97rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+  }
+
+  .side-card {
+    position: sticky;
+    top: 5rem;
+    padding: 1.4rem;
+    border-radius: 0.85rem;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--blue);
+    background: var(--surface);
+    display: grid;
+    gap: 0.85rem;
+  }
+  .side-card h2 {
+    font-size: 1.15rem;
+  }
+  .side-card p {
+    font-size: 0.86rem;
+  }
+  .side-actions {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 48rem) {
+    .detail-grid {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    .facts div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+      padding: 0.8rem 1rem;
+    }
+    .side-card {
+      position: static;
+    }
   }
 </style>

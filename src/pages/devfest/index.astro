@@ -1,39 +1,44 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { heldEditions, missingEditions, editionPath, formatDate, community, today } from '../../lib/data';
+import { heldEditions, missingEditions, editionPath, formatDateEn, community, today } from '../../lib/data';
 ---
 
 <Base
   title="DevFest Milano"
-  description="Tutte le edizioni di DevFest Milano dal 2022: programma, speaker e sedi."
+  description="All DevFest Milano editions since 2022: schedules, speakers, tracks, and venues."
 >
-  <div class="wrap page-head">
-    <h1>DevFest Milano</h1>
-    <p>
-      La conferenza annuale per developer, con talk e workshop. Dal 2024 la organizzano insieme GDG Cloud Milano e GDG
-      Milano.
-    </p>
-    <div class="btn-row cta">
-      <a class="btn btn--quiet" href={community.links.devfestSite} rel="noopener">Sito di DevFest Milano 2026</a>
+  <section class="hero-band">
+    <div class="wrap page-head">
+      <h1>DevFest Milano</h1>
+      <p>
+        Our annual developer conference, with technical talks and hands-on workshops. GDG Cloud Milano and GDG Milano have
+        organized it together since 2024. It is free to attend.
+      </p>
+      <div class="btn-row cta">
+        <a class="btn btn--light" href={community.links.devfestSite} rel="noopener">Official DevFest 2026 site</a>
+        <a class="btn btn--ghost-dark" href="/speaker/">Propose a talk</a>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <div class="wrap">
+  <div class="wrap body">
     <ol class="editions">
       {
-        heldEditions.map((e) => (
+        heldEditions.map((e, idx) => (
           <li>
             <a href={editionPath(e)}>
-              <span class="y">{e.year}</span>
-              <span class="body">
-                <strong>{formatDate(e.date!)}{e.date! >= today && ' (prossima edizione)'}</strong>
-                <span>
-                  {e.venue?.name}, {e.venue?.city}
-                </span>
-                <span class="muted">
-                  {e.sessions.length} sessioni e {e.speakers.length} speaker
-                  {e.theme ? `. Tema: ${e.theme.toLowerCase()}` : ''}
-                </span>
+              <span class={`y mono ${idx === 0 ? 'is-latest' : ''}`}>{e.year}</span>
+              <span class="info">
+                <strong>
+                  {formatDateEn(e.date!)}{e.date! >= today && ' (next edition)'}
+                </strong>
+                <span>{e.venue?.name}, {e.venue?.city}</span>
+                {e.theme && <span class="muted">Theme: {e.theme.toLowerCase()}</span>}
+              </span>
+              <span class="metrics mono">
+                {e.rsvp && <span>{e.rsvp} registrations</span>}
+                <span>{e.sessions.length} sessions</span>
+                <span>{e.speakers.length} speakers</span>
               </span>
             </a>
           </li>
@@ -44,10 +49,10 @@ import { heldEditions, missingEditions, editionPath, formatDate, community, toda
     {
       missingEditions.length > 0 && (
         <aside class="memory">
-          <h2>Hai partecipato al DevFest {missingEditions.map((e) => e.year).sort().join(' o al ')}?</h2>
-          <p>
-            Non abbiamo ancora ricostruito il programma delle prime edizioni milanesi. Se hai foto, ricordi o il nome di un talk,
-            <a href={community.links.telegram} rel="noopener">scrivici su Telegram</a>.
+          <h2>Did you attend DevFest {missingEditions.map((e) => e.year).sort().join(' or ')}?</h2>
+          <p class="muted">
+            We are still reconstructing the schedules from the earliest Milan editions. If you have photos, notes, or talk
+            titles, <a href={community.links.telegram} rel="noopener">reach out on Telegram</a>.
           </p>
         </aside>
       )
@@ -57,56 +62,90 @@ import { heldEditions, missingEditions, editionPath, formatDate, community, toda
 
 <style>
   .cta {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
   }
-  .editions li {
+  .body {
+    padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
+  }
+  .editions {
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .editions li + li {
     border-top: 1px solid var(--line);
   }
   .editions a {
     display: grid;
-    grid-template-columns: 11rem 1fr;
-    gap: 1rem;
-    align-items: baseline;
-    padding-block: 1.5rem;
+    grid-template-columns: 7rem 1fr auto;
+    gap: 0.75rem 1.5rem;
+    align-items: center;
+    padding: 1.35rem 1.5rem;
     color: var(--ink);
     text-decoration: none;
+    transition: background-color 0.14s;
   }
-  .editions .y {
-    font-family: var(--display);
-    font-weight: 800;
-    font-size: clamp(2.6rem, 6vw, 4.2rem);
-    line-height: 1;
+  .editions a:hover {
+    background: var(--surface);
+  }
+  .y {
+    font-weight: 700;
+    font-size: 2rem;
     letter-spacing: -0.04em;
-    color: var(--red-ink);
+    color: var(--ink);
   }
-  .editions a:hover .y {
-    text-decoration: underline;
-    text-decoration-thickness: 0.05em;
+  .y.is-latest {
+    color: var(--red);
   }
-  .body {
+  .info {
     display: grid;
     gap: 0.15rem;
   }
-  .body strong {
-    font-family: var(--display);
-    font-size: 1.3rem;
+  .info strong {
+    font-size: 1rem;
   }
-  @media (max-width: 40rem) {
-    .editions a {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
-    }
+  .info span {
+    font-size: 0.84rem;
+  }
+  .metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    font-size: 0.8rem;
+  }
+  .metrics span {
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.4rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
   }
   .memory {
-    margin-top: 3rem;
-    padding: 1.5rem 1.75rem;
+    margin-top: 2rem;
+    padding: 1.35rem 1.5rem;
     background: var(--surface);
-    border-left: 0.4rem solid var(--yellow);
-    border-radius: 0 var(--radius) var(--radius) 0;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--amber);
+    border-radius: 0.75rem;
     max-width: 44rem;
   }
   .memory h2 {
-    font-size: 1.4rem;
-    margin-bottom: 0.5rem;
+    font-size: 1.15rem;
+    margin-bottom: 0.45rem;
+  }
+  .memory p {
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 48rem) {
+    .editions a {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      padding: 1rem;
+    }
+    .y {
+      font-size: 1.65rem;
+    }
   }
 </style>

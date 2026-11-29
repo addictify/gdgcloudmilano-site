@@ -1,0 +1,198 @@
+---
+interface SponsorItem {
+  name: string;
+  tier?: string;
+}
+
+interface Props {
+  mode: 'ecosystem' | 'sponsors';
+  sponsors?: SponsorItem[];
+}
+
+const { mode, sponsors = [] } = Astro.props;
+
+const LOGO_MAP: Record<string, { src: string; alt: string; heightClass: string }> = {
+  google: { src: '/images/logos/google.svg', alt: 'Google', heightClass: 'h-sm' },
+  datwave: { src: '/images/logos/datwave.svg', alt: 'Datwave', heightClass: 'h-md' },
+  'randstad box': { src: '/images/logos/randstad-box.png', alt: 'Randstad Box', heightClass: 'h-md' },
+  fudeo: { src: '/images/logos/fudeo.png', alt: 'Fudeo', heightClass: 'h-sm' },
+  'ai heroes': { src: '/images/logos/ai-heroes.png', alt: 'AI Heroes (Synesthesia)', heightClass: 'h-md' },
+  jetbrains: { src: '/images/logos/jetbrains.svg', alt: 'JetBrains', heightClass: 'h-sm' },
+  packt: { src: '/images/logos/packt.svg', alt: 'Packt', heightClass: 'h-xs' },
+  hoepli: { src: '/images/logos/hoepli.png', alt: 'Hoepli', heightClass: 'h-sm' },
+  "o'reilly": { src: '/images/logos/oreilly.png', alt: "O'Reilly", heightClass: 'h-xs' },
+};
+
+const logoFor = (name: string) => {
+  const key = name.trim().toLowerCase();
+  return LOGO_MAP[key] ?? null;
+};
+
+const hostLogos = [
+  { key: 'google', name: 'Google' },
+  { key: 'datwave', name: 'Datwave' },
+  { key: 'randstad box', name: 'Randstad Box' },
+  { key: 'jetbrains', name: 'JetBrains' },
+  { key: 'fudeo', name: 'Fudeo' },
+  { key: 'ai heroes', name: 'AI Heroes (Synesthesia)' },
+  { key: 'packt', name: 'Packt' },
+  { key: "o'reilly", name: "O'Reilly" },
+  { key: 'hoepli', name: 'Hoepli' },
+];
+
+const hostBadges = ['Avolta (Autogrill)', 'BIP', 'Mia-Platform', 'Talent Garden', 'Improove', 'Sticker Mule'];
+const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science Milan', 'Oracolo del Test', 'Bizzynow'];
+---
+
+{
+  mode === 'ecosystem' ? (
+    <div class="eco">
+      <div class="eco-group">
+        <h3 class="subhead">Hosts and sponsors</h3>
+        <div class="tiles">
+          {hostLogos.map((item) => {
+            const logo = LOGO_MAP[item.key];
+            return (
+              <div class="logo-tile" title={item.name}>
+                <img src={logo.src} alt={logo.alt} class={logo.heightClass} loading="lazy" />
+              </div>
+            );
+          })}
+          {hostBadges.map((name) => (
+            <span class="text-badge">{name}</span>
+          ))}
+        </div>
+      </div>
+
+      <div class="eco-group">
+        <h3 class="subhead">Community partners</h3>
+        <div class="tiles">
+          {communityPartners.map((name) => (
+            <span class="text-badge text-badge--muted">{name}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  ) : (
+    <div class="sponsor-strip" aria-label="Event sponsors">
+      <span class="label">Sponsors</span>
+      {sponsors.map((s) => {
+        const logo = logoFor(s.name);
+        return logo ? (
+          <span class="sponsor-pill">
+            <img src={logo.src} alt={logo.alt} class={logo.heightClass} />
+            {s.tier && <span class="tier">{s.tier}</span>}
+          </span>
+        ) : (
+          <span class="sponsor-pill sponsor-pill--dark">
+            <strong>{s.name}</strong>
+            {s.tier && <span class="tier">{s.tier}</span>}
+          </span>
+        );
+      })}
+    </div>
+  )
+}
+
+<style>
+  .eco {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .eco-group h3 {
+    margin-bottom: 0.75rem;
+  }
+  .tiles {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .logo-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.6rem 0.95rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--line);
+    background: #ffffff;
+  }
+  .logo-tile img {
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(100%) contrast(1.05);
+    opacity: 0.82;
+    transition: filter 0.16s ease, opacity 0.16s ease;
+  }
+  .logo-tile:hover img {
+    filter: grayscale(0%) contrast(1);
+    opacity: 1;
+  }
+  .h-xs {
+    height: 0.95rem;
+  }
+  .h-sm {
+    height: 1.2rem;
+  }
+  .h-md {
+    height: 1.45rem;
+  }
+  .text-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .text-badge--muted {
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .sponsor-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .sponsor-strip .label {
+    color: var(--graphite-muted);
+    margin-right: 0.25rem;
+  }
+  .sponsor-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 0.55rem;
+    background: #ffffff;
+    color: var(--ink);
+  }
+  .sponsor-pill img {
+    width: auto;
+    object-fit: contain;
+  }
+  .sponsor-pill .h-sm {
+    height: 1rem;
+  }
+  .sponsor-pill .h-md {
+    height: 1.15rem;
+  }
+  .sponsor-pill .tier {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .sponsor-pill--dark {
+    background: var(--graphite-card);
+    border: 1px solid var(--graphite-border);
+    color: var(--graphite-ink);
+    font-size: 0.8rem;
+  }
+  .sponsor-pill--dark .tier {
+    color: var(--graphite-muted);
+  }
+</style>

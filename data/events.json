@@ -23,7 +23,8 @@
     "partners": [],
     "note": "Primo evento della community (allora Google Cloud Developer Community Milano).",
     "description": "Join us for the first event of the new Google Cloud Developer Community Milan!\n\nSpeaker: Andrea Ulisse - Solutions Engineer @Google\n\nTalk:\nCloud AutoML deep dive\n\nAbstract:\nIf you have the data, but not enough time and/or expertise to build your own ML model, you are not alone. Many enterprises are bootstrapped for people who can build custom ML models. This is why we, at Google Cloud, have created a tool to make ML more accessible to developers through simple transfer learning. In this session, we will demonstrate Cloud AutoML Vision, a service that makes it faster and easier to create custom ML models for image recognition. Its drag-and-drop interface lets you easily upload images, train and manage models, and then deploy those trained models directly on Google Cloud.\n\nAGENDA\n18:30 - Registration\n18:45 - Google Cloud Developer Community: Intro\n19:00 - Talk: \"Cloud AutoML deep dive\"\n19:30 - Networking Aperitif\n\nN.B.:\nTo participate you should be register with your *name and surname*, if you use a nickname on Meetup.com you must send us your name and surname, otherwise you will NOT be allowed to the event.\n\nPer partecipare all'evento è necessario che siate registrati con il vostro *nome e cognome*, se usate un nickname su Meetup.com è necessario che ci comunichiate il vostro nome e cognome, altrimenti NON potrete essere ammessi all'evento.",
-    "source": "meetup:251010080"
+    "source": "meetup:251010080",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-cloud-developer-community-milano-first-meetup-automl-deep-dive/"
   },
   {
     "id": "meetup-255398632",
@@ -61,7 +62,8 @@
     "partners": [],
     "note": null,
     "description": "The Google Cloud Developer Community Milan strikes back!\nUn doppio talk per il nostro secondo Meetup!\n\n------------------------------------\nATTENTION FOLKS!!!\n\nPer partecipare all'evento è necessario che siate registrati con il vostro *nome e cognome*, se usate un nickname su Meetup.com è necessario che ci comunichiate il vostro nome e cognome, altrimenti NON potrete essere ammessi all'evento.\n------------------------------------\n\nAGENDA:\n18:30 - Registration\n18:45 - Google Cloud Developer Community Intro\n19:00 - Talk: \"Artificial Intelligence Solutions for Enterprise\" - Accenture\n19:30 - Talk: \"Security and Compliance in the Cloud\" - Google\n20:00 - Legendary Networking Aperitif\n\n------------------------------------\n• TALK 1\nArtificial Intelligence solutions for enterprise\n\n• SPEAKERS\nFrancesco Paolo Albano - Artificial Intelligence Engineer @Accenture\nBenedetta Francesca Allocca - Data Scientist @Accenture\nMatteo Calabrese - Artificial Intelligence Engineer @Accenture\n\n• ABSTRACT\nL'Intelligenza Artificiale ha rivoluzionato il modo di fare business. In questo senso, il centro d’eccellenza di Accenture Digital svolge un ruolo chiave nello sviluppo di soluzioni basate sull’AI rivolte al mondo dell’enterprise. In questo contesto, le tecnologie Google sono al centro degli use-case di successo (TensorFlow, Datalab, Cloud AI products, Kubernetes Engine) sono i principali servizi coinvolti nello sviluppo delle soluzioni adottate dal team AI per trasformare il business dei grandi player di mercato. Parliamone insieme!\n\n------------------------------------\n• TALK 2\nSecurity and compliance in the Cloud\n\n• SPEAKER\nAndrea Ulisse - Solutions Engineer @Google\n\n• ABSTRACT\nMantenere le applicazioni e i dati sicuri in cloud è una responsabilità condivisa tra gli sviluppatori e i platform providers. In questa sessione, vi aiuteremo a capire le funzionalità fornite dall'infrastruttura Google e quali capacità offerte da Google Cloud potete usare per proteggere le vostre applicazioni e dati sensibili.\n\n------------------------------------\n* All talks will be in italian *\n* Tutti i talks saranno in italiano *\n\nCheers!",
-    "source": "meetup:255398632"
+    "source": "meetup:255398632",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-ai-solutions-for-enterprise-security-and-compliance-in-the-cloud/"
   },
   {
     "id": "meetup-256623990",
@@ -90,7 +92,8 @@
     ],
     "note": null,
     "description": "+++ AVVISO IMPORTANTE +++\n\n- Registrazione obbligatoria su EventBrite -\nhttps://www.eventbrite.it/e/biglietti-milano-meetup-aperitech-di-google-cloud-developer-community-milano-52490326981\n\nTALK IN ITALIANO\n\n------------------------------------------------------------------------------------------------------\nDescrizione:\n\nTanto tempo fa in una galassia lontana lontana gli sviluppatori (Frontend, Backend o Mobile) si ritrovavano a dover sviluppare applicazioni complesse investendo tanto tempo e risorse per ottenere risultati apprezzabili.\n\nOggi in una galassia ricca di nuove tecnologie e opportunità vedremo insieme come sfruttare al meglio Firebase per ottenere facilmente e velocemente applicazioni complesse, performanti e stabili. Insieme affronteremo la rotta di kessel in meno di 12 parsec.\n\nSPEAKER\nMichel Murabito - Developer Senior @Spindox\n\nTorinese di nascita, espatriato in Sicilia attualmente vive a Milano. Tech positive sin dalla tenera età, cinefilo, arciere. Sviluppatore per lavoro e passione. Community addict e appassionato di relazioni e public speaking. Famoso per le sue magliette e simpatico q.b. Il suo motto: Web Developer by day. Superhero wannabe by night\n\n------------------------------------------------------------------------------------------------------\n\nAGENDA:\n19:00 Registrazione\n19:15 Google Cloud Developer Community Intro\n19:30 Talk \"A Jedi Path to ServerLess with Firebase\"\n20:25 Aperitivo Networking\n21.00 Ci salutiamo!\n\n+++ Biglietti su EVENTBRITE +++\nhttps://www.eventbrite.it/e/biglietti-milano-meetup-aperitech-di-google-cloud-developer-community-milano-52490326981\n\nRingraziamo a #Aperitech by Codemotion e Milano Luiss Hub per ospitare il nostro meetup.",
-    "source": "meetup:256623990"
+    "source": "meetup:256623990",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-a-jedi-path-to-serverless-with-firebase/"
   },
   {
     "id": "meetup-259120692",
@@ -120,7 +123,8 @@
     "partners": [],
     "note": null,
     "description": "TALK IN ITALIANO\n\n------------------------------------------------------------------------------------------------------\nREGISTRAZIONE OBBLIGATORIA SU EVENTBRITE\n\nhttps://www.eventbrite.it/e/biglietti-lera-delle-app-intelligenti-google-ml-kit-e-il-machine-learning-4-mobile-56938898779?ref=eios\n------------------------------------------------------------------------------------------------------\n\nTALK 1\n\nAt The Gate Of The 3rd Neural Age\nAbstract: negli anni 40 l’uomo inizia a progettare il primo cervello sintetico, gli esperimenti sono incoraggianti e anticipano la rivoluzione neurale che arriverà (solo) 70 anni più tardi. Nel 2012 le Reti Neurali mostrano per la prima volta il loro potenziale “distruttivo”, 20 anni di R&D vengono spazzati da un paper che rivoluziona la Computer Vision. Il 2020 è vicino e l’era della “consapevolezza neurale” è alle porte.\n\nSpeaker:\nAlessandro Ferrari | CEO, co-Founder @ ARGO Vision\nBio: laurea Magistrale in Informatica, 10+ anni di esperienza in Computer Vision e del Machine Learning con particolare attenzione a localizzazione, tracking e riconoscimento di oggetti. Nel 2016 fonda ARGO Vision, una startup innovativa che sviluppa soluzioni proprietarie AI-based per diversi mercati (AR, VR, Smart Parking, etc.). L'intelligenza artificiale di ARGO Vision è utilizzata da molteplici aziende per i loro prodotti come, ad esempio, \"CyclopEye\" il sensore neurale per lo smart parking più avanzato al mondo.\n\nTALK 2\n\nGoogle ML-Kit e il machine learning 4 mobile\nAbstract: nell'era del Deep Learning, le risorse computazionali richieste dalle Reti Neurali sono un problema per l'elaborazione real-time su device mobili. La complessità dei modelli addestrati è un fattore critico che può inficiare l'efficienza di un prodotto. Per gli sviluppatori in ambito mobile, Google MLKit viene in aiuto permettendo valutazione real-time in cloud o direttamente su device.\n\nSpeaker:\nGabriele Lombardi | CTO, co-Founder @ ARGO Vision\nBio: Ph.D. in matematica applicata alle scienze computazionali con 10+ anni di ricerca in ambito accademico, ha all’attivo una ventina di pubblicazioni scientifiche. Ha svolto la professione di consulente IT per diverse aziende Italiane per più di 15 anni. Nel 2016 fonda ARGO Vision, dove ricopre il ruolo di CTO. Esperienza decennale come developer e formatore scientifico, è il leader della ricerca e sviluppo all’interno di ARGO Vision.\n\n------------\nAGENDA\n\n19:15 Registrazione\n19:30 Google Cloud Developer Community Intro\n19:45 \"L'era delle app intelligenti\"\n20:30 Aperitivo Networking\n21.00 Ci salutiamo!\n\n------------------------------------------------------------------------------------------------------\nREGISTRAZIONE OBBLIGATORIA SU EVENTBRITE\n\nhttps://www.eventbrite.it/e/biglietti-lera-delle-app-intelligenti-google-ml-kit-e-il-machine-learning-4-mobile-56938898779?ref=eios\n------------------------------------------------------------------------------------------------------\n\nSeguiteci su:\nhttps://www.meetup.com/it-IT/Google-Cloud-Developer-Community-Milano/\nhttps://twitter.com/gcdcmilano\n\nLa nostra mail:\ninfo@gdgcloudmilano.it",
-    "source": "meetup:259120692"
+    "source": "meetup:259120692",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-lera-delle-app-intelligenti-google-ml-kit-e-il-machine-learning-4-mobile/"
   },
   {
     "id": "meetup-261514838",
@@ -150,7 +154,8 @@
     "partners": [],
     "note": null,
     "description": "*** ALL TALKS IN ENGLISH ***\n------------------------------------------------------------------------------------------------------\n\nTALK 1\nSimone Schiano will tell us all about the latest news from Google Cloud Next event held in San Francisco just one month ago. He had the chance to attend the event in person, so we will have a grasp of the fresh air from the bay area discovering the big announcements that were made during the event.\n\nSimone Schiano is a master student @ Politecnico di Milano and GCDC co-organizer. Code lover, full stack developer, enthusiast of cloud platforms, passionate about data and basketball ;)\n\nTALK 2\nLearn the best practices on open source project and CI/CD in cloud environments. Git-flow and feature branches are only the tip of the iceberg that Eddie Jaoude will delight us with!\n\nAbstract:\nOpen Source powers most of the internet, through the existence of linux, python, angular and bootstrap to name a few.\nWith some Open Source projects having in excess of 70,000 contributors, it is necessary for there to be methods and standards in order for these projects to succeed.\nWe will be looking at how we can best manage and deploy the great tools we have at our disposal in order to achieve better collaboration, less technical conflicts and ultimately a more inclusive project.\nThis talk will also look at one of the biggest drivers in Open Source: it’s Community, and how best to be part of this Community both from a contributor and maintainer perspective.\n\nEddie Jaoude is among the most commited open source contributors, figuring in the top 500 developers contributing to open source projects! Have a look at his twitter account: https://twitter.com/eddiejaoude\n\n------------\nAGENDA\n\n19:15 Registrazione\n19:30 Google Cloud Developer Community Intro\n19:40 Tales from San Francisco - G cloud news\n20:00 Open source best practices CI/CD\n21.00 Ci salutiamo!\n\nhttps://t.me/gcdcmilano\nhttps://twitter.com/gcdcmilano\ninfo@gdgcloudmilano.it",
-    "source": "meetup:261514838"
+    "source": "meetup:261514838",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-from-san-francisco-to-london-news-g-cloud-and-open-source-best-practices/"
   },
   {
     "id": "meetup-262549819",
@@ -179,7 +184,8 @@
     ],
     "note": null,
     "description": "Il sesto appuntamento con la community Google Cloud sta arrivando!\n\n+++ AVVISO IMPORTANTE +++\n\n- Registrazione obbligatoria su EventBrite -\n\nhttps://www.eventbrite.it/e/biglietti-milano-meetup-aperitech-di-google-cloud-developer-community-milano-63042765609\n\n------------------------------------------------------------------------------------------------------\nTALK 1\nL'AI Conversazionale con Google: DialogFlow\nAbstract: è ormai più che evidente quanto importante sia per Google l'Artificial Intelligence: Sundar Pichai, CEO di Google, così ha detto pochi mesi fa AI is one of the most important things that humanity is working on. It's more profound than electricity and fire\".\nDurante questo meetup vedremo un'overview dell'ampio spettro di servizi di AI che Google Cloud Platform offre approfondendo i servizi di AI conversazionale e soprattutto DialogFlow.\nSpeaker:\nElena Gagliardoni | Deep Learning Scientist - NLP in Samsung AI Bixby Project @HARMAN International\nBio: laurea Magistrale cum lode in Matematica e Master II livello in Data Science e Machine Learning, 3+ anni di esperienza nello sviluppo di soluzioni AI-based in ambito Natural Language Process e Conversational Assistance.\nAGENDA:\n\n19:00 Registrazione\n19:15 GDG Cloud Intro\n19:30 Google for Conversational AI: DialogFlow\n20:30 Aperitivo Networking\n21.00 Ci salutiamo!\n\n+++ Biglietti su EVENTBRITE +++\n\nhttps://www.eventbrite.it/e/biglietti-milano-meetup-aperitech-di-google-cloud-developer-community-milano-63042765609\n\nRingraziamo a #Aperitech by Codemotion e Milano Luiss Hub per ospitare il nostro meetup.",
-    "source": "meetup:262549819"
+    "source": "meetup:262549819",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-6th-gdg-cloud-event-google-for-conversational-ai-dialogflow/"
   },
   {
     "id": "meetup-264781541",
@@ -212,7 +218,8 @@
     ],
     "note": null,
     "description": "+++ AVVISO IMPORTANTE +++\n\n- Registrazione obbligatoria su EventBrite -\n\nhttps://www.eventbrite.it/e/biglietti-milano-meetup-aperitech-di-gdg-cloud-milano-71656754281\n\n*** ALL TALKS IN ITALIAN ***\n\n------------------------------------------------------------------------------------------------------\n\nInfrastructure as code\nIn questo meetup esploreremo come l'infrastuttura as code (IaC) o immutabile permetta di semplificare e rendere più sicure\nle operazioni di devops e permetta la diminuzione dei costi operativi qualora le risorse non abbiano utilizzo costante.\n\n---\nTransizione a infrastruttura pay per use sfruttando l'elasticità del cloud\nMarco Siviero - Application team leader\n\nIn questo talk verrà presentato un caso d'uso reale di utilizzo di infrastructure as code come driver di transizione da un modello di infrastruttura statica a un modello di infrastruttura \"pay per use\" instanziata solo nel momento del reale utilizzo, con conseguente riduzione dei costi operativi e dei rischi (errori umani e sicurezza).\n\n---\nInfrastructure as code su GCP\nGianluca Moretti - Senior software engineer\n\nIn questo talk verrà presentato l'utilizzo di Deployment Manager, tool fornito dalla piattaforma GCP per creare infrastrutture software distribuite in maniera dichiarativa.\n\n------------------------------------------------------------------------------------------------------\n\nAGENDA\n\n19:15 Registrazione\n19:30 GDG Cloud Milano Intro\n19:40 Transizione a infrastruttura pay per use\n20:10 Infrastructure as code su GCP\n21.00 Ci salutiamo!\n\nhttps://t.me/gcdcmilano\n\n---\n+++ AVVISO IMPORTANTE +++\n\n- Registrazione obbligatoria su EventBrite -\n\nhttps://www.eventbrite.it/e/biglietti-milano-meetup-aperitech-di-gdg-cloud-milano-71656754281",
-    "source": "meetup:264781541"
+    "source": "meetup:264781541",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-infrastructure-as-code-deployment-manager/"
   },
   {
     "id": "meetup-265741083",
@@ -238,7 +245,11 @@
     "partners": [],
     "note": null,
     "description": "*** ALL TALKS IN ENGLISH ***\n\nSpeaker: Jordan Tigani\nDirector of Product Management for Google Big Query\n\nTALK:\nBigQuery founding engineer Jordan Tigani will give a deep dive into BigQuery architecture; how it works, how it was put together, and what makes it so fast and so scalable. In addition, he'll talk about where Google's data analytics platform is going and ideas for the future.\n\nAGENDA\n19:00 Registration\n19:15 GDG Cloud Milano Intro\n19:30 Main Talk\n20:30 End of the event\n\nhttps://t.me/gdgcloudmilano",
-    "source": "meetup:265741083"
+    "source": "meetup:265741083",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-cloud-next-inside-google-big-query/",
+    "stats": {
+      "registered": 13
+    }
   },
   {
     "id": "meetup-266905731",
@@ -264,7 +275,11 @@
     "partners": [],
     "note": null,
     "description": "+++ AVVISO IMPORTANTE +++\n\n- Registrati anche sulla piattaforma codemotion -\n\nhttps://community.codemotion.com/gdg-cloud-milano/meetups/meetup-aperitech-milano-di-gdg-cloud-milano\n\n*** ALL TALKS IN ITALIAN ***\n\n------------\nTALK\nFirebase Functions - Il lato chiaro e scuro della Forza\n\nFirebase rende incredibilmente facile scrivere, distribuire e scalare funzioni e servizi backend senza preoccuparsi dell’infrastruttura e di framework/librerie. Ma quali sono le reali potenzialità e (soprattutto) cosa dobbiamo fare per non cedere al lato oscuro ed implementare correttamente API REST, trigger automatici o funzioni custom? In questo talk esploreremo il paradigma “serverless” offerto da Firebase e come sfruttarlo per rendere la galassia un posto (leggermente) migliore.\n\nSPEAKER\nMichel Murabito\nDeputy CTO, Developer in the Soul, Superhero Wannabe By Night!\n\nAGENDA\n19:15 Registrazione\n19:30 GDG Cloud Milano Intro\n19:45 Firebase Functions\n21.30 Ci salutiamo!\n\nhttps://t.me/gcdcmilano",
-    "source": "meetup:266905731"
+    "source": "meetup:266905731",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-firebase-functions-il-lato-chiaro-e-scuro-della-forza/",
+    "stats": {
+      "registered": 4
+    }
   },
   {
     "id": "meetup-268082328",
@@ -287,7 +302,8 @@
     ],
     "note": null,
     "description": "+++ AVVISO IMPORTANTE +++\n\nPer iscriverti correttamente all'evento è necessario registrarsi attraverso la piattaforma di Codemotion (**per favore, ricordarsi di annullare la registrazione nel caso di disguidi così da permettere il reciclo dei posti**) :\n\nhttps://community.codemotion.com/gdg-cloud-milano/meetups/meetup-aperitech-di-febbraio-di-gdg-cloud-milano\n\nUnisciti a noi per il nostro primo Cloud Study Jam e fai esperienza pratica con Kubernetes. Supportiamo anche chi non ha mai approfondito l'argomento.\n\nDopo la Study Jam, riceverai un accesso gratuito di 30 giorni all'intero catalogo Qwiklabs, in modo da poter continuare a sviluppare le tue abilità a casa. Completa tutti i laboratori della quest di questa sessione e ottieni un mese di accesso gratuito aggiuntivo a Qwiklabs e un badge ufficiale per arricchire il tuo profilo online.\n\nAGENDA\n18:30-18:40 Registrazione\n18:40-19:00 Intro Docker e Kubernetes (per i più inesperti)\n19:00-20:30 GCP Quicklab \"Kubernetes Solutions\"\n20-30:21:00 Aperitivo di Networking\n\nCosa ti serve?\nPorta un laptop! I laboratori verranno eseguiti su tutte le ultime versioni dei browser più diffusi. Per una migliore esperienza, assicurati che sul tuo laptop sia installato Firefox o Chrome.\n\nQuanto costa?\nNulla. L'evento è assolutamente gratuito, ma i posti sono limitati quindi non attardarti a prenotare il tuo posto.\n\nDove devi recarti?\nPresso Wild Code School, via Carlo Farini 32, Milano, a 10 minuti a piedi dalla stazione metro Garibaldi.\n\nUn ringraziamento agli amici del GDG Cloud Roma ( https://www.meetup.com/gdgcloudroma ) per le varie dritte ;) ogni somiglianza del post al vostro Study Jam è puramente casuale!!!",
-    "source": "meetup:268082328"
+    "source": "meetup:268082328",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-cloud-milano-study-jam-kubernetes/"
   },
   {
     "id": "meetup-269630367",
@@ -309,7 +325,11 @@
     "partners": [],
     "note": null,
     "description": "Il primo evento online di GDG Cloud Milano vede una live code in cui impareremo a sviluppare un’app in Angular da zero e deployare all’interno di Google Kubernetes Engine per mezzo della piattaforma CI/CD Gitlab CI.\n\n👉 Il link del live stream di YouTube :\nhttps://www.youtube.com/watch?v=IBNwrk24BLk\n\nAGENDA\n18:30-18:40 Inizio stream live e introduzione\n18:40-19:00 Introduzione a Docker, Kubernetes e GitLab-CI (per i più inesperti)\n19:00-19:30 Sviluppiamo una semplice app con Angular 9 ed Helm\n19:30-20:00 Setup e deploy tramite GitLab-CI\n20:00-20:30 Go live e test tramite la community :)\n20-30:21:00 Aperitivo di Networking Digitale, Q&A e Smanettamento\n\n📑 𝙎𝙚𝙞 𝙞𝙣𝙩𝙚𝙧𝙚𝙨𝙨𝙖𝙩𝙤 𝙖𝙙 𝙖𝙫𝙚𝙧𝙚 𝙨𝙡𝙞𝙙𝙚 𝙚 𝙘𝙤𝙙𝙞𝙘𝙚? Compila un piccolo form alla fine dell'evento ed avrai accesso a tutto il materiale :)\n\nCosa ti serve?\nUna connessione ad internet ed un po’ di tempo libero per seguire lo stream. Prepara qualcosa da bere e da mangiare insieme agli altri della community :)\n\nQuanto costa?\nNulla. L'evento è assolutamente gratuito!\n\nChi e' lo Speaker?\nLudovico Russo ha ottenuto un PhD in Cloud Computing and Robotics presso il Politecnico di Torino. Attualmente lavora come consulente e inprenditore nel mondo del Cloud Computing, utilizzando principalmente kubertes e GCP!",
-    "source": "meetup:269630367"
+    "source": "meetup:269630367",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-webmeetup-1-gdg-cloud-milano-live-code-cicd-con-gitlab-ci-e-kubernetes/",
+    "stats": {
+      "registered": 16
+    }
   },
   {
     "id": "meetup-270058159",
@@ -333,7 +353,11 @@
     ],
     "note": null,
     "description": "Finalmente si parla di Intelligenza Artificiale e Machine Learning e come farle grazie a GCP attraverso le esperienze di everis Italia.\n\nIl secondo evento online di GDG Cloud Milano vede un viaggio nei servizi di AI offerti dalla piattaforma di Google Cloud con un particolare interesse ad AutoML. Per concludere una live demo con AutoML Tables.\n\n👉 Il link del live stream di YouTube :\nhttps://www.youtube.com/watch?v=W2yh-QdW3Eg\n\nAGENDA\n18:30-18:40 Inizio stream live e introduzione\n18:40-18:45 Introduzione al centro di eccellenza AI di everis Italia su tecnologia Google Cloud\n18:45-18:55 AI e Machine Learning: sfide e risultati\n18:55-19:25 Google Cloud AI Platform e AutoML\n19:25-19:40 Demo Google Cloud AutoML Tables\n19:40-19:50 Q&A, commenti e saluti =)\n\nCosa ti serve?\nUna connessione ad internet ed un po’ di tempo libero per seguire lo stream. Prepara qualcosa da bere e da mangiare insieme agli altri della community :)\n\nQuanto costa?\nNulla. L'evento è assolutamente gratuito!\n\nChi e' lo Speaker?\nOnofrio Petragallo ha 13 anni di esperienza in aziende di consulenza IT.\nAd oggi è il Manager responsabile per l’area Artificial Intelligence di everis Italia, azienda in cui lavora da 10 anni. Appassionato di tecnologia da quando aveva 8 anni, ama le tecnologie Google e il mondo open source.",
-    "source": "meetup:270058159"
+    "source": "meetup:270058159",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-webmeetup-2-gdg-cloud-milano-ai-platform-automl-with-demo/",
+    "stats": {
+      "registered": 9
+    }
   },
   {
     "id": "meetup-270361353",
@@ -355,7 +379,11 @@
     "partners": [],
     "note": null,
     "description": "Il terzo evento online di GDG Cloud Milano torna a parlare di DevOps con Davide Di Stefano! Slegandoci da dettagli implementativi, parleremo di DevOps nella sua definizione, di metodologie e delle \"Three Ways\".\n\n👉 Il link del live stream di YouTube :\nhttps://www.youtube.com/watch?v=KY1xlmlS5Zs\n\nAGENDA\n18:30-18:40 Inizio stream live e Introduzione\n18:40-18:50 Storia e Definizione del DevOps\n18:50-19:15 The Three Ways: Flow, Feedback e Continuous Learning ed Experimentation\n19:15-19:40 Deployment Pipeline, Conclusioni e Q&A\n\nChi e' lo Speaker?\nDavide Di Stefano è un professionista dell'IT con più di 15 anni di esperienza maturata sul campo. Specializzato nell'ambito del mobile e in UX design, ha da diverso tempo scoperto la passione per gli strumenti di automatizzazione dei processi, avvicinandosi sempre più al mondo del DevOps.\nAd oggi è Team Leader ad Arancia-ICT S.R.L\n\nCosa ti serve?\nUna connessione ad internet ed un po’ di tempo libero per seguire lo stream. Prepara qualcosa da bere e da mangiare insieme agli altri della community :)\n\nQuanto costa?\nNulla. L'evento è assolutamente gratuito!",
-    "source": "meetup:270361353"
+    "source": "meetup:270361353",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-webmeetup-3-gdg-cloud-milano-devops-questo-sconosciuto/",
+    "stats": {
+      "registered": 8
+    }
   },
   {
     "id": "meetup-273751711",
@@ -377,7 +405,11 @@
     "partners": [],
     "note": null,
     "description": "Insieme all'autunno, torna il GDG Cloud Milano con il quarto evento online. Si parlerà di Istio e Anthos Service Mesh con 𝐆𝐢𝐨𝐯𝐚𝐧𝐧𝐢 𝐆𝐚𝐥𝐥𝐨𝐫𝐨 direttamente da Google Cloud.\n\nVedremo come usare Anthos Service Mesh, basata su Istio, per implementare visibilità tramite 𝐦𝐨𝐧𝐢𝐭𝐨𝐫𝐢𝐧𝐠, 𝐥𝐨𝐠𝐠𝐢𝐧𝐠 e 𝐭𝐫𝐚𝐜𝐢𝐧𝐠, 𝐦𝐞𝐭𝐭𝐞𝐫𝐞 𝐢𝐧 𝐬𝐢𝐜𝐮𝐫𝐞𝐳𝐳𝐚 𝐭𝐮𝐭𝐭𝐞 𝐥𝐞 𝐜𝐨𝐦𝐮𝐧𝐢𝐜𝐚𝐳𝐢𝐨𝐧𝐢 e gestire il 𝐫𝐨𝐮𝐭𝐢𝐧𝐠 delle richieste in una mesh di 𝐦𝐢𝐜𝐫𝐨𝐬𝐞𝐫𝐯𝐢𝐳𝐢, il tutto senza richiedere cambiamenti alle applicazioni.\n\n👉 Il link del live stream di YouTube :\n>> https://www.youtube.com/watch?v=lf4X3-LZ4M8\n\nAGENDA\n18:30-18:40 Inizio stream live e Introduzione\n18:40-18:50 Cosa sono e come funzionano Istio ed Anthos Service Mesh\n18:50-19:05 Observability e SLO monitoring\n19:05-19:20 Encryption, Autenticazione ed Autorizzazione\n19:20-19:30 Request Routing e Canary Release\n19:30-19:40 Conclusioni e Q&A\n\nChi e' lo Speaker?\nGiovanni Galloro Lavora in Google da 3 anni e mezzo coma Application Modernization Solution Specialist aiutando organizzazioni di vario tipo che vogliono implementare nuove applicazioni o modernizzare quelle esistenti usando Kubernetes, Istio, ed in generale gli strumenti e le pratiche legati alle architetture Cloud Native.\nPrima di Google ha lavorato in Microsoft, Red Hat, VMware ed HP.\n\nCosa ti serve?\nUna connessione ad internet ed un po’ di tempo libero per seguire lo stream. Prepara qualcosa da bere e da mangiare insieme agli altri della community :)\n\nQuanto costa?\nNulla. L'evento è assolutamente gratuito!",
-    "source": "meetup:273751711"
+    "source": "meetup:273751711",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-webmeetup-4-gdg-cloud-milano-gestire-microservizi-con-anthos-service-mesh/",
+    "stats": {
+      "registered": 28
+    }
   },
   {
     "id": "meetup-286282998",
@@ -403,7 +435,11 @@
     "partners": [],
     "note": "Primo evento in presenza dopo due anni di eventi online.",
     "description": "🤩🤩 Di nuovo in presenza, dopo 2 anni 🤩🤩\n\nE torniamo con tante novità calde calde (dato il clima poi...)\n\nPer iniziare, una nuova location, super centrale e di design 😉\n\nNon vediamo l'ora di rivedervi!\n\n***\n\nTALK\n\nMigrate for Anthos\n\nDurante questo incontro vedremo come utilizzare Migrate for Anthos per supportare ed accelerare la trasformazione applicativa secondo un paradigma Cloud-Native. Nello specifico , approfondiremo insieme l’utilizzo di Anthos come piattaforma di orchestrazione Applicativa in un contesto Multi-cloud.\n\n++ Agenda\n\n18:45 – 18:55 Welcome & Introduzione\n\n18:55 – 19:05 Perché il Multicloud con Google Anthos\n\n19:05 – 19:20 Cosa è e come funziona Migrate for Anthos\n\n19:20 – 19:50 Use case Migrazione Applicativa con Migrate for Anthos \n\n19:50 - 20:00 Conclusioni e Q&A\n\n++Chi è lo Speaker?\n\nRiccardo Ferracuti lavora in BIP come Senior Cloud Architect aiutando le organizzazioni ad estendere la propria visone nel contesto Multi-Cloud facendo leva sulla trasformazione delle Applicazioni Core secondo un paradigma Cloud-native.\n\nhttps://t.me/gcdcmilano",
-    "source": "meetup:286282998"
+    "source": "meetup:286282998",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-migrate-for-anthos/",
+    "stats": {
+      "registered": 20
+    }
   },
   {
     "id": "meetup-287302278",
@@ -445,7 +481,11 @@
     "partners": [],
     "note": null,
     "description": "Rieccoci con un nuovo evento tutto scintillante su Vertex AI.\n\nLa nuova location è stata collaudata e confermata, ci vediamo tutti in Torre Liberty il 26!! 😉\n\nNon vediamo l'ora di rivedervi!\n\n🚨🚨🚨🚨 !!!!!!!!ATTENZIONE!!!!! 🚨🚨🚨🚨\n\nPer poter accedere alla location, vi invitiamo a compilare il seguente form in modo da ricevere l'invito --> Accesso alla location\n\n🚨🚨🚨🚨 !!!!!!-------------------!!!!!! 🚨🚨🚨🚨\n\nTALK\n\nSpeedUp MLOps with Vertex AI\n\nDurante questo incontro vedremo una panoramica di Vertex AI e come utilizzarlo per creare un framework operativo e organizzativo che permetta di gestire il ciclo di vita, il monitoraggio e le operazioni di un modello di machine learning.\n\n++ Agenda\n\n18:45 – 18:55 Welcome & Introduzione\n\n18:55 – 19:30 Introduzione a Vertex AI\n\n19:35 – 20:30 Use case Speed up MLOps in Generali\n\n20:30 - 21:00 Conclusioni e Q&A\n\n++Chi sono gli Speaker?\n\nIvan Nardini\n\nCustomer Engineer specialized in AI/ML and MLOps - Google Italia\n\nDiego Paladini\n\nLead @AutoML & Monitoring - Generali Italia\n\nMatteo Femia\n\nData Engineer @AutoML & Monitoring - Generali Italia\n\nAgnese Niccolò\n\nData Scientist @AutoML & Monitoring - Generali Italia\n\nCarolina Beretta\n\nML Engineer @AutoML & Monitoring - Generali Italia\n\nhttps://t.me/gcdcmilano",
-    "source": "meetup:287302278"
+    "source": "meetup:287302278",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-speed-up-mlops-with-vertex-ai/",
+    "stats": {
+      "registered": 24
+    }
   },
   {
     "id": "meetup-288969425",
@@ -481,7 +521,11 @@
     ],
     "note": null,
     "description": "Rieccoci con un nuovo evento tutto scintillante su Vertex AI.\n\nCi vediamo tutti in Torre Liberty il 13!! 😉\n\nNon vediamo l'ora di rivedervi!\n\nSe parteciperai all'evento avrai l'opportunità di vincere un biglietto gratis per il containerDay -> http://2022.containerday.it/talks_speakers\n\nRingraziamo i nostri nuovi partner di www.grusp.org\n\n🚨🚨🚨🚨 !!!!!!!!ATTENZIONE!!!!! 🚨🚨🚨🚨\n\nPer poter accedere alla location, vi invitiamo a compilare il seguente form in modo da ricevere l'invito --> Accesso alla location\n\n🚨🚨🚨🚨 !!!!!!-------------------!!!!!! 🚨🚨🚨🚨\n\n***\n\nTALK\n\nCustomer Service with Vertex AI\n\nDurante questo incontro vedremo:\n\nIn che modo un'azienda può rendere più efficiente il proprio call-center nella gestione delle chiamate sfruttando i dati e l'AI?\n\nSe ti interessa scoprire come il team data di Facile.it ha risolto questo problema di business, prioritizzando in tempo reale l'ordine col quale contattare i propri clienti, non perdere questo evento.\n\nTratteremo di come abbiamo utilizzato Google Vertex AI per la creazione del modello e per la gestione del suo ciclo di vita, ma anche di serving in streaming, di code di messaggi e di CI/CD e di come tutto questo si integra nei processi aziendali.\n\nNon mancare!\n\n++ Agenda\n\n18:45 – 18:55 Welcome & Introduzione\n\n18:55 – 19:30 Introduzione al model experimentation e tracking con Vertex AI\n\n19:35 – 20:30 Use case Customer service in Facile.it\n\n20:30 - 21:00 Conclusioni e Q&A\n\n++Chi sono gli Speaker?\n\nIvan Nardini\n\nCustomer Engineer specialized in AI/ML and MLOps - Google Italia\n\nValerio Di Tinno\n\nData Engineer @ Facile.it\n\nJacopo Demichelis\n\nData Scientist @ Facile.it\n\nhttps://t.me/gcdcmilano",
-    "source": "meetup:288969425"
+    "source": "meetup:288969425",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-customer-service-with-vertex-ai/",
+    "stats": {
+      "registered": 8
+    }
   },
   {
     "id": "meetup-290140991",
@@ -525,7 +569,11 @@
     ],
     "note": null,
     "description": "Chiudiamo l'anno in bellezza con un nuovo evento su Google Cloud!\n\nCi vediamo tutti il 12 dicembre in Via Carlo Imbonati 18 a Milano @ Mia Platform!! 😉\n\nNon vediamo l'ora di rivedervi! ✨✨\n\n***\n\nTALK\n\nThe Google way to start a project without infrastructure.\n\nDurante questo incontro vedremo:\n\nCome scrivere e costruire pipeline senza la necessità di un'infrastruttura pre-provisioned utilizzando Cloud Workstation, Skaffold v2, Cloud Build, Cloud Deploy e Cloud Run.\nCome usare Terraform per Drift detection e Disaster recovery​\n\nNon mancare!\n\n++ Agenda\n\n18:45 – 18:55 Welcome & Introduzione\n\n18:55 – 19:50 The Google way to start a project without infrastructure.\n\n19:55 – 20:30 Terraform for Drift detection and Disaster recovery\n\n20:30 - 21:00 Conclusioni e Q&A\n\n++Chi sono gli Speaker?\n\nFederico Iezzi\n\nCustomer Engineer@Google\n\nAndrea Cervesato\n\nCloud Solution Architect@Google\n\nDanilo Trombino\n\nCloud Solution Architect @ Bip xTech\n\nMaksym Shmaryha\n\nCloud Data Architect @ Bip xTech\n\nEleonora Donadini\n\nCloud Engineer @ Bip xTech\n\nhttps://t.me/gcdcmilano\n\nAgenda\n\n6:30 PM: Welcome & Introduzione\n\n6:55 PM: The Google way to start a project without infrastructure.\n\n7:55 PM: Terraform for Drift detection and Disaster recovery\n\n8:25 PM: Conclusioni e Q&A",
-    "source": "meetup:290140991"
+    "source": "meetup:290140991",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-the-google-way-to-start-a-project-without-infrastructure/",
+    "stats": {
+      "registered": 28
+    }
   },
   {
     "id": "meetup-292127561",
@@ -551,7 +599,12 @@
     "partners": [],
     "note": null,
     "description": "Hi everyone! 😊We are so happy to announce our next event about Vertex AI.\n\nWhen? March 24 at 18.45\nWhere? Google Italy - Arena - Via Federico Confalonieri 4, Milan 🎉\n\nA super big thanks to Google Italy for hosting us! 🙌🏻\n\n🚨🚨🚨 !!!!!!!!ATTENTION!!!!! 🚨🚨🚨\n\nIn order to access the location, it is necessary to fill in the following form -> Link to the form\n\n🚨🚨🚨 !!!!!!!!!!---------------!!! !!! 🚨🚨🚨\n\n***\n\nTALK\n\nPrepare and manage your datasets with Vertex AI Datasets\n\nIn this 1st meetup, you will learn how to prepare and manage your data to train an AutoML model using Vertex AI Datasets and Vertex AI AutoML.\n\nThis meetup is for anyone who is interested in learning more about Vertex AI. You do not need prior experience with ML or Vertex AI.\n\n++ Agenda\n\n18:45 – 18:55 Welcome & Intro\n\n18:55 – 19:40 Talk & Demo\n\n19:40 – 20:00 Conclusions / Q&ANote:\nAt the end of the event, if you like the idea, you can join us to have a community connection (networking) experience in a bar near the location of the event.\n\n++ Speaker\n\nIvan Nardini\n\nIvan Nardini is a customer engineer specialized in AI/ML and MLOps and passionate about developer advocacy. He started his career in data science in a marketing consulting company after studies conducted at the Luigi Bocconi University of Milan and GSE of Barcelona.\n\nHe is currently collaborating and enabling Data Science developers and practitioners to define and implement MLOps on Vertex AI. His goal is to transform models into assets for companies using Vertex AI.\n\nHe also leads a worldwide hackathon community initiative and is an active contributor to Google Cloud.\n\nJoin our community on Telegram -> https://t.me/gdgcloudmilano",
-    "source": "meetup:292127561"
+    "source": "meetup:292127561",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-prepare-and-manage-your-datasets-with-vertex-ai-datasets/",
+    "stats": {
+      "registered": 47,
+      "checkins": 30
+    }
   },
   {
     "id": "meetup-292133416",
@@ -577,7 +630,12 @@
     "partners": [],
     "note": null,
     "description": "Ciao a tutt*! 😊\n\nQuesta volta abbiamo come speaker un integrante della famiglia della Google Dev Community!\n\nTomas è un Google Developer Expert (GDE) che viene dall'Uruguay per condividere con noi la sua esperienza su Firebase!\n\nQuando? 04 aprile alle 18.45\n\nDove? Torre Liberty - Galleria de Cristoforis, 1, Milano 🎉\n\n🚨🚨🚨 !!!!!!!!ATTENZIONE!!!!! 🚨🚨🚨\n\nPer accedere alla sede è necessario compilare il seguente form -> Link al form\n\n🚨🚨🚨 !!!!!!!!!------------------!!! !!! 🚨🚨🚨\n\n***\n\nTALK\n\n\"Creazione di un back-end serverless utilizzando Firebase Cloud Functions\"\n\nIn questa sessione vedremo come utilizzare Firebase Cloud Functions per creare un back-end serverless per le nostre applicazioni Web o mobili, utilizzando JavaScript o TypeScript.\n\nCon esempi pratici, esamineremo i diversi tipi di Cloud Functions, la loro utilità e come testarli. Esamineremo anche alcuni esempi di casi d'uso.\n\nCloud Functions for Firebase è un framework serverless che ti consente di eseguire automaticamente il codice di back-end in risposta a eventi attivati ​​dalle funzionalità di Firebase (Auth, Firestore, ecc.) e alle richieste HTTPS.\n\n* Livello della sessione: Intermedio *\n\n++ Agenda\n\n18:45 – 18:55 Benvenuto e Introduzione\n\n18:55 – 19:40 Talk e Demo\n\n19:40 – 20:00 Conclusioni / Q&A\n\n++ Speaker\n\nTomas Piaggio\n\nCTO @ CreateThrive, Firebase GDE, professore di architettura software presso ORT University Uruguay\n\nTomas è un ingegnere informatico con 10 anni di esperienza nel settore. Ha lavorato in aziende come Oracle e Amazon, ed è Google Developer Expert (GDE) per Firebase, tecnologia con cui lavora da diversi anni. Inoltre, è Professore di Architettura Software presso la ORT University Uruguay, dove insegna Firebase nei suoi corsi.\n\nUnisciti alla nostra community su Telegram -> https://t.me/gdgcloudmilano",
-    "source": "meetup:292133416"
+    "source": "meetup:292133416",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-creazione-di-un-back-end-serverless-utilizzando-firebase-cloud-functions/",
+    "stats": {
+      "registered": 33,
+      "checkins": 13
+    }
   },
   {
     "id": "meetup-292894384",
@@ -603,7 +661,12 @@
     "partners": [],
     "note": null,
     "description": "Hi everyone! 😊We are so happy to announce our next event about Vertex AI.\n\nWhen? April 27th at 18.45\nWhere? Google Italy - Arena - Via Federico Confalonieri 4, Milan 🎉\n\nA super big thanks to Google Italy for hosting us! 🙌🏻\n\n🚨🚨🚨 !!!!!!!!ATTENTION!!!!! 🚨🚨🚨\n\nIn order to access the location, it is necessary to fill in the following form -> Link to the form\n\n🚨🚨🚨 !!!!!!!!!!---------------!!! !!! 🚨🚨🚨\n\n***\n\nTALK\n\nOrganize, store, and serve your ML features with Vertex AI Feature store\n\nIn this 2nd session, you will learn about Vertex AI Feature Store, a managed feature store for ML.\n\nDuring the meetup, you will know more about the benefits of using a feature store, and how Vertex AI Feature Store can help you to build, deploy, and manage machine learning models more efficiently. This meeting is for those interested in learning more about Vertex AI.\n\nYou do not need to have any prior experience with ML or Vertex AI.\n\n++ Agenda\n\n18:45 – 18:55 Welcome & Intro\n\n18:55 – 19:40 Talk & Demo\n\n19:40 – 20:00 Conclusions / Q&ANote:\nAt the end of the event, we will be holding a raffle to give one lucky winner a Google Cloud gadget. \n\n++ Speaker\n\nIvan Nardini\n\nIvan Nardini is a customer engineer specialized in AI/ML and MLOps and passionate about developer advocacy. He started his career in data science in a marketing consulting company after studies conducted at the Luigi Bocconi University of Milan and GSE of Barcelona.\n\nHe is currently collaborating and enabling Data Science developers and practitioners to define and implement MLOps on Vertex AI. His goal is to transform models into assets for companies using Vertex AI.\n\nHe also leads a worldwide hackathon community initiative and is an active contributor to Google Cloud.\n\nJoin our community on Telegram -> https://t.me/gdgcloudmilano",
-    "source": "meetup:292894384"
+    "source": "meetup:292894384",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-organize-store-and-serve-your-ml-features-with-vertex-ai-feature-store/",
+    "stats": {
+      "registered": 28,
+      "checkins": 13
+    }
   },
   {
     "id": "meetup-293062449",
@@ -626,7 +689,12 @@
     ],
     "note": null,
     "description": "Siamo super felici di invitarvi all'evento Google I/O Extended 2023 - GDG Cloud Milano - Watch Party ! \n\nQuando? 10 Maggio dalle 18.30 alle 20.30\n\nDove? Via Imbonati, 18, MAC7, Milano 🎉\n\n++ Agenda\n\n18:30 – 19:00 Check-in & Aperitivo di benvenuto\n\n19:00 – 20:00 Diretta Streaming\n\n20:00 – 20:30 Networking \n\nRingraziamo a Mia-Platform per ospitarci 🙌🏻\n\nPer ulteriori dettagli, unisciti alla nostra community su Telegram -> https://t.me/gdgcloudmilano\n\nNon perdervi questa stupenda opportunità! \n\nA presto! 🚀🚀🚀",
-    "source": "meetup:293062449"
+    "source": "meetup:293062449",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-io-extended-2023-watch-party-gdg-cloud-milano/",
+    "stats": {
+      "registered": 60,
+      "checkins": 40
+    }
   },
   {
     "id": "meetup-294345651",
@@ -662,7 +730,12 @@
     ],
     "note": null,
     "description": "We are happy to announce a new Cross Community event:\nGDG Cloud Milano & Data Science Milan\n\nAgenda:\n\nIntroduction to GenAI on Google Cloud\n\nHow to build GenAI app with LangChain and PALM2 API\n\nGenerali: Q&A GenAI application use case \n\nLocation:\n\nGoogle Italia - Arena - Via Federico Confalonieri 4 Milano, 20124\n\nAbstract:\n\nLarge language models (LLMs) are a powerful tool that can be used to build a wide variety of applications. However, LLMs have some limitations that make building applications a challenging task.\n\nLangChain is a framework that makes it easier to build applications powered by LLMs. LangChain provides a high-level API that abstracts away the details of working with LLMs, making it easier to focus on building your GenAI application.\n\nIn this meetup, we will discuss how to use LangChain to build applications powered by Vertex Generative AI on Google Cloud. We will cover the following topics:\n\nIntroduction to GenAI on Google Cloud and LangChain\n\nHow to build a GenAI application using LangChain and Vertex AI\n\nWe will also have Generali Italia which will talk about how they use LangChain with PALM 2 to build knowledge base Q&A applications.\n\nThis meetup is for data scientists and developers interested in building applications powered by LLMs. No prior experience with LangChain or LLMs is required.\n\nSpeakers:\n\nIvan Nardini - CE, Google Cloud\n\nIvan is a customer engineer specialized in Smart Analytics, AI/ML and MLOps at Google Cloud. He is currently collaborating and enabling Data Science developers and practitioners to define and implement ML applications on Vertex AI. His goal is to transform models into assets for companies using Vertex AI. Ivan is passionate about music and start taking drum lessons.\n\nIvan Vigorito\n\nIvan is a Tech Lead Data Scientist at Generali Italia. Experience in Operational Research, Recommender Systems, Time-series and Computer Vision applied in business areas such as pricing, customer analytics, marketing, IoT.\n\nIvan takes part in online game challenges, Kaggle competitions and open-source projects. Fintech enthusiast\n\nDomenico Vitarella\n\nDomenico is a Tech Lead Machine Learning Engineer at Generali Italia specialized in AI/ML and MLOps.\n\nHis goal is to transform models into production ready products that have a real impact on Generali business. Domenico is passionate about traveling and sport. \n\nYou can find more information about Data Science Milan here:\n\nhttps://www.meetup.com/it-IT/data-science-milan/\nThanks Data Science Milan for this amazing collaboration!",
-    "source": "meetup:294345651"
+    "source": "meetup:294345651",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-building-genai-applications-with-langchain-on-google-cloud/",
+    "stats": {
+      "registered": 90,
+      "checkins": 61
+    }
   },
   {
     "id": "meetup-294267997",
@@ -694,7 +767,12 @@
     ],
     "note": null,
     "description": "Un nuovo evento Cross Community.\n\nOracolo del Test e GDG Cloud Milano organizzano un meetup dal titolo:\n\nExploring Node.js Test runner\n\nPareleremo della storia, dei problemi e delle motivazioni che hanno spinto a creare il test runner nativo. Introdurremo i concetti di test runner e di testing framework mostrandone le differenze.\n\nL'evento:\n\n- Presentiamoci: tutti i partecipanti nella location si presentano\n\n- Host: due parole dall' azienda che ci ospita\n\n- Davide Messia: introduce ai concetti dello Unit testing\n\n- Marco Ippolito: parla di test runner\n\n- Mani in pasta: basta chiacchiere vediamolo in funzione.\n\n- La pizzaaaa: come tradizione continuiamo a parlarne davanti ad una pizza fumante\n\nL'evento sarà sia in presenza che in streaming e sarà in Inglese (link streaming https://www.youtube.com/watch?v=TgIHCxJVHOo)\n\nIl relatore:\n\nMarco ricopre la posizione di Developer Experience Engineer presso NearForm. Si dedica al contributo di progetti open source e al supporto della crescita della comunità Node.js. Attualmente, ricopre il ruolo di maintainer di Node.js e fa parte del gruppo di lavoro sulla sicurezza di Node.js.\n\ngli Organizzatori:\n\nGDG Cloud Milano\n\nIl luogo in cui sviluppatori e architetti del cloud si riuniscono per imparare, discutere ed esplorare gli ultimi progressi nelle tecnologie cloud.\n\nLa nostra missione: Fornire a tutti esperienze pratiche con le tecnologie Cloud, Data e Machine Learning.\n\nOracolo del Test\n\ndal 2017 la community italiana dedicata al testing che parla di testing e di quality Assurance sia in presenza con incontri periodici sia on line con il nostro gruppo Telegram https://t.me/oracolodeltest\n\nTelegram (https://t.me/oracolodeltest)\n\nOracolo del Test\n\nLa prima comunita' italiana dedicata al Test, ci trovi anche su Linkedin\n\nhttps://www.linkedin.com/groups/8702607/\n\nThis is a hybrid event. Join the event virtually at https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-exploring-nodejs-test-runner/\nor in person at\n\nUNGUESS - 34 Via San Gregorio Milano, 20124\n\n---",
-    "source": "meetup:294267997"
+    "source": "meetup:294267997",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-exploring-nodejs-test-runner/",
+    "stats": {
+      "registered": 30,
+      "checkins": 16
+    }
   },
   {
     "id": "meetup-296790484",
@@ -720,7 +798,11 @@
     "partners": [],
     "note": null,
     "description": "Ciao a tutt*! 😊\n\nQuesto evento avrà un tema meno tecnico ma più concentrato sullo sviluppo di carriera!\n\nLorenzo è un IT Manager con un passato da sviluppatore con una gran voglia di condividere con noi la sua esperienza di carriera e darci qualche consiglio!\n\nQuando? 31 ottobre alle 18.45\n\nDove? Torre Liberty - Galleria de Cristoforis, 1, Milano 🎉\n\n🚨🚨🚨 !!!!!!!!ATTENZIONE!!!!! 🚨🚨🚨\n\nPer accedere alla sede è necessario compilare il seguente form -> Link al form\n\n🚨🚨🚨 !!!!!!!!!------------------!!! !!! 🚨🚨🚨\n\n***\n\nTALK\n\n\"Come fare il grande passo: da Sviluppatore a Manager\"\n\nSe vuoi trasformare la tua carriera da sviluppatore in quella di Manager, aumentare la tua RAL e dirigere team di persone che collaborano per la creazione di un prodotto questo talk è per te!\n\nFare il manager tecnico è un lavoro che nessuno ti insegna, ad un certo punto ti ci butti e speri che vada tutto bene... ben presto ti scontrerai con problemi come il linguaggio troppo tecnico, i conti economici, le poche risorse, il dover far quadrare centinaia di richieste.\n\nNon sarebbe meglio una guida? Un piccolo bignami per partire con il piede giusto? Beh questa sessione è un vero e proprio tutorial su come essere il miglior manager IT di sempre! \n\n* Livello della sessione: Basic *\n\n++ Agenda\n\n18:45 – 18:55 Benvenuto e Introduzione\n\n18:55 – 19:40 Talk\n\n19:40 – 20:00 Conclusioni / Q&A\n\n++ Speaker\n\nLorenzo De Francesco\n\nIT manager @ Step 4 Business\n\nSono un IT Manager con un passato da sviluppatore, ogni giorno cerco di aiutare la mia azienda a essere sempre più efficace nello sviluppo del software.\n\nNel tempo libero programmo contribuendo alla community open source e condivido le mie esperienze lavorative durante gli eventi del settore e su LinkedIn\n\nUnisciti alla nostra community su Telegram -> https://t.me/gdgcloudmilano",
-    "source": "meetup:296790484"
+    "source": "meetup:296790484",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-come-fare-il-grande-passo-da-sviluppatore-a-manager/",
+    "stats": {
+      "registered": 31
+    }
   },
   {
     "id": "meetup-300278277",
@@ -742,7 +824,8 @@
     "note": "Hackathon AI di 24 ore per studenti universitari (EdTech e FinTech), premi fino a 1200 euro.",
     "description": "About this event\n\nHey Tech Enthusiasts and Innovators from Everywhere! 🌍\n\n🚀 Get Ready to Hack the Future with Us! 🚀\n\nWhat? A 24-Hour AI Hackathon 🧙‍♂️\n\nWhere? Randstad Box, Milano (M2 Famagosta)\n\nWhen? April 20th & 21st, 2024\n\nWho? All university level students out there!\n\n🌟 Dive Into the World of EdTech & FinTech and Build with AI🌟\n\nEver dreamed of transforming education or revolutionizing finance? Here’s your shot!\n\n🎉 Why Should You Join? 🎉\n\n•⁠ ⁠🏆 Up to €1200 Prizes: Dominate in EdTech or FinTech and win big!\n\n•⁠ ⁠🌟 Showcase Your Talent: Impress potential employers with your skills.\n\n•⁠ ⁠🤝 Network: Connect with like-minded tech lovers and industry leaders.\n\n•⁠ ⁠🧠 Learn & Grow: Boost your skills with our workshops.\n\n•⁠ ⁠🕹️ Fun Times: Enjoy the challenge and the community.\n\n•⁠ ⁠🔥 It's Free & Catered: No participation fee, and we've got your meals covered.\n\n👩‍💻👨‍💻 Who's Invited?\n\nCalling all coders, designers, and idea-generators in university - this is your arena!\n\n✨ Let’s Make Something Amazing ✨\n\nGather your team, fuel up on creativity, and join us for an unforgettable adventure. Let’s hack the way to a new future, together!\n\n❗️You can find all the INFO about the EVENT and the APPLICATION process at THIS PAGE❗️\n\n👉 Apply now through this APPLICATION FORM!\n\nGiven the limited number of students who can take part to this, there will be a selection.\n\nThe selection will take into account different factors among which: order of application (first to submit application), personal profile, team profile.\n\nOnce the application period is over, you'll receive a communication stating whether you have been selected to take part to the hackathon.\n\nDon’t miss out on this epic journey.\n\nLet's hack the future, together! 🚀",
     "source": "meetup:300278277",
-    "endDate": "2024-04-21"
+    "endDate": "2024-04-21",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-build-with-ai-hack-2024-1/"
   },
   {
     "id": "meetup-300290546",
@@ -768,7 +851,42 @@
     "partners": [],
     "note": null,
     "description": "Hi everyone! 😊We are so happy to announce our next event!\n\nWhen? April 23th at 18.45\nWhere? Google Italy [MilanoFiori Room]- Via Federico Confalonieri 4, Milan 🎉\n\nA super big thanks to Google Italy for hosting us! 🙌🏻\n\n🚨🚨🚨 !!!!!!!!ATTENTION!!!!! 🚨🚨🚨\n\nTo access the location, it is necessary to fill in the following form, deadline April 22nd, 2024 -> Link to the form\n\n🚨🚨🚨 !!!!!!!!!!---------------!!! !!! 🚨🚨🚨\n\n***\n\nTALK\n\nContinuous Delivery on Google Cloud\n\nHow to run an end-to-end software delivery pipeline on Google Cloud from development to production, and check the security posture of your application, using native services (and a bit of AI assistance 😊)\n\n++ Agenda\n\n18:45 – 18:55 Welcome & Intro\n\n18:55 – 19:40 Talk & Demo\n\n19:40 – 20:00 Conclusions / Q&A\n\n++ Speaker\n\nGiovanni Galloro\n\nGiovanni joined Google in 2017 as a Customer Engineer specialized in Kubernetes, DevOps tools, and application networking.\n\nHe works with diverse organizations in the EMEA area helping them use this technology to improve the practice of software delivery.\n\nGiovanni is a Community Ambassador for the Continuous Delivery Foundation and is also a speaker at conferences for developers and technical practitioners.\n\nJoin our community on Telegram -> https://t.me/gdgcloudmilano",
-    "source": "meetup:300290546"
+    "source": "meetup:300290546",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-continuous-delivery-on-google-cloud/",
+    "stats": {
+      "registered": 42,
+      "checkins": 10
+    }
+  },
+  {
+    "id": "gdg-google-io-extended-2024-watch-party-milano",
+    "title": "Google I/O Extended 2024 Watch Party Milano",
+    "date": "2024-05-14",
+    "start": "2024-05-14T18:30:00+02:00",
+    "end": "2024-05-14T20:30:00+02:00",
+    "kind": "watch-party",
+    "format": "in-person",
+    "status": "past",
+    "venue": {
+      "name": "Business Integration Partners (BIP)",
+      "address": "1 Galleria de Cristoforis",
+      "city": "Milano"
+    },
+    "language": "it",
+    "speakers": [],
+    "partners": [
+      "GDG Milano"
+    ],
+    "note": "Co-organizzato con GDG Milano.",
+    "description": "🌟 Google I/O 2024: Un evento da non perdere! 🌟\n\nQuest'anno, unisciti al GDG Milano e al GDG Cloud Milano per un entusiasmante 🎉 Watch Party 🎉 dell'evento più atteso dai developer, ricco di annunci sui prodotti e innovazioni di Google.\n\n📅 Vieni il 14 maggio 2024 per condividere il keynote trasmesso in diretta e le sessioni tecniche.. È l'opportunità perfetta per scoprire le ultime novità, aggiornare il tuo profilo sviluppatore e ampliare la tua rete globale incontrando altri appassionati di tecnologia.\n\nNon perdere la chance di essere al centro dell'innovazione tecnologica! 💡\n\n🔗 Per maggiori dettagli, visita Google I/O 2024.\n\n⚠️ Attenzione! I posti sono limitati per motivi di sicurezza e si potrà accedere solo con il biglietto.",
+    "source": "gdg:google-gdg-milano-presents-google-io-extended-2024-watch-party-milano",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-milano-presents-google-io-extended-2024-watch-party-milano/",
+    "cohosted": true,
+    "hostChapter": "GDG Milano",
+    "stats": {
+      "registered": 45,
+      "checkins": 33
+    }
   },
   {
     "id": "meetup-301600355",
@@ -796,7 +914,47 @@
     ],
     "note": null,
     "description": "Hi everyone! 😊We are so happy to announce our next event!\n\nWhen? June 17th at 18.45\nWhere? Talent Garden Calabiana - Via Arcivescovo Calabiana 6, 20139 - Milan 🎉\n\nA super big thanks to Improove for hosting our meetup! 🙌🏻\n\nTALK\n\n\"Ethics: The human touch in Artificial Intelligence\"\n\nEverybody talks about AI as an exceptional opportunity to introduce innovation into different industries in the near future. However, there is also a concern about this new technology: Ethics.\n\nAI has arrived to stay in our lives and has already started to change the way we work and live. It's having also a relevant influence on the way we are planning our professional development.\n\nThis talk has the purpose of exploring the different aspects where the human touch makes the difference.\n\n++ Agenda\n\n18:30 – 18:45 Welcome & Intro\n\n18:45 – 19:30 Interactive talk\n\n19:30 – 19:45 Conclusions / Q&A\n\n++ Speaker\n\nGiovanna Galleno Malaga\n\nIT Delivery/Project Manager with experience in Telco, Media & Entertainment, Fashion, and Healthcare industries.\n\nIn the last 2 years, she has managed projects like DWH Migration from Oracle to GCP, Cloud Application Infrastructure, AI applications, and ML models. \nOn the other hand, she is a Soft Skills Specialist who is always searching for ways to create harmony between evolving technology and people skills.  \n\nJoin our community on Telegram -> https://t.me/gdgcloudmilano",
-    "source": "meetup:301600355"
+    "source": "meetup:301600355",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-ethics-the-human-touch-in-artificial-intelligence/",
+    "stats": {
+      "registered": 14,
+      "checkins": 8
+    }
+  },
+  {
+    "id": "gdg-overview-on-latest-google-llms-gemini-gemma",
+    "title": "Overview on latest Google LLMs, Gemini, Gemma",
+    "date": "2024-07-16",
+    "start": "2024-07-16T18:30:00+02:00",
+    "end": "2024-07-16T20:00:00+02:00",
+    "kind": "cross-community",
+    "format": "in-person",
+    "status": "past",
+    "venue": {
+      "name": "Business Integration Partners (BIP)",
+      "address": "1 Galleria de Cristoforis",
+      "city": "Milano"
+    },
+    "language": "en",
+    "speakers": [
+      {
+        "name": "Mohamed Berrimi",
+        "role": "Google Developer Expert for AI/ML and AI engineer @ FYLER"
+      }
+    ],
+    "partners": [
+      "GDG Milano"
+    ],
+    "note": "Co-organizzato con GDG Milano.",
+    "description": "Large language models (LLMs) are revolutionizing various fields. Recently, Google has announced their new proprietary LLM called Gemini which can process multimodal input data up to 2M tokens of context. Alongside this model, Google has released Gemma, series of LLMs that can be used for everyone. In this talk we will discuss what’s an LLM, how to train / fine-tune them, their use cases. Also discussion and demo of Gemini on Google AI studio.\n\nAttendees will also learn how to create practical applications using the open-sourced Gemma models.\n\nJoin us for an insightful session on the latest advancements in LLM technology and their transformative potential.\n\nThe talk will be in English! 🇬🇧\n\nThe speaker:\n\nMohamed BERRIMI, PhD\n\nPhD in NLP and Google Developer Expert for AI/ML and AI engineer at FYLER.",
+    "source": "gdg:google-gdg-milano-presents-overview-on-latest-google-llms-gemini-gemma",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-milano-presents-overview-on-latest-google-llms-gemini-gemma/",
+    "cohosted": true,
+    "hostChapter": "GDG Milano",
+    "stats": {
+      "registered": 39,
+      "checkins": 15
+    }
   },
   {
     "id": "meetup-303658000",
@@ -829,14 +987,115 @@
     ],
     "note": null,
     "description": "Hi everyone! 😊We are so happy to announce our next event in partnership with MongoDB User Group Milano & GenAI Italy\n\nWhen? October 15th at 18.45\nWhere? Google Italy - Via Federico Confalonieri 4, Milan 🎉\n\nA super big thanks to Google Italy for hosting us! 🙌🏻\n\n++ Agenda\n\n18:45 – 19:00 Welcome & Community Intro\n\n19:00 – 19:30 \"Google Gen AI platform: what is needed to bring a GenAI pilot into production\" + \"DEMO: how to build a RAG in 5 minutes with Google Cloud\"\n\n19:30 - 20:00 \"RAG from the trenches\"\n\n20:00 – 20:15 Q&A / Closing\n\n++ Speakers\n\nDavide Malagoli - Customer Engineer, specialized in Analytics and AI at Google Cloud.\nCurrently working with Italian enterprises to move GenAI pilots to production.\n\nLuca Bianchi -CTO @NeosperienceDuring his talk, he will present how RAG architectures rely on vector stores, then we’ll discuss common issues and improvements to standard RAG flow using MongoDB Vector Store and Gemini Embeddings.\n\n++ Join our community on Telegram -> https://t.me/gdgcloudmilano",
-    "source": "meetup:303658000"
+    "source": "meetup:303658000",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-cloud-genai-and-mongodb-a-perfect-match/",
+    "stats": {
+      "registered": 86,
+      "checkins": 70
+    }
+  },
+  {
+    "id": "gdg-tech-aperitif-scalability-amp-machine-learning-with-the-experts",
+    "title": "Tech Aperitif: Scalability & Machine Learning with the experts",
+    "date": "2024-11-14",
+    "start": "2024-11-14T17:00:00+01:00",
+    "end": "2024-11-14T19:30:00+01:00",
+    "kind": "cross-community",
+    "format": "online",
+    "status": "past",
+    "venue": null,
+    "language": "it",
+    "speakers": [
+      {
+        "name": "Nicola Guglielmi",
+        "role": "Principal Cloud & AI Strategist | Fractional CTO"
+      },
+      {
+        "name": "Letícia Pires",
+        "role": "Data Scientist, Google Certified ML Engineer, WTM Ambassador"
+      }
+    ],
+    "partners": [
+      "GDG Cloud Torino"
+    ],
+    "note": "Co-organizzato con GDG Cloud Torino.",
+    "description": "In questa serata avremo due speakers d'eccezione: Letícia Pires (Data & GCP Specialist) & Nicola Guglielmi (GDE Cloud & Cloud Solution Architect | Technical Trainer).\n\nProgramma della serata:\nOre 17 - Presentazione\nOre 17.15 - \"Getting Started with BigQuery ML\" a cura di Letícia Pires (talk in Inglese)\nOre 18.00 - \"Evoluzione delle architetture cloud scalando da 100 a 100M utenti!\" a cura di Nicola Guglielmi (talk in Italiano)\nOre 18.45 - Domande e considerazioni\n\nL'evento, in collaborazione con GDG Cloud Modena e GDG Cloud Milano, è GRATUITO e solo online su questa piattaforma.\n\nTALK:\n\nGetting Started with BigQuery ML\nHow to get started with BigQuery ML, building and training machine learning models directly in BigQuery using SQL commands.\nLearn how to create regression and classification models without needing to move data outside the data warehouse.\n\nEvoluzione delle architetture cloud scalando da 100 a 100M utenti!\nLa scalabilità è una delle sfide più importanti per le applicazioni cloud ed una delle motivazioni principali per migrare a questo paradigma.\nQuando un'applicazione inizia a crescere, è necessario adottare design ed accorgimenti per garantire che possa continuare a funzionare in modo efficiente,\nsicuro ed affidabile.\nQuando un'applicazione cresce oltre un livello nazionale, dovremo affrontare sfide su scala globale con un livello di complessità esponenziale.\nUno dei principali vantaggi del cloud è la possibilità di aggiungere risorse in modo elastico, ma questo è solo il primo step.\n\nEsplorando in modo estesto le funzionalità presenti sui principali Cloud Provider (AWS, GCP) scopriremo come poter utilizzare tutta una serie di servizi gestiti, pronti all'uso, che aggiungeranno caratteristiche alla nostra infrastruttura, andando ad implementare di volta in volta uno specifico requisito, come ad esempio la resilienza, la sicurezza o supportare una modifica al modello di gestione del costo infrastrutturale.\nQuesto talk è il percorso di un'applicazione che da piccola POC diventa globale andando a far evolvere il motore che la rende disponibile: la propria\narchitettura.",
+    "source": "gdg:google-gdg-cloud-torino-presents-tech-aperitif-scalability-amp-machine-learning-with-the-experts",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-torino-presents-tech-aperitif-scalability-amp-machine-learning-with-the-experts/",
+    "cohosted": true,
+    "hostChapter": "GDG Cloud Torino",
+    "stats": {
+      "registered": 105,
+      "checkins": 49
+    }
+  },
+  {
+    "id": "gdg-tech-aperitif-il-cuore-dietro-la-professionalita",
+    "title": "Tech Aperitif: il cuore dietro la professionalità",
+    "date": "2024-12-18",
+    "start": "2024-12-18T17:00:00+01:00",
+    "end": "2024-12-18T19:00:00+01:00",
+    "kind": "cross-community",
+    "format": "online",
+    "status": "past",
+    "venue": null,
+    "language": "it",
+    "speakers": [],
+    "partners": [
+      "GDG Cloud Torino"
+    ],
+    "note": "Co-organizzato con GDG Cloud Torino.",
+    "description": "Serata in cui vedremo cosa c'è dietro la vita frenetica di ognuno di noi, dietro task, attività e scadenze: le persone!\nMeetup co-organizzato da GDG Cloud Torino, GDG Cloud Milano, GDG Cloud Modena, GDG Catania, GDG Campobasso e GDG Vicenza, in collaborazione con Codemotion e MUPIN (Museo Piemontese dell'Informatica).\n\nSerata completamente gratuita e online, previa registrazione.\n\nPROGRAMMA:\n17.00 : Presentazione della serata a cura dei GDG organizzatori\n17.15 : \"The Humans Among Us\" - A cura di Sattar Falahati\n18.00 : \"You're not alone\" - A cura di Federica Pasini\n\n18.45 : Considerazioni finali e saluti\n\nI TALK:\n\n\"The Humans Among Us\" - A cura di Sattar Falahati\nA story of \"The Humans behind the codes\"\nNel mondo frenetico dello sviluppo, è facile concentrarsi solo su codice, scadenze e task, dimenticando che dietro ogni schermo ci sono persone.\n\n\"The Human Among Us\" parla proprio di questo: delle competenze umane che ci aiutano a lavorare meglio insieme.\n\nOgni giorno interagiamo con colleghi, clienti e team.\nCapire e valorizzare queste connessioni umane è fondamentale per evitare malintesi, cogliere opportunità e costruire un ambiente di lavoro collaborativo.\n\nDurante il talk, esploreremo temi come l’autoconsapevolezza, l’empatia e la comunicazione efficace, con esempi pratici e consigli utili per integrarli nella vita lavorativa.\nL’obiettivo?\nDarti spunti concreti per creare relazioni più forti e trasformare le tue interazioni quotidiane.\nChe tu sia uno sviluppatore o un leader, questo talk ti ricorderà l’importanza della connessione umana nel lavoro.\n------\n\"You're not alone\" - A cura di Federica Pasini\nA partire dal suo articolo pubblicato sul magazine \"millionaire\", approfondiremo l'esperienza di Federica Pasini come imprenditrice.\nUn imprenditore leader è il \"cervello\" del suo team, mentre il team stesso rappresenta il \"corpo\". Se il cervello non è sano, l'intero corpo ne soffre.\nAllo stesso modo, se un leader è mentalmente affaticato o stressato, il team risente della mancanza di chiarezza, visione e guida.\nCapita anche alla figura mitologica \"dell'imprenditore di successo\" di passare ore a letto senza motivazione, cadere in dipendenze da alcool o droghe, smettere di provare gioia o qualsiasi altra emozione.\n\nDa tutto questo, e molto di più, si svilupperà il panel in cui potrete fare domande a Federica.",
+    "source": "gdg:google-gdg-cloud-torino-presents-tech-aperitif-il-cuore-dietro-la-professionalita",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-torino-presents-tech-aperitif-il-cuore-dietro-la-professionalita/",
+    "cohosted": true,
+    "hostChapter": "GDG Cloud Torino",
+    "stats": {
+      "registered": 80,
+      "checkins": 37
+    }
+  },
+  {
+    "id": "gdg-lets-build-a-house-price-predictor-with-google-cloud",
+    "title": "Let's Build a House Price Predictor with Google Cloud!",
+    "date": "2025-03-13",
+    "start": "2025-03-13T18:30:00+01:00",
+    "end": "2025-03-13T20:30:00+01:00",
+    "kind": "cross-community",
+    "format": "in-person",
+    "status": "past",
+    "venue": {
+      "name": "Odigeo Tech Hub",
+      "address": "20 Via Giovanni Battista Pirelli",
+      "city": "Milano"
+    },
+    "language": "en",
+    "speakers": [
+      {
+        "name": "Letícia Pires",
+        "role": "Data Scientist, Google Certified ML Engineer, WTM Ambassador"
+      }
+    ],
+    "partners": [
+      "GDG Milano"
+    ],
+    "note": "Co-organizzato con GDG Milano.",
+    "description": "Hey there! Ever thought about putting together a machine learning project, from scratch, using Python and Google Cloud (BigQuery, Cloud Storage, and Vertex AI)? 🤔\n\nWant to know how to get your data ready, create a spot-on model, and roll it out smoothly for everyone to use?\n\nWell, if you’re nodding your head, we’ve got just the event for you! 🚀\n\nHere’s what we’ll dive into together:\n\n✅ Data Analysis and Preprocessing: Learn the tricks to clean up your data and get it primed for training.\n\n✅ Building a Predictive Model: Get the hang of creating a model that you can really trust.\n\n✅ Model Serialization: See how to save your trained model so it’s super easy to reuse.\n\n✅ Creating a Simple Interface with Streamlit: Use Python to whip up a slick, user-friendly app for making real-time predictions.\n\n📍 Location: Odigeo Tech Hub, 20 Via Giovanni Battista Pirelli, Milano, 20124\n\n📅 When: It’s all happening on March 13 at 6:30 PM\n\nWhether you’re dipping your toes into machine learning or looking to sharpen your skills, this event is gonna give you a hands-on experience to put together a complete project, all in Python. Plus, it’s going to be loads of fun!",
+    "source": "gdg:google-gdg-milano-presents-lets-build-a-house-price-predictor-with-google-cloud",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-milano-presents-lets-build-a-house-price-predictor-with-google-cloud/",
+    "cohosted": true,
+    "hostChapter": "GDG Milano",
+    "stats": {
+      "registered": 50,
+      "checkins": 19
+    }
   },
   {
     "id": "meetup-306431301",
     "title": "Launch Your App with Google Cloud",
-    "date": "2025-03-07",
-    "start": "2025-03-07T18:30:00+01:00",
-    "end": "2025-03-07T20:30:00+01:00",
+    "date": "2025-03-31",
+    "start": "2025-03-31T18:30:00+02:00",
+    "end": "2025-03-31T20:30:00+02:00",
     "kind": "meetup",
     "format": "in-person",
     "status": "past",
@@ -850,9 +1109,44 @@
     "partners": [
       "GDG on Campus PoliMi"
     ],
-    "note": null,
+    "note": "Inizialmente previsto il 7 marzo 2025 (data ancora su Meetup), poi spostato al 31 marzo.",
     "description": "🚀 Launch Your App with Google Cloud\nWant to build and launch your own app but not sure where to start? Join us for a hands-on session where we’ll break down Google Cloud Platform (GCP) and show you just how simple it is to bring your app to life!\n\nCo-hosted by GDG Cloud Milan and GDG On Campus PoliMi, this event brings together students eager to dive into tech and professionals leveraging the cloud every day. Whether you're just getting started or looking to refine your cloud skills, you'll leave with the knowledge to turn your ideas into reality.\n\n🌟 What’s in store?\n🔹 Why Google Cloud for App Development? – Discover how GCP simplifies app deployment with powerful, scalable tools.\n\n🔹 Essential GCP Tools – Get familiar with Firebase, Google App Engine, Cloud Run, and more.\n\n🔹 Launching an App on GCP – How to set up, deploy, and monitor an app.\n\n🔹 Scaling & Managing Your App – Learn how GCP helps handle growth effortlessly with autoscaling and serverless solutions.\n\n🔹 Q&A & Networking – Ask your questions, connect with experts, and expand your network!\n\n🎯 Why Attend?\n🚀 For Students: Learn how to launch your first app without the infrastructure hassle.\n\n💼 For Professionals: Explore GCP’s flexibility and scalability for real-world app deployment.\n\n🗓 Date: 7 March 2025 - 6:30 PM\n\n🏢 Location: Datwave HQ\n\nDon’t miss this opportunity to dive into cloud-powered development and take your first step towards launching an app with GCP! 🌍\n\n📸 Note: Photos and videos will be taken during the event for promotional purposes; by attending, you consent to being documented.",
-    "source": "meetup:306431301"
+    "source": "meetup:306431301",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-launch-your-app-with-google-cloud/",
+    "stats": {
+      "registered": 47
+    }
+  },
+  {
+    "id": "gdg-road-to-hack-gemma-3-unlocked",
+    "title": "Road to HACK: Gemma 3 Unlocked",
+    "date": "2025-04-10",
+    "start": "2025-04-10T18:30:00+02:00",
+    "end": "2025-04-10T20:00:00+02:00",
+    "kind": "hackathon",
+    "format": "online",
+    "status": "past",
+    "venue": null,
+    "language": "en",
+    "speakers": [
+      {
+        "name": "Konstantinos Kechagias",
+        "role": "GDE & Google Innovation Champion in AI & ML"
+      }
+    ],
+    "partners": [
+      "GDG on Campus PoliMi"
+    ],
+    "note": "Co-organizzato con GDG on Campus PoliMi.",
+    "description": "-------------------------------------------------------------------------------------------------------\n\nVirtual Session Link: https://meet.google.com/mgt-jdfh-paz\n\n-------------------------------------------------------------------------------------------------------\n\nThis session is part of Road to HACK, a series of practical events designed to get you ready for GDG AI HACK 2025 — our 24-hour student hackathon happening on May 10–11 in Milan.\nThink of it as your pre-game: workshops, insights, and hands-on learning to level up your AI skills before the main event.\n\n-------------------------------------------------------------------------------------------------------\n\nAI models are everywhere — but most are locked behind closed doors.\n\nGemma 3 is different.\n\nIt’s open, adaptable, and ready for you to build on.\n\nThis workshop is your chance to get hands-on with one of Google’s latest open-weight AI models.\nTogether, we’ll explore what makes open models so powerful — and why developers, researchers, and creatives are turning to them to build smarter, more transparent tools.\n\nWe’ll break down key concepts like:\n\n-\n🔹 Open vs. closed AI models — what it means for flexibility and control\n\n-\n🔹 How open data and open weights change the game\n\n-\n🔹 Using LoRA (Low-Rank Adaptation) to fine-tune models for specific needs\n\nAnd the best part? You won’t just hear about it — you’ll actually do it.\n\nExpect practical exercises, a guided walkthrough, and plenty of time to ask questions at the end.\n\nWhat you need to join:\n\n-\n✅ A Gmail account\n\n-\n✅ Google Chrome\n\nWhether you're already experimenting with generative AI or just curious about where to start, this session is built to give you something real to take away.\n\n-------------------------------------------------------------------------------------------------------\n\nThis is a virtual event.\nSpots will be limited to 40 people max to facilitate the interaction between the Google Developer Expert and the attendees.",
+    "source": "gdg:google-gdg-on-campus-polytechnic-university-of-milan-presents-road-to-hack-gemma-3-unlocked",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-on-campus-polytechnic-university-of-milan-presents-road-to-hack-gemma-3-unlocked/",
+    "cohosted": true,
+    "hostChapter": "GDG on Campus PoliMi",
+    "stats": {
+      "registered": 49,
+      "checkins": 24
+    }
   },
   {
     "id": "meetup-307354122",
@@ -878,7 +1172,12 @@
     "partners": [],
     "note": "Workshop 'Road to HACK', preparazione a GDG AI HACK 2025. In presenza solo su invito, online aperto a tutti.",
     "description": "Google Meet Link: https://meet.google.com/bzm-hnkx-umd\n\n-------------------------------------------------------------------------------------------------------\n\nThis session is part of Road to HACK, a series of practical events designed to get you ready for GDG AI HACK 2025 — our 24-hour student hackathon happening on May 10–11 in Milan.\n\nThink of it as your pre-game: workshops, insights, and hands-on learning to level up your AI skills before the main event.\n\n-------------------------------------------------------------------------------------------------------\n\nWorkshop - Agent Development Kit: a Quickstart\n\nTired of basic LLM demos? It’s time to step up your game.\n\nIn this session, we’ll dive into the Agent Development Kit (ADK) — a modular framework built for creating smart, flexible, and locally-runnable AI agents using Gemini and other Google AI tools.\n\nYou’ll learn how to set up your first agent, plug in multiple tools, and run it directly on your machine — all in a clean dev environment you control.\n\n🧠 What you’ll learn:\n\nInstalling and setting up ADK in your local dev environment\nCreating a multi-tool AI agent using Gemini models\nRunning your agent via terminal or the interactive browser UI\nHow to structure agents for more complex use cases\n\nAnd stick around after the session — we’re grabbing drinks and having an aperitivo together 🍹\n\n⸻\n\n📍Where? Google HQ - Milan (upon direct invitation) - Online otherwise\n\n📅 When? May 9th - 18:00 - 20:00\n\n⸻\n\n💻 Tech requirements: Bring a laptop with Python 3.9+ and a local IDE (VS Code, PyCharm, etc.). Terminal access is a must — we’re going full local dev mode.\n\n🔒 In-person attendance is by invitation only — limited to confirmed participants of GDG AI HACK 2025 to ensure a focused, hands-on experience.\n\n🌐 Everyone else can join via livestream — the session will be broadcast online and open to the public so feel free to grab your virtual attendance ticket 😉.\n\n⸻\n\n📸 Note: Photos and videos will be taken during the event for promotional purposes; by attending, you consent to being documented.\n\nThis is a hybrid event. Join the event virtually at https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-road-to-hack-workshop-agent-development-kit-a-quickstart/\nor in person at\n\nGoogle Milan - 4 Via Federico Confalonieri Milano, 20124\n\n---",
-    "source": "meetup:307354122"
+    "source": "meetup:307354122",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-road-to-hack-workshop-agent-development-kit-a-quickstart/",
+    "stats": {
+      "registered": 134,
+      "checkins": 92
+    }
   },
   {
     "id": "gdg-ai-hack-2025",
@@ -896,7 +1195,11 @@
     "todo": "Date da descrizione dell'evento Road to HACK; luogo da verificare.",
     "note": "Hackathon AI di 24 ore per studenti a Milano.",
     "source": "meetup:307354122",
-    "speakers": []
+    "speakers": [],
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-on-campus-polytechnic-university-of-milan-presents-gdg-ai-hack-2025/",
+    "cohosted": true,
+    "hostChapter": "GDG on Campus PoliMi",
+    "description": "If you're looking for the 2026 edition, here is the link: https://www.gdgaihack.com\n\n--------------------------\n\n🚀 Join us at GDG AI HACK 2025 🚀\n\nGet ready for two exciting days where creativity meets technology! GDG AI HACK is your chance to tackle real-world challenges, go beyond coding, and develop groundbreaking ideas with real impact. We’re looking for bold thinkers ready to prove their solutions can make a difference.\n\n📆 Date: May 10-11\n\n📍 Location: Randstad Box, Milan, Italy\n\n✨ Why participate?\n\n-\nShowcase your skills and creativity.\n\n-\nCompete to win an ASUS Vivobook S 15!\n\n-\nConnect with like-minded peers passionate about tech innovation.\n\n🎓 Who can join?\n\nOpen exclusively to students passionate about technology. Coders, designers, innovators, dreamers—everyone is welcome!\n\n📝 How does it work?\n\nYou can apply individually or as a team. (For team applications, each member must complete this form and specify the same team name)\n\nSpots are limited, and participants will be selected continuously during the application period based on various factors, including application order (first-come, first-served), individual profiles, and team composition.\n\n⏰ Deadline to apply: Thursday, April 25th, at 23:59\n\nSelected participants may be notified even before the application period ends.\n\n✅ How do I sign up?\n\n-\nVisit our website: https://gdgaihack.webflow.io/\n\n-\nClick on “Apply here”"
   },
   {
     "id": "meetup-307343228",
@@ -919,7 +1222,47 @@
     ],
     "note": null,
     "description": "Hey there!\n\n🎉 Join our Google I/O 2025 Extended Watch Party and catch all the latest cool stuff and big announcements live from the Google I/O conference.\n\nCome hang out with other devs, munch on some snacks, and dive into chill post-session chats about how these awesome updates can rock your projects.\n\nIt's the perfect chance to stay ahead in the tech game and make new pals.\n\nCan't wait to see you!\n\nRSVP now to snag your spot.\n\nFor more details, visit Google I/O 2025\nGDG Cloud MIlano and GDG Milano communities",
-    "source": "meetup:307343228"
+    "source": "meetup:307343228",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-io-2025-extended-watch-party/",
+    "stats": {
+      "registered": 90,
+      "checkins": 22
+    }
+  },
+  {
+    "id": "gdg-google-cloud-summit-milan",
+    "title": "Google Cloud Summit Milan",
+    "date": "2025-06-12",
+    "start": "2025-06-12T08:45:00+02:00",
+    "end": "2025-06-12T18:30:00+02:00",
+    "kind": "cross-community",
+    "format": "in-person",
+    "status": "past",
+    "venue": {
+      "name": "Superstudio Piu",
+      "address": "Via Tortona 27",
+      "city": "Milano"
+    },
+    "language": "it",
+    "speakers": [
+      {
+        "name": "Maurizio Ipsale",
+        "role": "Lead Google Cloud Instructor @ Datatonic"
+      }
+    ],
+    "partners": [
+      "GDG Cloud Modena"
+    ],
+    "note": "Co-organizzato con GDG Cloud Modena.",
+    "description": "Assicurati il tuo posto in prima fila nella prossima era del cloud!\n\nNon perdere il Google Cloud Summit Milano 2025, un evento gratuito ed esclusivo dedicato alle più recenti innovazioni nel cloud, alla trasformazione digitale e alle frontiere dell'intelligenza artificiale. Il 12 giugno, ti aspettiamo al Superstudio Più di Milano per un'opportunità unica di:\n\n- Ascoltare i leader di Google Cloud\n\n- Fare networking con professionisti di alto livello\n\n- Esplorare le tendenze del futuro\n\n- Partecipare a sessioni e demo coinvolgenti: Approfitta di sessioni tecniche, workshop interattivi e dimostrazioni live per scoprire come le soluzioni Google Cloud possono affrontare le specifiche sfide della tua azienda.\n\nIn particolare non perdere la demo session Build with AI:\n\nTitolo: Salvo Siculo: Sviluppare Potenti Insights sui Dati con un SQL Potenziato dall'AI\n\nSpeaker: Maurizio Ipsale, GDE AI Cloud\n\nAbstract della Sessione:\n\nIn questa sessione pratica, esploreremo le entusiasmanti possibilità offerte dai LLM e da Gemini attraverso un'applicazione concreta: un agente AI esperto in SQL. Costruito con l'Agent Development Kit (ADK) di Google e ideato da Riccardo Carlesso, Developer Advocate di Google, Salvo Siculo è un agente specializzato progettato per semplificare l'interazione con i dati e svelare potenti insights.",
+    "source": "gdg:google-gdg-cloud-modena-presents-google-cloud-summit-milan",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-modena-presents-google-cloud-summit-milan/",
+    "cohosted": true,
+    "hostChapter": "GDG Cloud Modena",
+    "stats": {
+      "registered": 80,
+      "checkins": 2
+    }
   },
   {
     "id": "meetup-308757750",
@@ -968,7 +1311,109 @@
     ],
     "note": null,
     "description": "Hi everyone! 😊 We’re excited to announce our next event in partnership with Mollie and GDG Cloud Milano!\n\nTitle : Reducing Manual Tasks with AI: How Mollie Automated Domain Certificate Validation using Google Vertex AI\n\nDon’t miss this chance to discover how Mollie transformed domain certificate validation using Google Vertex AI and Large Language Models.\n\nJoin us to hear about their learnings, see the solution in action, and learn how automation boosted efficiency and accuracy — all while connecting with fellow AI enthusiasts!\n\nWhen? November 7thWhere? Via Federico Confalonieri 4, Milan 🎉\n\nA big thank you to Google Italy for hosting us! 🙌🏻\n\n++ Agenda\n\n18:30 : Registration and doors open \n\n18:45 – 18:50 | Welcome & Community Intro - Davide Tresoldi\n\n18:50 – 19:20 | Reducing Manual Tasks with AI: How Mollie Automated Domain Certificate Validation using Google Vertex AI\n\n19:20 -  19.30 Q&A & Closing\n\n19.30  - 20:15  Drinks  & networking \n\nSpeaker : Marco Roggerini \n\nI’m Marco, a passionate Platform Engineer at Mollie. For the past four years, I’ve been working extensively with Google Cloud, focusing on building scalable and resilient cloud infrastructure. A big part of my role involves automating and optimizing repetitive processes to make them more reliable and efficient—because let’s be honest, no one enjoys doing manual work!\n\nJoin our community on Telegram -> https://t.me/gdgcloudmilano",
-    "source": "meetup:311539345"
+    "source": "meetup:311539345",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-reducing-manual-tasks-with-ai-how-mollie-automated-domain-certificate-validation-using-google-vertex-ai/",
+    "stats": {
+      "registered": 57,
+      "checkins": 20
+    }
+  },
+  {
+    "id": "gdg-smart-agent-design-building-agents-with-adk-and-ollama",
+    "title": "Smart Agent Design - Building Agents with ADK and Ollama",
+    "date": "2025-11-28",
+    "start": "2025-11-28T18:30:00+01:00",
+    "end": "2025-11-28T20:00:00+01:00",
+    "kind": "cross-community",
+    "format": "in-person",
+    "status": "past",
+    "venue": {
+      "name": "Talent Garden",
+      "address": "6 Via Arcivescovo Calabiana",
+      "city": "Milano"
+    },
+    "language": "en",
+    "speakers": [
+      {
+        "name": "Zelda Ailine Luconi",
+        "role": null
+      }
+    ],
+    "partners": [
+      "GDG on Campus PoliMi"
+    ],
+    "note": "Co-organizzato con GDG on Campus PoliMi.",
+    "description": "Not every problem needs an AI agent. Join us for a deep dive into building AI agents that actually make sense—going beyond the hype to understand when, why, and how to deploy intelligent systems effectively.\n\nWhat You'll Learn:\n\n-\n🎯 When to use agents (spoiler: not for 2+2)—understanding the right problems for agentic AI\n\n-\n🏗️ Agent Design Kit (ADK): patterns and architectures for building robust agents\n\n-\n🔧 Agent types: from simple task automation to complex multi-agent orchestration\n\n-\n🐋 Local models with Ollama: integrating open-source LLMs into your agent workflows\n\n-\n🌐 Open-source stack: building production-ready agents without vendor lock-in\n\nFormat:\n\n-\n📊 Conceptual overview with slides\n\n-\n💻 Live demos and code walkthroughs\n\n-\n🛠️ Hands-on patterns you can apply immediately\n\nWho Should Attend: Developers, ML engineers, and tech enthusiasts interested in practical AI development. Whether you're building your first agent or optimizing existing systems, you'll leave with concrete strategies for purposeful AI deployment.\n\nPrerequisites: Basic programming knowledge. Familiarity with Python and LLMs is helpful but not required.\n\nOnce the talk is over you can stay a bit longer for a networking session where you can chat, meet new people, and just have a good time. ✌️",
+    "source": "gdg:google-gdg-on-campus-polytechnic-university-of-milan-presents-smart-agent-design-building-agents-with-adk-and-ollama",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-on-campus-polytechnic-university-of-milan-presents-smart-agent-design-building-agents-with-adk-and-ollama/",
+    "cohosted": true,
+    "hostChapter": "GDG on Campus PoliMi"
+  },
+  {
+    "id": "gdg-your-ai-from-scratch-building-a-customised-llm",
+    "title": "Your AI from Scratch - Building a Customised LLM",
+    "date": "2025-12-12",
+    "start": "2025-12-12T18:30:00+01:00",
+    "end": "2025-12-12T20:00:00+01:00",
+    "kind": "cross-community",
+    "format": "in-person",
+    "status": "past",
+    "venue": {
+      "name": "Google Milan",
+      "address": "4 Via Federico Confalonieri",
+      "city": "Milano"
+    },
+    "language": "en",
+    "speakers": [
+      {
+        "name": "Luca Massaron",
+        "role": null
+      }
+    ],
+    "partners": [
+      "GDG on Campus PoliMi"
+    ],
+    "note": "Co-organizzato con GDG on Campus PoliMi.",
+    "description": "🧠 Your AI from Scratch: Building a Customised LLM\n\nStop treating language models as black boxes. Join us to build your own LLM from the ground up—understanding every layer, every attention head, and every training step that brings an AI to life.\n\nWhat You'll Learn:\n\n-\n🏗️ Transformer architecture: decoder blocks, attention mechanisms, and the building blocks of modern LLMs\n\n-\n🔄 From tokens to text: embeddings, RoPE (Rotary Positional Embeddings), and how models understand language\n\n-\n🎯 Training your own Gemma: implementing a complete training pipeline with PyTorch\n\n-\n⚡ Modern training practices: mixed precision, gradient accumulation, learning rate scheduling\n\n-\n🛠️ Beyond APIs: why building from scratch teaches you what no API documentation can\n\nFormat - Talk + Demo:\n\n-\n📊 Architectural deep-dive with visual explanations\n\n-\n🧪 Training demonstrations and inference examples\n\n-\n📦 Open-source stack you can take home and experiment with\n\nWho Should Attend: Developers and ML practitioners who want to understand what's really happening inside language models. Whether you're tired of treating LLMs as magic or ready to customise models for specific needs, you'll leave with a complete understanding of the foundations.\n\nPrerequisites: Python and basic ML concepts. PyTorch familiarity is helpful but we'll cover the essentials.\n\nPlus, once the talk is over you can stay a bit longer for a networking aperitivo where you can chat, meet new people, and just have a good time. ✌️",
+    "source": "gdg:google-gdg-on-campus-polytechnic-university-of-milan-presents-your-ai-from-scratch-building-a-customised-llm",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-on-campus-polytechnic-university-of-milan-presents-your-ai-from-scratch-building-a-customised-llm/",
+    "cohosted": true,
+    "hostChapter": "GDG on Campus PoliMi"
+  },
+  {
+    "id": "gdg-gemini-mcp-chrome-devtools",
+    "title": "Gemini - MCP - Chrome DevTools",
+    "date": "2026-02-04",
+    "start": "2026-02-04T18:30:00+01:00",
+    "end": "2026-02-04T20:30:00+01:00",
+    "kind": "cross-community",
+    "format": "in-person",
+    "status": "past",
+    "venue": {
+      "name": "Business Integration Partners (BIP)",
+      "address": "1 Galleria de Cristoforis",
+      "city": "Milano"
+    },
+    "language": "it",
+    "speakers": [
+      {
+        "name": "Andrea Verlicchi",
+        "role": "GDE Web Performance"
+      }
+    ],
+    "partners": [
+      "GDG Milano"
+    ],
+    "note": "Co-organizzato con GDG Milano.",
+    "description": "L'Intelligenza Artificiale Generativa è ormai integrata nei nostri IDE per scrivere codice, ma quando si tratta di debugging e testing, il workflow è ancora spesso manuale e frammentato. E se potessimo trasformare l'AI da semplice assistente testuale a un agente attivo capace di operare direttamente sul runtime?\n\nIn questo talk esploreremo come il Model Context Protocol (MCP) permette di collegare Gemini al cuore di Chrome DevTools. Vedremo come superare i limiti del \"copia-incolla\" di codice, abilitando l'AI a leggere il DOM in tempo reale, intercettare richieste di rete, analizzare le performance e manipolare la pagina.\n\nAttraverso demo pratiche e scenari reali, mostreremo come orchestrare Gemini per:\n\n-\nEseguire \"Smoke Test\" visivi e validazioni di layout su viewport multipli.\n\n-\nSimulare interazioni utente complesse (clic, navigazione) per test E2E \"on-the-fly\".\n\n-\nIdentificare colli di bottiglia nelle performance (Network/LCP) interrogando direttamente il browser.\n\nScopriamo insieme come l'Agentic AI sta ridefinendo la Developer Experience (DX), riducendo il context switching e automatizzando le parti più ripetitive del Frontend Engineering.\n\nLo speaker - Andrea Verlicchi\n\nSviluppatore web dai primi anni 2000, Andrea è un Google Developer Expert appassionato di sviluppo front-end, web performance, accessibilità e ottimizzazione dell’esperienza utente (UX).\n\nCostantemente aggiornato sugli standard e sulle tecnologie web, ama condividere le sue conoscenze tenendo interventi alle conferenze.\n\nOltre alle performance web, è possibile iniziare una lunga conversazione con Andrea parlando di: sostenibilità, culture, psicologia, lingue (ne parla fluentemente 3, quasi 4) e accenti e dialetti.\n\nPost evento\n\nRimani con noi per una birra e un po' di networking in serata dopo la presentazione. 🍻",
+    "source": "gdg:google-gdg-milano-presents-gemini-mcp-chrome-devtools",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-milano-presents-gemini-mcp-chrome-devtools/",
+    "cohosted": true,
+    "hostChapter": "GDG Milano",
+    "stats": {
+      "registered": 35,
+      "checkins": 16
+    }
   },
   {
     "id": "meetup-313542928",
@@ -991,7 +1436,43 @@
     ],
     "note": null,
     "description": "Preparatevi per una sessione intensiva dedicata al futuro delle applicazioni intelligenti. In questo workshop esploreremo le potenzialità di Antigravity e dei framework Google per lo sviluppo di agenti AI, passando dalla teoria alla pratica con una sfida interattiva che metterà alla prova le vostre abilità di progettazione.\n\nProgramma:\n\n18:00 – Registrazione\n\n18:15 – Benvenuti\n\n18:30 – Workshop\n\n20:00 – 21:00 – Networking, pizza e drink\n\nNote Importanti\n\nI partecipanti devono portare il proprio laptop carico.\n\nLa registrazione è obbligatoria per accedere all'evento: non sarà possibile garantire l'ingresso senza biglietto il giorno stesso. Si prega di mostrare la conferma del biglietto all'arrivo.\n\nAssicurati di registrarti con il tuo nome e cognome completi: non possiamo accettare registrazioni prive di cognome o con abbreviazioni.",
-    "source": "meetup:313542928"
+    "source": "meetup:313542928",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-developer-groups-milan-meetup-build-with-ai/",
+    "stats": {
+      "registered": 104,
+      "checkins": 41
+    }
+  },
+  {
+    "id": "gdg-road-to-hack-fine-tune-your-own-ai-model-hands-on-workshop",
+    "title": "Road to HACK: Fine-Tune Your Own AI Model | Hands-On Workshop",
+    "date": "2026-03-27",
+    "start": "2026-03-27T18:15:00+01:00",
+    "end": "2026-03-27T20:00:00+01:00",
+    "kind": "hackathon",
+    "format": "in-person",
+    "status": "past",
+    "venue": {
+      "name": "Google Milan",
+      "address": "4 Via Federico Confalonieri",
+      "city": "Milano"
+    },
+    "language": "en",
+    "speakers": [
+      {
+        "name": "Luca Massaron",
+        "role": null
+      }
+    ],
+    "partners": [
+      "GDG on Campus PoliMi"
+    ],
+    "note": "Co-organizzato con GDG on Campus PoliMi.",
+    "description": "Large language models are impressive out of the box — but they hallucinate, they're generic, and they need the cloud.\nWhat if you could take a small open-source model and turn it into a domain expert that runs on your own hardware?\n\nThat's exactly what we're doing in this hands-on workshop.\nLuca Massaron — data scientist, bestselling AI author, 3x Kaggle Grandmaster, and Google Developer Expert — will walk you through a complete fine-tuning pipeline from scratch: evaluate a base model, generate synthetic training data, fine-tune with QLoRA, and measure the improvement. All on consumer-grade hardware.\n\nBy the end of the session, you'll have a repeatable playbook for making small models punch way above their weight in any domain you care about.\n\nWhat you'll work through:\nBaseline evaluation of a pre-trained model → Synthetic dataset generation from real sources → Supervised fine-tuning with QLoRA (parameter-efficient, memory-friendly) → Post-training evaluation to measure the knowledge gain → Bonus: fine-tuning for classification tasks (sentiment analysis)\n\nWhat to bring:\nYour laptop. The workshop runs on Google Colab (free T4 GPU tier), so no fancy hardware required — just a browser and a Google account. If you have a machine with an NVIDIA GPU (16GB+ VRAM) or an Apple Silicon Mac (16GB+ unified memory), you can run everything locally too.\n\nThis event is part of Road to HACK — the official warm-up series for GDG AI HACK 2026.\nOn May 8–10, 160 selected participants will compete in a 24-hour AI hackathon in Milan, with tracks spanning on-device AI, vision AI, and EdTech.\nFine-tuning is one of the most directly applicable skills you can bring to the hack.\n\nApplications for GDG AI HACK 2026 are open until April 17 → gdgaihack.com",
+    "source": "gdg:google-gdg-on-campus-polytechnic-university-of-milan-presents-road-to-hack-fine-tune-your-own-ai-model-hands-on-workshop",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-on-campus-polytechnic-university-of-milan-presents-road-to-hack-fine-tune-your-own-ai-model-hands-on-workshop/",
+    "cohosted": true,
+    "hostChapter": "GDG on Campus PoliMi"
   },
   {
     "id": "meetup-314539540",
@@ -1014,7 +1495,11 @@
     ],
     "note": null,
     "description": "Hey there, awesome people! 😊 We've got something exciting to share with you—our next big event!\n\nWhen? May 5th, 6:30 PM Where? Autogrill headquarters, Strada 5, Rozzano (MI)\n\nJoin us at the Innovation Hub and the Factory Food Designers, the beating heart of gastronomic innovation for the Avolta/Autogrill Group. It's a true idea incubator, where chefs, pastry chefs, nutritionists, designers, food bloggers and technologists meet every day to anticipate trends and bring new flavors, products and concepts to life—the same ones that end up in Autogrill stores around the world.\n\nThe space is organized into dedicated areas, each with its own specific function:\n\nthe Food Hall, designed for meetings, events and coworking sessions\n\nthe Food Academy, where staff are trained and show cooking sessions with top chefs take place\n\nArea 51, the space for free-form experimentation, which also houses a small High-Tech Restaurant with table service and a chef experience table\n\nthe Concept & Food Tech Lab, where Autogrill's main formats are prototyped and tested before hitting the road\n\nHere are some interesting links about the venue and sponsors:\nAvolta Next Milano: https://avoltanextmilano.autogrill.it/\n\nFactory Food Designers: https://www.autogrill.com/it/storie/factory-food-designers-la-ricerca-costante-delleccellenza\nWas Coffee: https://www.autogrill.it/wascoffee/\n\nNow, here's the scoop: We're diving into a time when software isn't just following orders anymore—it's thinking, planning, and playing it smart. Enter AI agents! These are like the new superheroes—smart systems that see what's up around them, make cool decisions, and go for it to hit their goals. So, what's in it for a food & travel retail company like Autogrill? Let's find out together!\n\nIn our chat, we'll break down AI agents into real-life examples straight from Autogrill's turf—from the highway pit stops to our Factory Food Designers innovation lab right here in Rozzano. And guess what? We're rolling out Google's Agent Development Kit (ADK), this open-source mastermind that helps you whip up, run, and show off multi-agent systems on Google Cloud. Oh, and we'll even throw a live demo on stage!\n\nPlease note: an additional registration will be required for venue access and will be requested from registered attendees\n\nSee you on the 5th! 🎉",
-    "source": "meetup:314539540"
+    "source": "meetup:314539540",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-the-reasoning-layer-architecting-multi-agent-support-systems-with-google-cloud/",
+    "stats": {
+      "registered": 17
+    }
   },
   {
     "id": "cloudconf-2026-booth",
@@ -1033,7 +1518,11 @@
     ],
     "source": "gdg:google-gdg-cloud-torino-presents-gdg-booth-cloudconf-2026",
     "language": "it",
-    "speakers": []
+    "speakers": [],
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-torino-presents-gdg-booth-cloudconf-2026/",
+    "cohosted": true,
+    "hostChapter": "GDG Cloud Torino",
+    "description": "ATTENZIONE: IL TICKETING E' ESTERNO A QUESTA PIATTAFORMA!\nPartecipa anche tu alla CloudConf 2026: avremo un booth dove potrai venire a conoscerci, parlare con noi di tecnologia e soprattutto provare a vincere i nostri gadget!\n\nTutti i partecipanti che passeranno da noi avranno un ticket da 5$ da poter applicare al proprio account GCP e daremo loro la possibilità di sfidarsi ad una avventura testuale sul mondo cloud di casa Google!\n\nNon perdere l'occasione, biglietti disponibili sul sito ufficiale della CloudConf.\nPuoi utilizzare il codice gdg-sconto direttamente sul sito della cloudconf: https://2026.cloudconf.it/?d=gdg-sconto"
   },
   {
     "id": "gdg-ai-hack-2026",
@@ -1054,7 +1543,11 @@
     "language": "en",
     "note": "Networking night l'8 maggio da Google Milano, hackathon il 9-10 maggio. Organizzato da GDG on Campus PoliMi, GDG Cloud Milano co-host.",
     "source": "gdg:google-gdg-on-campus-polytechnic-university-of-milan-presents-gdg-ai-hack-2026",
-    "speakers": []
+    "speakers": [],
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-on-campus-polytechnic-university-of-milan-presents-gdg-ai-hack-2026/",
+    "cohosted": true,
+    "hostChapter": "GDG on Campus PoliMi",
+    "description": "160 builders. 40 teams. 3 days. €15K+ in prizes.\n\nGDG AI HACK is back for its third edition — a free 3-day AI hackathon at Randstad Box in Milan.\nBuild, ship, and compete alongside real mentors and industry sponsors.\n\nWhat to expect:\n\n-\n3 challenge tracks about AI for Education, Vision AI, On-Device AI — plus 10 side challenges\n\n-\nFree GCP credits, ElevenLabs access, Replit access and sponsor hardware\n\n-\nNetworking night at Google Milan (May 8), hacking at Randstad Box (May 9–10)\n\n-\nMeals, snacks, and 24-hour venue access included\n\nWho should apply:\nMaster's students nearing the end of their studies, PhD students, and recent graduates with a passion for AI.\nApply solo or as a team of up to 4.\n\nKey dates:\n\n-\nApplications open: March 2, 2026\n\n-\nApplications close: April 17, 2026\n\n-\nEvent: May 8–10, 2026\n\nApply and learn more: https://gdgaihack.com"
   },
   {
     "id": "google-io-extended-2026",
@@ -1073,7 +1566,15 @@
     ],
     "source": "gdg:google-gdg-milano-presents-google-io-extended-2026-watch-party-milano",
     "language": "it",
-    "speakers": []
+    "speakers": [],
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-milano-presents-google-io-extended-2026-watch-party-milano/",
+    "stats": {
+      "registered": 123,
+      "checkins": 65
+    },
+    "cohosted": true,
+    "hostChapter": "GDG Milano",
+    "description": "🌟 Google I/O 2026: Un evento da non perdere! 🌟\n\nQuest'anno, unisciti al GDG Milano e al GDG Cloud Milano per un entusiasmante 🎉 Watch Party 🎉 dell'evento più atteso dai developer, ricco di annunci sui prodotti e innovazioni di Google.\n\n📅 Vieni il 19 maggio 2026 per condividere il keynote trasmesso in diretta e le sessioni tecniche. È l'opportunità perfetta per scoprire le ultime novità, aggiornare il tuo profilo sviluppatore e ampliare la tua rete globale incontrando altri appassionati di tecnologia.\n\nNon perdere la chance di essere al centro dell'innovazione tecnologica! 💡\n\n🔗 Per maggiori dettagli, visita Google I/O 2026\n\n🍻 Food & Drinks per tutti i partecipanti!\n\n⚠️ Attenzione! I posti sono limitati per motivi di sicurezza e si potrà accedere solo con il biglietto"
   },
   {
     "id": "vibecoding-2026-12",
@@ -1098,6 +1599,11 @@
       "GDG Milano",
       "Avolta / Autogrill"
     ],
-    "source": "gdg:google-gdg-cloud-milano-presents-una-sola-strada-per-la-produzione-vibecoding-si-ma-senza-scappare-dalle-regole-aziendali"
+    "source": "gdg:google-gdg-cloud-milano-presents-una-sola-strada-per-la-produzione-vibecoding-si-ma-senza-scappare-dalle-regole-aziendali",
+    "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-una-sola-strada-per-la-produzione-vibecoding-si-ma-senza-scappare-dalle-regole-aziendali/",
+    "stats": {
+      "registered": 42
+    },
+    "description": "Ciao a tutti! 😊 Siamo felicissimi di annunciarvi il nostro prossimo evento, insieme agli amici di GDG Milano!\n\nTitolo: Una sola strada per la produzione: vibecoding sì, ma senza scappare dalle regole aziendali\n\nOgni persona in azienda ha un pezzo del proprio lavoro che vorrebbe automatizzare: il report che compila ogni lunedì, il controllo fatto a mano, lo strumento che chiede all’IT da anni. Oggi, con l’AI, può costruirselo da sola. È la più grande occasione di innovazione dal basso che abbiamo mai avuto, e anche il modo più rapido per perdere il controllo: app senza review, dati che escono dal perimetro, automazioni che nessuno sa più chi mantiene.\n\nLa risposta non è frenare, ma dare a tutti una pista sicura da cui decollare. ✈️ Serve una control tower: un punto unico che vede ogni app, ogni automazione e ogni agente, applica le regole aziendali e li porta in produzione solo quando sono pronti, con identità, sicurezza e tracciabilità garantite.\n\nParleremo di come costruirla e dei principi che la rendono possibile con gli strumenti che le aziende hanno già, perché creatività e governo non sono nemici. Il futuro del lavoro è che tutti possano creare, e che nessuno debba farlo di nascosto.\n\nWhen? 1 dicembre alle 18:30\nWhere? Sede Autogrill (Avolta) – Strada 5, Rozzano (MI), 20089 🎉\n\nUn grazie enorme ad Avolta – Autogrill per ospitarci ancora una volta! 🙌🏻\n\n⚠️ Per accedere alla sede servirà una registrazione aggiuntiva: vi invieremo il link qualche giorno prima dell’evento.\n\n++ Agenda\n18:30 | Apertura porte e registrazione\n18:45 – 19:00 | Benvenuto e intro di GDG Cloud Milano e GDG Milano\n19:00 – 19:45 | Talk: “Una sola strada per la produzione”\n19:45 – 20:00 | Q&A e chiusura\n20:00 | Networking\n\nSpeaker: Lorenzo De Francesco – CTO @ Azimut Marketplace\n\n++ Unisciti alla nostra community su Telegram -> https://t.me/gdgcloudmilano"
   }
 ]

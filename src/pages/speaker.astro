@@ -7,55 +7,53 @@ const speakerCount = Math.floor(speakers / 10) * 10;
 ---
 
 <JoinLayout
-  title="Proponi un talk"
-  description="GDG Cloud Milano cerca speaker per meetup, workshop e DevFest Milano. Scopri cosa cerchiamo e come proporti."
-  heading="Proponi un talk a GDG Cloud Milano"
-  intro="Ai nostri meetup e al DevFest parlano persone che raccontano cosa hanno costruito. Se hai qualcosa da condividere, vogliamo ascoltarti."
+  title="Propose a talk"
+  description="GDG Cloud Milano welcomes speakers for meetups, workshops, and DevFest Milano."
+  heading="Propose a talk"
+  intro="Our meetups and DevFest Milano feature people who talk about what they have built. If you have something to share, we want to hear it."
   tone="blue"
 >
   <Fragment slot="actions">
-    <a class="btn btn--light" href={`mailto:${community.links.email}?subject=Proposta%20di%20talk`}>Scrivici la tua proposta</a>
-    <a class="btn btn--quiet" href="/devfest/">Guarda i programmi passati</a>
+    <a class="btn btn--light" href={`mailto:${community.links.email}?subject=Talk%20proposal`}>Submit a proposal</a>
+    <a class="btn btn--ghost-dark" href="/devfest/">Past DevFest schedules</a>
   </Fragment>
 
-  <h2>Cosa cerchiamo</h2>
+  <h2>Formats and topics</h2>
   <ul>
-    <li>Talk di circa 35 minuti, più le domande del pubblico.</li>
-    <li>Lightning talk di 20 minuti.</li>
-    <li>Workshop pratici, in genere da 90 minuti o più, in cui chi partecipa lavora al proprio laptop.</li>
+    <li>Talks of about 35 minutes, plus audience questions.</li>
+    <li>Lightning talks of 20 minutes.</li>
+    <li>Hands-on workshops, usually 90 minutes or longer, where attendees work on their own laptops.</li>
   </ul>
   <p>
-    I temi sono quelli di una community di developer: Google Cloud, AI e agenti, Android, web, Flutter, Firebase,
-    DevOps, open source, accessibilità e soft skills. Le sessioni possono essere in italiano o in inglese.
+    Topics follow what developers work on: Google Cloud, AI and agents, Android, web, Flutter, Firebase, DevOps, open
+    source, accessibility and soft skills. Sessions can be in Italian or English.
   </p>
-  <p>
-    Ci interessano architetture vere, scelte con i loro compromessi, numeri reali e anche quello che non ha funzionato.
-  </p>
+  <p>We like real architectures, the trade-offs behind them, real numbers, and what did not work.</p>
 
-  <h2>Come funziona</h2>
+  <h2>How it works</h2>
   <p>
-    <strong>DevFest Milano.</strong> Il programma nasce da una call for speakers aperta a tutti. Le proposte arrivano su
-    Sessionize e le valuta un comitato di persone del settore. Negli ultimi anni la call è stata aperta in primavera e in
-    estate: dal 20 maggio al 6 luglio nel 2025, dal 1 maggio al 30 luglio nel 2026.
+    For DevFest Milano, the program comes from a call for speakers that is open to everyone. Proposals arrive on
+    Sessionize and a committee of industry practitioners reviews them. In recent years the call opened in spring or
+    summer: from May 20 to July 6 in 2025, and from May 1 to July 30 in 2026.
   </p>
   <p>
-    <strong>Meetup.</strong> Per gli incontri serali non c'è una call. Scrivici con il titolo, due righe di abstract e il
-    periodo in cui sei disponibile.
+    We do not run a call for our evening meetups. Email us a title, a two-line abstract and the dates when you are
+    available.
   </p>
-  <p>Dal 2018 hanno parlato da noi più di {speakerCount} speaker.</p>
+  <p>More than {speakerCount} speakers have presented with us since 2018.</p>
 
   <Fragment slot="aside">
-    <h2>Come proporti</h2>
+    <h2>How to submit</h2>
     <p>
-      Scrivici via email o su Telegram con titolo, abstract di due righe, formato (talk, lightning talk o workshop) e un
-      link a un tuo profilo, per esempio LinkedIn.
+      Email or message us on Telegram with a title, a two-line abstract, the format (talk, lightning talk or workshop)
+      and a link to a profile of yours, such as LinkedIn.
     </p>
     <ul class="links">
-      <li><a href={`mailto:${community.links.email}?subject=Proposta%20di%20talk`}>{community.links.email}</a></li>
+      <li><a href={`mailto:${community.links.email}?subject=Talk%20proposal`}>{community.links.email}</a></li>
       <li><a href={community.links.telegram} rel="noopener">Telegram</a></li>
     </ul>
     <p class="muted small">
-      Vuoi aiutarci a scegliere gli speaker? <a href="/organizer/">Diventa organizer</a>.
+      Want to help review proposals? <a href="/organizer/">Become an organizer</a>.
     </p>
   </Fragment>
 </JoinLayout>

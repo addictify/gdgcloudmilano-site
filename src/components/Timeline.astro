@@ -1,62 +1,153 @@
 ---
-import { GROUPS, timelineItems, formatDate, today } from '../lib/data';
+import { GROUPS_EN, timelineItems, formatDateEn, today } from '../lib/data';
 
 const items = timelineItems();
 const firstYear = Number(items[0].date.slice(0, 4));
 const lastYear = Number(items.at(-1)!.date.slice(0, 4));
-const years = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
-const months = ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'];
+const yearsAsc = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i);
+const yearsDesc = [...yearsAsc].reverse();
+const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
 const byCell = new Map<string, typeof items>();
+const byYear = new Map<number, typeof items>();
 for (const item of items) {
   const key = item.date.slice(0, 7);
   byCell.set(key, [...(byCell.get(key) ?? []), item]);
+  const y = Number(item.date.slice(0, 4));
+  byYear.set(y, [...(byYear.get(y) ?? []), item]);
 }
 const cellKey = (y: number, m: number) => `${y}-${String(m + 1).padStart(2, '0')}`;
-const DEFAULT_CAPTION = 'Ogni segno è un evento. Passa sopra un segno o selezionalo per vedere quale.';
+const latestItem = items.at(-1)!;
+const GROUP_NAME: Record<string, string> = {
+  devfest: 'DevFest',
+  meetup: 'Meetup',
+  online: 'Online',
+  other: 'Hackathon or watch party',
+};
 ---
 
-<figure class="timeline">
-  <a class="skip" href="#timeline-end">Salta la linea del tempo</a>
-  <div class="head" aria-hidden="true">
-    <span></span>
-    <div class="months">
-      {months.map((m) => <span><b>{m}</b><i>{m[0]}</i></span>)}
-    </div>
+<div class="tl-wrap" data-timeline>
+  <div class="tl-filters filter-rail" role="group" aria-label="Filter timeline by event type">
+    <button type="button" class="filter-chip" data-filter="all" aria-pressed="true">
+      All ({items.length})
+    </button>
+    {
+      GROUPS_EN.map((g) => (
+        <button type="button" class="filter-chip" data-filter={g.id} aria-pressed="false">
+          <span class={`mark mark--${g.id}`} aria-hidden="true" />
+          {g.label}
+        </button>
+      ))
+    }
   </div>
 
-  {
-    years.map((y, row) => (
-      <div class="row" style={`--row:${row}`}>
-        <span class="year">{y}</span>
-        <div class="months">
-          {months.map((_, m) => {
-            const here = byCell.get(cellKey(y, m)) ?? [];
-            return (
-              <div class="cell">
-                {here.length === 0 && <span class="empty" aria-hidden="true" />}
-                {here.map((item) => (
-                  <a
-                    class={`dot mark mark--${item.group}`}
-                    href={item.href}
-                    aria-label={`${formatDate(item.date)}: ${item.title}`}
-                    data-caption={`${formatDate(item.date)}. ${item.title}`}
-                    data-future={item.date >= today ? '' : undefined}
-                  />
-                ))}
-              </div>
-            );
-          })}
-        </div>
+  <!-- Desktop: 12-month Architectural Matrix -->
+  <figure class="tl-desktop">
+    <a class="skip" href="#timeline-end">Skip timeline</a>
+    <div class="head" aria-hidden="true">
+      <span>Year</span>
+      <div class="months">
+        {months.map((m) => <span>{m}</span>)}
       </div>
-    ))
-  }
+      <span class="tot-head">Total</span>
+    </div>
 
-  <figcaption id="timeline-caption" data-default={DEFAULT_CAPTION}>{DEFAULT_CAPTION}</figcaption>
+    <div class="rows">
+      {
+        yearsAsc.map((y, row) => {
+          const yearItems = byYear.get(y) ?? [];
+          if (yearItems.length === 0) return null;
+          return (
+            <div class="row" data-year-row style={`--row:${row}`}>
+              <span class="year mono">{y}</span>
+              <div class="months">
+                {months.map((_, m) => {
+                  const here = byCell.get(cellKey(y, m)) ?? [];
+                  return (
+                    <div class="cell">
+                      {here.length === 0 && <span class="empty" aria-hidden="true" />}
+                      {here.map((item) => (
+                        <a
+                          class={`dot mark mark--${item.group}`}
+                          href={item.href}
+                          data-group={item.group}
+                          aria-label={`${formatDateEn(item.date)}: ${item.title}`}
+                          data-date={item.date}
+                          data-date-label={formatDateEn(item.date)}
+                          data-title={item.title}
+                          data-venue={item.venue ?? 'Milan'}
+                          data-href={item.href}
+                          data-future={item.date >= today ? '' : undefined}
+                        />
+                      ))}
+                    </div>
+                  );
+                })}
+              </div>
+              <span class="year-total mono" data-year-total>{yearItems.length}</span>
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <figcaption id="timeline-caption">
+      <div class="cap-left">
+        <span id="cap-dot" class={`mark mark--${latestItem.group}`} aria-hidden="true" />
+        <span id="cap-date" class="mono cap-date">{formatDateEn(latestItem.date)}</span>
+        <span id="cap-title" class="cap-title">{latestItem.title}</span>
+      </div>
+      <div class="cap-right">
+        <span id="cap-venue" class="cap-venue mono">{latestItem.venue ?? 'Milan'}</span>
+        <a id="cap-link" class="btn btn--ink cap-btn" href={latestItem.href}>Details</a>
+      </div>
+    </figcaption>
+  </figure>
+
+  <!-- Mobile: Year Accordion (Readable and touch-friendly) -->
+  <div class="tl-mobile">
+    {
+      yearsDesc.map((y, idx) => {
+        const yearItems = [...(byYear.get(y) ?? [])].reverse();
+        if (yearItems.length === 0) return null;
+        return (
+          <details class="yr-acc" open={idx === 0} data-acc-year={y}>
+            <summary class="yr-sum">
+              <span class="yr-left">
+                <span class="yr-num mono">{y}</span>
+                <span class="yr-dots" aria-hidden="true">
+                  {yearItems.slice(0, 8).map((it) => (
+                    <span class={`mark mark--${it.group}`} data-mini-group={it.group} />
+                  ))}
+                </span>
+              </span>
+              <span class="yr-right">
+                <span class="yr-count mono" data-acc-count>{yearItems.length}</span>
+                <span class="yr-chev" aria-hidden="true">+</span>
+              </span>
+            </summary>
+            <div class="yr-list">
+              {yearItems.map((it) => (
+                <a class="yr-item" href={it.href} data-group={it.group}>
+                  <span class={`mark mark--${it.group}`} aria-hidden="true" />
+                  <div class="yr-body">
+                    <span class="yr-meta mono">{formatDateEn(it.date)}, {it.group === 'devfest' ? 'DevFest' : (GROUP_NAME[it.group] ?? it.group).toLowerCase()}</span>
+                    <strong class="yr-title">{it.title}</strong>
+                    {it.venue && <span class="yr-venue">{it.venue}</span>}
+                  </div>
+                  <span class="yr-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              ))}
+            </div>
+          </details>
+        );
+      })
+    }
+  </div>
 
   <ul class="legend">
     {
-      GROUPS.map((g) => (
+      GROUPS_EN.map((g) => (
         <li>
           <span class={`mark mark--${g.id}`} aria-hidden="true" />
           {g.label}
@@ -65,27 +156,89 @@ const DEFAULT_CAPTION = 'Ogni segno è un evento. Passa sopra un segno o selezio
     }
   </ul>
   <span id="timeline-end"></span>
-</figure>
+</div>
 
 <script>
-  const caption = document.getElementById('timeline-caption');
-  if (caption) {
-    const fallback = caption.dataset.default ?? '';
-    document.querySelectorAll<HTMLAnchorElement>('.timeline .dot').forEach((dot) => {
-      const show = () => (caption.textContent = dot.dataset.caption ?? '');
-      const reset = () => (caption.textContent = fallback);
-      dot.addEventListener('pointerenter', show);
-      dot.addEventListener('focus', show);
-      dot.addEventListener('pointerleave', reset);
-      dot.addEventListener('blur', reset);
+  const root = document.querySelector<HTMLElement>('[data-timeline]');
+  if (root) {
+    const capDot = document.getElementById('cap-dot');
+    const capDate = document.getElementById('cap-date');
+    const capTitle = document.getElementById('cap-title');
+    const capVenue = document.getElementById('cap-venue');
+    const capLink = document.getElementById('cap-link') as HTMLAnchorElement | null;
+
+    const showCaption = (dot: HTMLAnchorElement) => {
+      if (capDot) capDot.className = `mark mark--${dot.dataset.group ?? 'meetup'}`;
+      if (capDate) capDate.textContent = dot.dataset.dateLabel ?? '';
+      if (capTitle) capTitle.textContent = dot.dataset.title ?? '';
+      if (capVenue) capVenue.textContent = dot.dataset.venue ?? '';
+      if (capLink) capLink.href = dot.dataset.href ?? '#';
+    };
+
+    root.querySelectorAll<HTMLAnchorElement>('.tl-desktop .dot').forEach((dot) => {
+      dot.addEventListener('pointerenter', () => showCaption(dot));
+      dot.addEventListener('focus', () => showCaption(dot));
+    });
+
+    const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter ?? 'all';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+
+        // Desktop matrix filter
+        let firstVisibleDot: HTMLAnchorElement | null = null;
+        root.querySelectorAll<HTMLElement>('[data-year-row]').forEach((row) => {
+          let visibleCount = 0;
+          row.querySelectorAll<HTMLAnchorElement>('.dot').forEach((dot) => {
+            const match = filter === 'all' || dot.dataset.group === filter;
+            dot.hidden = !match;
+            if (match) {
+              visibleCount += 1;
+              firstVisibleDot = dot;
+            }
+          });
+          const totalEl = row.querySelector<HTMLElement>('[data-year-total]');
+          if (totalEl) totalEl.textContent = String(visibleCount);
+        });
+        if (firstVisibleDot) showCaption(firstVisibleDot);
+
+        // Mobile accordion filter
+        root.querySelectorAll<HTMLDetailsElement>('.yr-acc').forEach((acc) => {
+          let count = 0;
+          acc.querySelectorAll<HTMLAnchorElement>('.yr-item').forEach((item) => {
+            const match = filter === 'all' || item.dataset.group === filter;
+            item.hidden = !match;
+            if (match) count += 1;
+          });
+          acc.querySelectorAll<HTMLElement>('[data-mini-group]').forEach((mini) => {
+            mini.hidden = !(filter === 'all' || mini.dataset.miniGroup === filter);
+          });
+          const countEl = acc.querySelector<HTMLElement>('[data-acc-count]');
+          if (countEl) countEl.textContent = String(count);
+          acc.hidden = count === 0;
+        });
+      });
     });
   }
 </script>
 
 <style>
-  .timeline {
-    --label: 3.4rem;
+  .tl-wrap {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .tl-filters .mark {
+    --size: 0.55rem;
+  }
+  .tl-desktop {
+    --label: 4rem;
+    --total: 3.5rem;
     margin: 0;
+    border: 1px solid var(--line);
+    border-radius: 0.9rem;
+    background: var(--paper);
+    overflow: hidden;
   }
   .skip {
     position: absolute;
@@ -100,139 +253,284 @@ const DEFAULT_CAPTION = 'Ogni segno è un evento. Passa sopra un segno o selezio
     width: auto;
     height: auto;
     clip-path: none;
-    margin-bottom: 0.75rem;
+    margin: 0.75rem 1rem;
   }
   .head,
   .row {
     display: grid;
-    grid-template-columns: var(--label) 1fr;
+    grid-template-columns: var(--label) 1fr var(--total);
     align-items: center;
+    padding-inline: 1.25rem;
+  }
+  .head {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding-block: 0.65rem;
+    font-family: var(--mono);
+    font-size: 0.8rem;
+    color: var(--muted);
   }
   .months {
     display: grid;
     grid-template-columns: repeat(12, 1fr);
   }
-  .head {
-    margin-bottom: 0.25rem;
-    color: var(--muted);
-    font-size: 0.85rem;
-  }
-  .head span {
+  .head .months span {
     text-align: center;
   }
-  .head i {
-    display: none;
-    font-style: normal;
+  .tot-head,
+  .year-total {
+    text-align: right;
   }
-  .head b {
-    font-weight: 500;
+  .rows > .row + .row {
+    border-top: 1px solid var(--line);
   }
   .row {
-    border-top: 1px solid var(--line);
-    min-height: 3.1rem;
+    min-height: 2.9rem;
   }
   .year {
-    font-family: var(--display);
     font-weight: 700;
-    font-size: 1.1rem;
-    font-variant-numeric: tabular-nums;
+    font-size: 0.88rem;
+  }
+  .year-total {
+    font-size: 0.8rem;
+    color: var(--muted);
   }
   .cell {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 0.3rem;
-    padding: 0.4rem 0;
-    min-height: 3rem;
+    gap: 0.25rem;
+    padding: 0.45rem 0;
+    min-height: 2.75rem;
   }
   .empty {
-    width: 0.25rem;
-    height: 0.25rem;
+    width: 0.22rem;
+    height: 0.22rem;
     border-radius: 50%;
     background: var(--line);
   }
-
   .dot {
-    --size: 1.05rem;
+    --size: 0.8rem;
     position: relative;
     text-decoration: none;
     transition: transform 0.12s;
   }
-  /* Bigger touch and pointer target than the visible mark. */
+  .dot[hidden] {
+    display: none;
+  }
   .dot::after {
     content: '';
     position: absolute;
-    inset: -0.4rem;
+    inset: -0.35rem;
   }
   .dot:hover,
   .dot:focus-visible {
-    transform: scale(1.35);
+    transform: scale(1.38);
+    z-index: 2;
   }
   .dot.mark--other:hover,
   .dot.mark--other:focus-visible {
-    transform: rotate(45deg) scale(1.2);
+    transform: rotate(45deg) scale(1.22);
   }
   .dot.mark--devfest {
-    --size: 1.5rem;
+    --size: 1.05rem;
   }
   .dot[data-future] {
-    box-shadow: 0 0 0 0.2rem #fff, 0 0 0 0.35rem var(--ink);
+    box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px var(--ink);
   }
 
   figcaption {
-    margin-top: 1rem;
-    min-height: 3.2em;
-    padding-top: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.85rem 1.25rem;
+    background: var(--surface);
     border-top: 1px solid var(--line);
-    font-weight: 500;
   }
+  .cap-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  .cap-date {
+    font-size: 0.8rem;
+    color: var(--muted);
+    flex: none;
+  }
+  .cap-title {
+    font-weight: 600;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .cap-right {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex: none;
+  }
+  .cap-venue {
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 0.25rem 0.6rem;
+    border: 1px solid var(--line);
+    border-radius: 0.45rem;
+    background: var(--paper);
+  }
+  .cap-btn {
+    min-height: 2rem;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  /* Mobile Accordion */
+  .tl-mobile {
+    display: none;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: var(--paper);
+    overflow: hidden;
+  }
+  .yr-acc[hidden] {
+    display: none;
+  }
+  .yr-acc + .yr-acc {
+    border-top: 1px solid var(--line);
+  }
+  .yr-sum {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding: 0.65rem 1rem;
+    cursor: pointer;
+    list-style: none;
+    background: var(--paper);
+  }
+  .yr-acc[open] > .yr-sum {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .yr-sum::-webkit-details-marker {
+    display: none;
+  }
+  .yr-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+  }
+  .yr-num {
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .yr-dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.28rem;
+  }
+  .yr-dots .mark {
+    --size: 0.5rem;
+  }
+  .yr-dots .mark[hidden] {
+    display: none;
+  }
+  .yr-right {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .yr-count {
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 0.15rem 0.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    background: var(--paper);
+  }
+  .yr-chev {
+    font-family: var(--mono);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .yr-acc[open] .yr-chev {
+    transform: rotate(45deg);
+  }
+  .yr-list {
+    display: grid;
+  }
+  .yr-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .yr-item[hidden] {
+    display: none;
+  }
+  .yr-item + .yr-item {
+    border-top: 1px solid var(--line);
+  }
+  .yr-item .mark {
+    --size: 0.55rem;
+    margin-top: 0.35rem;
+  }
+  .yr-body {
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 0.12rem;
+  }
+  .yr-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .yr-title {
+    font-size: 0.82rem;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+  .yr-venue {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .yr-arrow {
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding-top: 0.25rem;
+  }
+
   .legend {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    margin-top: 0.75rem;
+    gap: 0.45rem 1.25rem;
     color: var(--muted);
-    font-size: 0.95rem;
+    font-size: 0.8rem;
   }
   .legend li {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.4rem;
+  }
+  .legend .mark {
+    --size: 0.6rem;
   }
 
-  @media (max-width: 40rem) {
-    .timeline {
-      --label: 2.6rem;
-    }
-    .head b {
+  @media (max-width: 48rem) {
+    .tl-desktop {
       display: none;
     }
-    .head i {
-      display: inline;
-    }
-    .dot {
-      --size: 0.8rem;
-    }
-    .dot.mark--devfest {
-      --size: 1.15rem;
-    }
-    .cell {
-      gap: 0.2rem;
-    }
-  }
-
-  /* One orchestrated moment: the years fill in from the first to the last. */
-  @media (prefers-reduced-motion: no-preference) {
-    .row .dot {
-      animation: pop 0.45s both;
-      animation-delay: calc(var(--row) * 70ms + 150ms);
-    }
-    @keyframes pop {
-      from {
-        opacity: 0;
-        translate: 0 0.5rem;
-      }
+    .tl-mobile {
+      display: block;
     }
   }
 </style>

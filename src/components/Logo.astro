@@ -1,27 +1,59 @@
 ---
-// Own mark, not the official GDG logo: two chevrons around a dot.
+interface Props {
+  tone?: 'light' | 'dark';
+}
+const { tone = 'light' } = Astro.props;
 ---
 
-<span class="logo">
-  <svg class="mark-svg" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-    <path d="M12 7 3 16l9 9" fill="none" stroke="#EA4335" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
-    <path d="m20 7 9 9-9 9" fill="none" stroke="#4285F4" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"></path>
-    <circle cx="16" cy="16" r="2.6" fill="#FBBC04"></circle>
+<span class={`logo logo--${tone}`}>
+  <svg class="mark-svg" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true">
+    <path d="M12 7 3 16l9 9" fill="none" stroke="#EA4335" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></path>
+    <path d="m20 7 9 9-9 9" fill="none" stroke="#4285F4" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"></path>
+    <circle cx="16" cy="16" r="2.5" fill="#FBBC04"></circle>
   </svg>
-  <span class="words"><strong>GDG</strong> Cloud Milano</span>
+  <span class="words"><strong>GDG Cloud</strong> <span class="city">Milano</span></span>
 </span>
 
 <style>
   .logo {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.5rem;
     font-family: var(--display);
-    font-size: 1.2rem;
-    letter-spacing: -0.01em;
+    font-size: 0.98rem;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .logo--light {
+    color: #f8fafc;
+  }
+  .logo--dark {
     color: var(--ink);
   }
+  .words {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.4rem;
+  }
   .words strong {
-    font-weight: 800;
+    font-weight: 700;
+  }
+  .city {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    padding: 0.16rem 0.4rem;
+    border-radius: 0.3rem;
+  }
+  .logo--light .city {
+    background: rgb(255 255 255 / 0.1);
+    color: #cbd5e1;
+  }
+  .logo--dark .city {
+    background: var(--surface);
+    color: var(--muted);
+    border: 1px solid var(--line);
   }
 </style>

@@ -1,9 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PartnerLogos from '../../components/PartnerLogos.astro';
 import {
   heldEditions,
-  formatDate,
-  formatWeekday,
+  formatDateEn,
+  formatWeekdayEn,
   timeOf,
   REGISTRATION_URL,
   today,
@@ -16,9 +17,7 @@ export function getStaticPaths() {
 
 const { edition } = Astro.props;
 const isFuture = edition.date! >= today;
-const speakerByName = new Map(edition.speakers.map((s) => [s.name, s]));
 
-// Sessions with a track and a time become an agenda, sorted by time then track. The others are a plain list.
 const timed = edition.sessions.filter((s) => s.start && s.track);
 const hasAgenda = timed.length === edition.sessions.length && timed.length > 0;
 const trackOrder = edition.tracks ?? [];
@@ -29,7 +28,7 @@ const ordered = [...edition.sessions].sort(
     a.title.localeCompare(b.title),
 );
 const trackIndex = (t?: string) => Math.max(0, trackOrder.indexOf(t ?? ''));
-const TRACK_COLORS = ['blue', 'red', 'green', 'yellow'];
+const TRACK_COLORS = ['blue', 'green', 'amber', 'red'];
 
 const fmtSession = (s: Session) => {
   const a = timeOf(s.start);
@@ -38,193 +37,302 @@ const fmtSession = (s: Session) => {
 };
 
 const people = edition.speakers.filter((s) => edition.sessions.some((x) => x.speakers.includes(s.name)));
+const initialsOf = (name: string) =>
+  name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() ?? '')
+    .join('');
 ---
 
 <Base
   title={edition.name}
-  description={`${edition.name}, ${formatDate(edition.date!)} a ${edition.venue?.name}: programma e speaker.`}
+  description={`${edition.name}, ${formatDateEn(edition.date!)} at ${edition.venue?.name}: schedule, tracks, and speakers.`}
 >
   <article>
-    <div class="wrap page-head">
-      <p class="crumb"><a href="/devfest/">DevFest Milano</a></p>
-      <h1>{edition.name}</h1>
-      <dl class="facts">
-        <div>
-          <dt>Quando</dt>
-          <dd>
-            {formatWeekday(edition.date!)} {formatDate(edition.date!)}
-            {edition.start && `, ${edition.start}–${edition.end}`}
-          </dd>
-        </div>
-        {
-          edition.venue && (
-            <div>
-              <dt>Dove</dt>
-              <dd>
-                {edition.venue.name}, {edition.venue.address}, {edition.venue.city}
-                {edition.venue.transit && ` (${edition.venue.transit})`}
-              </dd>
-            </div>
-          )
-        }
-        <div>
-          <dt>Organizzano</dt>
-          <dd>{edition.organizers.join(', ')}</dd>
-        </div>
-        {
-          edition.sponsors && (
-            <div>
-              <dt>Sponsor</dt>
-              <dd>{edition.sponsors.map((s) => `${s.name} (${s.tier})`).join(', ')}</dd>
-            </div>
-          )
-        }
-        {
-          edition.partners && edition.partners.length > 0 && (
-            <div>
-              <dt>Partner</dt>
-              <dd>{edition.partners.join(', ')}</dd>
-            </div>
-          )
-        }
-        {
-          edition.speakersDinner && (
-            <div>
-              <dt>Cena speaker</dt>
-              <dd>
-                {formatDate(edition.speakersDinner.date)}, {edition.speakersDinner.time}, {edition.speakersDinner.venue}
-              </dd>
-            </div>
-          )
-        }
-      </dl>
-      <div class="btn-row cta">
-        {
-          isFuture ? (
-            <a class="btn" href={REGISTRATION_URL} rel="noopener">Iscriviti su GDG</a>
-          ) : (
-            edition.links?.site && <a class="btn btn--quiet" href={edition.links.site} rel="noopener">Sito ufficiale dell'edizione</a>
-          )
-        }
-        {edition.links?.linkedin && <a class="btn btn--quiet" href={edition.links.linkedin} rel="noopener">DevFest su LinkedIn</a>}
-      </div>
-      {edition.publicNote && <p class="note">{edition.publicNote}</p>}
-    </div>
+    <section class="hero-band">
+      <div class="wrap page-head head-inner">
+        <nav class="crumb" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span>/</span>
+          <a href="/devfest/">DevFest Milano</a>
+          <span>/</span>
+          <span class="yr-active">{edition.year}</span>
+        </nav>
 
-    <section class="wrap program" aria-labelledby="prog">
-      <h2 id="prog">Programma</h2>
-      {
-        hasAgenda && trackOrder.length > 0 && (
-          <ul class="tracks" aria-label="Track">
-            {trackOrder.map((t, i) => (
-              <li>
-                <span class={`swatch ${TRACK_COLORS[i % 4]}`} aria-hidden="true" />
-                {t}
-              </li>
-            ))}
-          </ul>
-        )
-      }
-      <ol class="sessions">
+        <div class="head-grid">
+          <div class="head-copy">
+            <h1>{edition.name}</h1>
+            <p class="lead">
+              Organized by {edition.organizers.join(', ')}
+              {edition.partners && edition.partners.length > 0 ? ` with ${edition.partners.join(', ')}` : ''}.
+            </p>
+            <div class="btn-row">
+              {
+                isFuture ? (
+                  <a class="btn btn--light" href={REGISTRATION_URL} rel="noopener">Register on GDG</a>
+                ) : (
+                  edition.links?.site && (
+                    <a class="btn btn--light" href={edition.links.site} rel="noopener">Official edition site</a>
+                  )
+                )
+              }
+              {edition.links?.linkedin && (
+                <a class="btn btn--ghost-dark" href={edition.links.linkedin} rel="noopener">DevFest on LinkedIn</a>
+              )}
+            </div>
+          </div>
+
+          <dl class="meta-grid">
+            <div class="meta-card">
+              <dt class="mono">When</dt>
+              <dd>
+                <strong>{formatWeekdayEn(edition.date!)}, {formatDateEn(edition.date!)}</strong>
+                {edition.start && <span class="mono">{edition.start}–{edition.end}</span>}
+              </dd>
+            </div>
+            {
+              edition.venue && (
+                <div class="meta-card">
+                  <dt class="mono">Venue</dt>
+                  <dd>
+                    <strong>{edition.venue.name}</strong>
+                    <span class="mono">
+                      {[edition.venue.address, edition.venue.transit].filter(Boolean).join(' · ') || edition.venue.city}
+                    </span>
+                  </dd>
+                </div>
+              )
+            }
+            <div class="meta-card">
+              <dt class="mono">Registrations</dt>
+              <dd>
+                <strong class={edition.rsvp ? 'rsvp-val' : ''}>
+                  {edition.rsvp ? `${edition.rsvp}${edition.seats ? ` for ${edition.seats} seats` : ''}` : 'Not recorded'}
+                </strong>
+              </dd>
+            </div>
+            <div class="meta-card">
+              <dt class="mono">Program</dt>
+              <dd>
+                <strong>{edition.sessions.length} sessions, {people.length} speakers</strong>
+                {trackOrder.length > 0 && <span class="mono">{trackOrder.length} parallel tracks</span>}
+              </dd>
+            </div>
+          </dl>
+        </div>
+
         {
-          ordered.map((s) => {
-            const time = fmtSession(s);
-            return (
-              <li class={hasAgenda ? `with-track ${TRACK_COLORS[trackIndex(s.track) % 4]}` : undefined}>
-                {time && <span class="time">{time}</span>}
-                <div class="main">
-                  {s.track && <span class="track">{s.track}</span>}
-                  <h3>{s.title}</h3>
-                  <p class="by">{s.speakers.join(', ')}</p>
-                  {s.description && (
-                    <details>
-                      <summary>Abstract</summary>
-                      <div class="abstract">{s.description}</div>
-                    </details>
+          edition.sponsors && edition.sponsors.length > 0 && (
+            <div class="sponsor-row">
+              <PartnerLogos mode="sponsors" sponsors={edition.sponsors} />
+            </div>
+          )
+        }
+        {edition.publicNote && <p class="pub-note">{edition.publicNote}</p>}
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="prog" data-agenda>
+      <div class="wrap">
+        <div class="prog-head">
+          <div>
+            <h2 id="prog">Agenda</h2>
+            <p class="muted sub">Filter by track and expand any session abstract.</p>
+          </div>
+
+          {
+            trackOrder.length > 0 && (
+              <div class="filter-rail" role="group" aria-label="Filter sessions by track">
+                <button type="button" class="filter-chip" data-track-filter="all" aria-pressed="true">
+                  All tracks ({ordered.length})
+                </button>
+                {trackOrder.map((t, i) => (
+                  <button type="button" class="filter-chip" data-track-filter={t} aria-pressed="false">
+                    <span class={`swatch ${TRACK_COLORS[i % 4]}`} aria-hidden="true" />
+                    {t}
+                  </button>
+                ))}
+              </div>
+            )
+          }
+        </div>
+
+        <ol class="sessions">
+          {
+            ordered.map((s) => {
+              const time = fmtSession(s);
+              const colorClass = s.track ? TRACK_COLORS[trackIndex(s.track) % 4] : 'blue';
+              return (
+                <li
+                  class={s.track || hasAgenda ? `with-track ${colorClass}` : undefined}
+                  data-session-track={s.track ?? ''}
+                >
+                  <div class="time-col">
+                    {time && <span class="time mono">{time}</span>}
+                    {s.track && <span class="track-pill mobile-only mono">{s.track}</span>}
+                  </div>
+                  <div class="main">
+                    {s.track && <span class="track-pill desktop-only mono">{s.track}</span>}
+                    <h3>{s.title}</h3>
+                    <p class="by">{s.speakers.join(', ')}</p>
+                    {s.description && (
+                      <details>
+                        <summary>Abstract</summary>
+                        <div class="abstract">{s.description}</div>
+                      </details>
+                    )}
+                  </div>
+                </li>
+              );
+            })
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="section speakers-band" aria-labelledby="who">
+      <div class="wrap">
+        <h2 id="who">Speakers ({people.length})</h2>
+        <ul class="speaker-grid">
+          {
+            people.map((p) => (
+              <li class="speaker-card">
+                <div class="avatar mono" aria-hidden="true">{initialsOf(p.name)}</div>
+                <div class="sp-info">
+                  <strong>{p.name}</strong>
+                  {p.tagline && <span class="muted">{p.tagline}</span>}
+                  {p.links?.linkedin && (
+                    <a href={p.links.linkedin} rel="noopener">LinkedIn</a>
                   )}
                 </div>
               </li>
-            );
-          })
-        }
-      </ol>
-    </section>
-
-    <section class="wrap people" aria-labelledby="who">
-      <h2 id="who">Speaker</h2>
-      <ul>
-        {
-          people.map((p) => (
-            <li>
-              <strong>{p.name}</strong>
-              {p.tagline && <span class="muted">{p.tagline}</span>}
-              {p.links?.linkedin && (
-                <a href={p.links.linkedin} rel="noopener">
-                  LinkedIn
-                </a>
-              )}
-            </li>
-          ))
-        }
-      </ul>
+            ))
+          }
+        </ul>
+      </div>
     </section>
   </article>
 </Base>
 
+<script>
+  const agenda = document.querySelector<HTMLElement>('[data-agenda]');
+  if (agenda) {
+    const btns = agenda.querySelectorAll<HTMLButtonElement>('[data-track-filter]');
+    const items = agenda.querySelectorAll<HTMLElement>('[data-session-track]');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const track = btn.dataset.trackFilter ?? 'all';
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        items.forEach((li) => {
+          li.hidden = !(track === 'all' || li.dataset.sessionTrack === track);
+        });
+      });
+    });
+  }
+</script>
+
 <style>
+  .head-inner {
+    display: grid;
+    gap: 1.25rem;
+  }
   .crumb {
-    margin-bottom: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.8rem;
+    color: var(--graphite-muted);
   }
-  .facts {
+  .crumb a {
+    color: var(--graphite-muted);
+    text-decoration: none;
+  }
+  .crumb a:hover {
+    text-decoration: underline;
+  }
+  .yr-active {
+    color: var(--red-soft);
+    font-weight: 700;
+  }
+  .head-grid {
     display: grid;
-    margin: 2rem 0 0;
-    max-width: 50rem;
+    grid-template-columns: 7fr 5fr;
+    gap: 2rem 2.5rem;
+    align-items: end;
   }
-  .facts div {
+  .head-copy {
     display: grid;
-    grid-template-columns: 8rem 1fr;
-    gap: 1rem;
-    padding-block: 0.8rem;
-    border-top: 1px solid var(--line);
+    gap: 0.9rem;
+    justify-items: start;
   }
-  .facts div:last-child {
-    border-bottom: 1px solid var(--line);
+  .lead {
+    margin-top: 0;
+  }
+  .meta-grid {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.65rem;
+  }
+  .meta-card {
+    padding: 0.85rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--graphite-border);
+    background: var(--graphite-card);
   }
   dt {
-    color: var(--muted);
+    font-size: 0.8rem;
+    color: var(--graphite-muted);
+    margin-bottom: 0.25rem;
   }
   dd {
     margin: 0;
+    display: grid;
+    gap: 0.1rem;
   }
-  .cta {
-    margin-top: 1.75rem;
+  dd strong {
+    font-size: 0.82rem;
+    line-height: 1.3;
   }
-  .note {
-    margin-top: 1.5rem;
-    padding-left: 1rem;
-    border-left: 0.3rem solid var(--yellow);
+  dd span {
+    font-size: 0.8rem;
+    color: var(--graphite-muted);
+  }
+  .rsvp-val {
+    color: var(--red-soft);
+  }
+  .sponsor-row {
+    padding-top: 1.1rem;
+    border-top: 1px solid rgb(255 255 255 / 0.16);
+  }
+  .pub-note {
+    margin-top: 0;
+    padding-left: 0.85rem;
+    border-left: 3px solid var(--amber);
+    font-size: 0.86rem;
+    color: var(--graphite-muted);
   }
 
-  .program {
-    padding-block: 2rem 3rem;
-  }
-  .tracks {
+  .prog-head {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem 1.5rem;
-    margin-top: 1rem;
-    color: var(--muted);
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+    margin-bottom: 1.5rem;
   }
-  .tracks li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
+  .sub {
+    font-size: 0.84rem;
+    margin-top: 0.25rem;
   }
   .swatch {
-    width: 0.9rem;
-    height: 0.9rem;
-    border-radius: 0.2rem;
-    background: var(--blue);
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--c);
   }
   .swatch.red,
   .with-track.red {
@@ -238,94 +346,168 @@ const people = edition.speakers.filter((s) => edition.sessions.some((x) => x.spe
   .with-track.green {
     --c: var(--green);
   }
-  .swatch.yellow,
-  .with-track.yellow {
-    --c: var(--yellow);
-  }
-  .swatch {
-    background: var(--c);
+  .swatch.amber,
+  .with-track.amber {
+    --c: var(--amber);
   }
 
   .sessions {
-    margin-top: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: var(--paper);
+    overflow: hidden;
   }
   .sessions li {
     display: grid;
-    grid-template-columns: 7.5rem 1fr;
-    gap: 1rem;
-    padding-block: 1.1rem;
+    grid-template-columns: 7rem 1fr;
+    gap: 0.75rem 1.5rem;
+    padding: 1.15rem 1.25rem;
+  }
+  .sessions li[hidden] {
+    display: none;
+  }
+  .sessions li + li {
     border-top: 1px solid var(--line);
   }
   .sessions li:not(:has(.time)) {
     grid-template-columns: 1fr;
   }
   .with-track {
-    border-left: 0.35rem solid var(--c);
-    padding-left: 1rem;
+    border-left: 4px solid var(--c);
+  }
+  .time-col {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    align-self: start;
+    padding-top: 0.15rem;
   }
   .time {
-    font-variant-numeric: tabular-nums;
+    font-size: 0.8rem;
     font-weight: 600;
     color: var(--muted);
   }
-  .track {
+  .track-pill {
     display: inline-block;
-    margin-bottom: 0.2rem;
-    font-size: 0.9rem;
-    color: var(--muted);
+    padding: 0.18rem 0.5rem;
+    border-radius: 0.35rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .mobile-only {
+    display: none;
+    margin-bottom: 0;
   }
   .sessions h3 {
-    font-size: 1.2rem;
+    font-size: 1rem;
   }
   .by {
     margin-top: 0.25rem;
-    font-weight: 500;
+    font-size: 0.84rem;
+    color: var(--muted);
   }
   details {
-    margin-top: 0.5rem;
+    margin-top: 0.55rem;
   }
   summary {
     cursor: pointer;
     color: var(--blue-ink);
-    font-weight: 500;
+    font-size: 0.8rem;
+    font-weight: 600;
   }
   .abstract {
     white-space: pre-line;
     margin-top: 0.6rem;
-    max-width: var(--measure);
+    padding: 0.75rem 0.9rem;
+    border-radius: 0.55rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
     color: var(--muted);
-    font-size: 0.97rem;
-  }
-  @media (max-width: 40rem) {
-    .sessions li {
-      grid-template-columns: 1fr;
-      gap: 0.25rem;
-    }
-    .facts div {
-      grid-template-columns: 1fr;
-      gap: 0;
-    }
+    font-size: 0.84rem;
+    line-height: 1.55;
   }
 
-  .people {
-    padding-bottom: 3rem;
+  .speakers-band {
+    background: var(--surface);
   }
-  .people ul {
-    margin-top: 1.25rem;
-    columns: 2 22rem;
-    column-gap: 3rem;
+  .speakers-band h2 {
+    margin-bottom: 1.25rem;
   }
-  .people li {
-    break-inside: avoid;
-    padding-block: 0.7rem;
-    border-top: 1px solid var(--line);
+  .speaker-grid {
     display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.85rem;
   }
-  .people .muted {
-    font-size: 0.93rem;
-    line-height: 1.4;
+  .speaker-card {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.85rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--paper);
   }
-  .people a {
-    font-size: 0.93rem;
+  .avatar {
+    flex: none;
+    width: 2.35rem;
+    height: 2.35rem;
+    border-radius: 0.55rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: grid;
+    place-items: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .sp-info {
+    min-width: 0;
+    display: grid;
+    gap: 0.1rem;
+  }
+  .sp-info strong {
+    font-size: 0.86rem;
+  }
+  .sp-info span {
+    font-size: 0.8rem;
+    line-height: 1.35;
+  }
+  .sp-info a {
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .sp-info a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 48rem) {
+    .head-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+    .meta-grid {
+      gap: 0.5rem;
+    }
+    .meta-card {
+      padding: 0.65rem;
+    }
+    .sessions li {
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      padding: 0.95rem 1rem;
+    }
+    .desktop-only {
+      display: none;
+    }
+    .mobile-only {
+      display: inline-block;
+    }
+    .speaker-grid {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

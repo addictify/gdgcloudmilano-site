@@ -1,10 +1,10 @@
 {
   "name": "GDG Cloud Milano",
   "domain": "gdgcloudmilano.it",
-  "tagline": "La community di developer su Google Cloud a Milano.",
-  "description": "GDG Cloud Milano è la community di sviluppatori, DevOps, IT Pro e Cloud Architect che lavorano con Google Cloud, dal cloud computing al machine learning. Organizziamo meetup, workshop, Cloud Study Jam, hackathon e conferenze come DevFest Milano.",
-  "mission": "Dare a tutti esperienze pratiche con le tecnologie Cloud, Data e Machine Learning.",
-  "disclaimer": "GDG Cloud Milano è un gruppo indipendente e non è collegato a Google, la società.",
+  "tagline": "The Google Cloud developer community in Milan.",
+  "description": "GDG Cloud Milano is a community of developers, DevOps engineers, IT pros and cloud architects who work with Google Cloud, from cloud computing to machine learning. We run meetups, workshops, Cloud Study Jams, hackathons and DevFest Milano.",
+  "mission": "We want everyone to get hands-on experience with cloud, data and machine learning technologies.",
+  "disclaimer": "GDG Cloud Milano is an independent group and is not affiliated with Google, the company.",
   "registrationUrl": "https://gdg.community.dev/gdg-cloud-milano/",
   "officialSource": "https://gdg.community.dev/gdg-cloud-milano/",
   "history": {
@@ -32,17 +32,42 @@
   },
   "organizers": {
     "officialListedOnGdgPlatform": [
-      { "name": "Davide Tresoldi", "role": "Organizer", "company": "Datwave" }
+      {
+        "name": "Davide Tresoldi",
+        "role": "Organizer",
+        "company": "Datwave"
+      }
     ],
     "note": "Fonte ufficiale per organizer: pagina GDG Cloud Milano su gdg.community.dev. Sul sito pubblico mostrare solo chi vuole comparire.",
     "hostsSeenOnMeetup": [
-      { "name": "Daniele Occhiuto", "years": "2020" },
-      { "name": "Elena Gagliardoni", "years": "2020" },
-      { "name": "Eleonora Beccaluva", "years": "2020" },
-      { "name": "Andrea Tiraboschi", "years": "2022-2024" },
-      { "name": "Davide Tresoldi", "years": "2022-2026" },
-      { "name": "Giovanna Galleno Málaga", "years": "2023-2024" },
-      { "name": "Matteo Rocco", "years": "2025-2026" }
+      {
+        "name": "Daniele Occhiuto",
+        "years": "2020"
+      },
+      {
+        "name": "Elena Gagliardoni",
+        "years": "2020"
+      },
+      {
+        "name": "Eleonora Beccaluva",
+        "years": "2020"
+      },
+      {
+        "name": "Andrea Tiraboschi",
+        "years": "2022-2024"
+      },
+      {
+        "name": "Davide Tresoldi",
+        "years": "2022-2026"
+      },
+      {
+        "name": "Giovanna Galleno Málaga",
+        "years": "2023-2024"
+      },
+      {
+        "name": "Matteo Rocco",
+        "years": "2025-2026"
+      }
     ]
   },
   "links": {
@@ -58,18 +83,45 @@
     "gdgMilano": "https://gdg.community.dev/gdg-milano/"
   },
   "partners": [
-    { "name": "Avolta", "role": "Local sponsor" },
-    { "name": "Fudeo" },
-    { "name": "Mia Platform" },
-    { "name": "Oracolo del Test" },
-    { "name": "Data Science Milan" },
-    { "name": "Sticker Mule" },
-    { "name": "AI Heroes (Synesthesia)" },
-    { "name": "Improove" }
+    {
+      "name": "Avolta",
+      "role": "Local sponsor"
+    },
+    {
+      "name": "Fudeo"
+    },
+    {
+      "name": "Mia Platform"
+    },
+    {
+      "name": "Oracolo del Test"
+    },
+    {
+      "name": "Data Science Milan"
+    },
+    {
+      "name": "Sticker Mule"
+    },
+    {
+      "name": "AI Heroes (Synesthesia)"
+    },
+    {
+      "name": "Improove"
+    }
   ],
   "stats": {
     "meetupMembers": 1149,
     "gdgPlatformMembers": 878,
-    "asOf": "2026-11-28"
+    "asOf": "2026-11-28",
+    "gdgPlatformEvents": {
+      "own": 39,
+      "cohosted": 17,
+      "registrationsOwn": 1812,
+      "checkinsOwn": 846,
+      "registrationsAll": 3059,
+      "checkinsAll": 1403,
+      "note": "Da gdg.community.dev (registrati e check-in). Check-in registrati sulla piattaforma solo dal 2023 circa.",
+      "asOf": "2026-11-29"
+    }
   }
 }

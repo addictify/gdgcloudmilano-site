@@ -89,10 +89,19 @@ const dayMonthFmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'l
 const shortFmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const weekdayFmt = new Intl.DateTimeFormat('it-IT', { weekday: 'long', timeZone: 'UTC' });
 
+const dateFmtEn = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const dayMonthFmtEn = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const shortFmtEn = new Intl.DateTimeFormat('en-US', { day: '2-digit', month: 'short', timeZone: 'UTC' });
+const weekdayFmtEn = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'UTC' });
+
 const utc = (d: string) => new Date(`${d}T00:00:00Z`);
 export const formatDate = (d: string) => dateFmt.format(utc(d));
 export const formatShort = (d: string) => shortFmt.format(utc(d)).replace('.', '');
 export const formatWeekday = (d: string) => weekdayFmt.format(utc(d));
+
+export const formatDateEn = (d: string) => dateFmtEn.format(utc(d));
+export const formatShortEn = (d: string) => shortFmtEn.format(utc(d));
+export const formatWeekdayEn = (d: string) => weekdayFmtEn.format(utc(d));
 
 export function formatRange(start: string, end?: string): string {
   if (!end || end === start) return formatDate(start);
@@ -101,6 +110,15 @@ export function formatRange(start: string, end?: string): string {
     return `${s.getUTCDate()}–${dateFmt.format(e)}`;
   }
   return `${dayMonthFmt.format(s)} – ${dateFmt.format(e)}`;
+}
+
+export function formatRangeEn(start: string, end?: string): string {
+  if (!end || end === start) return formatDateEn(start);
+  const [s, e] = [utc(start), utc(end)];
+  if (s.getUTCMonth() === e.getUTCMonth() && s.getUTCFullYear() === e.getUTCFullYear()) {
+    return `${dayMonthFmtEn.format(s)}–${e.getUTCDate()}, ${e.getUTCFullYear()}`;
+  }
+  return `${dayMonthFmtEn.format(s)} – ${dateFmtEn.format(e)}`;
 }
 
 /** "2018-06-12T18:30:00+02:00" -> "18:30"; "09:45" stays as is. */
@@ -134,6 +152,30 @@ export const GROUPS: { id: Group; label: string }[] = [
   { id: 'online', label: 'Online' },
   { id: 'other', label: 'Hackathon, watch party e altro' },
 ];
+
+export const KIND_LABEL_EN: Record<string, string> = {
+  meetup: 'Meetup',
+  webinar: 'Online event',
+  'study-jam': 'Cloud Study Jam',
+  hackathon: 'Hackathon',
+  'watch-party': 'Watch party',
+  'cross-community': 'Joint event',
+  'community-booth': 'Conference booth',
+  devfest: 'DevFest',
+};
+
+export const GROUPS_EN: { id: Group; label: string }[] = [
+  { id: 'devfest', label: 'DevFest' },
+  { id: 'meetup', label: 'Meetups' },
+  { id: 'online', label: 'Online' },
+  { id: 'other', label: 'Hackathons and more' },
+];
+
+export const FORMAT_LABEL_EN: Record<string, string> = {
+  'in-person': 'In person',
+  online: 'Online',
+  hybrid: 'In person & online',
+};
 
 export function groupOf(kind: string, format: string): Group {
   if (kind === 'devfest') return 'devfest';
@@ -187,6 +229,7 @@ export interface TimelineItem {
   title: string;
   group: Group;
   href: string;
+  venue?: string;
 }
 
 export function timelineItems(): TimelineItem[] {
@@ -195,9 +238,16 @@ export function timelineItems(): TimelineItem[] {
     title: e.title,
     group: groupOf(e.kind, e.format),
     href: eventPath(e),
+    venue: e.venue ? [e.venue.name, e.venue.city].filter(Boolean).join(', ') : e.format === 'online' ? 'Online' : 'Milan',
   }));
   for (const ed of heldEditions) {
-    items.push({ date: ed.date!, title: ed.name, group: 'devfest', href: editionPath(ed) });
+    items.push({
+      date: ed.date!,
+      title: ed.name,
+      group: 'devfest',
+      href: editionPath(ed),
+      venue: ed.venue ? [ed.venue.name, ed.venue.city].filter(Boolean).join(', ') : 'Milan',
+    });
   }
   return items.sort((a, b) => a.date.localeCompare(b.date));
 }

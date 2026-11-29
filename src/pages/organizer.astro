@@ -4,44 +4,44 @@ import { community } from '../lib/data';
 ---
 
 <JoinLayout
-  title="Diventa organizer"
-  description="GDG Cloud Milano cerca nuovi organizer volontari per meetup, workshop e DevFest. Scopri cosa si fa e come candidarti."
-  heading="Diventa organizer di GDG Cloud Milano"
-  intro="Gli eventi nascono dal lavoro di un piccolo gruppo di volontari. Cerchiamo persone che vogliano costruire la community insieme a noi."
-  tone="yellow"
+  title="Become an organizer"
+  description="GDG Cloud Milano is looking for volunteer organizers for meetups, workshops, and DevFest Milano."
+  heading="Become an organizer"
+  intro="Our events are run by a small group of volunteers. We are looking for people who want to build the community with us."
+  tone="amber"
 >
   <Fragment slot="actions">
-    <a class="btn btn--ink" href={`mailto:${community.links.email}`}>Scrivici via email</a>
-    <a class="btn btn--quiet" href={community.links.telegram} rel="noopener">Scrivici su Telegram</a>
+    <a class="btn btn--light" href={`mailto:${community.links.email}`}>Email us</a>
+    <a class="btn btn--ghost-dark" href={community.links.telegram} rel="noopener">Message us on Telegram</a>
   </Fragment>
 
-  <h2 id="cosa">Cosa fa un organizer</h2>
+  <h2 id="what">What an organizer does</h2>
   <ul>
-    <li>Sceglie i temi dei meetup e costruisce il programma del DevFest.</li>
-    <li>Cerca gli speaker e legge le proposte arrivate dalla call for speakers.</li>
-    <li>Trova le sedi e parla con le aziende che vogliono sostenerci.</li>
-    <li>Racconta gli eventi su sito, Telegram, LinkedIn e Instagram.</li>
-    <li>Accoglie le persone agli eventi, soprattutto chi viene per la prima volta.</li>
+    <li>Chooses meetup topics and builds the DevFest program.</li>
+    <li>Looks for speakers and reads the proposals that come in through the call for speakers.</li>
+    <li>Finds venues and talks to companies that want to support us.</li>
+    <li>Tells people about our events on the website, Telegram, LinkedIn and Instagram.</li>
+    <li>Welcomes people at events, especially first-time visitors.</li>
   </ul>
 
-  <h2>Chi cerchiamo</h2>
+  <h2>Who we look for</h2>
   <p>
-    Puoi candidarti anche se non hai mai organizzato un evento. Ci servono costanza, voglia di collaborare e interesse
-    per Google Cloud e per l'AI. I profili sono tutti benvenuti: developer, cloud engineer, persone di dati e machine
-    learning, designer, comunicazione, studenti.
+    You do not need to have organized an event before. We look for people who show up, work well with others and care
+    about Google Cloud and AI. Developers, cloud engineers, data and machine learning people, designers, communicators
+    and students are all welcome.
   </p>
 
-  <h2>Cosa devi sapere</h2>
+  <h2>Good to know</h2>
   <ul>
-    <li>Gli organizer sono volontari. Non c'è un compenso.</li>
-    <li>Il tempo lo decidi tu: ci organizziamo in base a quanto ciascuno può dare.</li>
+    <li>Organizers are volunteers and are not paid.</li>
+    <li>You decide how much time to give. We plan around what each person can offer.</li>
   </ul>
 
   <Fragment slot="aside">
-    <h2 id="come">Come candidarti</h2>
+    <h2 id="how">How to apply</h2>
     <p>
-      Scrivici via email, su Telegram o su LinkedIn. Presentati in due righe e dicci cosa ti piacerebbe fare. Poi ci
-      sentiamo per conoscerci.
+      Email us, or write to us on Telegram or LinkedIn. Introduce yourself in a few lines and tell us what you would
+      like to do. Then we will set up a chat.
     </p>
     <ul class="links">
       <li><a href={`mailto:${community.links.email}`}>{community.links.email}</a></li>
@@ -50,7 +50,7 @@ import { community } from '../lib/data';
       <li><a href={community.links.instagram} rel="noopener">Instagram</a></li>
     </ul>
     <p class="muted small">
-      Vuoi solo partecipare agli eventi? <a href={community.registrationUrl} rel="noopener">Iscriviti su GDG</a>.
+      Want to attend events instead? <a href={community.registrationUrl} rel="noopener">Register on GDG</a>.
     </p>
   </Fragment>
 </JoinLayout>

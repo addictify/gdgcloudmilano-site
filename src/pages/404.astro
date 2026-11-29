@@ -2,19 +2,21 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Pagina non trovata" description="La pagina che cerchi non esiste.">
-  <div class="wrap page-head">
-    <h1>Pagina non trovata</h1>
-    <p>L'indirizzo non esiste o la pagina è stata spostata.</p>
-    <div class="btn-row cta">
-      <a class="btn" href="/">Torna alla home</a>
-      <a class="btn btn--quiet" href="/eventi/">Guarda gli eventi</a>
+<Base title="Page not found" description="The page you are looking for does not exist.">
+  <section class="hero-band">
+    <div class="wrap page-head">
+      <h1>Page not found</h1>
+      <p>This address does not exist or the page has moved.</p>
+      <div class="btn-row cta">
+        <a class="btn btn--light" href="/">Go to the home page</a>
+        <a class="btn btn--ghost-dark" href="/eventi/">See all events</a>
+      </div>
     </div>
-  </div>
+  </section>
 </Base>
 
 <style>
   .cta {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
   }
 </style>

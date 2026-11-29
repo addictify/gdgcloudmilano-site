@@ -171,7 +171,9 @@
         "name": "Andriy Frankevych",
         "tagline": "Software Engineer @ Docebo"
       }
-    ]
+    ],
+    "rsvp": 101,
+    "checkins": 51
   },
   {
     "year": 2023,
@@ -352,7 +354,8 @@
         "name": "Giovanna Galleno",
         "tagline": "IT Project Manager & Soft Skills specialist"
       }
-    ]
+    ],
+    "checkins": 83
   },
   {
     "year": 2024,
@@ -722,7 +725,9 @@
       {
         "name": "Yonatan Levin"
       }
-    ]
+    ],
+    "checkins": 135,
+    "hostChapter": "GDG Milano"
   },
   {
     "year": 2025,
@@ -1051,7 +1056,9 @@
         "tagline": "Senior Android Developer @snappmobile_io",
         "handle": "@tkuenneth"
       }
-    ]
+    ],
+    "checkins": 162,
+    "hostChapter": "GDG Milano"
   },
   {
     "year": 2026,
@@ -2031,6 +2038,7 @@
         },
         "photo": "https://cdn.sessionize.com/image/fc53-400o400o1-W2iWxz9C9qaXpCF2b3ooMy.jpg"
       }
-    ]
+    ],
+    "checkins": 276
   }
 ]
