@@ -1,0 +1,614 @@
+[
+  {
+    "group": "gdg-leads-summit-2022",
+    "src": "/images/photos/gdg-leads-summit-2022/gdg-leads-summit-2022-01.webp",
+    "thumb": "/images/photos/gdg-leads-summit-2022/gdg-leads-summit-2022-01-thumb.webp",
+    "width": 1920,
+    "height": 1080,
+    "album": "2022 - GDG Leads Summit - Torino ",
+    "takenAt": "2022-10-07"
+  },
+  {
+    "group": "gdg-leads-summit-2022",
+    "src": "/images/photos/gdg-leads-summit-2022/gdg-leads-summit-2022-02.webp",
+    "thumb": "/images/photos/gdg-leads-summit-2022/gdg-leads-summit-2022-02-thumb.webp",
+    "width": 1920,
+    "height": 1080,
+    "album": "2022 - GDG Leads Summit - Torino ",
+    "takenAt": "2022-10-07"
+  },
+  {
+    "group": "gdg-leads-summit-2022",
+    "src": "/images/photos/gdg-leads-summit-2022/gdg-leads-summit-2022-03.webp",
+    "thumb": "/images/photos/gdg-leads-summit-2022/gdg-leads-summit-2022-03-thumb.webp",
+    "width": 1440,
+    "height": 1920,
+    "album": "2022 - GDG Leads Summit - Torino ",
+    "takenAt": "2022-10-08"
+  },
+  {
+    "group": "devfest-2022",
+    "src": "/images/photos/devfest-2022/devfest-2022-01.webp",
+    "thumb": "/images/photos/devfest-2022/devfest-2022-01-thumb.webp",
+    "width": 1920,
+    "height": 1440,
+    "album": "Devfest Milano 2k22",
+    "takenAt": "2023-01-21"
+  },
+  {
+    "group": "devfest-2022",
+    "src": "/images/photos/devfest-2022/devfest-2022-02.webp",
+    "thumb": "/images/photos/devfest-2022/devfest-2022-02-thumb.webp",
+    "width": 1920,
+    "height": 1440,
+    "album": "Devfest Milano 2k22 - Organizer",
+    "takenAt": "2023-01-21"
+  },
+  {
+    "group": "devfest-2022",
+    "src": "/images/photos/devfest-2022/devfest-2022-03.webp",
+    "thumb": "/images/photos/devfest-2022/devfest-2022-03-thumb.webp",
+    "width": 1920,
+    "height": 1440,
+    "album": "Devfest Milano 2k22",
+    "takenAt": "2023-01-21"
+  },
+  {
+    "group": "devfest-2022",
+    "src": "/images/photos/devfest-2022/devfest-2022-04.webp",
+    "thumb": "/images/photos/devfest-2022/devfest-2022-04-thumb.webp",
+    "width": 1440,
+    "height": 1920,
+    "album": "Devfest Milano 2k22",
+    "takenAt": "2023-01-21"
+  },
+  {
+    "group": "devfest-2022",
+    "src": "/images/photos/devfest-2022/devfest-2022-05.webp",
+    "thumb": "/images/photos/devfest-2022/devfest-2022-05-thumb.webp",
+    "width": 1080,
+    "height": 1920,
+    "album": "Devfest Milano 2k22",
+    "takenAt": "2023-01-21"
+  },
+  {
+    "group": "devfest-2022",
+    "src": "/images/photos/devfest-2022/devfest-2022-06.webp",
+    "thumb": "/images/photos/devfest-2022/devfest-2022-06-thumb.webp",
+    "width": 1920,
+    "height": 1440,
+    "album": "Devfest Milano 2k22 - Organizer",
+    "takenAt": "2023-01-21"
+  },
+  {
+    "group": "io-connect-amsterdam-2023",
+    "src": "/images/photos/io-connect-amsterdam-2023/io-connect-amsterdam-2023-01.webp",
+    "thumb": "/images/photos/io-connect-amsterdam-2023/io-connect-amsterdam-2023-01-thumb.webp",
+    "width": 1920,
+    "height": 1281,
+    "album": "I/O Connect Amsterdam - Official community album",
+    "takenAt": "2023-06-21"
+  },
+  {
+    "group": "io-connect-amsterdam-2023",
+    "src": "/images/photos/io-connect-amsterdam-2023/io-connect-amsterdam-2023-02.webp",
+    "thumb": "/images/photos/io-connect-amsterdam-2023/io-connect-amsterdam-2023-02-thumb.webp",
+    "width": 1920,
+    "height": 1281,
+    "album": "I/O Connect Amsterdam - Official community album",
+    "takenAt": "2023-06-21"
+  },
+  {
+    "group": "io-connect-amsterdam-2023",
+    "src": "/images/photos/io-connect-amsterdam-2023/io-connect-amsterdam-2023-03.webp",
+    "thumb": "/images/photos/io-connect-amsterdam-2023/io-connect-amsterdam-2023-03-thumb.webp",
+    "width": 1920,
+    "height": 1281,
+    "album": "I/O Connect Amsterdam - Official community album",
+    "takenAt": "2023-06-21"
+  },
+  {
+    "group": "devfest-2023",
+    "src": "/images/photos/devfest-2023/devfest-2023-01.webp",
+    "thumb": "/images/photos/devfest-2023/devfest-2023-01-thumb.webp",
+    "width": 1920,
+    "height": 1078,
+    "album": "Devfest GDG Cloud Milano 2023",
+    "takenAt": "2023-11-25"
+  },
+  {
+    "group": "devfest-2023",
+    "src": "/images/photos/devfest-2023/devfest-2023-02.webp",
+    "thumb": "/images/photos/devfest-2023/devfest-2023-02-thumb.webp",
+    "width": 1280,
+    "height": 1920,
+    "album": "Devfest GDG Cloud Milano 2023",
+    "takenAt": "2023-11-25"
+  },
+  {
+    "group": "devfest-2023",
+    "src": "/images/photos/devfest-2023/devfest-2023-03.webp",
+    "thumb": "/images/photos/devfest-2023/devfest-2023-03-thumb.webp",
+    "width": 1920,
+    "height": 1440,
+    "album": "Devfest GDG Cloud Milano 2023",
+    "takenAt": "2023-11-25"
+  },
+  {
+    "group": "devfest-2023",
+    "src": "/images/photos/devfest-2023/devfest-2023-04.webp",
+    "thumb": "/images/photos/devfest-2023/devfest-2023-04-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "Devfest GDG Cloud Milano 2023",
+    "takenAt": "2023-11-25"
+  },
+  {
+    "group": "devfest-2023",
+    "src": "/images/photos/devfest-2023/devfest-2023-05.webp",
+    "thumb": "/images/photos/devfest-2023/devfest-2023-05-thumb.webp",
+    "width": 1920,
+    "height": 1078,
+    "album": "Devfest GDG Cloud Milano 2023",
+    "takenAt": "2023-11-25"
+  },
+  {
+    "group": "devfest-2023",
+    "src": "/images/photos/devfest-2023/devfest-2023-06.webp",
+    "thumb": "/images/photos/devfest-2023/devfest-2023-06-thumb.webp",
+    "width": 1280,
+    "height": 1920,
+    "album": "Devfest GDG Cloud Milano 2023",
+    "takenAt": "2023-11-25"
+  },
+  {
+    "group": "io-connect-berlin-2024",
+    "src": "/images/photos/io-connect-berlin-2024/io-connect-berlin-2024-01.webp",
+    "thumb": "/images/photos/io-connect-berlin-2024/io-connect-berlin-2024-01-thumb.webp",
+    "width": 1440,
+    "height": 1920,
+    "album": "GDG Italia @ Google I/O Connect Berlino",
+    "takenAt": "2024-06-26"
+  },
+  {
+    "group": "io-connect-berlin-2024",
+    "src": "/images/photos/io-connect-berlin-2024/io-connect-berlin-2024-02.webp",
+    "thumb": "/images/photos/io-connect-berlin-2024/io-connect-berlin-2024-02-thumb.webp",
+    "width": 1920,
+    "height": 1440,
+    "album": "GDG Italia @ Google I/O Connect Berlino",
+    "takenAt": "2024-06-26"
+  },
+  {
+    "group": "io-connect-berlin-2024",
+    "src": "/images/photos/io-connect-berlin-2024/io-connect-berlin-2024-03.webp",
+    "thumb": "/images/photos/io-connect-berlin-2024/io-connect-berlin-2024-03-thumb.webp",
+    "width": 1920,
+    "height": 1083,
+    "album": "GDG Italia @ Google I/O Connect Berlino",
+    "takenAt": "2024-06-26"
+  },
+  {
+    "group": "io-connect-berlin-2024",
+    "src": "/images/photos/io-connect-berlin-2024/io-connect-berlin-2024-04.webp",
+    "thumb": "/images/photos/io-connect-berlin-2024/io-connect-berlin-2024-04-thumb.webp",
+    "width": 1920,
+    "height": 1446,
+    "album": "GDG Italia @ Google I/O Connect Berlino",
+    "takenAt": "2024-06-27"
+  },
+  {
+    "group": "io-connect-berlin-2024",
+    "src": "/images/photos/io-connect-berlin-2024/io-connect-berlin-2024-05.webp",
+    "thumb": "/images/photos/io-connect-berlin-2024/io-connect-berlin-2024-05-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "GDG Italia @ Google I/O Connect Berlino",
+    "takenAt": "2024-06-27"
+  },
+  {
+    "group": "devfest-2024",
+    "src": "/images/photos/devfest-2024/devfest-2024-01.webp",
+    "thumb": "/images/photos/devfest-2024/devfest-2024-01-thumb.webp",
+    "width": 1280,
+    "height": 1920,
+    "album": "DevFest Milano 2024",
+    "takenAt": "2024-11-23"
+  },
+  {
+    "group": "devfest-2024",
+    "src": "/images/photos/devfest-2024/devfest-2024-02.webp",
+    "thumb": "/images/photos/devfest-2024/devfest-2024-02-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2024",
+    "takenAt": "2024-11-23"
+  },
+  {
+    "group": "devfest-2024",
+    "src": "/images/photos/devfest-2024/devfest-2024-03.webp",
+    "thumb": "/images/photos/devfest-2024/devfest-2024-03-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2024",
+    "takenAt": "2024-11-23"
+  },
+  {
+    "group": "devfest-2024",
+    "src": "/images/photos/devfest-2024/devfest-2024-04.webp",
+    "thumb": "/images/photos/devfest-2024/devfest-2024-04-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2024",
+    "takenAt": "2024-11-23"
+  },
+  {
+    "group": "devfest-2024",
+    "src": "/images/photos/devfest-2024/devfest-2024-05.webp",
+    "thumb": "/images/photos/devfest-2024/devfest-2024-05-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2024",
+    "takenAt": "2024-11-23"
+  },
+  {
+    "group": "gdg-summit-emea-2025",
+    "src": "/images/photos/gdg-summit-emea-2025/gdg-summit-emea-2025-01.webp",
+    "thumb": "/images/photos/gdg-summit-emea-2025/gdg-summit-emea-2025-01-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "GDG Summit EMEA 2025",
+    "takenAt": "2025-06-24"
+  },
+  {
+    "group": "gdg-summit-emea-2025",
+    "src": "/images/photos/gdg-summit-emea-2025/gdg-summit-emea-2025-02.webp",
+    "thumb": "/images/photos/gdg-summit-emea-2025/gdg-summit-emea-2025-02-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "GDG Summit EMEA 2025",
+    "takenAt": "2025-06-24"
+  },
+  {
+    "group": "gdg-summit-emea-2025",
+    "src": "/images/photos/gdg-summit-emea-2025/gdg-summit-emea-2025-03.webp",
+    "thumb": "/images/photos/gdg-summit-emea-2025/gdg-summit-emea-2025-03-thumb.webp",
+    "width": 1440,
+    "height": 1920,
+    "album": "GDG Summit EMEA 2025",
+    "takenAt": "2025-06-24"
+  },
+  {
+    "group": "gdg-summit-emea-2025",
+    "src": "/images/photos/gdg-summit-emea-2025/gdg-summit-emea-2025-04.webp",
+    "thumb": "/images/photos/gdg-summit-emea-2025/gdg-summit-emea-2025-04-thumb.webp",
+    "width": 1920,
+    "height": 1440,
+    "album": "GDG Summit EMEA 2025",
+    "takenAt": "2025-06-24"
+  },
+  {
+    "group": "gdg-summit-emea-2025",
+    "src": "/images/photos/gdg-summit-emea-2025/gdg-summit-emea-2025-05.webp",
+    "thumb": "/images/photos/gdg-summit-emea-2025/gdg-summit-emea-2025-05-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "GDG Summit EMEA 2025",
+    "takenAt": "2025-06-24"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-01.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-01-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "Devfest Milano 2025 - Speakers' dinner",
+    "takenAt": "2025-10-10"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-02.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-02-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "Devfest Milano 2025 - Speakers' dinner",
+    "takenAt": "2025-10-10"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-03.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-03-thumb.webp",
+    "width": 1280,
+    "height": 1920,
+    "album": "Devfest Milano 2025 - Speakers' dinner",
+    "takenAt": "2025-10-10"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-04.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-04-thumb.webp",
+    "width": 1446,
+    "height": 1920,
+    "album": "Devfest Milano 2025 - Speakers' dinner",
+    "takenAt": "2025-10-10"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-05.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-05-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "Devfest Milano 2025 - Speakers' dinner",
+    "takenAt": "2025-10-10"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-06.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-06-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "Devfest Milano 2025 - Speakers' dinner",
+    "takenAt": "2025-10-10"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-07.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-07-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2025",
+    "takenAt": "2025-10-11"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-08.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-08-thumb.webp",
+    "width": 1280,
+    "height": 1920,
+    "album": "DevFest Milano 2025",
+    "takenAt": "2025-10-11"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-09.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-09-thumb.webp",
+    "width": 1920,
+    "height": 1440,
+    "album": "DevFest Milano 2025",
+    "takenAt": "2025-10-11"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-10.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-10-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2025",
+    "takenAt": "2025-10-11"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-11.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-11-thumb.webp",
+    "width": 1920,
+    "height": 1440,
+    "album": "DevFest Milano 2025",
+    "takenAt": "2025-10-11"
+  },
+  {
+    "group": "devfest-2025",
+    "src": "/images/photos/devfest-2025/devfest-2025-12.webp",
+    "thumb": "/images/photos/devfest-2025/devfest-2025-12-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2025",
+    "takenAt": "2025-10-11"
+  },
+  {
+    "group": "gdg-gemini-mcp-chrome-devtools",
+    "src": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-01.webp",
+    "thumb": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-01-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "GDG Milano - Andrea Verlicchi",
+    "takenAt": "2026-02-04"
+  },
+  {
+    "group": "gdg-gemini-mcp-chrome-devtools",
+    "src": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-02.webp",
+    "thumb": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-02-thumb.webp",
+    "width": 1280,
+    "height": 1920,
+    "album": "GDG Milano - Andrea Verlicchi",
+    "takenAt": "2026-02-04"
+  },
+  {
+    "group": "gdg-gemini-mcp-chrome-devtools",
+    "src": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-03.webp",
+    "thumb": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-03-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "GDG Milano - Andrea Verlicchi",
+    "takenAt": "2026-02-04"
+  },
+  {
+    "group": "gdg-gemini-mcp-chrome-devtools",
+    "src": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-04.webp",
+    "thumb": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-04-thumb.webp",
+    "width": 1446,
+    "height": 1920,
+    "album": "GDG Milano - Andrea Verlicchi",
+    "takenAt": "2026-02-04"
+  },
+  {
+    "group": "gdg-gemini-mcp-chrome-devtools",
+    "src": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-05.webp",
+    "thumb": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-05-thumb.webp",
+    "width": 1920,
+    "height": 1446,
+    "album": "GDG Milano - Andrea Verlicchi",
+    "takenAt": "2026-02-04"
+  },
+  {
+    "group": "gdg-gemini-mcp-chrome-devtools",
+    "src": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-06.webp",
+    "thumb": "/images/photos/gdg-gemini-mcp-chrome-devtools/gdg-gemini-mcp-chrome-devtools-06-thumb.webp",
+    "width": 1446,
+    "height": 1920,
+    "album": "GDG Milano - Andrea Verlicchi",
+    "takenAt": "2026-02-04"
+  },
+  {
+    "group": "devfest-2026",
+    "src": "/images/photos/devfest-2026/devfest-2026-01.webp",
+    "thumb": "/images/photos/devfest-2026/devfest-2026-01-thumb.webp",
+    "width": 851,
+    "height": 453,
+    "album": "DevFest Milano 2026",
+    "takenAt": "2026-10-10"
+  },
+  {
+    "group": "devfest-2026",
+    "src": "/images/photos/devfest-2026/devfest-2026-02.webp",
+    "thumb": "/images/photos/devfest-2026/devfest-2026-02-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2026",
+    "takenAt": "2026-10-10"
+  },
+  {
+    "group": "devfest-2026",
+    "src": "/images/photos/devfest-2026/devfest-2026-03.webp",
+    "thumb": "/images/photos/devfest-2026/devfest-2026-03-thumb.webp",
+    "width": 1920,
+    "height": 1446,
+    "album": "DevFest Milano 2026",
+    "takenAt": "2026-10-10"
+  },
+  {
+    "group": "devfest-2026",
+    "src": "/images/photos/devfest-2026/devfest-2026-04.webp",
+    "thumb": "/images/photos/devfest-2026/devfest-2026-04-thumb.webp",
+    "width": 1920,
+    "height": 1078,
+    "album": "DevFest Milano 2026",
+    "takenAt": "2026-10-10"
+  },
+  {
+    "group": "devfest-2026",
+    "src": "/images/photos/devfest-2026/devfest-2026-05.webp",
+    "thumb": "/images/photos/devfest-2026/devfest-2026-05-thumb.webp",
+    "width": 1280,
+    "height": 1920,
+    "album": "DevFest Milano 2026",
+    "takenAt": "2026-10-10"
+  },
+  {
+    "group": "devfest-2026",
+    "src": "/images/photos/devfest-2026/devfest-2026-06.webp",
+    "thumb": "/images/photos/devfest-2026/devfest-2026-06-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2026",
+    "takenAt": "2026-10-10"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-01.webp",
+    "thumb": "/images/photos/generic/generic-01-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "Devfest GDG Cloud Milano 2023",
+    "takenAt": "2023-11-25"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-02.webp",
+    "thumb": "/images/photos/generic/generic-02-thumb.webp",
+    "width": 1440,
+    "height": 1920,
+    "album": "Devfest GDG Cloud Milano 2023",
+    "takenAt": "2023-11-25"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-03.webp",
+    "thumb": "/images/photos/generic/generic-03-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2024",
+    "takenAt": "2024-11-23"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-04.webp",
+    "thumb": "/images/photos/generic/generic-04-thumb.webp",
+    "width": 1440,
+    "height": 1920,
+    "album": "DevFest Milano 2025",
+    "takenAt": "2025-10-11"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-05.webp",
+    "thumb": "/images/photos/generic/generic-05-thumb.webp",
+    "width": 1920,
+    "height": 1446,
+    "album": "DevFest Milano 2025",
+    "takenAt": "2025-10-11"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-06.webp",
+    "thumb": "/images/photos/generic/generic-06-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2025",
+    "takenAt": "2025-10-11"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-07.webp",
+    "thumb": "/images/photos/generic/generic-07-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "GDG Milano - Andrea Verlicchi",
+    "takenAt": "2026-02-04"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-08.webp",
+    "thumb": "/images/photos/generic/generic-08-thumb.webp",
+    "width": 1280,
+    "height": 1920,
+    "album": "DevFest Milano 2026",
+    "takenAt": "2026-10-10"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-09.webp",
+    "thumb": "/images/photos/generic/generic-09-thumb.webp",
+    "width": 1446,
+    "height": 1920,
+    "album": "DevFest Milano 2026",
+    "takenAt": "2026-10-10"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-10.webp",
+    "thumb": "/images/photos/generic/generic-10-thumb.webp",
+    "width": 1920,
+    "height": 1280,
+    "album": "DevFest Milano 2026",
+    "takenAt": "2026-10-10"
+  },
+  {
+    "group": "generic",
+    "src": "/images/photos/generic/generic-11.webp",
+    "thumb": "/images/photos/generic/generic-11-thumb.webp",
+    "width": 1078,
+    "height": 1920,
+    "album": "DevFest Milano 2026",
+    "takenAt": "2026-10-10"
+  }
+]

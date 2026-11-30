@@ -42,3 +42,7 @@ Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main` e ogni
 
 - DevFest Milano 2018 e 2019 (vedi `todo` in `data/devfest.json`).
 - Conferma di anno di fondazione e data del cambio di nome (`data/community.json`, `history`).
+
+## Foto
+
+Le foto stanno in `public/images/photos/<gruppo>/`, una cartella per evento (stesso slug di `events.json` o id di `devfest.json`) più `generic/` per le foto generiche (hero, chi siamo). Ogni foto ha la versione grande (`<nome>.webp`, max 1920 px) e la miniatura (`<nome>-thumb.webp`, max 600 px). L'elenco con dimensioni, album di origine e data di scatto è in `data/photos.json`.
