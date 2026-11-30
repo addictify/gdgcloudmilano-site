@@ -1,5 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import Lightbox from '../../components/Lightbox.astro';
 import {
   allEvents,
   eventSlug,
@@ -12,6 +14,7 @@ import {
   FORMAT_LABEL_EN,
   REGISTRATION_URL,
   community,
+  photosOf,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -24,6 +27,7 @@ const start = timeOf(event.start);
 const end = timeOf(event.end);
 const sameDay = !event.endDate;
 const group = groupOf(event.kind, event.format);
+const eventPhotos = photosOf(event.id);
 const where = event.venue
   ? [event.venue.name, event.venue.address, event.venue.city].filter(Boolean).join(', ')
   : event.format === 'online'
@@ -142,6 +146,16 @@ const jsonLd = {
             </details>
           )
         }
+        {
+          eventPhotos.length > 0 && (
+            <section class="event-photos" aria-labelledby="ph">
+              <h2 id="ph">Photos</h2>
+              <PhotoGrid photos={eventPhotos} />
+              <Lightbox />
+            </section>
+          )
+        }
+
       </div>
 
       <aside class="side-card">
@@ -165,6 +179,12 @@ const jsonLd = {
 </Base>
 
 <style>
+  .event-photos {
+    margin-top: 2.5rem;
+  }
+  .event-photos h2 {
+    margin-bottom: 1rem;
+  }
   .head-inner {
     display: grid;
     gap: 0.9rem;

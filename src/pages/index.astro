@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
 import OrganizerCall from '../components/OrganizerCall.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
+import PhotoGrid from '../components/PhotoGrid.astro';
 import {
   community,
   REGISTRATION_URL,
@@ -18,6 +19,8 @@ import {
   timeOf,
   FOUNDED_YEAR,
   today,
+  photosOf,
+  photoCount,
 } from '../lib/data';
 
 const next = upcomingEvents[0] ?? null;
@@ -34,6 +37,10 @@ const pastEditions = heldEditions.filter((e) => e.date! < today);
 const rsvpEditions = [...pastEditions].filter((e) => typeof e.rsvp === 'number').reverse();
 const maxRsvp = Math.max(...rsvpEditions.map((e) => e.rsvp ?? 0), 1);
 const latestEdition = pastEditions[0] ?? heldEditions[0];
+
+// Five photos from the community set, chosen for variety: a screen, a sign, a group, a chat, a talk.
+const generic = photosOf('generic');
+const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
 ---
 
 <Base
@@ -237,6 +244,20 @@ const latestEdition = pastEditions[0] ?? heldEditions[0];
     </div>
   </section>
 
+  {
+    mosaic.length > 0 && (
+      <section class="section photos-band" aria-labelledby="photos-title">
+        <div class="wrap">
+          <div class="sec-head photos-head">
+            <h2 id="photos-title">Photos from our events</h2>
+            <a class="btn btn--quiet" href="/photos/">See all {photoCount} photos</a>
+          </div>
+          <PhotoGrid photos={mosaic} linkTo="/photos/" rowHeight={13} />
+        </div>
+      </section>
+    )
+  }
+
   <OrganizerCall />
 
   <!-- Milan Ecosystem & Real Logos -->
@@ -256,6 +277,14 @@ const latestEdition = pastEditions[0] ?? heldEditions[0];
 </Base>
 
 <style>
+  .photos-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
   /* Hero */
   .hero-inner {
     display: grid;

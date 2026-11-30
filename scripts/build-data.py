@@ -23,7 +23,7 @@ OLD_CONTACT_EMAIL = "gcdcmilano@gmail.com"
 GDG_EXPORT = "gdg-community-gdg-cloud-milano.json"
 # The platform spells this chapter out; the rest of the site calls it PoliMi.
 CHAPTER_ALIASES = {"GDG on Campus Polytechnic University of Milan": "GDG on Campus PoliMi"}
-MONTHS_IT = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
+MONTHS_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
 def load(name):
@@ -53,7 +53,7 @@ DUPLICATE_MEETUP_IDS = {"286281529", "287282551", "288969016", "274209952"}
 # kind: meetup | webinar | study-jam | hackathon | watch-party | cross-community
 OVERRIDES = {
     "251010080": dict(kind="meetup", speakers=[("Andrea Ulisse", "Solutions Engineer @ Google")],
-                      note="Primo evento della community (allora Google Cloud Developer Community Milano)."),
+                      note="First meetup of the community, then called Google Cloud Developer Community Milano."),
     "255398632": dict(kind="meetup", speakers=[
         ("Francesco Paolo Albano", "AI Engineer @ Accenture"),
         ("Benedetta Francesca Allocca", "Data Scientist @ Accenture"),
@@ -76,12 +76,12 @@ OVERRIDES = {
     "265741083": dict(kind="meetup", language="en", speakers=[("Jordan Tigani", "Director of Product Management, Google BigQuery")]),
     "266905731": dict(kind="meetup", speakers=[("Michel Murabito", "Deputy CTO")]),
     "268082328": dict(kind="study-jam", partners=["Wild Code School"]),
-    "269630367": dict(kind="webinar", speakers=[("Ludovico Russo", "Consulente e imprenditore Cloud Computing")]),
+    "269630367": dict(kind="webinar", speakers=[("Ludovico Russo", "Consultant and entrepreneur in cloud computing")]),
     "270058159": dict(kind="webinar", speakers=[("Onofrio Petragallo", "Manager AI @ everis Italia")], partners=["everis Italia"]),
     "270361353": dict(kind="webinar", speakers=[("Davide Di Stefano", "Team Leader @ Arancia-ICT")]),
     "273751711": dict(kind="webinar", speakers=[("Giovanni Galloro", "Application Modernization Solution Specialist @ Google")]),
     "286282998": dict(kind="meetup", speakers=[("Riccardo Ferracuti", "Senior Cloud Architect @ BIP")],
-                      note="Primo evento in presenza dopo due anni di eventi online."),
+                      note="First in-person event after two years of online events."),
     "287302278": dict(kind="meetup", speakers=[
         ("Ivan Nardini", "Customer Engineer AI/ML @ Google Italia"),
         ("Diego Paladini", "Lead AutoML & Monitoring @ Generali Italia"),
@@ -111,7 +111,7 @@ OVERRIDES = {
                       speakers=[("Marco Ippolito", "Developer Experience Engineer @ NearForm, Node.js maintainer"),
                                 ("Davide Messia", "Unit testing")]),
     "296790484": dict(kind="meetup", speakers=[("Lorenzo De Francesco", "IT Manager @ Step4Business")]),
-    "300278277": dict(kind="hackathon", language="en", note="Hackathon AI di 24 ore per studenti universitari (EdTech e FinTech), premi fino a 1200 euro."),
+    "300278277": dict(kind="hackathon", language="en", note="24-hour AI hackathon for university students (EdTech and FinTech), with prizes up to 1,200 euros."),
     "300290546": dict(kind="meetup", language="en", speakers=[("Giovanni Galloro", "Customer Engineer @ Google Italy")]),
     "301600355": dict(kind="meetup", language="en", speakers=[("Giovanna Galleno Malaga", "IT Delivery/Project Manager, Soft Skills Specialist")],
                       partners=["Improove"]),
@@ -123,7 +123,7 @@ OVERRIDES = {
     "307354122": dict(kind="hackathon", format="hybrid", language="en",
                       venue=dict(name="Google Milan", address="Via Federico Confalonieri 4", city="Milano"),
                       speakers=[("Maurizio Ipsale", "Lead Google Cloud Instructor @ Datatonic")],
-                      note="Workshop 'Road to HACK', preparazione a GDG AI HACK 2025. In presenza solo su invito, online aperto a tutti."),
+                      note="Road to HACK workshop, preparing for GDG AI HACK 2025. In person by invitation only, online open to everyone."),
     "307343228": dict(kind="watch-party", language="en", partners=["GDG Milano"]),
     "308757750": dict(kind="meetup", language="en",
                       title="Feedback-Directed Cross-Layer Optimization of Cloud-Based Functional Actor Applications",
@@ -139,7 +139,7 @@ OVERRIDES = {
 EXTRA_EVENTS = [
     dict(id="gdg-ai-hack-2025", title="GDG AI HACK 2025", date="2025-05-10", endDate="2025-05-11", kind="hackathon",
          format="in-person", status="past", venue=None, language="en", partners=["GDG on Campus PoliMi"],
-         todo="Date da descrizione dell'evento Road to HACK; luogo da verificare.", note="Hackathon AI di 24 ore per studenti a Milano.",
+         todo="Date da descrizione dell'evento Road to HACK; luogo da verificare.", note="24-hour AI hackathon for students in Milan.",
          source="meetup:307354122"),
     dict(id="cloudconf-2026-booth", title="GDG Booth @ CloudConf 2026", date="2026-05-06", kind="community-booth",
          format="in-person", status="past", venue=dict(name="Centro Congressi Lingotto", address="Via Nizza 280", city="Torino"),
@@ -147,7 +147,7 @@ EXTRA_EVENTS = [
     dict(id="gdg-ai-hack-2026", title="GDG AI HACK 2026", date="2026-05-08", endDate="2026-05-10", kind="hackathon",
          format="in-person", status="past", venue=dict(name="Randstad Box", address="Via San Vigilio 5", city="Milano"),
          partners=["GDG on Campus PoliMi"], language="en",
-         note="Networking night l'8 maggio da Google Milano, hackathon il 9-10 maggio. Organizzato da GDG on Campus PoliMi, GDG Cloud Milano co-host.",
+         note="Networking night on May 8 at Google Milan, hackathon on May 9–10. Organized by GDG on Campus PoliMi, with GDG Cloud Milano as co-host.",
          source="gdg:google-gdg-on-campus-polytechnic-university-of-milan-presents-gdg-ai-hack-2026"),
     dict(id="google-io-extended-2026", title="Google I/O Extended 2026 Watch Party Milano", date="2026-05-19", kind="watch-party",
          format="in-person", status="past", venue=dict(name="Google Porta Nuova Isola", address="Via Federico Confalonieri 4", city="Milano"),
@@ -217,9 +217,9 @@ def chapter(name):
     return CHAPTER_ALIASES.get(name, name)
 
 
-def it_date(day, with_year=True):
+def en_date(day, with_year=True):
     y, m, d = (int(x) for x in day.split("-"))
-    return f"{d} {MONTHS_IT[m - 1]}" + (f" {y}" if with_year else "")
+    return f"{MONTHS_EN[m - 1]} {d}" + (f", {y}" if with_year else "")
 
 
 def guess_language(title, description):
@@ -272,8 +272,8 @@ def merge_gdg(events, export):
         e["gdgUrl"] = g["url"]
         apply_stats(e, g)
         if e["id"].startswith("meetup-") and g["start"][:10] != e["date"]:
-            e["note"] = (f"Inizialmente previsto il {it_date(e['date'])} (data ancora su Meetup), "
-                         f"poi spostato al {it_date(g['start'][:10], with_year=g['start'][:4] != e['date'][:4])}.")
+            e["note"] = (f"Originally scheduled for {en_date(e['date'])} (the date still shown on Meetup), "
+                         f"then moved to {en_date(g['start'][:10], with_year=g['start'][:4] != e['date'][:4])}.")
             e["date"], e["start"], e["end"] = g["start"][:10], g["start"], g["end"]
         if g["isCohosted"]:
             host = chapter(g["hostChapter"])
@@ -311,7 +311,7 @@ def merge_gdg(events, export):
             "speakers": [dict(name=sp["name"], role=" @ ".join(x for x in (sp.get("title"), sp.get("company")) if x) or None)
                          for sp in g["speakers"]],
             "partners": [host] if g["isCohosted"] else [],
-            "note": f"Co-organizzato con {host}." if g["isCohosted"] else None,
+            "note": f"Co-organized with {host}." if g["isCohosted"] else None,
             "description": description,
             "source": "gdg:" + gdg_slug(g["url"]),
             "gdgUrl": g["url"],
@@ -545,7 +545,7 @@ def build_devfest():
              status="to-research", todo="Come 2018."),
         dict(year=2022, id="devfest-2022", name="DevFest Milano 2022", date="2023-01-21", start="09:00", end="15:30",
              timezone="Europe/Rome", status="past",
-             publicNote="L'edizione 2022 si è tenuta a gennaio 2023, in due track parallele: Talk e Workshop.",
+             publicNote="The 2022 edition took place in January 2023, with two parallel tracks: talks and workshops.",
              venue=dict(name="Novotel Milano Nord Ca' Granda", address="Viale Suzzani 13", city="Milano"),
              organizers=["GDG Cloud Milano", "GDGSC Pavia", "GDG Milano"], partners=["Fudeo"], tracks=["Talk", "Workshop"],
              cfp=dict(opened="2022-12-23", closed="2023-01-12", url="https://sessionize.com/devfest-milano-2022"),
@@ -553,7 +553,7 @@ def build_devfest():
                         meetup="https://www.meetup.com/it-IT/gdg-cloud-milano/events/290574135/"),
              sessions=s22, speakers=sp22),
         dict(year=2023, id="devfest-2023", name="DevFest GDG Cloud Milano 2023", date="2023-11-25", start="09:30", end="14:30",
-             timezone="Europe/Rome", status="past", publicNote="Mezza giornata di talk e workshop.", todo="Orari dei talk non recuperati.",
+             timezone="Europe/Rome", status="past", publicNote="A half day of talks and workshops.", todo="Orari dei talk non recuperati.",
              venue=dict(name="Anteo City Life", address="Piazza Tre Torri 1/l", city="Milano"),
              organizers=["GDG Cloud Milano"], partners=["Sticker Mule", "Data Science Milan", "AI Heroes 2023"],
              rsvp=181,
@@ -571,7 +571,7 @@ def build_devfest():
              sessions=s24, speakers=sp24),
         dict(year=2025, id="devfest-2025", name="DevFest Milano 2025", date="2025-10-11", start="09:00", end="18:30",
              timezone="Europe/Rome", status="past", tracks=["Nexus", "Coworking", "Workshop"],
-             publicNote="Secondo il sito di DevFest 2026: 300+ developer, 20+ sessioni, 3 track.",
+             publicNote="According to the DevFest 2026 website: 300+ developers, 20+ sessions, 3 tracks.",
              venue=RANDSTAD, organizers=["GDG Milano", "GDG Cloud Milano"], rsvp=365,
              cfp=dict(opened="2025-05-20", closed="2025-07-06", url="https://sessionize.com/devfest-milano-2025"),
              links=dict(gdg=GDG_EVENT_BASE + "google-gdg-milano-presents-devfest-milano-2025"),

@@ -1,7 +1,10 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PartnerLogos from '../../components/PartnerLogos.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import Lightbox from '../../components/Lightbox.astro';
 import {
+  photosOf,
   heldEditions,
   formatDateEn,
   formatWeekdayEn,
@@ -37,6 +40,8 @@ const fmtSession = (s: Session) => {
 };
 
 const people = edition.speakers.filter((s) => edition.sessions.some((x) => x.speakers.includes(s.name)));
+const editionPhotos = photosOf(edition.id);
+
 const initialsOf = (name: string) =>
   name
     .split(/\s+/)
@@ -192,6 +197,21 @@ const initialsOf = (name: string) =>
       </div>
     </section>
 
+    {
+      editionPhotos.length > 0 && (
+        <section class="section photos-sec" aria-labelledby="ph">
+          <div class="wrap">
+            <div class="ph-head">
+              <h2 id="ph">Photos</h2>
+              <a href="/photos/">All photos</a>
+            </div>
+            <PhotoGrid photos={editionPhotos} />
+          </div>
+          <Lightbox />
+        </section>
+      )
+    }
+
     <section class="section speakers-band" aria-labelledby="who">
       <div class="wrap">
         <h2 id="who">Speakers ({people.length})</h2>
@@ -234,6 +254,17 @@ const initialsOf = (name: string) =>
 </script>
 
 <style>
+  .ph-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .ph-head a {
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
   .head-inner {
     display: grid;
     gap: 1.25rem;

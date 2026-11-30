@@ -32,7 +32,7 @@
     "end": "15:30",
     "timezone": "Europe/Rome",
     "status": "past",
-    "publicNote": "L'edizione 2022 si è tenuta a gennaio 2023, in due track parallele: Talk e Workshop.",
+    "publicNote": "The 2022 edition took place in January 2023, with two parallel tracks: talks and workshops.",
     "venue": {
       "name": "Novotel Milano Nord Ca' Granda",
       "address": "Viale Suzzani 13",
@@ -184,7 +184,7 @@
     "end": "14:30",
     "timezone": "Europe/Rome",
     "status": "past",
-    "publicNote": "Mezza giornata di talk e workshop.",
+    "publicNote": "A half day of talks and workshops.",
     "todo": "Orari dei talk non recuperati.",
     "venue": {
       "name": "Anteo City Life",
@@ -743,7 +743,7 @@
       "Coworking",
       "Workshop"
     ],
-    "publicNote": "Secondo il sito di DevFest 2026: 300+ developer, 20+ sessioni, 3 track.",
+    "publicNote": "According to the DevFest 2026 website: 300+ developers, 20+ sessions, 3 tracks.",
     "venue": {
       "name": "Randstad Box",
       "address": "Via San Vigilio 5",

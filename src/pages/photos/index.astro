@@ -1,0 +1,153 @@
+---
+import Base from '../../layouts/Base.astro';
+import PhotoGrid from '../../components/PhotoGrid.astro';
+import Lightbox from '../../components/Lightbox.astro';
+import {
+  PHOTO_SECTIONS,
+  photosOf,
+  photoGroupTitle,
+  photoCount,
+  community,
+  allEvents,
+  eventPath,
+  formatDateEn,
+  edition,
+} from '../../lib/data';
+
+// Where a group has its own page, link to it.
+const pageFor = (group: string): { href: string; label: string } | null => {
+  const dev = group.match(/^devfest-(\d{4})$/);
+  if (dev) return { href: `/devfest/${dev[1]}/`, label: 'Agenda and speakers' };
+  const ev = allEvents.find((e) => e.id === group);
+  return ev ? { href: eventPath(ev), label: 'Event page' } : null;
+};
+const dateFor = (group: string): string | undefined => {
+  const dev = group.match(/^devfest-(\d{4})$/);
+  if (dev) return edition(dev[1])?.date ?? undefined;
+  return allEvents.find((e) => e.id === group)?.date;
+};
+const blocks = PHOTO_SECTIONS.map((s) => ({
+  ...s,
+  albums: s.groups
+    .map((g) => ({ group: g, photos: photosOf(g) }))
+    .filter((a) => a.photos.length > 0),
+}));
+---
+
+<Base
+  title="Photos"
+  description="Photos from DevFest Milano, meetups and community trips of GDG Cloud Milano since 2022."
+>
+  <section class="hero-band">
+    <div class="wrap page-head">
+      <h1>Photos</h1>
+      <p>
+        {photoCount} photos from DevFest Milano, our meetups and the events our organizers attend, from 2022 to today.
+      </p>
+      <nav class="filter-rail jump" aria-label="Jump to a section">
+        {blocks.map((b) => <a class="tab-pill" href={`#${b.id}`}>{b.title}</a>)}
+      </nav>
+    </div>
+  </section>
+
+  <div class="wrap body">
+    {
+      blocks.map((b) => (
+        <section class="block" aria-labelledby={`h-${b.id}`}>
+          <h2 id={`h-${b.id}`}>{b.title}</h2>
+          <p class="muted intro">{b.intro}</p>
+          {b.albums.map((a) => {
+            const link = pageFor(a.group);
+            const date = dateFor(a.group) ?? a.photos[0]?.takenAt;
+            return (
+              <div class="album" id={a.group === 'generic' ? undefined : a.group}>
+                {a.group !== 'generic' && (
+                  <div class="album-head">
+                    <h3>{photoGroupTitle(a.group)}</h3>
+                    <span class="muted">
+                      {date && formatDateEn(date)} · {a.photos.length} photos
+                    </span>
+                    {link && <a href={link.href}>{link.label}</a>}
+                  </div>
+                )}
+                <PhotoGrid photos={a.photos} />
+              </div>
+            );
+          })}
+        </section>
+      ))
+    }
+
+    <aside class="notice">
+      <h2>Are you in one of these photos?</h2>
+      <p>
+        If you would like a photo removed, email <a href={`mailto:${community.links.email}`}>{community.links.email}</a>
+        and we will take it down.
+      </p>
+    </aside>
+  </div>
+
+  <Lightbox />
+</Base>
+
+<style>
+  .jump {
+    margin-top: 1.25rem;
+  }
+  .tab-pill {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.2rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    border: 1px solid var(--graphite-border);
+    color: var(--graphite-muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .tab-pill:hover {
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.6);
+  }
+  .body {
+    padding-block: clamp(1.75rem, 4vw, 3.25rem);
+    display: grid;
+    gap: 3rem;
+  }
+  .block h2 {
+    scroll-margin-top: 5rem;
+  }
+  .intro {
+    margin: 0.4rem 0 1.5rem;
+  }
+  .album + .album {
+    margin-top: 2.25rem;
+  }
+  .album-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.35rem 1rem;
+    margin-bottom: 0.75rem;
+  }
+  .album-head h3 {
+    font-size: 1.15rem;
+  }
+  .album-head a {
+    margin-left: auto;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .notice {
+    padding: 1.25rem 1.5rem;
+    background: var(--surface);
+    border-left: 0.4rem solid var(--blue);
+    border-radius: 0 0.75rem 0.75rem 0;
+    max-width: 44rem;
+  }
+  .notice h2 {
+    font-size: 1.15rem;
+    margin-bottom: 0.4rem;
+  }
+</style>

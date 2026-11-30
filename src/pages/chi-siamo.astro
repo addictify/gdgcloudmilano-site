@@ -1,7 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
-import { community, REGISTRATION_URL } from '../lib/data';
+import PhotoGrid from '../components/PhotoGrid.astro';
+import { community, REGISTRATION_URL, photosOf } from '../lib/data';
+
+const generic = photosOf('generic');
+const strip = [4, 5, 9, 2].map((i) => generic[i]).filter(Boolean);
 
 const milestones = [
   { when: 'Jun 2018', what: "First meetup, on AutoML, at Google's Milan office. The group is still called Google Cloud Developer Community Milano." },
@@ -32,6 +36,16 @@ const initialsOf = (name: string) =>
       <p>{community.description}</p>
     </div>
   </section>
+
+  {
+    strip.length > 0 && (
+      <section class="strip" aria-label="Photos from our events">
+        <div class="wrap">
+          <PhotoGrid photos={strip} linkTo="/photos/" rowHeight={12} />
+        </div>
+      </section>
+    )
+  }
 
   <section class="section">
     <div class="wrap two">
@@ -106,6 +120,9 @@ const initialsOf = (name: string) =>
 </Base>
 
 <style>
+  .strip {
+    padding-block: 1.75rem 0;
+  }
   .two {
     display: grid;
     gap: 2.5rem 3.5rem;

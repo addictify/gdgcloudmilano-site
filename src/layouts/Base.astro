@@ -17,6 +17,7 @@ const here = Astro.url.pathname;
 const nav = [
   { href: '/eventi/', label: 'Events' },
   { href: '/devfest/', label: 'DevFest' },
+  { href: '/photos/', label: 'Photos' },
   { href: '/chi-siamo/', label: 'About' },
 ];
 const joinLinks = [
@@ -38,7 +39,9 @@ const year = new Date().getFullYear();
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={community.name} />
@@ -46,6 +49,11 @@ const year = new Date().getFullYear();
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content={new URL('/og-image.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="GDG Cloud Milano logo with the Castello Sforzesco, the Duomo and the Milan skyline" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#2f3540" />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
@@ -112,6 +120,7 @@ const year = new Date().getFullYear();
               <li><a href="/" aria-current={here === '/' ? 'page' : undefined}>Home</a></li>
               <li><a href="/eventi/" aria-current={isCurrent('/eventi/') ? 'page' : undefined}>Events</a></li>
               <li><a href="/devfest/" aria-current={isCurrent('/devfest/') ? 'page' : undefined}>DevFest Milano</a></li>
+              <li><a href="/photos/" aria-current={isCurrent('/photos/') ? 'page' : undefined}>Photos</a></li>
               <li><a href="/chi-siamo/" aria-current={isCurrent('/chi-siamo/') ? 'page' : undefined}>About</a></li>
             </ul>
           </nav>
@@ -156,6 +165,7 @@ const year = new Date().getFullYear();
           <ul>
             <li><a href="/eventi/">Events</a></li>
             <li><a href="/devfest/">DevFest Milano</a></li>
+            <li><a href="/photos/">Photos</a></li>
             <li><a href="/chi-siamo/">About</a></li>
             <li><a href={community.links.devfestSite} rel="noopener">DevFest 2026 site</a></li>
           </ul>

@@ -1,0 +1,166 @@
+---
+// One viewer per page. It opens from any [data-gallery] [data-photo] button and
+// moves between the photos of that gallery only.
+---
+
+<dialog id="lightbox" aria-label="Photo viewer">
+  <div class="stage">
+    <button type="button" class="ctl close" data-lb-close aria-label="Close photo viewer">Close</button>
+    <button type="button" class="ctl prev" data-lb-prev aria-label="Previous photo">Previous</button>
+    <figure>
+      <img id="lb-img" alt="" />
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button type="button" class="ctl next" data-lb-next aria-label="Next photo">Next</button>
+  </div>
+</dialog>
+
+<script>
+  const dialog = document.getElementById('lightbox') as HTMLDialogElement | null;
+  const img = document.getElementById('lb-img') as HTMLImageElement | null;
+  const cap = document.getElementById('lb-cap');
+
+  if (dialog && img && cap) {
+    let items: HTMLButtonElement[] = [];
+    let index = 0;
+
+    const show = (i: number) => {
+      index = (i + items.length) % items.length;
+      const el = items[index];
+      img.src = el.dataset.src ?? '';
+      img.alt = el.dataset.alt ?? '';
+      img.width = Number(el.dataset.w) || 0;
+      img.height = Number(el.dataset.h) || 0;
+      cap.textContent = `${(el.dataset.alt ?? '').replace(/, photo \d+ of \d+$/, '')} (${index + 1} of ${items.length})`;
+      const next = items[(index + 1) % items.length];
+      if (next?.dataset.src) new Image().src = next.dataset.src;
+    };
+
+    document.addEventListener('click', (e) => {
+      const btn = (e.target as Element).closest<HTMLButtonElement>('[data-gallery] [data-photo]');
+      if (!btn) return;
+      const gallery = btn.closest('[data-gallery]')!;
+      items = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-photo]'));
+      dialog.showModal();
+      show(items.indexOf(btn));
+      document.documentElement.style.overflow = 'hidden';
+    });
+
+    dialog.querySelector('[data-lb-prev]')?.addEventListener('click', () => show(index - 1));
+    dialog.querySelector('[data-lb-next]')?.addEventListener('click', () => show(index + 1));
+    dialog.querySelector('[data-lb-close]')?.addEventListener('click', () => dialog.close());
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+    dialog.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(index - 1);
+      if (e.key === 'ArrowRight') show(index + 1);
+    });
+    dialog.addEventListener('close', () => {
+      document.documentElement.style.overflow = '';
+      img.removeAttribute('src');
+    });
+  }
+</script>
+
+<style>
+  dialog {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(15 18 24 / 0.96);
+    color: #f8fafc;
+  }
+  dialog::backdrop {
+    background: rgb(15 18 24 / 0.8);
+  }
+  .stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: 6.5rem 1fr 6.5rem;
+    align-items: center;
+    height: 100%;
+    padding: 3.5rem 0.5rem 1rem;
+  }
+  figure {
+    grid-column: 2;
+    grid-row: 1;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: center;
+    margin: 0;
+    min-width: 0;
+  }
+  figure img {
+    max-width: 100%;
+    max-height: calc(100dvh - 9rem);
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 0.4rem;
+  }
+  figcaption {
+    max-width: 60ch;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #cbd2dc;
+  }
+  .ctl {
+    border: 1px solid rgb(255 255 255 / 0.6);
+    background: rgb(255 255 255 / 0.08);
+    color: #ffffff;
+    border-radius: 999px;
+    padding: 0.55rem 1rem;
+    font: 600 0.9rem/1.1 var(--body);
+    cursor: pointer;
+  }
+  .ctl:hover {
+    background: rgb(255 255 255 / 0.2);
+  }
+  .ctl:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+  }
+  .close {
+    position: absolute;
+    top: 0.9rem;
+    right: 1rem;
+  }
+  .prev {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .next {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: center;
+  }
+  @media (max-width: 40rem) {
+    .stage {
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr auto;
+      padding-top: 3.5rem;
+    }
+    figure {
+      grid-column: 1 / -1;
+    }
+    .prev,
+    .next {
+      grid-row: 2;
+      grid-column: auto;
+    }
+    .prev {
+      justify-self: start;
+      margin-left: 0.5rem;
+    }
+    .next {
+      justify-self: end;
+      margin-right: 0.5rem;
+    }
+  }
+</style>

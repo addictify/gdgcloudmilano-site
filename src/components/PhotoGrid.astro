@@ -1,0 +1,80 @@
+---
+// Justified rows: every photo keeps its own aspect ratio, rows stretch to fill the width.
+// With `linkTo` the tiles are plain links (home page); otherwise they open the lightbox.
+import type { PhotoItem } from '../lib/data';
+
+interface Props {
+  photos: PhotoItem[];
+  linkTo?: string;
+  rowHeight?: number;
+}
+const { photos, linkTo, rowHeight = 11 } = Astro.props;
+---
+
+<ul class="grid" data-gallery={linkTo ? undefined : ''} style={`--row:${rowHeight}rem`}>
+  {
+    photos.map((p) => {
+      const ratio = p.width / p.height;
+      const style = `--ar:${ratio.toFixed(3)}`;
+      const img = <img src={p.thumb} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />;
+      return (
+        <li style={style}>
+          {linkTo ? (
+            <a href={linkTo}>{img}</a>
+          ) : (
+            <button type="button" data-photo data-src={p.src} data-alt={p.alt} data-w={p.width} data-h={p.height}>
+              {img}
+            </button>
+          )}
+        </li>
+      );
+    })
+  }
+  <li class="filler" aria-hidden="true"></li>
+</ul>
+
+<style>
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .grid li {
+    flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--row));
+    min-width: 0;
+  }
+  .grid .filler {
+    flex: 1000 1 0;
+    height: 0;
+  }
+  .grid a,
+  .grid button {
+    display: block;
+    width: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 0.5rem;
+    overflow: hidden;
+    background: var(--surface);
+    cursor: pointer;
+    line-height: 0;
+  }
+  .grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    transition: transform 0.25s ease;
+  }
+  .grid a:hover img,
+  .grid button:hover img {
+    transform: scale(1.03);
+  }
+  @media (max-width: 40rem) {
+    .grid {
+      gap: 0.35rem;
+    }
+    .grid li {
+      flex-basis: calc(var(--ar) * 7rem);
+    }
+  }
+</style>

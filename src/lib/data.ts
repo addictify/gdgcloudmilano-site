@@ -263,3 +263,90 @@ export function stats() {
   const heldEvents = allEvents.filter((e) => !isUpcoming(e)).length + heldEditions.filter((e) => e.date! < today).length;
   return { events: heldEvents, editions: heldEditions.filter((e) => e.date! < today).length, speakers: speakerNames.size };
 }
+
+// ---- photos ----------------------------------------------------------------
+
+import photosJson from '../../data/photos.json';
+
+export interface Photo {
+  group: string;
+  src: string;
+  thumb: string;
+  width: number;
+  height: number;
+  album: string;
+  takenAt: string;
+}
+export interface PhotoItem extends Photo {
+  alt: string;
+}
+
+const photoRows = photosJson as Photo[];
+
+const GENERIC_ALT = [
+  'Two screens showing the GDG Cloud Milano logo at DevFest 2023',
+  'GDG Cloud Milano roll-up banner',
+  'Light box sign reading Google Developer Groups',
+  'Name badges and stickers on a table, with a rubber duck',
+  'Attendees standing together at DevFest Milano 2025',
+  'Two people talking at a table with a laptop',
+  'Attendees listening to a talk',
+  'Someone working on a laptop next to a GDG Cloud Milano banner',
+  'A woman standing next to a GDG Cloud Milano banner',
+  'Attendees talking after a session at DevFest Milano 2026',
+  'A man in a Google Cloud T-shirt posing for a photo',
+];
+
+const PHOTO_GROUP_TITLE: Record<string, string> = {
+  'devfest-2022': 'DevFest Milano 2022',
+  'devfest-2023': 'DevFest Milano 2023',
+  'devfest-2024': 'DevFest Milano 2024',
+  'devfest-2025': 'DevFest Milano 2025',
+  'devfest-2026': 'DevFest Milano 2026',
+  'gdg-gemini-mcp-chrome-devtools': 'Gemini, MCP and Chrome DevTools meetup',
+  'gdg-summit-emea-2025': 'GDG Summit EMEA 2025',
+  'io-connect-berlin-2024': 'Google I/O Connect Berlin 2024',
+  'io-connect-amsterdam-2023': 'Google I/O Connect Amsterdam 2023',
+  'gdg-leads-summit-2022': 'GDG Leads Summit, Turin 2022',
+  generic: 'Community moments',
+};
+export const photoGroupTitle = (group: string) => PHOTO_GROUP_TITLE[group] ?? group;
+
+export function photosOf(group: string): PhotoItem[] {
+  const rows = photoRows.filter((p) => p.group === group);
+  const title = photoGroupTitle(group);
+  return rows.map((p, i) => ({
+    ...p,
+    alt: group === 'generic' ? (GENERIC_ALT[i] ?? title) : `${title}, photo ${i + 1} of ${rows.length}`,
+  }));
+}
+
+/** Gallery sections on /photos/, in reading order. */
+export const PHOTO_SECTIONS: { id: string; title: string; intro: string; groups: string[] }[] = [
+  {
+    id: 'devfest',
+    title: 'DevFest Milano',
+    intro: 'Our annual conference, from the first edition in 2022 to 2026.',
+    groups: ['devfest-2026', 'devfest-2025', 'devfest-2024', 'devfest-2023', 'devfest-2022'],
+  },
+  {
+    id: 'meetups',
+    title: 'Meetups',
+    intro: 'Evening meetups with speakers and live demos.',
+    groups: ['gdg-gemini-mcp-chrome-devtools'],
+  },
+  {
+    id: 'out-and-about',
+    title: 'Out and about',
+    intro: 'Our organizers at GDG and Google events across Europe.',
+    groups: ['gdg-summit-emea-2025', 'io-connect-berlin-2024', 'io-connect-amsterdam-2023', 'gdg-leads-summit-2022'],
+  },
+  {
+    id: 'moments',
+    title: 'Community moments',
+    intro: 'Details from our events: banners, badges and conversations.',
+    groups: ['generic'],
+  },
+].filter((s) => s.groups.some((g) => photoRows.some((p) => p.group === g)));
+
+export const photoCount = photoRows.length;
