@@ -56,8 +56,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
           <span class="label-mobile">Milan, since {FOUNDED_YEAR}</span>
         </span>
 
-        <h1 class="hero-title-desktop">The Google Cloud developer community in Milan</h1>
-        <h1 class="hero-title-mobile">Google Cloud developers in Milan</h1>
+        <h1>The Google Cloud developer community in Milan</h1>
 
         <p class="hero-sub">
           Free meetups, workshops and hackathons, plus the annual DevFest Milano. Run by volunteers since {FOUNDED_YEAR}.
@@ -166,7 +165,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
                 <span>Registrations per edition</span>
                 <span class="chart-delta">{rsvpEditions[0].rsvp} in {rsvpEditions[0].year}, {rsvpEditions.at(-1)!.rsvp} in {rsvpEditions.at(-1)!.year}</span>
               </div>
-              <svg viewBox={`0 0 ${rsvpEditions.length * 64} 96`} class="chart-svg" aria-label="DevFest registrations by year">
+              <svg viewBox={`0 -8 ${rsvpEditions.length * 64} 108`} class="chart-svg" aria-label="DevFest registrations by year">
                 {rsvpEditions.map((ed, i) => {
                   const x = 16 + i * 64;
                   const h = Math.round(((ed.rsvp ?? 0) / maxRsvp) * 56);
@@ -293,10 +292,16 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     align-items: end;
     padding-block: 4.25rem;
   }
+  .hero-inner > *,
+  .df-grid > *,
+  .eco-grid > * {
+    min-width: 0;
+  }
   .hero-copy {
     display: grid;
     gap: 1.15rem;
     justify-items: start;
+    min-width: 0;
   }
   .live-dot {
     width: 0.45rem;
@@ -304,8 +309,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     border-radius: 50%;
     background: var(--green);
   }
-  .label-mobile,
-  .hero-title-mobile {
+  .label-mobile {
     display: none;
   }
   .hero-sub {
@@ -329,12 +333,14 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     backdrop-filter: blur(8px);
     display: grid;
     gap: 0.75rem;
+    min-width: 0;
   }
   .next-top {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.5rem;
+    gap: 0.4rem 0.5rem;
     font-size: 0.8rem;
   }
   .next-kicker {
@@ -351,6 +357,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
   .next-heading {
     font-size: 1.125rem;
     line-height: 1.3;
+    overflow-wrap: anywhere;
   }
   .next-heading a {
     color: #ffffff;
@@ -364,6 +371,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     gap: 0.25rem;
     font-size: 0.82rem;
     color: var(--graphite-muted);
+    overflow-wrap: anywhere;
   }
   .next-meta strong {
     color: #ffffff;
@@ -371,9 +379,10 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
   }
   .next-foot {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.5rem 0.75rem;
     padding-top: 0.75rem;
     border-top: 1px solid rgb(255 255 255 / 0.14);
   }
@@ -404,6 +413,8 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     display: grid;
     gap: 0.25rem;
     padding: 1.75rem 1.25rem;
+    min-width: 0;
+    overflow-wrap: break-word;
   }
   .kpi-cell:first-child {
     padding-left: 0;
@@ -474,7 +485,9 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
   }
   .chart-head {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
+    gap: 0.25rem 0.75rem;
     font-size: 0.8rem;
     color: var(--graphite-muted);
     margin-bottom: 0.65rem;
@@ -485,8 +498,8 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
   }
   .chart-svg {
     width: 100%;
-    height: 6rem;
-    overflow: visible;
+    height: 6.5rem;
+    overflow: hidden;
   }
 
   .df-list {
@@ -494,6 +507,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     border: 1px solid var(--graphite-border);
     background: rgb(255 255 255 / 0.07);
     overflow: hidden;
+    min-width: 0;
   }
   .df-list li + li {
     border-top: 1px solid rgb(255 255 255 / 0.14);
@@ -513,8 +527,10 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
   }
   .df-main {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: 1rem;
+    gap: 0.5rem 1rem;
+    min-width: 0;
   }
   .df-year {
     font-size: 1.45rem;
@@ -576,20 +592,18 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     .hero-copy {
       gap: 0.65rem;
     }
-    .label-desktop,
-    .hero-title-desktop {
+    .label-desktop {
       display: none;
     }
-    .label-mobile,
-    .hero-title-mobile {
+    .label-mobile {
       display: inline;
     }
-    .hero-title-mobile {
+    .hero-copy h1 {
       font-size: 1.5rem;
       line-height: 1.12;
     }
     .hero-sub {
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       line-height: 1.4;
     }
     .hero-actions {
@@ -600,7 +614,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
       padding-top: 0.1rem;
     }
     .hero-actions .btn {
-      min-height: 2.35rem;
+      min-height: 2.5rem;
       padding: 0.45rem 0.65rem;
       font-size: 0.8rem;
     }
@@ -609,10 +623,10 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
       gap: 0.45rem;
     }
     .next-top {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
     }
     .next-heading {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
     }
     .next-meta {
       font-size: 0.8rem;
@@ -621,8 +635,8 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
       padding-top: 0.45rem;
     }
     .next-btn {
-      min-height: 1.95rem;
-      padding: 0.3rem 0.65rem;
+      min-height: 2.35rem;
+      padding: 0.35rem 0.75rem;
       font-size: 0.8rem;
     }
 

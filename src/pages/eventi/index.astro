@@ -214,6 +214,11 @@ const totalArchive = allEvents.length + heldEditions.length;
     display: grid;
     gap: 2.25rem;
   }
+  .archive > *,
+  .year-block > *,
+  .list-col > * {
+    min-width: 0;
+  }
   .year-block {
     display: grid;
     grid-template-columns: 7.5rem 1fr;
@@ -242,6 +247,7 @@ const totalArchive = allEvents.length + heldEditions.length;
   .list-col {
     display: grid;
     gap: 0.75rem;
+    min-width: 0;
   }
   .events[hidden] {
     display: none;
@@ -258,6 +264,7 @@ const totalArchive = allEvents.length + heldEditions.length;
     background: var(--paper);
     color: var(--ink);
     text-decoration: none;
+    min-width: 0;
   }
   .devfest-card[hidden] {
     display: none;
@@ -275,13 +282,16 @@ const totalArchive = allEvents.length + heldEditions.length;
   .df-what {
     display: grid;
     gap: 0.12rem;
+    min-width: 0;
   }
   .df-what strong {
     font-size: 0.95rem;
+    overflow-wrap: anywhere;
   }
   .df-what span {
     font-size: 0.8rem;
     color: var(--muted);
+    overflow-wrap: anywhere;
   }
   .arrow {
     color: var(--muted);

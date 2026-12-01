@@ -42,6 +42,7 @@ const { photos, linkTo, rowHeight = 11 } = Astro.props;
   .grid li {
     flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--row));
     min-width: 0;
+    max-width: 100%;
   }
   .grid .filler {
     flex: 1000 1 0;
@@ -51,6 +52,7 @@ const { photos, linkTo, rowHeight = 11 } = Astro.props;
   .grid button {
     display: block;
     width: 100%;
+    max-width: 100%;
     padding: 0;
     border: 0;
     border-radius: 0.5rem;

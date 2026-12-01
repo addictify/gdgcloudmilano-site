@@ -11,16 +11,16 @@ interface Props {
 
 const { mode, sponsors = [] } = Astro.props;
 
-const LOGO_MAP: Record<string, { src: string; alt: string; heightClass: string }> = {
-  google: { src: '/images/logos/google.svg', alt: 'Google', heightClass: 'h-sm' },
-  datwave: { src: '/images/logos/datwave.svg', alt: 'Datwave', heightClass: 'h-md' },
-  'randstad box': { src: '/images/logos/randstad-box.png', alt: 'Randstad Box', heightClass: 'h-md' },
-  fudeo: { src: '/images/logos/fudeo.png', alt: 'Fudeo', heightClass: 'h-sm' },
-  'ai heroes': { src: '/images/logos/ai-heroes.png', alt: 'AI Heroes (Synesthesia)', heightClass: 'h-md' },
-  jetbrains: { src: '/images/logos/jetbrains.svg', alt: 'JetBrains', heightClass: 'h-sm' },
-  packt: { src: '/images/logos/packt.svg', alt: 'Packt', heightClass: 'h-xs' },
-  hoepli: { src: '/images/logos/hoepli.png', alt: 'Hoepli', heightClass: 'h-sm' },
-  "o'reilly": { src: '/images/logos/oreilly.png', alt: "O'Reilly", heightClass: 'h-xs' },
+const LOGO_MAP: Record<string, { src: string; alt: string; heightClass: string; width: number; height: number }> = {
+  google: { src: '/images/logos/google.svg', alt: 'Google', heightClass: 'h-sm', width: 1000, height: 329 },
+  datwave: { src: '/images/logos/datwave.svg', alt: 'Datwave', heightClass: 'h-md', width: 211, height: 56 },
+  'randstad box': { src: '/images/logos/randstad-box.png', alt: 'Randstad Box', heightClass: 'h-md', width: 175, height: 80 },
+  fudeo: { src: '/images/logos/fudeo.png', alt: 'Fudeo', heightClass: 'h-sm', width: 95, height: 80 },
+  'ai heroes': { src: '/images/logos/ai-heroes.png', alt: 'AI Heroes (Synesthesia)', heightClass: 'h-md', width: 237, height: 80 },
+  jetbrains: { src: '/images/logos/jetbrains.svg', alt: 'JetBrains', heightClass: 'h-sm', width: 298, height: 64 },
+  packt: { src: '/images/logos/packt.svg', alt: 'Packt', heightClass: 'h-xs', width: 115, height: 31 },
+  hoepli: { src: '/images/logos/hoepli.png', alt: 'Hoepli', heightClass: 'h-sm', width: 238, height: 80 },
+  "o'reilly": { src: '/images/logos/oreilly.png', alt: "O'Reilly", heightClass: 'h-xs', width: 360, height: 62 },
 };
 
 const logoFor = (name: string) => {
@@ -54,7 +54,15 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
             const logo = LOGO_MAP[item.key];
             return (
               <div class="logo-tile" title={item.name}>
-                <img src={logo.src} alt={logo.alt} class={logo.heightClass} loading="lazy" />
+                <img
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={logo.width}
+                  height={logo.height}
+                  class={logo.heightClass}
+                  loading="lazy"
+                  decoding="async"
+                />
               </div>
             );
           })}
@@ -80,7 +88,14 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
         const logo = logoFor(s.name);
         return logo ? (
           <span class="sponsor-pill">
-            <img src={logo.src} alt={logo.alt} class={logo.heightClass} />
+            <img
+              src={logo.src}
+              alt={logo.alt}
+              width={logo.width}
+              height={logo.height}
+              class={logo.heightClass}
+              decoding="async"
+            />
             {s.tier && <span class="tier">{s.tier}</span>}
           </span>
         ) : (
@@ -98,6 +113,10 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
   .eco {
     display: grid;
     gap: 1.5rem;
+    min-width: 0;
+  }
+  .eco-group {
+    min-width: 0;
   }
   .eco-group h3 {
     margin-bottom: 0.75rem;
@@ -107,11 +126,13 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
+    min-width: 0;
   }
   .logo-tile {
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    max-width: 100%;
     padding: 0.6rem 0.95rem;
     border-radius: 0.65rem;
     border: 1px solid var(--line);
@@ -119,6 +140,7 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
   }
   .logo-tile img {
     width: auto;
+    max-width: 100%;
     object-fit: contain;
     filter: grayscale(100%) contrast(1.05);
     opacity: 0.82;
@@ -140,6 +162,7 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
   .text-badge {
     display: inline-flex;
     align-items: center;
+    max-width: 100%;
     padding: 0.5rem 0.85rem;
     border-radius: 0.65rem;
     border: 1px solid var(--line);
@@ -158,6 +181,7 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
     flex-wrap: wrap;
     align-items: center;
     gap: 0.6rem;
+    min-width: 0;
   }
   .sponsor-strip .label {
     color: var(--graphite-muted);
@@ -167,6 +191,7 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
+    max-width: 100%;
     padding: 0.4rem 0.75rem;
     border-radius: 0.55rem;
     background: #ffffff;
@@ -174,6 +199,7 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
   }
   .sponsor-pill img {
     width: auto;
+    max-width: 100%;
     object-fit: contain;
   }
   .sponsor-pill .h-sm {

@@ -21,10 +21,13 @@ const { tone = 'light' } = Astro.props;
   .logo {
     display: inline-flex;
     align-items: center;
+    max-width: 100%;
   }
   .logo img {
     height: 1.7rem;
     width: auto;
+    max-width: 100%;
+    object-fit: contain;
   }
   .logo--light {
     background: #ffffff;
@@ -36,10 +39,13 @@ const { tone = 'light' } = Astro.props;
   }
   @media (max-width: 40rem) {
     .logo img {
-      height: 1.45rem;
+      height: 1.35rem;
+    }
+    .logo--light {
+      padding: 0.3rem 0.55rem;
     }
     .logo--light img {
-      height: 1.15rem;
+      height: 1.05rem;
     }
   }
 </style>

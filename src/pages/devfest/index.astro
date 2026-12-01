@@ -72,6 +72,7 @@ import { heldEditions, missingEditions, editionPath, formatDateEn, community, to
     border-radius: 0.9rem;
     background: var(--paper);
     overflow: hidden;
+    min-width: 0;
   }
   .editions li + li {
     border-top: 1px solid var(--line);
@@ -84,6 +85,7 @@ import { heldEditions, missingEditions, editionPath, formatDateEn, community, to
     padding: 1.35rem 1.5rem;
     color: var(--ink);
     text-decoration: none;
+    min-width: 0;
     transition: background-color 0.14s;
   }
   .editions a:hover {
@@ -101,12 +103,15 @@ import { heldEditions, missingEditions, editionPath, formatDateEn, community, to
   .info {
     display: grid;
     gap: 0.15rem;
+    min-width: 0;
   }
   .info strong {
     font-size: 1rem;
+    overflow-wrap: anywhere;
   }
   .info span {
     font-size: 0.84rem;
+    overflow-wrap: anywhere;
   }
   .metrics {
     display: flex;

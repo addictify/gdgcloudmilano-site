@@ -95,9 +95,10 @@ const blocks = PHOTO_SECTIONS.map((s) => ({
     margin-top: 1.25rem;
   }
   .tab-pill {
+    flex: none;
     display: inline-flex;
     align-items: center;
-    min-height: 2.2rem;
+    min-height: 2.5rem;
     padding: 0.35rem 0.9rem;
     border-radius: 999px;
     border: 1px solid var(--graphite-border);
@@ -114,6 +115,11 @@ const blocks = PHOTO_SECTIONS.map((s) => ({
     padding-block: clamp(1.75rem, 4vw, 3.25rem);
     display: grid;
     gap: 3rem;
+  }
+  .body > *,
+  .block,
+  .album {
+    min-width: 0;
   }
   .block h2 {
     scroll-margin-top: 5rem;

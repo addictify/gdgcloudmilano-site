@@ -178,7 +178,7 @@ const year = new Date().getFullYear();
             <li><a href="/sponsor/">Sponsors and venues</a></li>
             <li><a href="/organizer/">Become an organizer</a></li>
             <li><a href={`mailto:${community.links.email}`}>{community.links.email}</a></li>
-            <li><a href={community.links.telegram} rel="noopener">Telegram</a> · <a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
+            <li class="social-row"><a href={community.links.telegram} rel="noopener">Telegram</a><a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
           </ul>
         </div>
       </div>
@@ -392,7 +392,12 @@ const year = new Date().getFullYear();
 
   @media (max-width: 48rem) {
     .inner {
-      height: 3rem;
+      height: 3.25rem;
+      gap: 0.75rem;
+    }
+    .home {
+      min-width: 0;
+      max-width: calc(100% - 5.25rem);
     }
     .desktop-nav,
     .join-cta {
@@ -400,6 +405,9 @@ const year = new Date().getFullYear();
     }
     .menu-toggle {
       display: inline-flex;
+      flex: none;
+      min-height: 2.4rem;
+      padding: 0.4rem 0.85rem;
     }
   }
 
@@ -413,6 +421,14 @@ const year = new Date().getFullYear();
     display: grid;
     gap: 2rem;
     grid-template-columns: 1.5fr 1fr 1fr;
+  }
+  .grid > * {
+    min-width: 0;
+  }
+  .social-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.1rem;
   }
   .about p {
     margin-top: 0.75rem;
@@ -454,6 +470,10 @@ const year = new Date().getFullYear();
     .grid {
       grid-template-columns: 1fr;
       gap: 1.5rem;
+    }
+    .site-footer li a {
+      display: inline-block;
+      padding-block: 0.25rem;
     }
   }
 </style>

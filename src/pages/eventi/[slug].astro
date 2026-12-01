@@ -190,10 +190,16 @@ const jsonLd = {
     gap: 0.9rem;
     justify-items: start;
   }
+  .head-inner > *,
+  .detail-grid > * {
+    min-width: 0;
+  }
   .crumb {
     font-size: 0.8rem;
     color: var(--graphite-muted);
     text-decoration: none;
+    display: inline-block;
+    padding-block: 0.25rem;
   }
   .crumb:hover {
     text-decoration: underline;
@@ -213,6 +219,7 @@ const jsonLd = {
   }
   .head-inner h1 {
     max-width: 24ch;
+    overflow-wrap: anywhere;
   }
 
   .detail-grid {
@@ -222,18 +229,23 @@ const jsonLd = {
     align-items: start;
     padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
   }
+  .main-col {
+    min-width: 0;
+  }
   .facts {
     margin: 0;
     border: 1px solid var(--line);
     border-radius: 0.85rem;
     background: var(--paper);
     overflow: hidden;
+    min-width: 0;
   }
   .facts div {
     display: grid;
     grid-template-columns: 7rem 1fr;
     gap: 0.75rem 1.25rem;
     padding: 0.95rem 1.25rem;
+    min-width: 0;
   }
   .facts div + div {
     border-top: 1px solid var(--line);
@@ -247,6 +259,8 @@ const jsonLd = {
     margin: 0;
     font-size: 0.92rem;
     font-weight: 500;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .note {
     margin-top: 1.25rem;
@@ -255,6 +269,7 @@ const jsonLd = {
     background: var(--surface);
     border-radius: 0 0.5rem 0.5rem 0;
     font-size: 0.88rem;
+    overflow-wrap: anywhere;
   }
   .speakers {
     margin-top: 2rem;
@@ -275,6 +290,7 @@ const jsonLd = {
     gap: 0.25rem 1rem;
     padding: 0.8rem 1.15rem;
     font-size: 0.9rem;
+    overflow-wrap: anywhere;
   }
   .speakers li + li {
     border-top: 1px solid var(--line);
@@ -285,6 +301,8 @@ const jsonLd = {
     border-radius: 0.85rem;
     padding: 0.9rem 1.15rem;
     background: var(--surface);
+    min-width: 0;
+    overflow: hidden;
   }
   .original summary {
     cursor: pointer;
@@ -297,6 +315,8 @@ const jsonLd = {
     color: var(--muted);
     font-size: 0.88rem;
     line-height: 1.6;
+    overflow-wrap: anywhere;
+    word-break: break-word;
   }
 
   .side-card {
@@ -309,6 +329,7 @@ const jsonLd = {
     background: var(--surface);
     display: grid;
     gap: 0.85rem;
+    min-width: 0;
   }
   .side-card h2 {
     font-size: 1.15rem;

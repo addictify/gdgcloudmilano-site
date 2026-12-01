@@ -52,6 +52,7 @@ const { events } = Astro.props;
     border-radius: 0.85rem;
     background: var(--paper);
     overflow: hidden;
+    min-width: 0;
   }
   .events li[hidden] {
     display: none;
@@ -67,6 +68,7 @@ const { events } = Astro.props;
     padding: 0.95rem 1.25rem;
     color: var(--ink);
     text-decoration: none;
+    min-width: 0;
     transition: background-color 0.14s;
   }
   .row-link:hover {
@@ -91,10 +93,12 @@ const { events } = Astro.props;
     font-size: 0.94rem;
     font-weight: 600;
     line-height: 1.35;
+    overflow-wrap: anywhere;
   }
   .what span {
     font-size: 0.8rem;
     color: var(--muted);
+    overflow-wrap: anywhere;
   }
   .tail {
     display: flex;

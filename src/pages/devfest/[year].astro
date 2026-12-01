@@ -269,6 +269,11 @@ const initialsOf = (name: string) =>
     display: grid;
     gap: 1.25rem;
   }
+  .head-inner > *,
+  .head-grid > *,
+  .prog-head > * {
+    min-width: 0;
+  }
   .crumb {
     display: flex;
     flex-wrap: wrap;
@@ -298,6 +303,7 @@ const initialsOf = (name: string) =>
     display: grid;
     gap: 0.9rem;
     justify-items: start;
+    min-width: 0;
   }
   .lead {
     margin-top: 0;
@@ -307,12 +313,14 @@ const initialsOf = (name: string) =>
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 0.65rem;
+    min-width: 0;
   }
   .meta-card {
     padding: 0.85rem;
     border-radius: 0.75rem;
     border: 1px solid var(--graphite-border);
     background: var(--graphite-card);
+    min-width: 0;
   }
   dt {
     font-size: 0.8rem;
@@ -323,6 +331,8 @@ const initialsOf = (name: string) =>
     margin: 0;
     display: grid;
     gap: 0.1rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   dd strong {
     font-size: 0.82rem;
@@ -387,12 +397,17 @@ const initialsOf = (name: string) =>
     border-radius: 0.85rem;
     background: var(--paper);
     overflow: hidden;
+    min-width: 0;
   }
   .sessions li {
     display: grid;
     grid-template-columns: 7rem 1fr;
     gap: 0.75rem 1.5rem;
     padding: 1.15rem 1.25rem;
+    min-width: 0;
+  }
+  .sessions li > div {
+    min-width: 0;
   }
   .sessions li[hidden] {
     display: none;
@@ -435,6 +450,7 @@ const initialsOf = (name: string) =>
   }
   .sessions h3 {
     font-size: 1rem;
+    overflow-wrap: anywhere;
   }
   .by {
     margin-top: 0.25rem;
@@ -460,6 +476,7 @@ const initialsOf = (name: string) =>
     color: var(--muted);
     font-size: 0.84rem;
     line-height: 1.55;
+    overflow-wrap: anywhere;
   }
 
   .speakers-band {
@@ -481,6 +498,7 @@ const initialsOf = (name: string) =>
     border-radius: 0.75rem;
     border: 1px solid var(--line);
     background: var(--paper);
+    min-width: 0;
   }
   .avatar {
     flex: none;
@@ -505,6 +523,7 @@ const initialsOf = (name: string) =>
   .sp-info span {
     font-size: 0.8rem;
     line-height: 1.35;
+    overflow-wrap: anywhere;
   }
   .sp-info a {
     font-size: 0.8rem;
