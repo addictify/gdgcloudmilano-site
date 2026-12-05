@@ -165,6 +165,9 @@ export function toMailBody(def: FormDef, values: Record<string, string>, meta: {
   const long = def.fields.filter((f) => f.type === 'textarea');
   const short = def.fields.filter((f) => f.type !== 'textarea');
   const lines = short.map((f) => `${f.name}: ${values[f.name] ?? ''}`);
-  const blocks = long.map((f) => `--- ${f.name} ---\n${values[f.name] ?? ''}`);
+  // A line that looks like a block marker inside user text would let the sender
+  // forge fields in the parser, so indent it.
+  const safe = (v: string) => v.replace(/^(-{3} \w+ -{3})$/gm, ' $1');
+  const blocks = long.map((f) => `--- ${f.name} ---\n${safe(values[f.name] ?? '')}`);
   return [...head, ...lines, '', ...blocks, ''].join('\n');
 }

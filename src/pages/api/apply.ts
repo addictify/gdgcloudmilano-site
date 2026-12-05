@@ -105,7 +105,8 @@ export const POST: APIRoute = async ({ request, redirect, clientAddress }) => {
     reply_to: env('REPLY_TO') ?? to,
     subject: `${def.confirmation} (ref ${id})`,
     text: [
-      `Hi ${values.name.split(' ')[0]},`,
+      // Static text only: this mail goes to an address the sender typed, so it must not carry their words.
+      'Hi,',
       '',
       `${def.confirmation}. Someone from the team will reply within 7 days.`,
       'Replying to this email reaches the organizers.',
