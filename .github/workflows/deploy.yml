@@ -1,43 +1,25 @@
-name: Deploy to GitHub Pages
+name: Daily rebuild
+
+# Vercel builds and deploys on every push to main through its Git integration.
+# This workflow only triggers a daily rebuild so "next event" and the
+# past/upcoming lists stay current. Create a Deploy Hook in Vercel
+# (Project Settings, Git, Deploy Hooks) and store its URL in the repository
+# secret VERCEL_DEPLOY_HOOK.
 
 on:
-  push:
-    branches: [main]
-  # Daily rebuild so "prossimo evento" and past/upcoming lists stay current.
   schedule:
     - cron: '0 4 * * *'
   workflow_dispatch:
 
-# Least privilege by default; the deploy job adds what it needs.
-permissions:
-  contents: read
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
+permissions: {}
 
 jobs:
-  build:
+  rebuild:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
-        with:
-          node-version: 24
-
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+      - name: Trigger Vercel deploy hook
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+        run: |
+          test -n "$HOOK" || { echo "VERCEL_DEPLOY_HOOK secret is not set"; exit 1; }
+          curl --fail --silent --show-error -X POST "$HOOK"

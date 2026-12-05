@@ -1,9 +1,12 @@
 ---
 import JoinLayout from '../layouts/JoinLayout.astro';
-import { community, stats } from '../lib/data';
+import ApplyForm from '../components/ApplyForm.astro';
+import NextSteps from '../components/NextSteps.astro';
+import { community, devfestCfp, formatDateEn, stats } from '../lib/data';
 
 const { speakers } = stats();
 const speakerCount = Math.floor(speakers / 10) * 10;
+const cfp = devfestCfp();
 ---
 
 <JoinLayout
@@ -14,7 +17,7 @@ const speakerCount = Math.floor(speakers / 10) * 10;
   tone="blue"
 >
   <Fragment slot="actions">
-    <a class="btn btn--light" href={`mailto:${community.links.email}?subject=Talk%20proposal`}>Submit a proposal</a>
+    <a class="btn btn--light" href="#apply">Submit a proposal</a>
     <a class="btn btn--ghost-dark" href="/devfest/">Past DevFest schedules</a>
   </Fragment>
 
@@ -32,28 +35,63 @@ const speakerCount = Math.floor(speakers / 10) * 10;
 
   <h2>How it works</h2>
   <p>
-    For DevFest Milano, the program comes from a call for speakers that is open to everyone. Proposals arrive on
-    Sessionize and a committee of industry practitioners reviews them. In recent years the call opened in spring or
-    summer: from May 20 to July 6 in 2025, and from May 1 to July 30 in 2026.
+    <strong>Evening meetups.</strong> We take proposals all year. Send us a title, a short abstract and when you are
+    available, and we will find a date that fits.
   </p>
   <p>
-    We do not run a call for our evening meetups. Email us a title, a two-line abstract and the dates when you are
-    available.
+    <strong>DevFest Milano.</strong> The program comes from a call for speakers on Sessionize, reviewed by a committee
+    of industry practitioners. In recent years it opened in spring or summer.{' '}
+    {
+      cfp?.open ? (
+        <>
+          The {cfp.year} call is open until {formatDateEn(cfp.closed)}:{' '}
+          <a href={cfp.url} rel="noopener">submit on Sessionize</a>.
+        </>
+      ) : (
+        <>
+          {cfp ? `The ${cfp.year} call closed on ${formatDateEn(cfp.closed)}. ` : ''}
+          The next one will be announced here and on our channels. Use the form below if you want to speak at a meetup
+          in the meantime.
+        </>
+      )
+    }
   </p>
   <p>More than {speakerCount} speakers have presented with us since 2018.</p>
 
+  <ApplyForm
+    kind="speaker"
+    heading="Propose a talk for a meetup"
+    lead="It takes about five minutes. For DevFest Milano, use the call for speakers on Sessionize instead."
+    submitLabel="Send proposal"
+    successTitle="Thank you, your proposal is in."
+  />
+
   <Fragment slot="aside">
-    <h2>How to submit</h2>
-    <p>
-      Email or message us on Telegram with a title, a two-line abstract, the format (talk, lightning talk or workshop)
-      and a link to a profile of yours, such as LinkedIn.
-    </p>
-    <ul class="links">
-      <li><a href={`mailto:${community.links.email}?subject=Talk%20proposal`}>{community.links.email}</a></li>
-      <li><a href={community.links.telegram} rel="noopener">Telegram</a></li>
+    <NextSteps
+      steps={[
+        { title: 'You send the proposal', text: 'You get a confirmation email right away.' },
+        { title: 'We reply within 7 days', text: 'A first answer from an organizer, not a decision. We may ask questions.' },
+        { title: 'We find a date', text: 'We match your talk to an upcoming evening meetup and agree the details with you.' },
+      ]}
+    />
+    <h2>What you get</h2>
+    <ul class="gets">
+      <li>A stage in front of a Milan audience of developers.</li>
+      <li>Help with your abstract and a dry run if you want one.</li>
+      <li>Photos from the evening, and the recording when we have one.</li>
     </ul>
     <p class="muted small">
       Want to help review proposals? <a href="/organizer/">Become an organizer</a>.
     </p>
   </Fragment>
 </JoinLayout>
+
+<style>
+  .gets {
+    padding-left: 1.1rem;
+    list-style: disc;
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.88rem;
+  }
+</style>

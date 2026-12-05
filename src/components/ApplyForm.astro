@@ -1,0 +1,342 @@
+---
+import { FORMS, SENT_ANCHOR, type FormKind } from '../lib/applications';
+import { community } from '../lib/data';
+
+interface Props {
+  kind: FormKind;
+  heading: string;
+  lead: string;
+  submitLabel: string;
+  successTitle: string;
+}
+
+const { kind, heading, lead, submitLabel, successTitle } = Astro.props;
+const def = FORMS[kind];
+const fallbackSubject = encodeURIComponent(def.subjectPrefix);
+const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}`;
+---
+
+<section class="apply" id={SENT_ANCHOR} aria-labelledby={`${SENT_ANCHOR}-title`} data-kind={kind}>
+  <h2 id={`${SENT_ANCHOR}-title`}>{heading}</h2>
+  <p class="lead">{lead}</p>
+
+  <div class="status status--ok" data-status="ok" role="status" tabindex="-1" hidden>
+    <strong>{successTitle}</strong>
+    <p>
+      We sent a confirmation to your email. Check your spam folder if it does not arrive. Someone from the team will
+      reply within 7 days.
+    </p>
+  </div>
+  <div class="status status--error" data-status="error" role="alert" tabindex="-1" hidden>
+    <strong>Something went wrong, and your message was not sent.</strong>
+    <p>
+      Try again in a minute, or write to us on <a href={community.links.telegram} rel="noopener">Telegram</a> or at{' '}
+      <a href={fallbackHref}>{community.links.email}</a>.
+    </p>
+  </div>
+
+  <form method="post" action="/api/apply" novalidate data-form>
+    <input type="hidden" name="kind" value={kind} />
+    <input type="hidden" name="t" value="" data-t />
+    <div class="trap" aria-hidden="true">
+      <label>Leave this field empty <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    {
+      def.fields.map((f) => (
+        <div class="field" data-field={f.name}>
+          <label for={`f-${f.name}`}>
+            {f.label}
+            {f.required ? <span class="req"> *</span> : <span class="opt"> (optional)</span>}
+          </label>
+          {f.hint && (
+            <p class="hint" id={`h-${f.name}`}>
+              {f.hint}
+            </p>
+          )}
+          {f.type === 'textarea' ? (
+            <textarea
+              id={`f-${f.name}`}
+              name={f.name}
+              rows={f.name === 'abstract' ? 6 : 7}
+              maxlength={f.max}
+              required={f.required}
+              placeholder={f.placeholder}
+              aria-describedby={f.hint ? `h-${f.name} e-${f.name}` : `e-${f.name}`}
+            />
+          ) : f.type === 'select' ? (
+            <select id={`f-${f.name}`} name={f.name} required={f.required} aria-describedby={`e-${f.name}`}>
+              <option value="" disabled selected>
+                Choose…
+              </option>
+              {f.options?.map((o) => <option value={o.value}>{o.label}</option>)}
+            </select>
+          ) : (
+            <input
+              id={`f-${f.name}`}
+              name={f.name}
+              type={f.type}
+              maxlength={f.max}
+              required={f.required}
+              placeholder={f.placeholder}
+              autocomplete={f.autocomplete}
+              aria-describedby={f.hint ? `h-${f.name} e-${f.name}` : `e-${f.name}`}
+            />
+          )}
+          <p class="err" id={`e-${f.name}`} hidden />
+        </div>
+      ))
+    }
+
+    <div class="field field--consent" data-field="consent">
+      <label class="check">
+        <input type="checkbox" name="consent" value="yes" required aria-describedby="e-consent" />
+        <span>
+          I agree that GDG Cloud Milano uses these details to reply to me and handle my request, as explained in the{' '}
+          <a href="/privacy/">privacy notice</a>. *
+        </span>
+      </label>
+      <p class="err" id="e-consent" hidden />
+    </div>
+
+    <div class="actions">
+      <button class="btn btn--ink" type="submit" data-submit>{submitLabel}</button>
+      <p class="alt">
+        Prefer to write? <a href={fallbackHref}>{community.links.email}</a> or{' '}
+        <a href={community.links.telegram} rel="noopener">Telegram</a>.
+      </p>
+    </div>
+  </form>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.apply');
+  const form = root?.querySelector<HTMLFormElement>('[data-form]');
+  if (root && form) {
+    const ok = root.querySelector<HTMLElement>('[data-status="ok"]')!;
+    const bad = root.querySelector<HTMLElement>('[data-status="error"]')!;
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const stamp = form.querySelector<HTMLInputElement>('[data-t]')!;
+    stamp.value = String(Date.now());
+
+    const clearErrors = () => {
+      form.querySelectorAll<HTMLElement>('.err').forEach((e) => {
+        e.hidden = true;
+        e.textContent = '';
+      });
+      form.querySelectorAll('[aria-invalid]').forEach((e) => e.removeAttribute('aria-invalid'));
+    };
+    const showError = (name: string, message: string) => {
+      const err = form.querySelector<HTMLElement>(`#e-${name}`);
+      const input = form.querySelector<HTMLElement>(`[name="${name}"]`);
+      if (err) {
+        err.textContent = message;
+        err.hidden = false;
+      }
+      input?.setAttribute('aria-invalid', 'true');
+    };
+    const show = (el: HTMLElement) => {
+      ok.hidden = el !== ok;
+      bad.hidden = el !== bad;
+      el.hidden = false;
+      el.focus();
+      el.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    };
+    const finish = () => {
+      form.hidden = true;
+      show(ok);
+    };
+
+    const params = new URLSearchParams(location.search);
+    if (params.has('sent')) {
+      finish();
+      history.replaceState(null, '', location.pathname + location.hash);
+    } else if (params.has('error')) {
+      bad.hidden = false;
+      history.replaceState(null, '', location.pathname + location.hash);
+    }
+
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      clearErrors();
+      bad.hidden = true;
+
+      // Native constraint validation, with our own inline messages.
+      let first: HTMLElement | null = null;
+      for (const el of Array.from(form.elements) as (HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement)[]) {
+        if (!el.name || el.checkValidity()) continue;
+        showError(el.name, el.validity.valueMissing ? 'Required' : el.validationMessage);
+        first ??= el;
+      }
+      if (first) {
+        first.focus();
+        return;
+      }
+
+      submit.disabled = true;
+      const label = submit.textContent;
+      submit.textContent = 'Sending…';
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        const json = await res.json().catch(() => ({}));
+        if (res.ok && json.ok) return finish();
+        if (res.status === 422 && json.errors) {
+          let focusEl: HTMLElement | null = null;
+          for (const [name, message] of Object.entries<string>(json.errors)) {
+            showError(name, message);
+            focusEl ??= form.querySelector<HTMLElement>(`[name="${name}"]`);
+          }
+          focusEl?.focus();
+        } else {
+          show(bad);
+        }
+      } catch {
+        show(bad);
+      } finally {
+        submit.disabled = false;
+        submit.textContent = label;
+      }
+    });
+  }
+</script>
+
+<style>
+  .apply {
+    margin-top: 2.75rem;
+    padding: clamp(1.25rem, 3vw, 2rem);
+    background: #ffffff;
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--accent);
+    border-radius: 0.85rem;
+    scroll-margin-top: 5rem;
+  }
+  .apply h2 {
+    margin: 0;
+  }
+  .lead {
+    margin-top: 0.5rem;
+    color: var(--muted);
+  }
+  form {
+    display: grid;
+    gap: 1.15rem;
+    margin-top: 1.5rem;
+  }
+  .field {
+    display: grid;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+  label {
+    font-weight: 600;
+    font-size: 0.88rem;
+  }
+  .req {
+    color: var(--red-ink);
+  }
+  .opt {
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .hint {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  input[type='text'],
+  input[type='email'],
+  input[type='url'],
+  select,
+  textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.6rem 0.8rem;
+    border: 1px solid #b6bcc6;
+    border-radius: 0.6rem;
+    background: var(--paper);
+    color: var(--ink);
+    font: 400 1rem/1.4 var(--body);
+  }
+  textarea {
+    resize: vertical;
+  }
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 1px;
+    border-color: var(--blue-600);
+  }
+  [aria-invalid='true'] {
+    border-color: var(--red-ink);
+  }
+  .err {
+    margin: 0;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--red-ink);
+  }
+  .check {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.65rem;
+    align-items: start;
+    font-weight: 400;
+    font-size: 0.85rem;
+  }
+  .check input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin-top: 0.15rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+  }
+  .alt {
+    margin: 0;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .btn[disabled] {
+    opacity: 0.65;
+    cursor: progress;
+  }
+  .status {
+    margin-top: 1.25rem;
+    padding: 1rem 1.15rem;
+    border-radius: 0.65rem;
+    border: 1px solid var(--line);
+  }
+  .status p {
+    margin: 0.35rem 0 0;
+    font-size: 0.9rem;
+  }
+  .status--ok {
+    border-color: #86d3a0;
+    background: #effaf3;
+  }
+  .status--error {
+    border-color: var(--red-soft);
+    background: #fef2f2;
+  }
+  .status[hidden],
+  form[hidden] {
+    display: none;
+  }
+  /* Honeypot: off-screen, not display:none, so simple bots still fill it. */
+  .trap {
+    position: absolute;
+    left: -10000px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+</style>

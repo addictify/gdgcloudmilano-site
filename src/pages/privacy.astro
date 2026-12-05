@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import { community } from '../lib/data';
+
+const email = community.links.email;
+---
+
+<Base
+  title="Privacy notice"
+  description="How GDG Cloud Milano handles the details you send through the website forms."
+>
+  <section class="hero-band">
+    <div class="wrap page-head">
+      <h1>Privacy notice</h1>
+      <p>What happens to the details you send us through the talk and partnership forms.</p>
+    </div>
+  </section>
+
+  <div class="wrap body">
+    <section class="prose">
+      <h2>Who is responsible</h2>
+      <p>
+        GDG Cloud Milano, a community run by volunteers, decides how your details are used. You can reach us at{' '}
+        <a href={`mailto:${email}`}>{email}</a>.
+      </p>
+
+      <h2>What this website collects</h2>
+      <p>
+        Browsing the site sets no cookies and runs no analytics. The only personal details we collect are the ones you
+        type into the talk proposal form or the partnership form, and your email address for the confirmation message.
+      </p>
+      <ul>
+        <li>Talk proposal: name, email, talk title, abstract, format, level, availability and an optional link.</li>
+        <li>Partnership: name, email, company or organization, and your message.</li>
+      </ul>
+
+      <h2>Why, and on what basis</h2>
+      <p>
+        We use these details only to read your request, reply to you and organize the talk or partnership you ask about.
+        You give them to us on your own initiative and agree to this use with the checkbox on the form. You can withdraw
+        that consent at any time.
+      </p>
+
+      <h2>Who sees them</h2>
+      <p>
+        The organizers see your submission: by email, in the organizers' Telegram group and in an internal spreadsheet.
+        We do not sell your details and do not use them for marketing. The services that carry the message for us are:
+      </p>
+      <ul>
+        <li>Vercel, which hosts the site and runs the function that receives the form (United States, with standard contractual clauses).</li>
+        <li>Resend, which delivers the email to the organizers and the confirmation to you (United States, with standard contractual clauses).</li>
+        <li>Register.it, which hosts the organizers' mailbox (Italy).</li>
+        <li>Telegram, where the organizers' group receives a short notice of each submission.</li>
+        <li>A self-hosted automation tool that files each submission in the spreadsheet.</li>
+      </ul>
+
+      <h2>How long we keep them</h2>
+      <p>
+        We delete submissions 12 months after we receive them, or earlier if you ask. If we agree on a talk or a
+        partnership, we keep what is needed to run it, for example the speaker name and talk title on the event page.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>
+        You can ask us to show, correct or delete your details, to limit their use, or to send them to you in a common
+        format. Write to <a href={`mailto:${email}`}>{email}</a>. You can also complain to the Italian data protection
+        authority, <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.
+      </p>
+
+      <p class="muted small">Last updated: 4 December 2026.</p>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .body {
+    padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
+  }
+  .prose :global(h2:first-child) {
+    margin-top: 0;
+  }
+  .small {
+    font-size: 0.85rem;
+  }
+</style>

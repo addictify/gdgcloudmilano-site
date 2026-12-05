@@ -70,6 +70,7 @@ export interface Edition {
   seats?: number;
   speakersDinner?: { date: string; time: string; venue: string };
   links?: { site?: string; gdg?: string; meetup?: string; linkedin?: string };
+  cfp?: { opened: string; closed: string; url: string };
   schedule?: { start: string; end: string; title: string }[];
   sessions: Session[];
   speakers: Speaker[];
@@ -350,3 +351,26 @@ export const PHOTO_SECTIONS: { id: string; title: string; intro: string; groups:
 ].filter((s) => s.groups.some((g) => photoRows.some((p) => p.group === g)));
 
 export const photoCount = photoRows.length;
+
+// ---- full albums on Google Photos ------------------------------------------
+
+import photoAlbumsJson from '../../data/photo-albums.json';
+
+export interface PhotoAlbumLink {
+  label: string;
+  url: string;
+}
+
+/** Links to the complete albums for a photo group. Empty when there are none. */
+export const photoAlbumsOf = (group: string): PhotoAlbumLink[] =>
+  (photoAlbumsJson as { group: string; albums: PhotoAlbumLink[] }[]).find((a) => a.group === group)?.albums ?? [];
+
+
+/** The DevFest call for speakers on Sessionize: open now, or the most recent one. */
+export function devfestCfp(): { url: string; opened: string; closed: string; open: boolean; year: number } | null {
+  const withCfp = editions.filter((e) => e.cfp).sort((a, b) => b.year - a.year);
+  const latest = withCfp[0];
+  if (!latest?.cfp) return null;
+  const open = today >= latest.cfp.opened && today <= latest.cfp.closed;
+  return { ...latest.cfp, open, year: latest.year };
+}

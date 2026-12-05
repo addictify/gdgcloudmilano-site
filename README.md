@@ -1,6 +1,6 @@
 # gdgcloudmilano.it
 
-Sito della community GDG Cloud Milano. Astro, sito statico, ospitato su GitHub Pages.
+Sito della community GDG Cloud Milano. Astro, sito statico ospitato su Vercel. Solo `/api/apply` gira come funzione serverless.
 
 ## Comandi
 
@@ -30,13 +30,31 @@ Per aggiungere un'edizione di DevFest: aggiorna `data/raw/sessionize-devfest-mil
 
 Ogni pulsante di iscrizione porta alla pagina GDG: <https://gdg.community.dev/gdg-cloud-milano/>. L'URL è in `data/community.json` (`registrationUrl`).
 
-## Pubblicazione su GitHub Pages
+## Pubblicazione su Vercel
 
-1. Su GitHub: Settings, Pages, Source = GitHub Actions.
-2. Settings, Pages, Custom domain = `gdgcloudmilano.it`, poi attiva "Enforce HTTPS".
-3. Nel DNS del dominio: quattro record `A` verso `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` e un `CNAME` per `www` verso `<utente>.github.io`.
+1. Importa il repo su Vercel (framework Astro, rilevato in automatico). Ogni push su `main` pubblica.
+2. Project Settings, Domains: aggiungi `gdgcloudmilano.it`. Nel DNS su Register.it cambia i record `A`/`CNAME` come indicato da Vercel. I record `MX` e `TXT` della posta non si toccano.
+3. Project Settings, Git, Deploy Hooks: crea un hook e salvalo come secret `VERCEL_DEPLOY_HOOK` del repo GitHub. Il workflow `.github/workflows/deploy.yml` lo chiama ogni giorno alle 04:00 UTC, così "prossimo evento" e gli elenchi passato/futuro restano aggiornati.
+4. Disattiva GitHub Pages (Settings, Pages) dopo il passaggio del dominio.
 
-Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main` e ogni giorno alle 04:00 UTC, così "prossimo evento" e gli elenchi passato/futuro restano aggiornati.
+## Form di candidatura
+
+I form (talk su `/speaker/`, partnership su `/sponsor/`) inviano a `src/pages/api/apply.ts`. Flusso:
+
+1. Validazione e antispam (honeypot, tempo minimo, controllo origin, limite per IP).
+2. Resend manda una mail a `candidature@` (corpo `chiave: valore`) e una conferma al candidato.
+3. n8n legge `candidature@` via IMAP e pubblica sul gruppo Telegram degli organizzatori e su un Google Sheet. Workflow importabile: `ops/n8n-applications.json`.
+
+I campi di ogni form sono in `src/lib/applications.ts`. Se cambi il formato del corpo mail, aggiorna anche il nodo "Parse submission" del workflow.
+
+Variabili d'ambiente (vedi `.env.example`, da impostare su Vercel): `RESEND_API_KEY`, `APPLICATIONS_TO`, `MAIL_FROM`, `REPLY_TO`.
+
+Setup una tantum:
+
+- Resend: verifica il dominio `send.gdgcloudmilano.it` (sottodominio, così SPF e MX di Register.it restano intatti) aggiungendo i record DNS che Resend indica. Crea una API key con permesso di solo invio.
+- Register.it: crea la casella `candidature@gdgcloudmilano.it` con accesso IMAP.
+- n8n: importa `ops/n8n-applications.json`, collega credenziali IMAP, Telegram (bot nel gruppo organizzatori, imposta il chat id) e Google Sheets (foglio `Applications` con le colonne del nodo).
+- Retention: le candidature si cancellano dopo 12 mesi (vedi `/privacy/`). Ricordati di ripulire casella e foglio.
 
 ## Da completare
 
