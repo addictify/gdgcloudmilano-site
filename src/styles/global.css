@@ -110,7 +110,7 @@ a:hover {
 }
 
 /* Links that leave the site get a small arrow. The text stays the same; the arrow is silent for screen readers. */
-a[href^="http"]:not([href*="//gdgcloudmilano.it"]):not([href*="//www.gdgcloudmilano.it"]):not(:has(img))::after {
+a[href^="http"]:not([href*="//gdgcloudmilano.it"]):not([href*="//www.gdgcloudmilano.it"]):not(:has(img)):not(:has(.ext))::after {
   content: '\2197';
   content: '\2197' / '';
   display: inline-block;

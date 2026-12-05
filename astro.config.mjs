@@ -8,6 +8,12 @@ import vercel from '@astrojs/vercel';
 export default defineConfig({
   site: 'https://gdgcloudmilano.it',
   trailingSlash: 'always',
+  // Old Italian routes, kept working after the rename to English paths.
+  redirects: {
+    '/eventi': '/events/',
+    '/eventi/[slug]': '/events/[slug]',
+    '/chi-siamo': '/about/',
+  },
   integrations: [
     sitemap({
       // Form result pages are noindex (X-Robots-Tag in vercel.json).

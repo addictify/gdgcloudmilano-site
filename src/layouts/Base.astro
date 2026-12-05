@@ -64,10 +64,10 @@ const devfestSite = devfestSiteEdition
     : null;
 
 const nav = [
-  { href: '/eventi/', label: 'Events' },
+  { href: '/events/', label: 'Events' },
   { href: '/devfest/', label: 'DevFest' },
   { href: '/photos/', label: 'Photos' },
-  { href: '/chi-siamo/', label: 'About' },
+  { href: '/about/', label: 'About' },
 ];
 const joinLinks = [
   { href: '/speaker/', label: 'Propose a talk', hint: 'Meetups and the DevFest call for speakers' },
@@ -181,10 +181,10 @@ const year = new Date().getFullYear();
               <nav aria-label="Mobile navigation">
                 <ul class="drawer-links">
                   <li><a href="/" aria-current={here === '/' ? 'page' : undefined}>Home</a></li>
-                  <li><a href="/eventi/" aria-current={isCurrent('/eventi/') ? 'page' : undefined}>Events</a></li>
+                  <li><a href="/events/" aria-current={isCurrent('/events/') ? 'page' : undefined}>Events</a></li>
                   <li><a href="/devfest/" aria-current={isCurrent('/devfest/') ? 'page' : undefined}>DevFest Milano</a></li>
                   <li><a href="/photos/" aria-current={isCurrent('/photos/') ? 'page' : undefined}>Photos</a></li>
-                  <li><a href="/chi-siamo/" aria-current={isCurrent('/chi-siamo/') ? 'page' : undefined}>About</a></li>
+                  <li><a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a></li>
                 </ul>
               </nav>
 
@@ -227,10 +227,10 @@ const year = new Date().getFullYear();
         <nav aria-label="Explore">
           <p class="foot-label">Explore</p>
           <ul>
-            <li><a href="/eventi/">Events</a></li>
+            <li><a href="/events/">Events</a></li>
             <li><a href="/devfest/">DevFest Milano</a></li>
             <li><a href="/photos/">Photos</a></li>
-            <li><a href="/chi-siamo/">About</a></li>
+            <li><a href="/about/">About</a></li>
             {devfestSite && <li><a href={devfestSite.href} rel="noopener">{devfestSite.label}</a></li>}
           </ul>
         </nav>

@@ -229,7 +229,7 @@ export function slugify(text: string): string {
 }
 
 export const eventSlug = (e: CommunityEvent) => `${e.date}-${slugify(e.title)}`;
-export const eventPath = (e: CommunityEvent) => `/eventi/${eventSlug(e)}/`;
+export const eventPath = (e: CommunityEvent) => `/events/${eventSlug(e)}/`;
 export const editionPath = (e: Edition) => `/devfest/${e.year}/`;
 
 export const isUpcoming = (e: { date: string; endDate?: string }) => (e.endDate ?? e.date) >= today;
@@ -798,5 +798,5 @@ export function googleCalendarUrl(e: CalendarEntry): string {
 }
 
 export const CALENDAR_FEED_PATH = '/events.ics';
-export const eventIcsPath = (e: CommunityEvent) => `/eventi/${eventSlug(e)}.ics`;
+export const eventIcsPath = (e: CommunityEvent) => `/events/${eventSlug(e)}.ics`;
 export const editionIcsPath = (e: Edition) => `/devfest/${e.year}.ics`;
