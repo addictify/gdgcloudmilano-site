@@ -3,27 +3,50 @@ import JoinLayout from '../layouts/JoinLayout.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
 import ApplyForm from '../components/ApplyForm.astro';
 import NextSteps from '../components/NextSteps.astro';
-import { edition } from '../lib/data';
+import {
+  pastEditions,
+  latestAttendedEdition,
+  attendanceText,
+  meetupSizes,
+  memberFigures,
+  venueHosts,
+  listText,
+  numberWord,
+} from '../lib/data';
 
-const devfest2026 = edition(2026);
-const devfest2025 = edition(2025);
+// Everything on this page comes from data/*.json: no prices or package contents are published.
+const latest = latestAttendedEdition;
+const sponsored = pastEditions.find((e) => e.sponsors && e.sponsors.length > 0) ?? null;
+const sponsorText = sponsored ? listText(sponsored.sponsors!.map((s) => `${s.name} (${s.tier})`)) : '';
+const sizes = meetupSizes(2025);
+const members = memberFigures();
+const hosts = venueHosts().slice(0, 8);
 
-const sponsorNames = (devfest2026?.sponsors ?? []).map((s) => `${s.name} (${s.tier})`);
-const sponsorText =
-  sponsorNames.length > 1
-    ? `${sponsorNames.slice(0, -1).join(', ')} and ${sponsorNames.at(-1)}`
-    : sponsorNames.join('');
-const audienceText =
-  `Developers, cloud engineers, data and AI people and students: a community of 2,000+ enthusiasts. ` +
-  `DevFest Milano 2025 had ${devfest2025?.rsvp} registrations and three tracks. ` +
-  `DevFest Milano 2026 had ${devfest2026?.rsvp} registrations for ${devfest2026?.seats} seats and four parallel tracks.`;
+const editionLine = (e: (typeof pastEditions)[number]) => {
+  const a = attendanceText(e);
+  if (!a) return null;
+  const tracks = e.tracks?.length ? `, ${numberWord(e.tracks.length)} parallel tracks` : '';
+  return `DevFest Milano ${e.year}: ${a}${tracks}.`;
+};
+const editionLines = pastEditions
+  .slice(0, 2)
+  .map(editionLine)
+  .filter((l): l is string => Boolean(l));
+
+const devfestReach = latest
+  ? typeof latest.checkins === 'number'
+    ? `the ${latest.checkins} developers who attended DevFest Milano ${latest.year}`
+    : `the ${latest.rsvp} developers registered for DevFest Milano ${latest.year}`
+  : 'developers at DevFest Milano';
+const meetupReach = sizes ? `, or ${sizes.min} to ${sizes.max} registered people at an evening meetup in your office` : '';
+const intro = `Put your team in front of ${devfestReach}${meetupReach}.`;
 ---
 
 <JoinLayout
-  title="Sponsors and venues"
-  description="Support GDG Cloud Milano by sponsoring DevFest Milano or hosting an evening meetup in Milan."
+  title="Sponsor DevFest Milano or host a developer meetup in Milan"
+  description="Sponsor DevFest Milano or host an evening developer meetup in Milan with GDG Cloud Milano. Attendance figures, meetup sizes and past venues."
   heading="Sponsors and venues"
-  intro="Our meetups and DevFest Milano exist because companies give us a room, fund the day or help us reach developers."
+  intro={intro}
   tone="green"
 >
   <Fragment slot="actions">
@@ -33,10 +56,11 @@ const audienceText =
 
   <h2>Ways to partner</h2>
   <ul>
-    <li>Sponsor DevFest Milano. {`In 2026, the day was supported by ${sponsorText}.`}</li>
+    {sponsored && <li>Sponsor DevFest Milano. In {sponsored.year}, the day was supported by {sponsorText}.</li>}
+    {!sponsored && <li>Sponsor DevFest Milano.</li>}
     <li>
-      Host a meetup. Evening meetups need a room for a few dozen people. Google, BIP, Mia-Platform, Talent Garden,
-      Randstad Box and Avolta have hosted us.
+      Host a meetup. Evening meetups need a room for a few dozen people.
+      {hosts.length > 0 && ` ${listText(hosts.slice(0, 6).map((h) => h.name))} have hosted us.`}
     </li>
     <li>
       Partner as a community. We have organized events with Data Science Milan, MongoDB User Group Milano, GenAI Italy,
@@ -46,7 +70,48 @@ const audienceText =
   </ul>
 
   <h2>Who you will meet</h2>
-  <p>{audienceText}</p>
+  <p>
+    Developers, cloud engineers, data and AI people and students. Our community counts {members.text}; the two lists
+    overlap.
+  </p>
+  <ul>
+    {editionLines.map((l) => <li>{l}</li>)}
+    {
+      sizes && (
+        <li>
+          Evening meetups in {sizes.fromYear}–{sizes.lastYear}: {sizes.min} to {sizes.max} registrations, {sizes.median}{' '}
+          at the median, across {sizes.count} events
+          {sizes.checkinsMin !== null &&
+            `; ${sizes.checkinsMin} to ${sizes.checkinsMax} people checked in where we recorded it`}
+          .
+        </li>
+      )
+    }
+  </ul>
+  <p class="muted small">Registrations and check-ins as recorded on gdg.community.dev.</p>
+
+  {
+    hosts.length > 0 && (
+      <>
+        <h2>Venues that have hosted us</h2>
+        <ul class="hosts">
+          {hosts.map((h) => (
+            <li>
+              <strong>{h.name}</strong>{' '}
+              <span class="muted">
+                {h.count} {h.count === 1 ? 'event' : 'events'}, {h.first === h.last ? h.first : `${h.first}–${h.last}`}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </>
+    )
+  }
+
+  <div class="eco-inline">
+    <h2>Previous hosts and partners</h2>
+    <PartnerLogos mode="ecosystem" />
+  </div>
 
   <h2>Packages</h2>
   <p>We do not publish a price list. Tell us what you have in mind and we will build a proposal together.</p>
@@ -58,11 +123,6 @@ const audienceText =
     submitLabel="Send message"
     successTitle="Thank you, we got your message."
   />
-
-  <div class="eco-inline">
-    <h2>Previous hosts and partners</h2>
-    <PartnerLogos mode="ecosystem" />
-  </div>
 
   <Fragment slot="aside">
     <NextSteps
@@ -81,5 +141,20 @@ const audienceText =
   }
   .eco-inline h2 {
     margin-bottom: 1rem;
+  }
+  .hosts {
+    list-style: none !important;
+    padding-left: 0 !important;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+    gap: 0.5rem 1rem;
+    max-width: none !important;
+  }
+  .hosts li {
+    margin: 0 !important;
+    font-size: 0.9rem;
+  }
+  .small {
+    font-size: 0.8rem;
   }
 </style>

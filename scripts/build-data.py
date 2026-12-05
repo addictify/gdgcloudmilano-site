@@ -571,7 +571,6 @@ def build_devfest():
              sessions=s24, speakers=sp24),
         dict(year=2025, id="devfest-2025", name="DevFest Milano 2025", date="2025-10-11", start="09:00", end="18:30",
              timezone="Europe/Rome", status="past", tracks=["Nexus", "Coworking", "Workshop"],
-             publicNote="According to the DevFest 2026 website: 300+ developers, 20+ sessions, 3 tracks.",
              venue=RANDSTAD, organizers=["GDG Milano", "GDG Cloud Milano"], rsvp=365,
              cfp=dict(opened="2025-05-20", closed="2025-07-06", url="https://sessionize.com/devfest-milano-2025"),
              links=dict(gdg=GDG_EVENT_BASE + "google-gdg-milano-presents-devfest-milano-2025"),

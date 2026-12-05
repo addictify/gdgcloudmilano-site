@@ -2,16 +2,31 @@
 import JoinLayout from '../layouts/JoinLayout.astro';
 import ApplyForm from '../components/ApplyForm.astro';
 import NextSteps from '../components/NextSteps.astro';
-import { community, devfestCfp, formatDateEn, stats } from '../lib/data';
+import { devfestCfp, formatDateEn, stats, meetupSizes, latestAttendedEdition, heldEditions, FOUNDED_YEAR } from '../lib/data';
 
 const { speakers } = stats();
-const speakerCount = Math.floor(speakers / 10) * 10;
 const cfp = devfestCfp();
+const sizes = meetupSizes(2025);
+const devfest = latestAttendedEdition;
+const dinner = heldEditions.find((e) => e.speakersDinner);
+
+const audience = [
+  sizes ? `${sizes.min} to ${sizes.max} registered people at an evening meetup (${sizes.fromYear}–${sizes.lastYear})` : '',
+  devfest
+    ? typeof devfest.checkins === 'number'
+      ? `${devfest.checkins} people who attended DevFest Milano ${devfest.year}`
+      : `${devfest.rsvp} people registered for DevFest Milano ${devfest.year}`
+    : '',
+].filter(Boolean);
+
+const formLead = cfp?.announced && cfp.open
+  ? `It takes about five minutes. This form is for evening meetups. For DevFest Milano ${cfp.year}, submit on Sessionize (link above) by ${formatDateEn(cfp.closed)}.`
+  : 'It takes about five minutes. This form is for evening meetups, which take proposals all year.';
 ---
 
 <JoinLayout
-  title="Propose a talk"
-  description="GDG Cloud Milano welcomes speakers for meetups, workshops, and DevFest Milano."
+  title="Call for speakers in Milan: meetups and DevFest Milano"
+  description="Propose a talk, lightning talk or workshop on Google Cloud, AI or DevOps to GDG Cloud Milano. Meetup proposals are open all year; DevFest Milano has a yearly call for speakers."
   heading="Propose a talk"
   intro="Our meetups and DevFest Milano feature people who talk about what they have built. If you have something to share, we want to hear it."
   tone="blue"
@@ -42,26 +57,31 @@ const cfp = devfestCfp();
     <strong>DevFest Milano.</strong> The program comes from a call for speakers on Sessionize, reviewed by a committee
     of industry practitioners. In recent years it opened in spring or summer.{' '}
     {
-      cfp?.open ? (
+      cfp?.announced && cfp.open ? (
         <>
           The {cfp.year} call is open until {formatDateEn(cfp.closed)}:{' '}
-          <a href={cfp.url} rel="noopener">submit on Sessionize</a>.
+          <a href={cfp.url} rel="noopener">
+            submit on Sessionize<span aria-hidden="true"> ↗</span>
+          </a>
+          .
         </>
       ) : (
         <>
-          {cfp ? `The ${cfp.year} call closed on ${formatDateEn(cfp.closed)}. ` : ''}
+          {cfp?.announced && cfp.closedAlready
+            ? `The ${cfp.year} call closed on ${formatDateEn(cfp.closed)}. `
+            : 'The next call has not been announced yet. '}
           The next one will be announced here and on our channels. Use the form below if you want to speak at a meetup
           in the meantime.
         </>
       )
     }
   </p>
-  <p>More than {speakerCount} speakers have presented with us since 2018.</p>
+  <p>{speakers} speakers have presented at events we organized or co-organized since {FOUNDED_YEAR}.</p>
 
   <ApplyForm
     kind="speaker"
     heading="Propose a talk for a meetup"
-    lead="It takes about five minutes. For DevFest Milano, use the call for speakers on Sessionize instead."
+    lead={formLead}
     submitLabel="Send proposal"
     successTitle="Thank you, your proposal is in."
   />
@@ -76,9 +96,16 @@ const cfp = devfestCfp();
     />
     <h2>What you get</h2>
     <ul class="gets">
-      <li>A stage in front of a Milan audience of developers.</li>
+      {
+        audience.length > 0 ? (
+          <li>An audience: {audience.join(', or the ')}.</li>
+        ) : (
+          <li>An audience of developers in Milan.</li>
+        )
+      }
       <li>Help with your abstract and a dry run if you want one.</li>
       <li>Photos from the evening, and the recording when we have one.</li>
+      {dinner && <li>DevFest Milano {dinner.year} had a speakers' dinner the evening before the conference.</li>}
     </ul>
     <p class="muted small">
       Want to help review proposals? <a href="/organizer/">Become an organizer</a>.

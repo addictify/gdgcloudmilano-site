@@ -4,48 +4,110 @@ import Timeline from '../components/Timeline.astro';
 import OrganizerCall from '../components/OrganizerCall.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
+import StayInTouch from '../components/StayInTouch.astro';
 import {
   community,
-  REGISTRATION_URL,
-  upcomingEvents,
+  upcomingItems,
   eventPath,
+  editionPath,
   formatDateEn,
   formatRangeEn,
   formatWeekdayEn,
   daysUntil,
+  isHappeningNow,
   heldEditions,
-  editionPath,
+  pastEditions,
   stats,
+  memberFigures,
+  attendanceText,
+  devfestHistory,
+  latestAttendedEdition,
+  registrationUrl,
+  editionRegistrationUrl,
   timeOf,
   FOUNDED_YEAR,
-  today,
+  SITE_URL,
   photosOf,
   photoCount,
 } from '../lib/data';
 
-const next = upcomingEvents[0] ?? null;
-const nextTime = next ? timeOf(next.start) : null;
+// The next thing to register for: an event or a DevFest edition, whichever comes first.
+const nextItem = upcomingItems[0] ?? null;
+const next = nextItem
+  ? nextItem.type === 'event'
+    ? {
+        title: nextItem.event.title,
+        date: nextItem.event.date,
+        endDate: nextItem.event.endDate,
+        time: timeOf(nextItem.event.start),
+        href: eventPath(nextItem.event),
+        register: registrationUrl(nextItem.event),
+        speakers: nextItem.event.speakers.map((s) => s.name),
+        venue: nextItem.event.venue
+          ? [nextItem.event.venue.name, nextItem.event.venue.city].filter(Boolean).join(', ')
+          : nextItem.event.format === 'online'
+            ? 'Online'
+            : null,
+      }
+    : {
+        title: nextItem.edition.name,
+        date: nextItem.edition.date!,
+        endDate: undefined,
+        time: nextItem.edition.start ?? null,
+        href: editionPath(nextItem.edition),
+        register: editionRegistrationUrl(nextItem.edition),
+        speakers: [] as string[],
+        venue: nextItem.edition.venue
+          ? [nextItem.edition.venue.name, nextItem.edition.venue.city].filter(Boolean).join(', ')
+          : null,
+      }
+  : null;
 const days = next ? daysUntil(next.date) : 0;
-const when = days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : `In ${days} days`;
+const when = !next
+  ? ''
+  : isHappeningNow(next) && days < 0
+    ? 'Happening now'
+    : days === 0
+      ? 'Today'
+      : days === 1
+        ? 'Tomorrow'
+        : `In ${days} days`;
+const nextDateShort = next ? formatRangeEn(next.date, next.endDate).replace(/ \d{4}$/, '') : '';
 
 const { events, speakers } = stats();
-const speakerRounded = Math.floor(speakers / 10) * 10;
-// Meetup and GDG memberships overlap, so we show a rounded floor instead of the sum.
-const communitySize = Math.floor((community.stats.meetupMembers + community.stats.gdgPlatformMembers) / 500) * 500;
+const members = memberFigures();
+const history = devfestHistory();
 
-const pastEditions = heldEditions.filter((e) => e.date! < today);
-const rsvpEditions = [...pastEditions].filter((e) => typeof e.rsvp === 'number').reverse();
-const maxRsvp = Math.max(...rsvpEditions.map((e) => e.rsvp ?? 0), 1);
+const chartEditions = [...pastEditions].filter((e) => typeof e.rsvp === 'number').reverse();
+const maxRsvp = Math.max(...chartEditions.map((e) => Math.max(e.rsvp ?? 0, e.checkins ?? 0)), 1);
+const kpiEdition = latestAttendedEdition;
 const latestEdition = pastEditions[0] ?? heldEditions[0];
+const chartLabel = `DevFest Milano registrations and attendance by year: ${chartEditions
+  .map((e) => `${e.year}, ${attendanceText(e)}`)
+  .join('; ')}.`;
 
 // Five photos from the community set, chosen for variety: a screen, a sign, a group, a chat, a talk.
 const generic = photosOf('generic');
 const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
+
+const links = community.links;
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: community.name,
+  url: SITE_URL,
+  logo: `${SITE_URL}/icon-192.png`,
+  description: community.description,
+  email: links.email,
+  foundingDate: String(FOUNDED_YEAR),
+  sameAs: [links.gdg, links.linkedin, links.telegram, links.instagram, links.x, links.meetup].filter(Boolean),
+};
 ---
 
 <Base
   title="Home"
-  description="Meetups, workshops, hackathons, and DevFest Milano on Google Cloud since 2018. An independent developer community run by volunteers."
+  description="Free meetups, workshops and DevFest Milano on Google Cloud, AI and DevOps since 2018. An independent developer community in Milan run by volunteers."
+  jsonLd={orgJsonLd}
 >
   <section class="hero-band">
     <div class="wrap hero-inner">
@@ -59,61 +121,74 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
         <h1>The Google Cloud developer community in Milan</h1>
 
         <p class="hero-sub">
-          Free meetups, workshops and hackathons, plus the annual DevFest Milano. Run by volunteers since {FOUNDED_YEAR}.
+          Free evening meetups, hands-on workshops and the annual DevFest Milano for developers, cloud and data
+          engineers. Speakers share what they have built, in Italian or English. Run by volunteers since {FOUNDED_YEAR}.
         </p>
 
         <div class="hero-actions">
-          <a class="btn" href="/eventi/">See all events</a>
-          <a class="btn btn--ghost-dark" href={latestEdition ? editionPath(latestEdition) : '/devfest/'}>
-            DevFest {latestEdition?.year ?? ''}
-          </a>
+          {
+            next ? (
+              <>
+                <a class="btn btn--light" href={next.register} rel="noopener">
+                  Register for {nextDateShort} (free)<span class="ext" aria-hidden="true">↗</span>
+                </a>
+                <a class="btn btn--ghost-dark" href={community.links.telegram} rel="noopener">
+                  Join the Telegram group<span class="ext" aria-hidden="true">↗</span>
+                </a>
+              </>
+            ) : (
+              <a class="btn btn--ghost-dark" href="/speaker/">Propose a talk</a>
+            )
+          }
         </div>
+        {next && <p class="hero-hint">Registration is on gdg.community.dev and needs a Google account.</p>}
       </div>
 
-      <aside class="next-card" aria-labelledby="next-title">
-        {
-          next ? (
-            <>
-              <div class="next-top mono">
-                <span id="next-title" class="next-kicker">
-                  Next event: {formatRangeEn(next.date, next.endDate)}
+      {
+        next ? (
+          <aside class="next-card" aria-labelledby="next-title">
+            <div class="next-top mono">
+              <span id="next-title" class="next-kicker">
+                Next event: {formatRangeEn(next.date, next.endDate)}
+              </span>
+              <span class="next-badge">{when}</span>
+            </div>
+
+            <h2 class="next-heading">
+              <a href={next.href}>{next.title}</a>
+            </h2>
+
+            <div class="next-meta">
+              {next.speakers.length > 0 && (
+                <span>
+                  <strong>{next.speakers.length > 1 ? 'Speakers' : 'Speaker'}:</strong> {next.speakers.join(', ')}
                 </span>
-                <span class="next-badge">{when}</span>
-              </div>
-
-              <h2 class="next-heading">
-                <a href={eventPath(next)}>{next.title}</a>
-              </h2>
-
-              <div class="next-meta">
-                {next.speakers.length > 0 && (
-                  <span><strong>Speaker:</strong> {next.speakers.map((s) => s.name).join(', ')}</span>
-                )}
-                {next.venue && (
-                  <span><strong>Venue:</strong> {next.venue.name}, {next.venue.city}</span>
-                )}
-              </div>
-
-              <div class="next-foot">
-                <span class="mono next-note">
-                  {`${nextTime ? `${formatWeekdayEn(next.date)}, ${nextTime}. ` : ''}Free to attend`}
+              )}
+              {next.venue && (
+                <span>
+                  <strong>Venue:</strong> {next.venue}
                 </span>
-                <a class="btn btn--light next-btn" href={eventPath(next)}>Details</a>
-              </div>
-            </>
-          ) : (
-            <>
-              <div class="next-top mono">
-                <span id="next-title" class="next-kicker">Next event</span>
-              </div>
-              <p class="next-empty">No event is scheduled yet. We announce new events on Telegram and on our GDG page.</p>
-              <div class="next-foot">
-                <a class="btn btn--light next-btn" href={community.links.telegram} rel="noopener">Join Telegram</a>
-              </div>
-            </>
-          )
-        }
-      </aside>
+              )}
+              <span class="mono next-note">
+                {`${next.time && !next.endDate ? `${formatWeekdayEn(next.date)}, ${next.time}. ` : ''}Free to attend.`}
+              </span>
+            </div>
+
+            <div class="next-foot">
+              <a class="btn btn--light next-btn" href={next.register} rel="noopener">
+                Register (free)<span class="ext" aria-hidden="true">↗</span>
+              </a>
+              <a class="next-details" href={next.href}>Details</a>
+            </div>
+            <p class="next-hint">Registration is on gdg.community.dev and needs a Google account.</p>
+          </aside>
+        ) : (
+          <div class="next-empty-wrap">
+            <p class="next-empty mono">No event is scheduled right now.</p>
+            <StayInTouch tone="dark" id="stay-hero" />
+          </div>
+        )
+      }
     </div>
   </section>
 
@@ -121,22 +196,32 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     <div class="wrap kpi-grid">
       <div class="kpi-cell">
         <strong class="mono">{events}</strong>
-        <span class="kpi-desc">events since {FOUNDED_YEAR}</span>
+        <span class="kpi-desc">events organized or co-organized since {FOUNDED_YEAR}</span>
       </div>
       <div class="kpi-cell">
-        <strong class="mono">{speakerRounded}+</strong>
+        <strong class="mono">{speakers}</strong>
         <span class="kpi-desc">speakers on our stages</span>
       </div>
       <div class="kpi-cell">
-        <strong class="mono">{communitySize.toLocaleString('en-US')}+</strong>
-        <span class="kpi-desc">enthusiasts in our community</span>
+        <strong class="mono">{members.meetupLabel}</strong>
+        <span class="kpi-desc">members on Meetup, and {members.gdgLabel} on the GDG platform</span>
       </div>
-      <div class="kpi-cell">
-        <strong class="mono kpi-peak">{latestEdition?.rsvp ?? maxRsvp}</strong>
-        <span class="kpi-desc">registrations for DevFest {latestEdition?.year ?? ''}</span>
-      </div>
+      {
+        kpiEdition && (
+          <div class="kpi-cell">
+            <strong class="mono kpi-peak">{kpiEdition.checkins ?? kpiEdition.rsvp}</strong>
+            <span class="kpi-desc">
+              {typeof kpiEdition.checkins === 'number'
+                ? `attended DevFest ${kpiEdition.year}, of ${kpiEdition.rsvp} registered`
+                : `registered for DevFest ${kpiEdition.year}`}
+            </span>
+          </div>
+        )
+      }
     </div>
   </section>
+
+  <OrganizerCall />
 
   <!-- Interactive Timeline -->
   <section class="section" aria-labelledby="history-title">
@@ -154,55 +239,50 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
       <div class="df-copy">
         <h2 id="devfest-title">DevFest Milano</h2>
         <p class="df-lead">
-          Our annual conference: a full day of talks and workshops. The program comes from an open call for speakers
-          reviewed by a committee. GDG Cloud Milano and GDG Milano have organized it together since 2024.
+          Our annual conference of talks and workshops. The program comes from an open call for speakers reviewed by a
+          committee. {history.sentence} {history.partner}
         </p>
 
         {
-          rsvpEditions.length > 0 && (
+          chartEditions.length > 0 && (
             <div class="chart-card">
               <div class="chart-head mono">
-                <span>Registrations per edition</span>
-                <span class="chart-delta">{rsvpEditions[0].rsvp} in {rsvpEditions[0].year}, {rsvpEditions.at(-1)!.rsvp} in {rsvpEditions.at(-1)!.year}</span>
+                <span>Registered and attended, per edition</span>
+                <span class="chart-legend" aria-hidden="true">
+                  <span class="lg lg--reg" />
+                  Registered
+                  <span class="lg lg--att" />
+                  Attended
+                </span>
               </div>
-              <svg viewBox={`0 -8 ${rsvpEditions.length * 64} 108`} class="chart-svg" aria-label="DevFest registrations by year">
-                {rsvpEditions.map((ed, i) => {
-                  const x = 16 + i * 64;
-                  const h = Math.round(((ed.rsvp ?? 0) / maxRsvp) * 56);
-                  const y = 72 - h;
-                  const isLast = i === rsvpEditions.length - 1;
+              <svg
+                viewBox={`0 -8 ${chartEditions.length * 72} 108`}
+                class="chart-svg"
+                role="img"
+                aria-label={chartLabel}
+              >
+                {chartEditions.map((ed, i) => {
+                  const x = 10 + i * 72;
+                  const hReg = Math.round(((ed.rsvp ?? 0) / maxRsvp) * 56);
+                  const hAtt = Math.round(((ed.checkins ?? 0) / maxRsvp) * 56);
                   return (
-                    <>
-                      <rect
-                        x={x}
-                        y={y}
-                        width="32"
-                        height={h}
-                        rx="4"
-                        fill={isLast ? '#d93025' : 'rgb(203 213 225 / 0.38)'}
-                      />
-                      <text
-                        x={x + 16}
-                        y={y - 6}
-                        text-anchor="middle"
-                        font-size="10"
-                        font-family="monospace"
-                        font-weight="700"
-                        fill={isLast ? '#fca5a5' : '#e2e8f0'}
-                      >
+                    <g aria-hidden="true">
+                      <rect x={x} y={72 - hReg} width="24" height={hReg} rx="3" fill="#aab4c3" />
+                      <text x={x + 12} y={72 - hReg - 5} text-anchor="middle" class="bar-num">
                         {ed.rsvp}
                       </text>
-                      <text
-                        x={x + 16}
-                        y="88"
-                        text-anchor="middle"
-                        font-size="10"
-                        font-family="monospace"
-                        fill="#cbd2dc"
-                      >
+                      {typeof ed.checkins === 'number' && (
+                        <>
+                          <rect x={x + 28} y={72 - hAtt} width="24" height={hAtt} rx="3" fill="#fca5a5" />
+                          <text x={x + 40} y={72 - hAtt - 5} text-anchor="middle" class="bar-num bar-num--att">
+                            {ed.checkins}
+                          </text>
+                        </>
+                      )}
+                      <text x={x + 26} y="88" text-anchor="middle" class="bar-year">
                         {ed.year}
                       </text>
-                    </>
+                    </g>
                   );
                 })}
               </svg>
@@ -225,15 +305,16 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
               <a href={editionPath(e)}>
                 <div class="df-main">
                   <span class={`df-year mono ${idx === 0 ? 'is-latest' : ''}`}>{e.year}</span>
-                  <div>
-                    <strong>{e.venue?.name}, {e.venue?.city}</strong>
+                  <div class="df-text">
+                    <strong>{e.venue ? [e.venue.name, e.venue.city].filter(Boolean).join(', ') : e.name}</strong>
                     <span class="mono df-date">{formatDateEn(e.date!)}</span>
                   </div>
                 </div>
                 <div class="df-tags mono">
-                  {e.rsvp && <span>{e.rsvp} registrations</span>}
-                  {e.tracks && <span>{e.tracks.length} tracks</span>}
-                  <span>{e.sessions.length} talks</span>
+                  {typeof e.rsvp === 'number' && <span>{e.rsvp} registered</span>}
+                  {typeof e.checkins === 'number' && <span>{e.checkins} attended</span>}
+                  {e.tracks && e.tracks.length > 0 && <span>{e.tracks.length} tracks</span>}
+                  {e.sessions.length > 0 && <span>{e.sessions.length} sessions</span>}
                 </div>
               </a>
             </li>
@@ -256,8 +337,6 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
       </section>
     )
   }
-
-  <OrganizerCall />
 
   <!-- Milan Ecosystem & Real Logos -->
   <section class="section ecosystem" aria-labelledby="partners-title">
@@ -307,7 +386,28 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     width: 0.45rem;
     height: 0.45rem;
     border-radius: 50%;
-    background: var(--green);
+    background: var(--green-soft);
+  }
+  .ext {
+    margin-left: 0.35rem;
+    font-size: 0.9em;
+  }
+  .hero-hint,
+  .next-hint {
+    font-size: 0.8rem;
+    color: var(--graphite-muted);
+  }
+  .next-details {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+  .next-empty-wrap {
+    display: grid;
+    gap: 0.6rem;
+    min-width: 0;
   }
   .label-mobile {
     display: none;
@@ -492,22 +592,61 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     color: var(--graphite-muted);
     margin-bottom: 0.65rem;
   }
-  .chart-delta {
-    color: var(--red-soft);
-    font-weight: 700;
+  .chart-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--graphite-ink);
+  }
+  .lg {
+    display: inline-block;
+    width: 0.65rem;
+    height: 0.65rem;
+    border-radius: 2px;
+  }
+  .lg--reg {
+    background: #aab4c3;
+  }
+  .lg--att {
+    background: #fca5a5;
+    margin-left: 0.5rem;
   }
   .chart-svg {
     width: 100%;
     height: 6.5rem;
     overflow: hidden;
+    font-family: inherit;
+  }
+  .bar-num {
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    fill: #e2e8f0;
+  }
+  .bar-num--att {
+    fill: #fca5a5;
+  }
+  .bar-year {
+    font-family: inherit;
+    font-size: 10px;
+    fill: #cbd2dc;
   }
 
   .df-list {
     border-radius: 0.85rem;
     border: 1px solid var(--graphite-border);
     background: rgb(255 255 255 / 0.07);
-    overflow: hidden;
     min-width: 0;
+  }
+  /* No overflow: hidden here, so keyboard focus rings stay visible; the rows round their own corners. */
+  .df-list li:first-child a {
+    border-radius: 0.85rem 0.85rem 0 0;
+  }
+  .df-list li:last-child a {
+    border-radius: 0 0 0.85rem 0.85rem;
+  }
+  .df-list li:only-child a {
+    border-radius: 0.85rem;
   }
   .df-list li + li {
     border-top: 1px solid rgb(255 255 255 / 0.14);
@@ -526,11 +665,16 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     background: rgb(255 255 255 / 0.06);
   }
   .df-main {
+    flex: 1 1 auto;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: baseline;
     gap: 0.5rem 1rem;
     min-width: 0;
+  }
+  .df-text {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .df-year {
     font-size: 1.45rem;
@@ -551,6 +695,9 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     margin-top: 0.1rem;
   }
   .df-tags {
+    flex: 0 1 auto;
+    max-width: 55%;
+    justify-content: flex-end;
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
@@ -599,7 +746,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
       display: inline;
     }
     .hero-copy h1 {
-      font-size: 1.5rem;
+      font-size: 1.75rem;
       line-height: 1.12;
     }
     .hero-sub {
@@ -609,7 +756,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     .hero-actions {
       width: 100%;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
       gap: 0.5rem;
       padding-top: 0.1rem;
     }
@@ -675,6 +822,10 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
       align-items: flex-start;
       gap: 0.55rem;
       padding: 0.9rem 1rem;
+    }
+    .df-tags {
+      max-width: none;
+      justify-content: flex-start;
     }
   }
 </style>

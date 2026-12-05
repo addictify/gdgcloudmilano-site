@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import Lightbox from '../../components/Lightbox.astro';
+import StayInTouch from '../../components/StayInTouch.astro';
 import {
   PHOTO_SECTIONS,
   photosOf,
@@ -53,7 +54,7 @@ const blocks = PHOTO_SECTIONS.map((s) => ({
   <div class="wrap body">
     {
       blocks.map((b) => (
-        <section class="block" aria-labelledby={`h-${b.id}`}>
+        <section class="block" id={b.id} aria-labelledby={`h-${b.id}`}>
           <h2 id={`h-${b.id}`}>{b.title}</h2>
           <p class="muted intro">{b.intro}</p>
           {b.albums.map((a) => {
@@ -77,6 +78,14 @@ const blocks = PHOTO_SECTIONS.map((s) => ({
         </section>
       ))
     }
+
+    <div class="next-one">
+      <StayInTouch />
+      <ul class="get-involved">
+        <li><a href="/speaker/">Speak at the next one</a></li>
+        <li><a href="/sponsor/">Host the next one</a></li>
+      </ul>
+    </div>
 
     <aside class="notice">
       <h2>Are you in one of these photos?</h2>
@@ -121,8 +130,27 @@ const blocks = PHOTO_SECTIONS.map((s) => ({
   .album {
     min-width: 0;
   }
-  .block h2 {
+  .block {
     scroll-margin-top: 5rem;
+  }
+  .next-one {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 44rem;
+  }
+  .get-involved {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .get-involved a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
   }
   .intro {
     margin: 0.4rem 0 1.5rem;

@@ -1,38 +1,77 @@
 ---
 import Base from '../../layouts/Base.astro';
 import EventList from '../../components/EventList.astro';
+import StayInTouch from '../../components/StayInTouch.astro';
 import {
   REGISTRATION_URL,
-  upcomingEvents,
+  upcomingItems,
   pastEvents,
+  pastEditions,
   heldEditions,
   allEvents,
-  today,
   community,
   GROUPS_EN,
+  FOUNDED_YEAR,
   formatDateEn,
+  timeOf,
+  type CommunityEvent,
+  type Edition,
 } from '../../lib/data';
 
-const byYear = new Map<number, typeof pastEvents>();
-for (const e of pastEvents) {
-  const y = Number(e.date.slice(0, 4));
-  byYear.set(y, [...(byYear.get(y) ?? []), e]);
+// A year's list mixes events and DevFest editions in date order. EventList renders runs of events;
+// each edition gets its own card between them.
+type Segment = { type: 'events'; events: CommunityEvent[] } | { type: 'edition'; edition: Edition };
+type Item = { key: string; event?: CommunityEvent; edition?: Edition };
+
+function toSegments(items: Item[]): Segment[] {
+  const out: Segment[] = [];
+  for (const it of items) {
+    if (it.edition) out.push({ type: 'edition', edition: it.edition });
+    else {
+      const last = out.at(-1);
+      if (last?.type === 'events') last.events.push(it.event!);
+      else out.push({ type: 'events', events: [it.event!] });
+    }
+  }
+  return out;
+}
+
+const eventKey = (e: CommunityEvent) => `${e.date} ${timeOf(e.start) ?? ''}`;
+const editionKey = (e: Edition) => `${e.date} ${e.start ?? ''}`;
+
+// Past: newest first, grouped by the year of the date each took place.
+const pastItems: Item[] = [
+  ...pastEvents.map((event) => ({ key: eventKey(event), event })),
+  ...pastEditions.map((edition) => ({ key: editionKey(edition), edition })),
+].sort((a, b) => b.key.localeCompare(a.key));
+
+const byYear = new Map<number, Item[]>();
+for (const it of pastItems) {
+  const y = Number(it.key.slice(0, 4));
+  byYear.set(y, [...(byYear.get(y) ?? []), it]);
 }
 const years = [...byYear.keys()].sort((a, b) => b - a);
-const devfestByYear = new Map(heldEditions.filter((e) => e.date! < today).map((e) => [Number(e.date!.slice(0, 4)), e]));
-const totalArchive = allEvents.length + heldEditions.length;
+
+// Upcoming: soonest first.
+const upcomingSegments = toSegments(
+  upcomingItems.map((u) => (u.type === 'event' ? { key: u.date, event: u.event } : { key: u.date, edition: u.edition })),
+);
+
+const totalArchive = upcomingItems.length + pastItems.length;
+const cohosted = allEvents.filter((e) => e.cohosted).length;
 ---
 
 <Base
-  title="Events"
-  description="All GDG Cloud Milano events since 2018: meetups, workshops, hackathons, and DevFest Milano."
+  title="Google Cloud meetups and events in Milan"
+  description={`All GDG Cloud Milano events since ${FOUNDED_YEAR}: meetups, workshops, hackathons and DevFest Milano. Our own events are free to attend.`}
 >
   <section class="hero-band">
     <div class="wrap page-head">
-      <h1>All events</h1>
+      <h1>Google Cloud meetups and events in Milan</h1>
       <p>
-        {allEvents.length} meetups, workshops, hackathons and watch parties, plus {heldEditions.length} editions of DevFest
-        Milano, since 2018. All of them are free to attend.
+        {allEvents.length} meetups, workshops, hackathons and watch parties ({cohosted} of them co-hosted with other GDG
+        chapters), plus {heldEditions.length} editions of DevFest Milano, since {FOUNDED_YEAR}. Our own events are free
+        to attend.
       </p>
     </div>
   </section>
@@ -67,57 +106,85 @@ const totalArchive = allEvents.length + heldEditions.length;
 
   <div class="wrap archive" data-events-archive>
     {
-      upcomingEvents.length > 0 && (
-        <section class="year-block" data-year-section aria-labelledby="up">
+      upcomingItems.length === 0 && (
+        <section class="year-block" aria-labelledby="up">
           <div class="year-col">
             <h2 id="up" class="up-title">Upcoming</h2>
-            <span class="mono year-count" data-year-count>{upcomingEvents.length}</span>
           </div>
           <div class="list-col">
-            <EventList events={upcomingEvents} />
+            <p class="up-empty">No event is scheduled right now.</p>
+            <StayInTouch level={3} id="stay-upcoming" />
           </div>
         </section>
       )
     }
 
     {
-      years.map((y) => {
-        const list = byYear.get(y)!;
-        const df = devfestByYear.get(y);
-        return (
-          <section class="year-block" data-year-section aria-labelledby={`y${y}`}>
-            <div class="year-col">
-              <h2 id={`y${y}`} class="mono">{y}</h2>
-              <span class="mono year-count" data-year-count>{list.length + (df ? 1 : 0)}</span>
-            </div>
-            <div class="list-col">
-              {df && (
+      [
+        ...(upcomingSegments.length
+          ? [{ id: 'up', label: 'Upcoming', upcoming: true, count: upcomingItems.length, segments: upcomingSegments }]
+          : []),
+        ...years.map((y) => ({
+          id: `y${y}`,
+          label: String(y),
+          upcoming: false,
+          count: byYear.get(y)!.length,
+          segments: toSegments(byYear.get(y)!),
+        })),
+      ].map((block) => (
+        <section class="year-block" data-year-section aria-labelledby={block.id}>
+          <div class="year-col">
+            <h2 id={block.id} class:list={[block.upcoming ? 'up-title' : 'mono']}>
+              {block.label}
+            </h2>
+            <span class="mono year-count" data-year-count>
+              {block.count}
+            </span>
+          </div>
+          <div class="list-col">
+            {block.segments.map((seg) =>
+              seg.type === 'events' ? (
+                <EventList events={seg.events} />
+              ) : (
                 <a
                   class="devfest-card"
-                  href={`/devfest/${df.year}/`}
+                  href={`/devfest/${seg.edition.year}/`}
                   data-event-item
                   data-group="devfest"
-                  data-search={`${df.name} ${df.date} ${df.venue?.name ?? ''} devfest`.toLowerCase()}
+                  data-search={`${seg.edition.name} ${seg.edition.date} ${seg.edition.venue?.name ?? ''} devfest`.toLowerCase()}
                 >
                   <span class="mark mark--devfest" aria-hidden="true" />
-                  <span class="mono df-date">{formatDateEn(df.date!)}</span>
+                  <span class="mono df-date">{formatDateEn(seg.edition.date!)}</span>
                   <div class="df-what">
-                    <strong>{df.name}</strong>
-                    <span>Annual conference at {df.venue?.name}, {df.venue?.city}, with {df.sessions.length} sessions</span>
+                    <strong>{seg.edition.name}</strong>
+                    <span>
+                      {[
+                        'Annual conference',
+                        seg.edition.venue
+                          ? `at ${[seg.edition.venue.name, seg.edition.venue.city].filter(Boolean).join(', ')}`
+                          : '',
+                      ]
+                        .filter(Boolean)
+                        .join(' ')}
+                      {seg.edition.sessions.length > 0 ? `, ${seg.edition.sessions.length} sessions` : ''}
+                    </span>
                   </div>
-                  </a>
-              )}
-              <EventList events={list} />
-            </div>
-          </section>
-        );
-      })
+                </a>
+              ),
+            )}
+          </div>
+        </section>
+      ))
     }
 
-    <p id="events-empty" class="empty-msg" hidden>
-      No events match your search. <a href={REGISTRATION_URL} rel="noopener">Check upcoming events on GDG</a> or{' '}
-      <a href={community.links.telegram} rel="noopener">join us on Telegram</a>.
-    </p>
+    <p class="sr-only" aria-live="polite" id="events-status"></p>
+    <div id="events-empty" class="empty-msg" hidden>
+      <p>No events match your search.</p>
+      <p>
+        <a href={REGISTRATION_URL} rel="noopener">Follow the chapter on GDG</a> or{' '}
+        <a href={community.links.telegram} rel="noopener">ask in the Telegram group</a>.
+      </p>
+    </div>
   </div>
 </Base>
 
@@ -125,6 +192,7 @@ const totalArchive = allEvents.length + heldEditions.length;
   const archive = document.querySelector<HTMLElement>('[data-events-archive]');
   const searchInput = document.getElementById('events-search') as HTMLInputElement | null;
   const emptyMsg = document.getElementById('events-empty');
+  const statusMsg = document.getElementById('events-status');
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-ev-filter]');
 
   if (archive) {
@@ -153,6 +221,12 @@ const totalArchive = allEvents.length + heldEditions.length;
         totalVisible += secCount;
       });
       if (emptyMsg) emptyMsg.hidden = totalVisible > 0;
+      if (statusMsg) {
+        statusMsg.textContent =
+          totalVisible === 0
+            ? 'No events match your search.'
+            : `${totalVisible} ${totalVisible === 1 ? 'event' : 'events'} shown.`;
+      }
     };
 
     filterBtns.forEach((btn) => {
@@ -199,7 +273,8 @@ const totalArchive = allEvents.length + heldEditions.length;
     min-height: 2.35rem;
     padding: 0.45rem 0.85rem;
     border-radius: 0.65rem;
-    border: 1px solid var(--line);
+    /* At least 3:1 against the white field and the grey bar. */
+    border: 1px solid #7c8592;
     background: var(--paper);
     color: var(--ink);
     font: 400 0.85rem/1.2 var(--body);
@@ -296,6 +371,16 @@ const totalArchive = allEvents.length + heldEditions.length;
   .arrow {
     color: var(--muted);
     font-size: 0.85rem;
+  }
+  .empty-msg[hidden] {
+    display: none;
+  }
+  .empty-msg p + p {
+    margin-top: 0.35rem;
+  }
+  .up-empty {
+    font-size: 0.9rem;
+    color: var(--muted);
   }
   .empty-msg {
     padding: 2rem;

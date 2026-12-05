@@ -30,6 +30,12 @@ export interface CommunityEvent {
   note?: string | null;
   description?: string | null;
   source: string;
+  /** The event's own page on gdg.community.dev, where people register. */
+  gdgUrl?: string;
+  /** True when another chapter ran the event and we co-hosted it. */
+  cohosted?: boolean;
+  hostChapter?: string;
+  stats?: { registered?: number; checkins?: number };
 }
 export interface Session {
   title: string;
@@ -66,7 +72,12 @@ export interface Edition {
   partners?: string[];
   sponsors?: { name: string; tier: string }[];
   tracks?: string[];
+  timezone?: string;
+  hostChapter?: string;
+  /** Registrations on gdg.community.dev. */
   rsvp?: number;
+  /** People checked in at the door, from gdg.community.dev. */
+  checkins?: number;
   seats?: number;
   speakersDinner?: { date: string; time: string; venue: string };
   links?: { site?: string; gdg?: string; meetup?: string; linkedin?: string };
@@ -90,10 +101,11 @@ const dayMonthFmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'l
 const shortFmt = new Intl.DateTimeFormat('it-IT', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const weekdayFmt = new Intl.DateTimeFormat('it-IT', { weekday: 'long', timeZone: 'UTC' });
 
-const dateFmtEn = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
-const dayMonthFmtEn = new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-const shortFmtEn = new Intl.DateTimeFormat('en-US', { day: '2-digit', month: 'short', timeZone: 'UTC' });
-const weekdayFmtEn = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'UTC' });
+// English dates read day-month-year ("10 Oct 2026"), as in Italy.
+const dateFmtEn = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+const dayMonthFmtEn = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+const shortFmtEn = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', timeZone: 'UTC' });
+const weekdayFmtEn = new Intl.DateTimeFormat('en-GB', { weekday: 'short', timeZone: 'UTC' });
 
 const utc = (d: string) => new Date(`${d}T00:00:00Z`);
 export const formatDate = (d: string) => dateFmt.format(utc(d));
@@ -116,9 +128,8 @@ export function formatRange(start: string, end?: string): string {
 export function formatRangeEn(start: string, end?: string): string {
   if (!end || end === start) return formatDateEn(start);
   const [s, e] = [utc(start), utc(end)];
-  if (s.getUTCMonth() === e.getUTCMonth() && s.getUTCFullYear() === e.getUTCFullYear()) {
-    return `${dayMonthFmtEn.format(s)}–${e.getUTCDate()}, ${e.getUTCFullYear()}`;
-  }
+  if (s.getUTCFullYear() !== e.getUTCFullYear()) return `${dateFmtEn.format(s)} – ${dateFmtEn.format(e)}`;
+  if (s.getUTCMonth() === e.getUTCMonth()) return `${s.getUTCDate()}–${dateFmtEn.format(e)}`;
   return `${dayMonthFmtEn.format(s)} – ${dateFmtEn.format(e)}`;
 }
 
@@ -128,9 +139,22 @@ export function timeOf(value?: string): string | null {
   return value.includes('T') ? value.slice(11, 16) : value;
 }
 
-/** Today in YYYY-MM-DD, taken at build time. The site is rebuilt every day. */
-export const today = new Date(Date.now() - (new Date().getTimezoneOffset() * 60_000)).toISOString().slice(0, 10);
+/** Today in YYYY-MM-DD in Milan, taken at build time. The site is rebuilt every day. */
+export const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
 export const daysUntil = (d: string) => Math.ceil((utc(d).getTime() - utc(today).getTime()) / MS_PER_DAY);
+
+/** UTC offset of Milan on a given day, e.g. "+02:00". */
+export function romeOffset(date: string, time = '12:00'): string {
+  const probe = new Date(`${date}T${time}:00Z`);
+  const name = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Rome', timeZoneName: 'longOffset' })
+    .formatToParts(probe)
+    .find((p) => p.type === 'timeZoneName')?.value;
+  const m = name?.match(/GMT([+-]\d{2}:\d{2})/);
+  return m ? m[1] : '+01:00';
+}
+
+/** "2026-10-10" + "09:00" -> "2026-10-10T09:00:00+02:00" (Milan time). */
+export const romeIso = (date: string, time: string) => `${date}T${time}:00${romeOffset(date, time)}`;
 
 // ---- kinds -----------------------------------------------------------------
 
@@ -209,19 +233,106 @@ export const eventPath = (e: CommunityEvent) => `/eventi/${eventSlug(e)}/`;
 export const editionPath = (e: Edition) => `/devfest/${e.year}/`;
 
 export const isUpcoming = (e: { date: string; endDate?: string }) => (e.endDate ?? e.date) >= today;
+/** A multi-day event that started before today and ends today or later. */
+export const isHappeningNow = (e: { date: string; endDate?: string }) => e.date <= today && (e.endDate ?? e.date) >= today;
 
-export const allEvents = [...events].sort((a, b) => a.date.localeCompare(b.date));
+/** Sort key: date, then start time ("" sorts first), so same-day events keep their real order. */
+const startKey = (e: { date: string; start?: string }) => `${e.date} ${timeOf(e.start) ?? ''}`;
+
+export const allEvents = [...events].sort((a, b) => startKey(a).localeCompare(startKey(b)));
 export const upcomingEvents = allEvents.filter(isUpcoming);
 export const pastEvents = allEvents.filter((e) => !isUpcoming(e)).reverse();
+
+/** Registration page for an event: its own GDG page, or the chapter page as a fallback. */
+export const registrationUrl = (e: CommunityEvent) => e.gdgUrl ?? REGISTRATION_URL;
 
 export const allEditions = [...editions].sort((a, b) => b.year - a.year);
 export const heldEditions = allEditions.filter((e) => e.date);
 export const missingEditions = allEditions.filter((e) => !e.date);
+export const pastEditions = heldEditions.filter((e) => e.date! < today);
 
 export const edition = (year: number | string) => editions.find((e) => String(e.year) === String(year));
 
 /** The next DevFest that is still ahead of us, if any. */
 export const upcomingEdition = heldEditions.filter((e) => e.date! >= today).at(-1) ?? null;
+
+export const editionRegistrationUrl = (e: Edition) => e.links?.gdg ?? REGISTRATION_URL;
+
+/** Upcoming events and DevFest editions together, soonest first. */
+export type UpcomingItem = { type: 'event'; date: string; event: CommunityEvent } | { type: 'edition'; date: string; edition: Edition };
+
+export const upcomingItems: UpcomingItem[] = [
+  ...upcomingEvents.map((event) => ({ type: 'event' as const, date: startKey(event), event })),
+  ...heldEditions
+    .filter((e) => e.date! >= today)
+    .map((ed) => ({ type: 'edition' as const, date: `${ed.date} ${ed.start ?? ''}`, edition: ed })),
+].sort((a, b) => a.date.localeCompare(b.date));
+
+/** "Italian" or "English" from an ISO code. */
+export const LANGUAGE_NAME: Record<string, string> = { it: 'Italian', en: 'English' };
+
+/**
+ * The `language` field comes from Meetup and GDG and is not always right.
+ * `null` hides the language when the page text contradicts the field.
+ */
+const LANGUAGE_OVERRIDE: Record<string, string | null> = {
+  // Marked Italian, but the whole announcement is in English. The spoken language is unknown.
+  'meetup-251010080': null,
+  // Marked English, but the announcement, speakers and agenda are in Italian.
+  'meetup-294267997': 'it',
+};
+
+/** Spoken language of an event, or null when the data is not reliable. */
+export const eventLanguage = (e: CommunityEvent): string | null =>
+  e.id in LANGUAGE_OVERRIDE ? LANGUAGE_OVERRIDE[e.id] : e.language || null;
+
+const IT_WORDS = new Set(
+  'il lo la gli le di del della dello dei delle degli che per con una uno sono siamo questo questa questi nostro nostra nel nella nei sul sulla dal dalla alla alle agli tra non e è più ci vi anche ma quando dove'.split(
+    ' ',
+  ),
+);
+const EN_WORDS = new Set(
+  'the of and to for with is are we our this that you your will be from how what about an in on at it can by'.split(' '),
+);
+
+/**
+ * "it" when a text is clearly Italian, otherwise undefined (the page is English).
+ * Used for lang attributes, so a mixed or unclear text stays unmarked.
+ */
+export function italianLang(text?: string | null): 'it' | undefined {
+  if (!text) return undefined;
+  const words = text.toLowerCase().match(/[a-zàèéìòù]+/g) ?? [];
+  let it = 0;
+  let en = 0;
+  for (const w of words) {
+    if (EN_WORDS.has(w)) en += 1;
+    else if (IT_WORDS.has(w)) it += 1;
+  }
+  return it >= 2 && it >= en * 2 ? 'it' : undefined;
+}
+
+/** "A", "A and B", "A, B and C". */
+export function listText(items: string[]): string {
+  if (items.length <= 1) return items.join('');
+  return `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+}
+
+/** Colours for DevFest tracks, by name, so a track keeps its colour every year. Red is DevFest's own colour. */
+const TRACK_COLOR: Record<string, string> = {
+  Talk: 'blue',
+  Nexus: 'blue',
+  Coworking: 'green',
+  Workshop: 'amber',
+  'Secret Track': 'violet',
+};
+const TRACK_FALLBACK = ['blue', 'green', 'amber', 'violet', 'teal'];
+export function trackColor(track?: string | null): string {
+  if (!track) return 'blue';
+  if (TRACK_COLOR[track]) return TRACK_COLOR[track];
+  let h = 0;
+  for (const ch of track) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  return TRACK_FALLBACK[h % TRACK_FALLBACK.length];
+}
 
 // ---- timeline --------------------------------------------------------------
 
@@ -257,12 +368,162 @@ export function timelineItems(): TimelineItem[] {
 
 export const FOUNDED_YEAR = community.history.foundedYear;
 
+/**
+ * Events held so far, counting DevFest editions. `events` includes the ones another chapter
+ * ran with us (`cohosted`), so copy must say "organized or co-organized".
+ * `speakers` is the exact number of distinct speaker names.
+ */
 export function stats() {
+  const past = allEvents.filter((e) => !isUpcoming(e));
   const speakerNames = new Set<string>();
-  for (const e of allEvents) e.speakers.forEach((s) => speakerNames.add(s.name));
-  for (const ed of heldEditions) ed.speakers.forEach((s) => speakerNames.add(s.name));
-  const heldEvents = allEvents.filter((e) => !isUpcoming(e)).length + heldEditions.filter((e) => e.date! < today).length;
-  return { events: heldEvents, editions: heldEditions.filter((e) => e.date! < today).length, speakers: speakerNames.size };
+  for (const e of past) e.speakers.forEach((s) => speakerNames.add(s.name.trim()));
+  for (const ed of pastEditions) ed.speakers.forEach((s) => speakerNames.add(s.name.trim()));
+  return {
+    events: past.length + pastEditions.length,
+    cohosted: past.filter((e) => e.cohosted).length,
+    editions: pastEditions.length,
+    speakers: speakerNames.size,
+  };
+}
+
+/** Rounds down to two significant digits: 1149 -> 1100, 878 -> 870. */
+const floor2 = (n: number) => {
+  const step = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1);
+  return Math.floor(n / step) * step;
+};
+const fmtNum = (n: number) => n.toLocaleString('en-US');
+
+/**
+ * Community size. The Meetup and GDG member lists overlap, so we never add them up.
+ * `text` is ready for copy, e.g. "1,100+ members on Meetup and 870+ on the GDG platform".
+ */
+export function memberFigures() {
+  const meetup = community.stats.meetupMembers;
+  const gdg = community.stats.gdgPlatformMembers;
+  return {
+    meetup,
+    gdg,
+    meetupLabel: `${fmtNum(floor2(meetup))}+`,
+    gdgLabel: `${fmtNum(floor2(gdg))}+`,
+    largestLabel: `${fmtNum(floor2(Math.max(meetup, gdg)))}+`,
+    text: `${fmtNum(floor2(meetup))}+ members on Meetup and ${fmtNum(floor2(gdg))}+ on the GDG platform`,
+  };
+}
+/** Short community-size sentence for components that cannot compute it (e.g. OrganizerCall). */
+export const COMMUNITY_SIZE_TEXT = memberFigures().text;
+
+/** "462 registered, 276 attended (300 seats)"; parts are left out when the data is missing. */
+export function attendanceText(ed: Edition): string | null {
+  const parts: string[] = [];
+  if (typeof ed.rsvp === 'number') parts.push(`${fmtNum(ed.rsvp)} registered`);
+  if (typeof ed.checkins === 'number') parts.push(`${fmtNum(ed.checkins)} attended`);
+  if (parts.length === 0) return null;
+  return `${parts.join(', ')}${ed.seats ? ` (${fmtNum(ed.seats)} seats)` : ''}`;
+}
+
+const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+export const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
+
+/** The latest DevFest that already took place and has attendance figures. */
+export const latestAttendedEdition = pastEditions.find((e) => typeof e.rsvp === 'number') ?? null;
+
+/**
+ * Registrations at our evening meetups in the given years: in person, our own or joint events,
+ * not hackathons, booths or all-day conferences.
+ */
+export function meetupSizes(fromYear: number) {
+  const rows = pastEvents.filter((e) => {
+    if (Number(e.date.slice(0, 4)) < fromYear) return false;
+    if (e.format !== 'in-person') return false;
+    if (!['meetup', 'cross-community', 'watch-party'].includes(e.kind)) return false;
+    const t = timeOf(e.start);
+    if (t && t < '17:00') return false;
+    return typeof e.stats?.registered === 'number';
+  });
+  const regs = rows.map((e) => e.stats!.registered!).sort((a, b) => a - b);
+  if (regs.length === 0) return null;
+  const mid = Math.floor(regs.length / 2);
+  const median = regs.length % 2 ? regs[mid] : Math.round((regs[mid - 1] + regs[mid]) / 2);
+  const checkins = rows.filter((e) => typeof e.stats?.checkins === 'number').map((e) => e.stats!.checkins!);
+  const lastYear = Math.max(...rows.map((e) => Number(e.date.slice(0, 4))));
+  return {
+    count: regs.length,
+    min: regs[0],
+    max: regs.at(-1)!,
+    median,
+    checkinsMin: checkins.length ? Math.min(...checkins) : null,
+    checkinsMax: checkins.length ? Math.max(...checkins) : null,
+    checkinsCount: checkins.length,
+    fromYear,
+    lastYear,
+  };
+}
+
+/** Venue names in the data, grouped by the company or place that hosted us. */
+const VENUE_HOST: [RegExp, string][] = [
+  [/^google/i, 'Google'],
+  [/luiss/i, 'LUISS Hub'],
+  [/bip|business integration partners/i, 'BIP'],
+  [/talent garden/i, 'Talent Garden'],
+  [/autogrill|avolta/i, 'Avolta (Autogrill)'],
+  [/mia-platform/i, 'Mia-Platform'],
+];
+const venueHost = (name: string) => VENUE_HOST.find(([re]) => re.test(name))?.[1] ?? name;
+
+// Events we attended or that were not hosted for us: a conference booth and Google's own summit.
+const NOT_HOSTED = new Set(['gdg-google-cloud-summit-milan']);
+
+/** Companies and places that hosted our in-person events, most frequent first. */
+export function venueHosts(): { name: string; count: number; first: number; last: number }[] {
+  const map = new Map<string, { name: string; count: number; first: number; last: number }>();
+  for (const e of pastEvents) {
+    if (!e.venue || e.format === 'online' || e.kind === 'community-booth' || NOT_HOSTED.has(e.id)) continue;
+    const name = venueHost(e.venue.name);
+    const y = Number(e.date.slice(0, 4));
+    const row = map.get(name) ?? { name, count: 0, first: y, last: y };
+    row.count += 1;
+    row.first = Math.min(row.first, y);
+    row.last = Math.max(row.last, y);
+    map.set(name, row);
+  }
+  return [...map.values()].sort((a, b) => b.count - a.count || b.last - a.last || a.name.localeCompare(b.name));
+}
+
+/** Years given as text: [2022, 2024, 2025, 2026] -> "in 2022 and every year since 2024". */
+function yearsText(years: number[], latest: number): string {
+  const ys = [...new Set(years)].sort((a, b) => a - b);
+  let runStart = ys.length;
+  while (runStart > 0 && ys[runStart - 1] === latest - (ys.length - runStart)) runStart -= 1;
+  const run = ys.slice(runStart);
+  const single = ys.slice(0, runStart).map(String);
+  const parts = [...single];
+  if (run.length >= 2) parts.push(`every year since ${run[0]}`);
+  else parts.push(...run.map(String));
+  return `in ${listText(parts)}`;
+}
+
+/** DevFest Milano history, written from the data. */
+export function devfestHistory() {
+  const held = [...heldEditions].map((e) => e.year).sort((a, b) => a - b);
+  const latest = held.at(-1) ?? 0;
+  const first = held[0] ?? 0;
+  const everyYear = held.length > 1 && held.every((y, i) => y === first + i);
+  const missing = missingEditions.map((e) => e.year).sort((a, b) => a - b);
+  const partnerYears = heldEditions.filter((e) => e.organizers.includes('GDG Milano')).map((e) => e.year);
+  const runs = everyYear
+    ? `DevFest Milano has run every year since ${first}`
+    : `DevFest Milano editions are documented for ${listText(held.map(String))}`;
+  const earlier = missing.length
+    ? ` (earlier editions in ${listText(missing.map(String))} are being documented)`
+    : '';
+  const partner = partnerYears.length ? `GDG Milano co-organized it ${yearsText(partnerYears, latest)}.` : '';
+  return {
+    first,
+    latest,
+    missing,
+    sentence: `${runs}${earlier}.`,
+    partner,
+  };
 }
 
 // ---- photos ----------------------------------------------------------------
@@ -327,7 +588,12 @@ export const PHOTO_SECTIONS: { id: string; title: string; intro: string; groups:
   {
     id: 'devfest',
     title: 'DevFest Milano',
-    intro: 'Our annual conference, from the first edition in 2022 to 2026.',
+    intro: (() => {
+      const years = [...new Set(photoRows.map((p) => p.group.match(/^devfest-(\d{4})$/)?.[1]).filter(Boolean))].sort();
+      return years.length > 1
+        ? `Our annual conference, editions from ${years[0]} to ${years.at(-1)}.`
+        : 'Our annual conference.';
+    })(),
     groups: ['devfest-2026', 'devfest-2025', 'devfest-2024', 'devfest-2023', 'devfest-2022'],
   },
   {
@@ -352,11 +618,185 @@ export const PHOTO_SECTIONS: { id: string; title: string; intro: string; groups:
 
 export const photoCount = photoRows.length;
 
-/** The DevFest call for speakers on Sessionize: open now, or the most recent one. */
-export function devfestCfp(): { url: string; opened: string; closed: string; open: boolean; year: number } | null {
-  const withCfp = editions.filter((e) => e.cfp).sort((a, b) => b.year - a.year);
-  const latest = withCfp[0];
-  if (!latest?.cfp) return null;
+/**
+ * The DevFest call for speakers, for the latest edition in the data.
+ * If that edition has no call yet, `announced` is false: we never fall back to an older call.
+ */
+export function devfestCfp():
+  | { announced: true; url: string; opened: string; closed: string; open: boolean; closedAlready: boolean; year: number }
+  | { announced: false; open: false; year: number }
+  | null {
+  const latest = [...editions].sort((a, b) => b.year - a.year)[0];
+  if (!latest) return null;
+  if (!latest.cfp) return { announced: false, open: false, year: latest.year };
   const open = today >= latest.cfp.opened && today <= latest.cfp.closed;
-  return { ...latest.cfp, open, year: latest.year };
+  return { announced: true, ...latest.cfp, open, closedAlready: today > latest.cfp.closed, year: latest.year };
 }
+
+// ---- calendar --------------------------------------------------------------
+
+export const SITE_URL = `https://${community.domain}`;
+
+export interface CalendarEntry {
+  uid: string;
+  title: string;
+  /** First day, YYYY-MM-DD. */
+  date: string;
+  /** Last day, YYYY-MM-DD. */
+  endDate: string;
+  /** Local Milan times, HH:MM. Without a start time the entry is an all-day event. */
+  start?: string;
+  end?: string;
+  location?: string;
+  url: string;
+  registerUrl: string;
+}
+
+/** Date part of an ISO value ("2024-04-21T06:00:00+02:00" -> "2024-04-21"), if it has one. */
+const datePart = (v?: string) => (v && v.includes('T') ? v.slice(0, 10) : undefined);
+
+export function eventCalendarEntry(e: CommunityEvent): CalendarEntry {
+  const start = timeOf(e.start) ?? undefined;
+  const end = timeOf(e.end) ?? undefined;
+  return {
+    uid: `${e.id}@${community.domain}`,
+    title: e.title,
+    date: e.date,
+    endDate: datePart(e.end) ?? e.endDate ?? e.date,
+    start,
+    end: start ? end : undefined,
+    location: e.venue
+      ? [e.venue.name, e.venue.address, e.venue.city].filter(Boolean).join(', ')
+      : e.format === 'online'
+        ? 'Online'
+        : undefined,
+    url: `${SITE_URL}${eventPath(e)}`,
+    registerUrl: registrationUrl(e),
+  };
+}
+
+export function editionCalendarEntry(ed: Edition): CalendarEntry {
+  return {
+    uid: `${ed.id}@${community.domain}`,
+    title: ed.name,
+    date: ed.date!,
+    endDate: ed.date!,
+    start: ed.start,
+    end: ed.start ? ed.end : undefined,
+    location: ed.venue ? [ed.venue.name, ed.venue.address, ed.venue.city].filter(Boolean).join(', ') : undefined,
+    url: `${SITE_URL}${editionPath(ed)}`,
+    registerUrl: editionRegistrationUrl(ed),
+  };
+}
+
+export const upcomingCalendarEntries = (): CalendarEntry[] =>
+  upcomingItems.map((i) => (i.type === 'event' ? eventCalendarEntry(i.event) : editionCalendarEntry(i.edition)));
+
+const compactDate = (d: string) => d.replaceAll('-', '');
+const compactTime = (t: string) => `${t.replace(':', '')}00`;
+const nextDay = (d: string) => new Date(utc(d).getTime() + MS_PER_DAY).toISOString().slice(0, 10);
+
+/** Escapes a TEXT value (RFC 5545, 3.3.11). */
+const icsText = (s: string) =>
+  s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
+
+/** Folds a content line at 75 octets (RFC 5545, 3.1), never splitting a UTF-8 character. */
+function fold(line: string): string {
+  const enc = new TextEncoder();
+  const out: string[] = [];
+  let cur = '';
+  let size = 0;
+  for (const ch of line) {
+    const n = enc.encode(ch).length;
+    const limit = out.length === 0 ? 75 : 74; // continuation lines start with a space
+    if (size + n > limit) {
+      out.push(cur);
+      cur = '';
+      size = 0;
+    }
+    cur += ch;
+    size += n;
+  }
+  out.push(cur);
+  return out.join('\r\n ');
+}
+
+// Central European Time with the EU daylight saving rules.
+const VTIMEZONE_ROME = [
+  'BEGIN:VTIMEZONE',
+  'TZID:Europe/Rome',
+  'BEGIN:DAYLIGHT',
+  'TZOFFSETFROM:+0100',
+  'TZOFFSETTO:+0200',
+  'TZNAME:CEST',
+  'DTSTART:19700329T020000',
+  'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
+  'END:DAYLIGHT',
+  'BEGIN:STANDARD',
+  'TZOFFSETFROM:+0200',
+  'TZOFFSETTO:+0100',
+  'TZNAME:CET',
+  'DTSTART:19701025T030000',
+  'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
+  'END:STANDARD',
+  'END:VTIMEZONE',
+];
+
+/** Adds two hours to "HH:MM", for entries with a start but no end time. */
+const plusTwoHours = (t: string) => {
+  const [h, m] = t.split(':').map(Number);
+  return `${String(Math.min(h + 2, 23)).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+};
+
+/** A complete iCalendar file with CRLF line endings. It holds no personal data. */
+export function toIcs(entries: CalendarEntry[], name: string): string {
+  const stamp = `${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}Z`;
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    `PRODID:-//${community.name}//${community.domain}//EN`,
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    `X-WR-CALNAME:${icsText(name)}`,
+    'X-WR-TIMEZONE:Europe/Rome',
+    ...VTIMEZONE_ROME,
+  ];
+  for (const e of entries) {
+    lines.push('BEGIN:VEVENT', `UID:${e.uid}`, `DTSTAMP:${stamp}`);
+    if (e.start) {
+      const end = e.end ?? plusTwoHours(e.start);
+      lines.push(`DTSTART;TZID=Europe/Rome:${compactDate(e.date)}T${compactTime(e.start)}`);
+      lines.push(`DTEND;TZID=Europe/Rome:${compactDate(e.endDate)}T${compactTime(end)}`);
+    } else {
+      lines.push(`DTSTART;VALUE=DATE:${compactDate(e.date)}`);
+      lines.push(`DTEND;VALUE=DATE:${compactDate(nextDay(e.endDate))}`);
+    }
+    lines.push(`SUMMARY:${icsText(e.title)}`);
+    if (e.location) lines.push(`LOCATION:${icsText(e.location)}`);
+    lines.push(`DESCRIPTION:${icsText(`Free to attend. Register: ${e.registerUrl}\nDetails: ${e.url}`)}`);
+    lines.push(`URL:${e.url}`);
+    lines.push('END:VEVENT');
+  }
+  lines.push('END:VCALENDAR');
+  return `${lines.map(fold).join('\r\n')}\r\n`;
+}
+
+/** "Add to Google Calendar" link for one entry. */
+export function googleCalendarUrl(e: CalendarEntry): string {
+  const dates = e.start
+    ? `${compactDate(e.date)}T${compactTime(e.start)}/${compactDate(e.endDate)}T${compactTime(e.end ?? plusTwoHours(e.start))}`
+    : `${compactDate(e.date)}/${compactDate(nextDay(e.endDate))}`;
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: e.title,
+    dates,
+    ctz: 'Europe/Rome',
+    details: `Free to attend. Register: ${e.registerUrl}\nDetails: ${e.url}`,
+    ...(e.location ? { location: e.location } : {}),
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}
+
+export const CALENDAR_FEED_PATH = '/events.ics';
+export const eventIcsPath = (e: CommunityEvent) => `/eventi/${eventSlug(e)}.ics`;
+export const editionIcsPath = (e: Edition) => `/devfest/${e.year}.ics`;

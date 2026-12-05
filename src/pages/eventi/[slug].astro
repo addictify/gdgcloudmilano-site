@@ -2,9 +2,13 @@
 import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import Lightbox from '../../components/Lightbox.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import StayInTouch from '../../components/StayInTouch.astro';
 import {
   allEvents,
   eventSlug,
+  eventPath,
+  formatDateEn,
   formatRangeEn,
   formatWeekdayEn,
   timeOf,
@@ -12,9 +16,18 @@ import {
   groupOf,
   KIND_LABEL_EN,
   FORMAT_LABEL_EN,
-  REGISTRATION_URL,
+  LANGUAGE_NAME,
+  eventLanguage,
+  italianLang,
+  registrationUrl,
+  eventCalendarEntry,
+  googleCalendarUrl,
+  eventIcsPath,
   community,
   photosOf,
+  romeIso,
+  SITE_URL,
+  listText,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -28,18 +41,70 @@ const end = timeOf(event.end);
 const sameDay = !event.endDate;
 const group = groupOf(event.kind, event.format);
 const eventPhotos = photosOf(event.id);
+const kind = KIND_LABEL_EN[event.kind] ?? event.kind;
 const where = event.venue
   ? [event.venue.name, event.venue.address, event.venue.city].filter(Boolean).join(', ')
   : event.format === 'online'
     ? 'Online'
     : null;
+const register = registrationUrl(event);
+const language = eventLanguage(event);
+const titleLang = italianLang(event.title);
+const descriptionLang = italianLang(event.description);
+const calendar = eventCalendarEntry(event);
+
+// Previous and next events in date order.
+const index = allEvents.indexOf(event);
+const prev = index > 0 ? allEvents[index - 1] : null;
+const next = index < allEvents.length - 1 ? allEvents[index + 1] : null;
+
+// Meta description: what, where, when and who, then the start of the description if there is room.
+const city = event.format === 'online' ? null : (event.venue?.city ?? 'Milano');
+const metaBase = [
+  `${kind}${city ? ` in ${city}` : event.format === 'online' ? ' online' : ''} on ${formatRangeEn(event.date, event.endDate)}`,
+  sameDay && start ? `, ${start}` : '',
+  event.speakers.length ? `: ${listText(event.speakers.map((s) => s.name))}` : '',
+  event.venue ? ` at ${event.venue.name}` : '',
+  '.',
+  upcoming ? ' Free, registration on GDG.' : '',
+].join('');
+const plain = (event.description ?? '').replace(/\s+/g, ' ').trim();
+const room = 155 - metaBase.length;
+const metaDescription =
+  plain && room > 40
+    ? `${metaBase} ${plain.length > room ? `${plain.slice(0, room - 1).replace(/\s+\S*$/, '')}…` : plain}`
+    : metaBase;
+
+const pageUrl = `${SITE_URL}${eventPath(event)}`;
+const imageUrl = eventPhotos[0] ? `${SITE_URL}${eventPhotos[0].src}` : undefined;
+const isoStart = start ? romeIso(event.date, start) : event.date;
+const lastDay = event.end?.includes('T') ? event.end.slice(0, 10) : (event.endDate ?? event.date);
+const isoEnd = end ? romeIso(lastDay, end) : event.endDate ? event.endDate : undefined;
+const place = event.venue
+  ? {
+      '@type': 'Place',
+      name: event.venue.name,
+      address: {
+        '@type': 'PostalAddress',
+        ...(event.venue.address ? { streetAddress: event.venue.address } : {}),
+        ...(event.venue.city ? { addressLocality: event.venue.city } : {}),
+        addressCountry: 'IT',
+      },
+    }
+  : null;
+const virtual = { '@type': 'VirtualLocation', url: register };
+const location =
+  event.format === 'online' ? virtual : event.format === 'hybrid' ? [place, virtual].filter(Boolean) : place;
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: event.title,
-  startDate: event.start ?? event.date,
-  ...(event.end ? { endDate: event.end } : {}),
+  ...(plain ? { description: plain.slice(0, 500) } : {}),
+  url: pageUrl,
+  ...(imageUrl ? { image: [imageUrl] } : {}),
+  startDate: isoStart,
+  ...(isoEnd ? { endDate: isoEnd } : {}),
   eventStatus: 'https://schema.org/EventScheduled',
   eventAttendanceMode:
     event.format === 'online'
@@ -47,32 +112,37 @@ const jsonLd = {
       : event.format === 'hybrid'
         ? 'https://schema.org/MixedEventAttendanceMode'
         : 'https://schema.org/OfflineEventAttendanceMode',
-  ...(event.venue
-    ? {
-        location: {
-          '@type': 'Place',
-          name: event.venue.name,
-          address: [event.venue.address, event.venue.city].filter(Boolean).join(', '),
-        },
-      }
+  ...(location ? { location } : {}),
+  ...(language ? { inLanguage: language } : {}),
+  ...(event.speakers.length
+    ? { performer: event.speakers.map((s) => ({ '@type': 'Person', name: s.name })) }
     : {}),
-  organizer: { '@type': 'Organization', name: community.name, url: 'https://gdgcloudmilano.it' },
+  offers: {
+    '@type': 'Offer',
+    price: 0,
+    priceCurrency: 'EUR',
+    url: register,
+    ...(upcoming ? { availability: 'https://schema.org/InStock' } : {}),
+  },
+  organizer: { '@type': 'Organization', name: community.name, url: SITE_URL },
 };
 ---
 
-<Base
-  title={event.title}
-  description={`${KIND_LABEL_EN[event.kind] ?? event.kind} by GDG Cloud Milano, ${formatRangeEn(event.date, event.endDate)}.`}
-  jsonLd={jsonLd}
->
+<Base title={event.title} description={metaDescription} jsonLd={jsonLd} image={eventPhotos[0]?.src} ogType="article">
   <article>
     <section class="hero-band">
       <div class="wrap page-head head-inner">
-        <a class="crumb" href="/eventi/">All events</a>
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'Events', href: '/eventi/' },
+            { label: event.title },
+          ]}
+        />
         <div class="badges">
           <span class="pill pill--dark">
             <span class={`mark mark--${group}`} aria-hidden="true"></span>
-            {KIND_LABEL_EN[event.kind] ?? event.kind}
+            {kind}
           </span>
           {
             upcoming ? (
@@ -82,7 +152,7 @@ const jsonLd = {
             )
           }
         </div>
-        <h1>{event.title}</h1>
+        <h1 lang={titleLang}>{event.title}</h1>
       </div>
     </section>
 
@@ -107,14 +177,32 @@ const jsonLd = {
           <div>
             <dt class="mono">Format</dt>
             <dd>
-              {KIND_LABEL_EN[event.kind] ?? event.kind}, {(FORMAT_LABEL_EN[event.format] ?? event.format).toLowerCase()}
+              {kind}, {(FORMAT_LABEL_EN[event.format] ?? event.format).toLowerCase()}
             </dd>
           </div>
+          {
+            language && LANGUAGE_NAME[language] && (
+              <div>
+                <dt class="mono">Language</dt>
+                <dd>{LANGUAGE_NAME[language]}</dd>
+              </div>
+            )
+          }
           {
             event.partners.length > 0 && (
               <div>
                 <dt class="mono">With</dt>
-                <dd>{event.partners.join(', ')}</dd>
+                <dd>{listText(event.partners)}</dd>
+              </div>
+            )
+          }
+          {
+            event.cohosted && event.hostChapter && (
+              <div>
+                <dt class="mono">Organized by</dt>
+                <dd>
+                  {event.hostChapter} with {community.name}
+                </dd>
               </div>
             )
           }
@@ -125,7 +213,7 @@ const jsonLd = {
         {
           event.speakers.length > 0 && (
             <section class="speakers" aria-labelledby="sp">
-              <h2 id="sp">Speakers</h2>
+              <h2 id="sp">{event.speakers.length > 1 ? 'Speakers' : 'Speaker'}</h2>
               <ul>
                 {event.speakers.map((s) => (
                   <li>
@@ -140,10 +228,12 @@ const jsonLd = {
 
         {
           event.description && (
-            <details class="original" open={upcoming}>
-              <summary>Original event description</summary>
-              <div class="text">{event.description}</div>
-            </details>
+            <section class="about" aria-labelledby="about">
+              <h2 id="about">About this event</h2>
+              <div class="text" lang={descriptionLang}>
+                {event.description}
+              </div>
+            </section>
           )
         }
         {
@@ -156,24 +246,88 @@ const jsonLd = {
           )
         }
 
+        {
+          !upcoming && (
+            <div class="stay-wrap">
+              <StayInTouch />
+            </div>
+          )
+        }
+
+        <nav class="pager" aria-label="Previous and next event">
+          {
+            prev ? (
+              <a class="pager-link" href={eventPath(prev)} rel="prev">
+                <span class="mono pager-dir">Previous event, {formatDateEn(prev.date)}</span>
+                <span class="pager-title" lang={italianLang(prev.title)}>
+                  {prev.title}
+                </span>
+              </a>
+            ) : (
+              <span />
+            )
+          }
+          {
+            next && (
+              <a class="pager-link pager-link--next" href={eventPath(next)} rel="next">
+                <span class="mono pager-dir">Next event, {formatDateEn(next.date)}</span>
+                <span class="pager-title" lang={italianLang(next.title)}>
+                  {next.title}
+                </span>
+              </a>
+            )
+          }
+        </nav>
       </div>
 
-      <aside class="side-card">
-        <h2>{upcoming ? 'Attend this event' : 'Come to the next one'}</h2>
-        <p class="muted">
-          {
-            upcoming
-              ? 'Attendance is free, but seats are limited. Register on the official GDG chapter page.'
-              : 'This event has already taken place. Follow our GDG chapter to hear about the next ones.'
-          }
-        </p>
-        <div class="side-actions">
-          <a class="btn" href={REGISTRATION_URL} rel="noopener">
-            {upcoming ? 'Register on GDG' : 'Follow us on GDG'}
-          </a>
-          <a class="btn btn--quiet" href="/eventi/">See all events</a>
-        </div>
-      </aside>
+      {
+        upcoming ? (
+          <aside class="side-card side-card--primary" aria-labelledby="side-title">
+            <h2 id="side-title">Attend this event</h2>
+            <p class="muted">Attendance is free, but seats are limited.</p>
+            <div class="side-actions">
+              <a class="btn" href={register} rel="noopener">
+                Register (free) on GDG<span class="ext" aria-hidden="true">↗</span>
+              </a>
+              <p class="hint">Registration is on gdg.community.dev and needs a Google account.</p>
+            </div>
+            <div class="cal">
+              <span class="mono cal-label">Add to calendar</span>
+              <div class="cal-links">
+                <a href={googleCalendarUrl(calendar)} rel="noopener">
+                  Google Calendar<span class="ext" aria-hidden="true">↗</span>
+                </a>
+                <a href={eventIcsPath(event)} download>
+                  Apple, Outlook (.ics)
+                </a>
+              </div>
+            </div>
+            <a class="side-link" href={community.links.telegram} rel="noopener">
+              Questions? Ask in the Telegram group<span class="ext" aria-hidden="true">↗</span>
+            </a>
+          </aside>
+        ) : (
+          <aside class="side-card side-card--secondary" aria-labelledby="side-title">
+            <h2 id="side-title">This event has taken place</h2>
+            <ul class="side-list">
+              <li>
+                <a href="/speaker/">Have a talk like this one? Propose it</a>
+              </li>
+              <li>
+                <a href="/sponsor/">Could your office host the next meetup?</a>
+              </li>
+              <li>
+                <a href={community.links.telegram} rel="noopener">
+                  Questions? Ask in the Telegram group<span class="ext" aria-hidden="true">↗</span>
+                </a>
+              </li>
+              <li>
+                <a href="/eventi/">See all events</a>
+              </li>
+            </ul>
+          </aside>
+        )
+      }
     </div>
   </article>
 </Base>
@@ -194,16 +348,6 @@ const jsonLd = {
   .detail-grid > * {
     min-width: 0;
   }
-  .crumb {
-    font-size: 0.8rem;
-    color: var(--graphite-muted);
-    text-decoration: none;
-    display: inline-block;
-    padding-block: 0.25rem;
-  }
-  .crumb:hover {
-    text-decoration: underline;
-  }
   .badges {
     display: flex;
     flex-wrap: wrap;
@@ -220,6 +364,10 @@ const jsonLd = {
   .head-inner h1 {
     max-width: 24ch;
     overflow-wrap: anywhere;
+  }
+  .ext {
+    margin-left: 0.35rem;
+    font-size: 0.9em;
   }
 
   .detail-grid {
@@ -274,7 +422,8 @@ const jsonLd = {
   .speakers {
     margin-top: 2rem;
   }
-  .speakers h2 {
+  .speakers h2,
+  .about h2 {
     font-size: 1.25rem;
     margin-bottom: 0.85rem;
   }
@@ -295,28 +444,58 @@ const jsonLd = {
   .speakers li + li {
     border-top: 1px solid var(--line);
   }
-  .original {
+  .about {
     margin-top: 2rem;
-    border: 1px solid var(--line);
-    border-radius: 0.85rem;
-    padding: 0.9rem 1.15rem;
-    background: var(--surface);
     min-width: 0;
-    overflow: hidden;
-  }
-  .original summary {
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 0.88rem;
   }
   .text {
     white-space: pre-line;
-    margin-top: 0.85rem;
-    color: var(--muted);
-    font-size: 0.88rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.9rem;
     line-height: 1.6;
     overflow-wrap: anywhere;
     word-break: break-word;
+  }
+  .stay-wrap {
+    margin-top: 2.5rem;
+  }
+
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-top: 2.5rem;
+  }
+  .pager-link {
+    display: grid;
+    gap: 0.2rem;
+    align-content: start;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    color: var(--ink);
+    text-decoration: none;
+    min-width: 0;
+  }
+  .pager-link:hover {
+    background: var(--surface);
+  }
+  .pager-link--next {
+    text-align: right;
+    grid-column: 2;
+  }
+  .pager-dir {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .pager-title {
+    font-weight: 600;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
   }
 
   .side-card {
@@ -325,21 +504,60 @@ const jsonLd = {
     padding: 1.4rem;
     border-radius: 0.85rem;
     border: 1px solid var(--line);
-    border-left: 4px solid var(--blue);
-    background: var(--surface);
     display: grid;
     gap: 0.85rem;
     min-width: 0;
   }
+  .side-card--primary {
+    border-left: 4px solid var(--blue);
+    background: var(--surface);
+  }
+  .side-card--secondary {
+    background: var(--paper);
+  }
   .side-card h2 {
     font-size: 1.15rem;
+  }
+  .side-card--secondary h2 {
+    font-size: 1rem;
   }
   .side-card p {
     font-size: 0.86rem;
   }
   .side-actions {
     display: grid;
-    gap: 0.5rem;
+    gap: 0.4rem;
+  }
+  .hint {
+    color: var(--muted);
+    font-size: 0.8rem !important;
+  }
+  .cal {
+    display: grid;
+    gap: 0.25rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .cal-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .cal-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+  }
+  .cal-links a,
+  .side-link,
+  .side-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .side-list li + li {
+    border-top: 1px solid var(--line);
   }
 
   @media (max-width: 48rem) {
@@ -354,6 +572,17 @@ const jsonLd = {
     }
     .side-card {
       position: static;
+    }
+    /* On phones the registration card comes before the details. */
+    .side-card--primary {
+      order: -1;
+    }
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .pager-link--next {
+      grid-column: 1;
+      text-align: left;
     }
   }
 </style>

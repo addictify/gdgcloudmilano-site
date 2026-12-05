@@ -3,14 +3,28 @@ import Base from '../../layouts/Base.astro';
 import PartnerLogos from '../../components/PartnerLogos.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import Lightbox from '../../components/Lightbox.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import StayInTouch from '../../components/StayInTouch.astro';
 import {
   photosOf,
   heldEditions,
   formatDateEn,
   formatWeekdayEn,
   timeOf,
-  REGISTRATION_URL,
   today,
+  attendanceText,
+  editionRegistrationUrl,
+  editionCalendarEntry,
+  googleCalendarUrl,
+  editionIcsPath,
+  editionPath,
+  italianLang,
+  listText,
+  numberWord,
+  romeIso,
+  trackColor,
+  community,
+  SITE_URL,
   type Session,
 } from '../../lib/data';
 
@@ -30,8 +44,13 @@ const ordered = [...edition.sessions].sort(
     trackOrder.indexOf(a.track ?? '') - trackOrder.indexOf(b.track ?? '') ||
     a.title.localeCompare(b.title),
 );
-const trackIndex = (t?: string) => Math.max(0, trackOrder.indexOf(t ?? ''));
-const TRACK_COLORS = ['blue', 'green', 'amber', 'red'];
+const hasAbstracts = edition.sessions.some((s) => s.description);
+const agendaHint = [
+  trackOrder.length > 0 ? 'Filter by track' : '',
+  hasAbstracts ? (trackOrder.length > 0 ? 'expand any session abstract' : 'Expand any session abstract') : '',
+]
+  .filter(Boolean)
+  .join(' and ');
 
 const fmtSession = (s: Session) => {
   const a = timeOf(s.start);
@@ -41,6 +60,16 @@ const fmtSession = (s: Session) => {
 
 const people = edition.speakers.filter((s) => edition.sessions.some((x) => x.speakers.includes(s.name)));
 const editionPhotos = photosOf(edition.id);
+const attendance = attendanceText(edition);
+const register = editionRegistrationUrl(edition);
+const calendar = editionCalendarEntry(edition);
+const venueText = edition.venue ? [edition.venue.name, edition.venue.city].filter(Boolean).join(', ') : null;
+
+// Editions in date order, for the previous and next links.
+const chronological = [...heldEditions].reverse();
+const pos = chronological.indexOf(edition);
+const prevEdition = pos > 0 ? chronological[pos - 1] : null;
+const nextEdition = pos < chronological.length - 1 ? chronological[pos + 1] : null;
 
 const initialsOf = (name: string) =>
   name
@@ -49,44 +78,120 @@ const initialsOf = (name: string) =>
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase() ?? '')
     .join('');
+
+const description = [
+  `${edition.name}, ${formatDateEn(edition.date!)}${venueText ? ` at ${venueText}` : ''}.`,
+  edition.sessions.length > 0
+    ? ` ${edition.sessions.length} sessions${people.length ? ` by ${people.length} speakers` : ''}${trackOrder.length ? ` in ${numberWord(trackOrder.length)} tracks` : ''}.`
+    : '',
+  attendance ? ` ${attendance}.` : '',
+].join('');
+
+const pageUrl = `${SITE_URL}${editionPath(edition)}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Event',
+  name: edition.name,
+  description,
+  url: pageUrl,
+  ...(editionPhotos[0] ? { image: [`${SITE_URL}${editionPhotos[0].src}`] } : {}),
+  startDate: edition.start ? romeIso(edition.date!, edition.start) : edition.date,
+  ...(edition.end ? { endDate: romeIso(edition.date!, edition.end) } : {}),
+  eventStatus: 'https://schema.org/EventScheduled',
+  eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+  ...(edition.venue
+    ? {
+        location: {
+          '@type': 'Place',
+          name: edition.venue.name,
+          address: {
+            '@type': 'PostalAddress',
+            ...(edition.venue.address ? { streetAddress: edition.venue.address } : {}),
+            ...(edition.venue.city ? { addressLocality: edition.venue.city } : {}),
+            addressCountry: 'IT',
+          },
+        },
+      }
+    : {}),
+  ...(people.length ? { performer: people.map((p) => ({ '@type': 'Person', name: p.name })) } : {}),
+  offers: {
+    '@type': 'Offer',
+    price: 0,
+    priceCurrency: 'EUR',
+    url: register,
+    ...(isFuture ? { availability: 'https://schema.org/InStock' } : {}),
+  },
+  organizer: edition.organizers.map((name) =>
+    name === community.name ? { '@type': 'Organization', name, url: SITE_URL } : { '@type': 'Organization', name },
+  ),
+};
 ---
 
 <Base
   title={edition.name}
-  description={`${edition.name}, ${formatDateEn(edition.date!)} at ${edition.venue?.name}: schedule, tracks, and speakers.`}
+  description={description}
+  jsonLd={jsonLd}
+  image={editionPhotos[0]?.src}
+  ogType="article"
 >
   <article>
     <section class="hero-band">
       <div class="wrap page-head head-inner">
-        <nav class="crumb" aria-label="Breadcrumb">
-          <a href="/">Home</a>
-          <span>/</span>
-          <a href="/devfest/">DevFest Milano</a>
-          <span>/</span>
-          <span class="yr-active">{edition.year}</span>
-        </nav>
+        <Breadcrumbs
+          items={[
+            { label: 'Home', href: '/' },
+            { label: 'DevFest Milano', href: '/devfest/' },
+            { label: String(edition.year) },
+          ]}
+        />
 
         <div class="head-grid">
           <div class="head-copy">
             <h1>{edition.name}</h1>
-            <p class="lead">
-              Organized by {edition.organizers.join(', ')}
-              {edition.partners && edition.partners.length > 0 ? ` with ${edition.partners.join(', ')}` : ''}.
-            </p>
+            {
+              edition.organizers.length > 0 && (
+                <p class="lead">
+                  Organized by {listText(edition.organizers)}
+                  {edition.partners && edition.partners.length > 0 ? `, with ${listText(edition.partners)}` : ''}.
+                </p>
+              )
+            }
+            {
+              edition.theme && (
+                <p class="lead">
+                  Theme: <span lang={italianLang(edition.theme)}>{edition.theme}</span>
+                </p>
+              )
+            }
             <div class="btn-row">
               {
                 isFuture ? (
-                  <a class="btn btn--light" href={REGISTRATION_URL} rel="noopener">Register on GDG</a>
+                  <>
+                    <a class="btn btn--light" href={register} rel="noopener">
+                      Register (free) on GDG<span class="ext" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="btn btn--ghost-dark" href={googleCalendarUrl(calendar)} rel="noopener">
+                      Add to Google Calendar<span class="ext" aria-hidden="true">↗</span>
+                    </a>
+                    <a class="btn btn--ghost-dark" href={editionIcsPath(edition)} download>
+                      Calendar file (.ics)
+                    </a>
+                  </>
                 ) : (
                   edition.links?.site && (
-                    <a class="btn btn--light" href={edition.links.site} rel="noopener">Official edition site</a>
+                    <a class="btn btn--light" href={edition.links.site} rel="noopener">
+                      Official edition site<span class="ext" aria-hidden="true">↗</span>
+                    </a>
                   )
                 )
               }
               {edition.links?.linkedin && (
-                <a class="btn btn--ghost-dark" href={edition.links.linkedin} rel="noopener">DevFest on LinkedIn</a>
+                <a class="btn btn--ghost-dark" href={edition.links.linkedin} rel="noopener">
+                  DevFest on LinkedIn<span class="ext" aria-hidden="true">↗</span>
+                </a>
               )}
             </div>
+            {isFuture && <p class="hint">Registration is on gdg.community.dev and needs a Google account.</p>}
           </div>
 
           <dl class="meta-grid">
@@ -94,7 +199,7 @@ const initialsOf = (name: string) =>
               <dt class="mono">When</dt>
               <dd>
                 <strong>{formatWeekdayEn(edition.date!)}, {formatDateEn(edition.date!)}</strong>
-                {edition.start && <span class="mono">{edition.start}–{edition.end}</span>}
+                {edition.start && <span class="mono">{edition.start}{edition.end ? `–${edition.end}` : ''}</span>}
               </dd>
             </div>
             {
@@ -110,21 +215,61 @@ const initialsOf = (name: string) =>
                 </div>
               )
             }
-            <div class="meta-card">
-              <dt class="mono">Registrations</dt>
-              <dd>
-                <strong class={edition.rsvp ? 'rsvp-val' : ''}>
-                  {edition.rsvp ? `${edition.rsvp}${edition.seats ? ` for ${edition.seats} seats` : ''}` : 'Not recorded'}
-                </strong>
-              </dd>
-            </div>
-            <div class="meta-card">
-              <dt class="mono">Program</dt>
-              <dd>
-                <strong>{edition.sessions.length} sessions, {people.length} speakers</strong>
-                {trackOrder.length > 0 && <span class="mono">{trackOrder.length} parallel tracks</span>}
-              </dd>
-            </div>
+            {
+              isFuture ? (
+                <div class="meta-card">
+                  <dt class="mono">Registration</dt>
+                  <dd>
+                    <strong>Free, on gdg.community.dev</strong>
+                    {edition.seats && <span class="mono">{edition.seats} seats</span>}
+                  </dd>
+                </div>
+              ) : (
+                <div class="meta-card">
+                  <dt class="mono">Attendance</dt>
+                  <dd>
+                    {attendance ? (
+                      <>
+                        <strong class="rsvp-val">
+                          {typeof edition.checkins === 'number'
+                            ? `${edition.checkins} attended`
+                            : `${edition.rsvp} registered`}
+                        </strong>
+                        <span class="mono">
+                          {[
+                            typeof edition.checkins === 'number' && typeof edition.rsvp === 'number'
+                              ? `${edition.rsvp} registered`
+                              : '',
+                            edition.seats ? `${edition.seats} seats` : '',
+                          ]
+                            .filter(Boolean)
+                            .join(', ')}
+                        </span>
+                      </>
+                    ) : (
+                      <strong>Not recorded</strong>
+                    )}
+                  </dd>
+                </div>
+              )
+            }
+            {
+              edition.sessions.length > 0 && (
+                <div class="meta-card">
+                  <dt class="mono">Program</dt>
+                  <dd>
+                    <strong>
+                      {edition.sessions.length} sessions{people.length > 0 ? `, ${people.length} speakers` : ''}
+                    </strong>
+                    {trackOrder.length > 0 && (
+                      <span class="mono">
+                        {trackOrder.length} {trackOrder.length > 1 ? 'parallel tracks' : 'track'}
+                      </span>
+                    )}
+                  </dd>
+                </div>
+              )
+            }
           </dl>
         </div>
 
@@ -135,67 +280,79 @@ const initialsOf = (name: string) =>
             </div>
           )
         }
+        {
+          !isFuture && (
+            <p class="sponsor-next">
+              <a href="/sponsor/">Sponsor the next edition</a>
+            </p>
+          )
+        }
         {edition.publicNote && <p class="pub-note">{edition.publicNote}</p>}
       </div>
     </section>
 
-    <section class="section" aria-labelledby="prog" data-agenda>
-      <div class="wrap">
-        <div class="prog-head">
-          <div>
-            <h2 id="prog">Agenda</h2>
-            <p class="muted sub">Filter by track and expand any session abstract.</p>
-          </div>
-
-          {
-            trackOrder.length > 0 && (
-              <div class="filter-rail" role="group" aria-label="Filter sessions by track">
-                <button type="button" class="filter-chip" data-track-filter="all" aria-pressed="true">
-                  All tracks ({ordered.length})
-                </button>
-                {trackOrder.map((t, i) => (
-                  <button type="button" class="filter-chip" data-track-filter={t} aria-pressed="false">
-                    <span class={`swatch ${TRACK_COLORS[i % 4]}`} aria-hidden="true" />
-                    {t}
-                  </button>
-                ))}
+    {
+      edition.sessions.length > 0 && (
+        <section class="section" aria-labelledby="prog" data-agenda>
+          <div class="wrap">
+            <div class="prog-head">
+              <div>
+                <h2 id="prog">{hasAgenda ? 'Agenda' : 'Sessions'}</h2>
+                {agendaHint && <p class="muted sub">{agendaHint}.</p>}
               </div>
-            )
-          }
-        </div>
 
-        <ol class="sessions">
-          {
-            ordered.map((s) => {
-              const time = fmtSession(s);
-              const colorClass = s.track ? TRACK_COLORS[trackIndex(s.track) % 4] : 'blue';
-              return (
-                <li
-                  class={s.track || hasAgenda ? `with-track ${colorClass}` : undefined}
-                  data-session-track={s.track ?? ''}
-                >
-                  <div class="time-col">
-                    {time && <span class="time mono">{time}</span>}
-                    {s.track && <span class="track-pill mobile-only mono">{s.track}</span>}
-                  </div>
-                  <div class="main">
-                    {s.track && <span class="track-pill desktop-only mono">{s.track}</span>}
-                    <h3>{s.title}</h3>
-                    <p class="by">{s.speakers.join(', ')}</p>
-                    {s.description && (
-                      <details>
-                        <summary>Abstract</summary>
-                        <div class="abstract">{s.description}</div>
-                      </details>
-                    )}
-                  </div>
-                </li>
-              );
-            })
-          }
-        </ol>
-      </div>
-    </section>
+              {trackOrder.length > 0 && (
+                <div class="filter-rail" role="group" aria-label="Filter sessions by track">
+                  <button type="button" class="filter-chip" data-track-filter="all" aria-pressed="true">
+                    All tracks ({ordered.length})
+                  </button>
+                  {trackOrder.map((t) => (
+                    <button type="button" class="filter-chip" data-track-filter={t} aria-pressed="false">
+                      <span class={`swatch ${trackColor(t)}`} aria-hidden="true" />
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <ol class="sessions">
+              {ordered.map((s) => {
+                const time = fmtSession(s);
+                const titleLang = italianLang(s.title);
+                const abstractLang = italianLang(s.description);
+                const langs = (s.languages ?? []).join(', ');
+                return (
+                  <li
+                    class={s.track || hasAgenda ? `with-track ${trackColor(s.track)}` : undefined}
+                    data-session-track={s.track ?? ''}
+                  >
+                    <div class="time-col">
+                      {time && <span class="time mono">{time}</span>}
+                      {s.track && <span class="track-pill mobile-only mono">{s.track}</span>}
+                    </div>
+                    <div class="main">
+                      {s.track && <span class="track-pill desktop-only mono">{s.track}</span>}
+                      <h3 lang={titleLang}>{s.title}</h3>
+                      {s.speakers.length > 0 && <p class="by">{listText(s.speakers)}</p>}
+                      {langs && <p class="lang mono">Language: {langs}</p>}
+                      {s.description && (
+                        <details>
+                          <summary>Abstract</summary>
+                          <div class="abstract" lang={abstractLang}>
+                            {s.description}
+                          </div>
+                        </details>
+                      )}
+                    </div>
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </section>
+      )
+    }
 
     {
       editionPhotos.length > 0 && (
@@ -212,25 +369,58 @@ const initialsOf = (name: string) =>
       )
     }
 
-    <section class="section speakers-band" aria-labelledby="who">
-      <div class="wrap">
-        <h2 id="who">Speakers ({people.length})</h2>
-        <ul class="speaker-grid">
+    {
+      people.length > 0 && (
+        <section class="section speakers-band" aria-labelledby="who">
+          <div class="wrap">
+            <h2 id="who">Speakers ({people.length})</h2>
+            <ul class="speaker-grid">
+              {people.map((p) => (
+                <li class="speaker-card">
+                  <div class="avatar mono" aria-hidden="true">
+                    {initialsOf(p.name)}
+                  </div>
+                  <div class="sp-info">
+                    <strong>{p.name}</strong>
+                    {p.tagline && <span class="muted">{p.tagline}</span>}
+                    {p.links?.linkedin && (
+                      <a href={p.links.linkedin} rel="noopener">
+                        LinkedIn
+                      </a>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+
+    <section class="section after" aria-label="More DevFest Milano">
+      <div class="wrap after-grid">
+        {!isFuture && <StayInTouch />}
+        <nav class="pager" aria-label="Previous and next edition">
           {
-            people.map((p) => (
-              <li class="speaker-card">
-                <div class="avatar mono" aria-hidden="true">{initialsOf(p.name)}</div>
-                <div class="sp-info">
-                  <strong>{p.name}</strong>
-                  {p.tagline && <span class="muted">{p.tagline}</span>}
-                  {p.links?.linkedin && (
-                    <a href={p.links.linkedin} rel="noopener">LinkedIn</a>
-                  )}
-                </div>
-              </li>
-            ))
+            prevEdition ? (
+              <a class="pager-link" href={editionPath(prevEdition)} rel="prev">
+                <span class="mono pager-dir">Previous edition</span>
+                <span class="pager-title">{prevEdition.name}</span>
+              </a>
+            ) : (
+              <span />
+            )
           }
-        </ul>
+          {
+            nextEdition && (
+              <a class="pager-link pager-link--next" href={editionPath(nextEdition)} rel="next">
+                <span class="mono pager-dir">Next edition</span>
+                <span class="pager-title">{nextEdition.name}</span>
+              </a>
+            )
+          }
+        </nav>
+        <p class="all-link"><a href="/devfest/">All DevFest Milano editions</a></p>
       </div>
     </section>
   </article>
@@ -274,24 +464,73 @@ const initialsOf = (name: string) =>
   .prog-head > * {
     min-width: 0;
   }
-  .crumb {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.45rem;
+  .ext {
+    margin-left: 0.35rem;
+    font-size: 0.9em;
+  }
+  .hint {
     font-size: 0.8rem;
     color: var(--graphite-muted);
   }
-  .crumb a {
-    color: var(--graphite-muted);
+  .sponsor-next {
+    margin: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+  .sponsor-next a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+  }
+  .lang {
+    margin-top: 0.2rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .after {
+    border-bottom: 0;
+  }
+  .after-grid {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .after-grid > * {
+    min-width: 0;
+  }
+  .pager {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+  .pager-link {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    color: var(--ink);
     text-decoration: none;
+    min-width: 0;
   }
-  .crumb a:hover {
-    text-decoration: underline;
+  .pager-link:hover {
+    background: var(--surface);
   }
-  .yr-active {
-    color: var(--red-soft);
-    font-weight: 700;
+  .pager-link--next {
+    grid-column: 2;
+    text-align: right;
+  }
+  .pager-dir {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .pager-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+  }
+  .all-link {
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.9rem;
   }
   .head-grid {
     display: grid;
@@ -375,9 +614,14 @@ const initialsOf = (name: string) =>
     border-radius: 50%;
     background: var(--c);
   }
-  .swatch.red,
-  .with-track.red {
-    --c: var(--red);
+  /* Track colours come from trackColor() in data.ts. Red stays DevFest's own colour. */
+  .swatch.violet,
+  .with-track.violet {
+    --c: #8430ce;
+  }
+  .swatch.teal,
+  .with-track.teal {
+    --c: #00897b;
   }
   .swatch.blue,
   .with-track.blue {
@@ -465,6 +709,33 @@ const initialsOf = (name: string) =>
     color: var(--blue-ink);
     font-size: 0.8rem;
     font-weight: 600;
+  }
+  @media (max-width: 48rem) {
+    /* Comfortable tap target for "Abstract". */
+    summary {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      min-height: 2.75rem;
+      list-style: none;
+    }
+    summary::before {
+      content: '▸';
+      transition: transform 0.15s;
+    }
+    details[open] > summary::before {
+      transform: rotate(90deg);
+    }
+    summary::-webkit-details-marker {
+      display: none;
+    }
+    .pager {
+      grid-template-columns: 1fr;
+    }
+    .pager-link--next {
+      grid-column: 1;
+      text-align: left;
+    }
   }
   .abstract {
     white-space: pre-line;

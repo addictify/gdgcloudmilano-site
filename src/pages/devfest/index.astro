@@ -1,22 +1,88 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { heldEditions, missingEditions, editionPath, formatDateEn, community, today } from '../../lib/data';
+import StayInTouch from '../../components/StayInTouch.astro';
+import {
+  heldEditions,
+  missingEditions,
+  editionPath,
+  editionRegistrationUrl,
+  formatDateEn,
+  community,
+  today,
+  upcomingEdition,
+  devfestCfp,
+  devfestHistory,
+  italianLang,
+  listText,
+} from '../../lib/data';
+
+const history = devfestHistory();
+const cfp = devfestCfp();
+const cfpOpen = cfp?.announced && cfp.open ? cfp : null;
+const nextEd = upcomingEdition;
+const nextVenue = nextEd?.venue ? [nextEd.venue.name, nextEd.venue.city].filter(Boolean).join(', ') : null;
+const missingYears = missingEditions.map((e) => e.year).sort((a, b) => a - b);
 ---
 
 <Base
   title="DevFest Milano"
-  description="All DevFest Milano editions since 2022: schedules, speakers, tracks, and venues."
+  description={`DevFest Milano editions from ${history.first} to ${history.latest}: schedules, speakers, tracks and venues.${missingYears.length ? ` Earlier editions in ${listText(missingYears.map(String))} are being documented.` : ''}`}
 >
   <section class="hero-band">
     <div class="wrap page-head">
       <h1>DevFest Milano</h1>
       <p>
-        Our annual developer conference, with technical talks and hands-on workshops. GDG Cloud Milano and GDG Milano have
-        organized it together since 2024. It is free to attend.
+        {
+          `Our annual developer conference, with technical talks and hands-on workshops. It is free to attend. ${history.sentence} ${history.partner}`
+        }
       </p>
+      {
+        nextEd ? (
+          <div class="next-ed">
+            <p class="next-ed-title">
+              <strong>
+                {nextEd.name}: {formatDateEn(nextEd.date!)}
+                {nextVenue ? `, ${nextVenue}` : ''}
+              </strong>
+            </p>
+            <div class="btn-row">
+              <a class="btn btn--light" href={editionRegistrationUrl(nextEd)} rel="noopener">
+                Register (free) on GDG<span class="ext" aria-hidden="true">↗</span>
+              </a>
+              <a class="btn btn--ghost-dark" href={editionPath(nextEd)}>
+                {nextEd.name} details
+              </a>
+            </div>
+            <p class="hint">Registration is on gdg.community.dev and needs a Google account.</p>
+          </div>
+        ) : (
+          <div class="next-ed">
+            <p class="next-ed-title">
+              <strong>The next DevFest Milano will be announced here.</strong> In recent years the call for speakers
+              opened in spring or summer.
+            </p>
+          </div>
+        )
+      }
+      {
+        !nextEd && (
+          <div class="stay-hero">
+            <StayInTouch tone="dark" id="stay-devfest" />
+          </div>
+        )
+      }
       <div class="btn-row cta">
-        <a class="btn btn--light" href={community.links.devfestSite} rel="noopener">Official DevFest 2026 site</a>
-        <a class="btn btn--ghost-dark" href="/speaker/">Propose a talk</a>
+        {
+          cfpOpen ? (
+            <a class="btn btn--ghost-dark" href={cfpOpen.url} rel="noopener">
+              Propose a talk for DevFest {cfpOpen.year}
+              <span class="ext" aria-hidden="true">↗</span>
+            </a>
+          ) : (
+            <a class="btn btn--ghost-dark" href="/speaker/">Speak at a meetup</a>
+          )
+        }
+        <a class="btn btn--ghost-dark" href="/sponsor/">Sponsor or host DevFest</a>
       </div>
     </div>
   </section>
@@ -30,15 +96,21 @@ import { heldEditions, missingEditions, editionPath, formatDateEn, community, to
               <span class={`y mono ${idx === 0 ? 'is-latest' : ''}`}>{e.year}</span>
               <span class="info">
                 <strong>
-                  {formatDateEn(e.date!)}{e.date! >= today && ' (next edition)'}
+                  {formatDateEn(e.date!)}
+                  {e.date! >= today && ' (next edition)'}
                 </strong>
-                <span>{e.venue?.name}, {e.venue?.city}</span>
-                {e.theme && <span class="muted">Theme: {e.theme.toLowerCase()}</span>}
+                {e.venue && <span>{[e.venue.name, e.venue.city].filter(Boolean).join(', ')}</span>}
+                {e.theme && (
+                  <span class="muted">
+                    Theme: <span lang={italianLang(e.theme)}>{e.theme}</span>
+                  </span>
+                )}
               </span>
               <span class="metrics mono">
-                {e.rsvp && <span>{e.rsvp} registrations</span>}
-                <span>{e.sessions.length} sessions</span>
-                <span>{e.speakers.length} speakers</span>
+                {typeof e.rsvp === 'number' && <span>{e.rsvp} registered</span>}
+                {typeof e.checkins === 'number' && <span>{e.checkins} attended</span>}
+                {e.sessions.length > 0 && <span>{e.sessions.length} sessions</span>}
+                {e.speakers.length > 0 && <span>{e.speakers.length} speakers</span>}
               </span>
             </a>
           </li>
@@ -64,15 +136,44 @@ import { heldEditions, missingEditions, editionPath, formatDateEn, community, to
   .cta {
     margin-top: 1.25rem;
   }
+  .ext {
+    margin-left: 0.35rem;
+    font-size: 0.9em;
+  }
+  .next-ed {
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+    margin-top: 1.25rem;
+    max-width: 44rem;
+  }
+  .next-ed-title {
+    margin: 0;
+    color: var(--graphite-ink);
+  }
+  .hint {
+    margin: 0 !important;
+    font-size: 0.8rem !important;
+  }
+  .stay-hero {
+    margin-top: 1.25rem;
+    max-width: 44rem;
+  }
   .body {
     padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
   }
+  /* No overflow: hidden, so focus rings are not clipped; rows round their own corners. */
   .editions {
     border: 1px solid var(--line);
     border-radius: 0.9rem;
     background: var(--paper);
-    overflow: hidden;
     min-width: 0;
+  }
+  .editions li:first-child a {
+    border-radius: 0.9rem 0.9rem 0 0;
+  }
+  .editions li:last-child a {
+    border-radius: 0 0 0.9rem 0.9rem;
   }
   .editions li + li {
     border-top: 1px solid var(--line);
