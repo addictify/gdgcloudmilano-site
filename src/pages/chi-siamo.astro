@@ -41,7 +41,7 @@ const initialsOf = (name: string) =>
     strip.length > 0 && (
       <section class="strip" aria-label="Photos from our events">
         <div class="wrap">
-          <PhotoGrid photos={strip} linkTo="/photos/" rowHeight={12} />
+          <PhotoGrid photos={strip} linkTo="/photos/" columns={4} />
         </div>
       </section>
     )
@@ -52,7 +52,10 @@ const initialsOf = (name: string) =>
       <div class="col-left">
         <div class="prose" aria-labelledby="mission">
           <h2 id="mission">What we do</h2>
-          <p>{community.mission}</p>
+          <p>
+            You leave each event with something to try at work the next day: you see the technology running in a live demo
+            or use it yourself in a hands-on lab, and you meet people in Milan who work with the same tools.
+          </p>
           <ul class="activity-list">
             <li>Evening meetups with speakers from companies and communities, in person and online.</li>
             <li>Workshops and Cloud Study Jams with hands-on labs.</li>
@@ -64,7 +67,7 @@ const initialsOf = (name: string) =>
             we take part in the Google Developer Groups program.
           </p>
           <div class="btn-row cta">
-            <a class="btn" href={REGISTRATION_URL} rel="noopener">Register for events</a>
+            <a class="btn" href={REGISTRATION_URL} rel="noopener">Join on GDG</a>
             <a class="btn btn--quiet" href="/organizer/">Become an organizer</a>
           </div>
         </div>
@@ -72,7 +75,8 @@ const initialsOf = (name: string) =>
         <section class="organizers" aria-labelledby="team">
           <h2 id="team">Organizers</h2>
           <p class="muted small">
-            The official list is on the <a href={REGISTRATION_URL} rel="noopener">GDG Cloud Milano page</a>.
+            The official list is on our chapter page on gdg.community.dev:{' '}
+            <a href={REGISTRATION_URL} rel="noopener">Join on GDG</a>
           </p>
           <ul class="people">
             {
@@ -85,16 +89,16 @@ const initialsOf = (name: string) =>
                       <span class="muted">{p.role}, {p.company}</span>
                     </div>
                   </div>
-                  <a class="join-link" href="/organizer/">Join the team</a>
                 </li>
               ))
             }
           </ul>
+          <p class="join-team"><a class="join-link" href="/organizer/">Join the team</a></p>
         </section>
       </div>
 
-      <section aria-labelledby="storia">
-        <h2 id="storia">Our history</h2>
+      <section aria-labelledby="history">
+        <h2 id="history">Our history</h2>
         <ol class="history">
           {
             milestones.map((m) => (
@@ -207,8 +211,14 @@ const initialsOf = (name: string) =>
     display: block;
     font-size: 0.8rem;
   }
+  .join-team {
+    margin-top: 0.6rem;
+  }
   .join-link {
-    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-size: 0.9rem;
     font-weight: 600;
     text-decoration: none;
   }

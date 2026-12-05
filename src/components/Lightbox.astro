@@ -1,6 +1,6 @@
 ---
-// One viewer per page. It opens from any [data-gallery] [data-photo] button and
-// moves between the photos of that gallery only.
+// One viewer per page. It opens from any [data-gallery] [data-photo] link and
+// moves between the photos of that gallery only. It has no animation, so reduced motion needs nothing extra.
 ---
 
 <dialog id="lightbox" aria-label="Photo viewer">
@@ -21,28 +21,34 @@
   const cap = document.getElementById('lb-cap');
 
   if (dialog && img && cap) {
-    let items: HTMLButtonElement[] = [];
+    let items: HTMLElement[] = [];
     let index = 0;
+
+    const srcOf = (el: HTMLElement) => el.dataset.src || el.getAttribute('href') || '';
 
     const show = (i: number) => {
       index = (i + items.length) % items.length;
       const el = items[index];
-      img.src = el.dataset.src ?? '';
+      img.src = srcOf(el);
       img.alt = el.dataset.alt ?? '';
       img.width = Number(el.dataset.w) || 0;
       img.height = Number(el.dataset.h) || 0;
       cap.textContent = `${(el.dataset.alt ?? '').replace(/, photo \d+ of \d+$/, '')} (${index + 1} of ${items.length})`;
       const next = items[(index + 1) % items.length];
-      if (next?.dataset.src) new Image().src = next.dataset.src;
+      if (next) new Image().src = srcOf(next);
     };
 
+    // Tiles are links to the full image, so they work without JavaScript. A plain click opens the
+    // viewer instead; Ctrl/Cmd/Shift/middle clicks keep the browser's own behaviour.
     document.addEventListener('click', (e) => {
-      const btn = (e.target as Element).closest<HTMLButtonElement>('[data-gallery] [data-photo]');
-      if (!btn) return;
-      const gallery = btn.closest('[data-gallery]')!;
-      items = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-photo]'));
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const tile = (e.target as Element).closest<HTMLElement>('[data-gallery] [data-photo]');
+      if (!tile) return;
+      e.preventDefault();
+      const gallery = tile.closest('[data-gallery]')!;
+      items = Array.from(gallery.querySelectorAll<HTMLElement>('[data-photo]'));
       dialog.showModal();
-      show(items.indexOf(btn));
+      show(items.indexOf(tile));
       document.documentElement.style.overflow = 'hidden';
     });
 
@@ -55,10 +61,14 @@
     dialog.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') show(index - 1);
       if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'Home') show(0);
+      if (e.key === 'End') show(items.length - 1);
     });
     dialog.addEventListener('close', () => {
       document.documentElement.style.overflow = '';
       img.removeAttribute('src');
+      // Return focus to the photo last shown, so keyboard users keep their place in the gallery.
+      items[index]?.focus();
     });
   }
 </script>

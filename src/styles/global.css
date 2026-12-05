@@ -1,6 +1,8 @@
 @import '@fontsource-variable/inter/index.css';
 
 :root {
+  /* The design is light only: keep native form controls and scrollbars light on dark-mode systems. */
+  color-scheme: light;
   /* Architectural Graphite (Proposta C): 90% architectural neutrals, 8% cobalt actions, 2% GDG signals. */
   --paper: #ffffff;
   --surface: #f6f7f9;
@@ -85,6 +87,12 @@ h3 {
   line-height: 1.28;
   letter-spacing: -0.01em;
 }
+@media (max-width: 48rem) {
+  /* Keep a clear step between the page title (h1, at least 1.75rem) and section titles. */
+  h2 {
+    font-size: 1.25rem;
+  }
+}
 
 p {
   margin: 0;
@@ -99,6 +107,33 @@ a {
 }
 a:hover {
   color: var(--blue-700);
+}
+
+/* Links that leave the site get a small arrow. The text stays the same; the arrow is silent for screen readers. */
+a[href^="http"]:not([href*="//gdgcloudmilano.it"]):not([href*="//www.gdgcloudmilano.it"]):not(:has(img))::after {
+  content: '\2197';
+  content: '\2197' / '';
+  display: inline-block;
+  margin-left: 0.2em;
+  font-size: 0.8em;
+  line-height: 1;
+  text-decoration: none;
+  opacity: 0.75;
+}
+.btn[href^="http"]::after {
+  margin-left: 0;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
 
 :focus-visible {
@@ -248,7 +283,8 @@ ol {
   min-height: 2.5rem;
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
-  border: 1px solid var(--line);
+  /* #7c8491 keeps the chip outline above 3:1 on white and on the light surface grey. */
+  border: 1px solid #7c8491;
   background: var(--paper);
   color: var(--muted);
   font: 500 0.8rem/1 var(--body);
@@ -257,7 +293,7 @@ ol {
 }
 .filter-chip:hover {
   color: var(--ink);
-  border-color: #cbd5e1;
+  border-color: var(--ink);
 }
 .filter-chip[aria-pressed='true'] {
   background: var(--ink);

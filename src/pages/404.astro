@@ -1,8 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import { community, upcomingEvents, eventPath, formatDateEn } from '../lib/data';
+
+const next = upcomingEvents[0] ?? null;
 ---
 
-<Base title="Page not found" description="The page you are looking for does not exist.">
+<Base title="Page not found" description="The page you are looking for does not exist." noindex>
   <section class="hero-band">
     <div class="wrap page-head">
       <h1>Page not found</h1>
@@ -13,6 +16,35 @@ import Base from '../layouts/Base.astro';
       </div>
     </div>
   </section>
+
+  <section class="wrap exits" aria-labelledby="exits-title">
+    <h2 id="exits-title">You might be looking for</h2>
+    <ul>
+      {
+        next && (
+          <li>
+            <a href={eventPath(next)}>
+              <strong>Next event: {next.title}</strong>
+              <span>{formatDateEn(next.date)}</span>
+            </a>
+          </li>
+        )
+      }
+      <li>
+        <a href="/speaker/">
+          <strong>Propose a talk</strong>
+          <span>Meetups and the DevFest call for speakers</span>
+        </a>
+      </li>
+      <li>
+        <a href={community.links.telegram} rel="noopener">
+          <strong>Ask in the Telegram group</strong>
+          <span>The community chat, for questions and event news</span>
+        </a>
+      </li>
+    </ul>
+  </section>
+
   <div class="skyline" aria-hidden="true">
     <img src="/images/brand/gdg-cloud-milano-skyline.webp" alt="" width="1600" height="534" decoding="async" />
   </div>
@@ -27,5 +59,53 @@ import Base from '../layouts/Base.astro';
   }
   .cta {
     margin-top: 1.25rem;
+  }
+  .exits {
+    padding-top: clamp(1.75rem, 4vw, 3rem);
+  }
+  .exits h2 {
+    font-size: 1.15rem;
+    margin-bottom: 0.85rem;
+  }
+  .exits ul {
+    display: grid;
+    gap: 0.6rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+  .exits a {
+    display: grid;
+    gap: 0.2rem;
+    align-content: start;
+    height: 100%;
+    padding: 0.9rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .exits a {
+    position: relative;
+    padding-right: 2.25rem;
+  }
+  /* The global external-link arrow sits in the corner instead of becoming a grid row. */
+  .exits a::after {
+    position: absolute;
+    top: 0.95rem;
+    right: 1rem;
+  }
+  .exits a:hover {
+    border-color: var(--blue-600);
+  }
+  .exits a:hover strong {
+    color: var(--blue-ink);
+  }
+  .exits strong {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
+  .exits span {
+    font-size: 0.85rem;
+    color: var(--muted);
   }
 </style>

@@ -5,6 +5,14 @@ interface Props {
   events: CommunityEvent[];
 }
 const { events } = Astro.props;
+
+// "Online event" already says where it happens, so ", online" is only added to other kinds.
+const detailOf = (e: CommunityEvent) => {
+  const kind = KIND_LABEL_EN[e.kind] ?? e.kind;
+  if (e.venue) return [kind, e.venue.name, e.venue.city].filter(Boolean).join(', ');
+  if (e.format === 'online' && !/online/i.test(kind)) return `${kind}, online`;
+  return kind;
+};
 ---
 
 <ul class="events">
@@ -31,10 +39,7 @@ const { events } = Astro.props;
             <time class="mono" datetime={e.date}>{formatDateEn(e.date)}</time>
             <div class="what">
               <strong>{e.title}</strong>
-              <span>
-                {KIND_LABEL_EN[e.kind] ?? e.kind}
-                {e.venue ? `, ${e.venue.name}, ${e.venue.city}` : e.format === 'online' ? ', online' : ''}
-              </span>
+              <span>{detailOf(e)}</span>
             </div>
             <div class="tail">
               {upcoming && <span class="badge-up">Upcoming</span>}
@@ -51,8 +56,20 @@ const { events } = Astro.props;
     border: 1px solid var(--line);
     border-radius: 0.85rem;
     background: var(--paper);
-    overflow: hidden;
     min-width: 0;
+  }
+  /* No overflow clipping on the list, so the corners are rounded on the rows instead. */
+  .events li:first-child .row-link {
+    border-radius: calc(0.85rem - 1px) calc(0.85rem - 1px) 0 0;
+  }
+  .events li:last-child .row-link {
+    border-radius: 0 0 calc(0.85rem - 1px) calc(0.85rem - 1px);
+  }
+  .events li:only-child .row-link {
+    border-radius: calc(0.85rem - 1px);
+  }
+  .row-link:focus-visible {
+    outline-offset: -3px;
   }
   .events li[hidden] {
     display: none;

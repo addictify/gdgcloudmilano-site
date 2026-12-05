@@ -33,7 +33,7 @@ const GROUP_NAME: Record<string, string> = {
     </button>
     {
       GROUPS_EN.map((g) => (
-        <button type="button" class="filter-chip" data-filter={g.id} aria-pressed="false">
+        <button type="button" class="filter-chip" data-filter={g.id} data-label={g.label} aria-pressed="false">
           <span class={`mark mark--${g.id}`} aria-hidden="true" />
           {g.label}
         </button>
@@ -56,7 +56,16 @@ const GROUP_NAME: Record<string, string> = {
       {
         yearsAsc.map((y, row) => {
           const yearItems = byYear.get(y) ?? [];
-          if (yearItems.length === 0) return null;
+          if (yearItems.length === 0) {
+            // A year without recorded events stays visible, so the gap is not hidden.
+            return (
+              <div class="row row--none">
+                <span class="year mono">{y}</span>
+                <span class="none-note">No events recorded</span>
+                <span class="year-total mono">0</span>
+              </div>
+            );
+          }
           return (
             <div class="row" data-year-row style={`--row:${row}`}>
               <span class="year mono">{y}</span>
@@ -64,8 +73,8 @@ const GROUP_NAME: Record<string, string> = {
                 {months.map((_, m) => {
                   const here = byCell.get(cellKey(y, m)) ?? [];
                   return (
-                    <div class="cell">
-                      {here.length === 0 && <span class="empty" aria-hidden="true" />}
+                    <div class="cell" data-cell>
+                      <span class="empty" aria-hidden="true" hidden={here.length > 0} />
                       {here.map((item) => (
                         <a
                           class={`dot mark mark--${item.group}`}
@@ -109,7 +118,14 @@ const GROUP_NAME: Record<string, string> = {
     {
       yearsDesc.map((y, idx) => {
         const yearItems = [...(byYear.get(y) ?? [])].reverse();
-        if (yearItems.length === 0) return null;
+        if (yearItems.length === 0) {
+          return (
+            <div class="yr-none">
+              <span class="yr-num mono">{y}</span>
+              <span>No events recorded</span>
+            </div>
+          );
+        }
         return (
           <details class="yr-acc" open={idx === 0} data-acc-year={y}>
             <summary class="yr-sum">
@@ -155,6 +171,7 @@ const GROUP_NAME: Record<string, string> = {
       ))
     }
   </ul>
+  <p class="sr-only" aria-live="polite" data-tl-status></p>
   <span id="timeline-end"></span>
 </div>
 
@@ -186,22 +203,38 @@ const GROUP_NAME: Record<string, string> = {
         const filter = btn.dataset.filter ?? 'all';
         buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
 
-        // Desktop matrix filter
-        let firstVisibleDot: HTMLAnchorElement | null = null;
+        // Desktop matrix filter. Rows run oldest to newest, so the last match is the latest event.
+        let latestVisibleDot: HTMLAnchorElement | null = null;
+        let total = 0;
         root.querySelectorAll<HTMLElement>('[data-year-row]').forEach((row) => {
           let visibleCount = 0;
-          row.querySelectorAll<HTMLAnchorElement>('.dot').forEach((dot) => {
-            const match = filter === 'all' || dot.dataset.group === filter;
-            dot.hidden = !match;
-            if (match) {
-              visibleCount += 1;
-              firstVisibleDot = dot;
-            }
+          row.querySelectorAll<HTMLElement>('[data-cell]').forEach((cell) => {
+            let inCell = 0;
+            cell.querySelectorAll<HTMLAnchorElement>('.dot').forEach((dot) => {
+              const match = filter === 'all' || dot.dataset.group === filter;
+              dot.hidden = !match;
+              if (match) {
+                inCell += 1;
+                latestVisibleDot = dot;
+              }
+            });
+            // A cell with no visible event shows the same small placeholder as an empty month.
+            const placeholder = cell.querySelector<HTMLElement>('.empty');
+            if (placeholder) placeholder.hidden = inCell > 0;
+            visibleCount += inCell;
           });
           const totalEl = row.querySelector<HTMLElement>('[data-year-total]');
           if (totalEl) totalEl.textContent = String(visibleCount);
+          row.classList.toggle('is-zero', visibleCount === 0);
+          total += visibleCount;
         });
-        if (firstVisibleDot) showCaption(firstVisibleDot);
+        if (latestVisibleDot) showCaption(latestVisibleDot);
+
+        const status = root.querySelector<HTMLElement>('[data-tl-status]');
+        if (status) {
+          const what = filter === 'all' ? 'all event types' : (btn.dataset.label ?? filter);
+          status.textContent = `Showing ${total} ${total === 1 ? 'event' : 'events'}: ${what}.`;
+        }
 
         // Mobile accordion filter
         root.querySelectorAll<HTMLDetailsElement>('.yr-acc').forEach((acc) => {
@@ -218,6 +251,12 @@ const GROUP_NAME: Record<string, string> = {
           if (countEl) countEl.textContent = String(count);
           acc.hidden = count === 0;
         });
+        // Keep one year open: if the open one was filtered out, open the newest visible year.
+        const accs = Array.from(root.querySelectorAll<HTMLDetailsElement>('.yr-acc'));
+        if (!accs.some((a) => a.open && !a.hidden)) {
+          const firstVisible = accs.find((a) => !a.hidden);
+          if (firstVisible) firstVisible.open = true;
+        }
       });
     });
   }
@@ -298,6 +337,26 @@ const GROUP_NAME: Record<string, string> = {
   .year-total {
     font-size: 0.8rem;
     color: var(--muted);
+  }
+  .row--none {
+    min-height: 2.25rem;
+    color: var(--muted);
+    background: var(--surface);
+  }
+  .row--none .year {
+    font-weight: 500;
+  }
+  .none-note {
+    font-size: 0.8rem;
+    padding-left: 0.5rem;
+  }
+  .row.is-zero .year,
+  .row.is-zero .year-total {
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .row.is-zero {
+    background: var(--surface);
   }
   .cell {
     display: flex;
@@ -406,8 +465,22 @@ const GROUP_NAME: Record<string, string> = {
   .yr-acc[hidden] {
     display: none;
   }
-  .yr-acc + .yr-acc {
+  .tl-mobile > * + * {
     border-top: 1px solid var(--line);
+  }
+  .yr-none {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .yr-none .yr-num {
+    font-weight: 500;
+    font-size: 0.9rem;
   }
   .yr-sum {
     display: flex;
