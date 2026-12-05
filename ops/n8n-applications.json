@@ -16,53 +16,68 @@
         0
       ],
       "notesInFlow": true,
-      "notes": "Credential: IMAP account of candidature@ on Register.it"
+      "notes": "Credential: IMAP account of candidature@ on Register.it. Also set Workflow settings > Error workflow (settings.errorWorkflow) to a workflow that alerts the organizers, so a failing run is not silent."
     },
     {
       "parameters": {
-        "jsCode": "// Parses the plain `key: value` body written by src/lib/applications.ts (toMailBody).\n// Only mail sent by the website (MAIL_FROM domain) is accepted. Keep SENDER in sync with MAIL_FROM.\nconst SENDER = '@send.gdgcloudmilano.it';\nconst BLOCKS = ['abstract', 'message'];\nconst out = [];\nfor (const item of $input.all()) {\n  const from = JSON.stringify(item.json.from ?? '').toLowerCase();\n  if (!from.includes(SENDER)) continue;\n  const text = item.json.textPlain || item.json.text || '';\n  // split() with a capture group alternates [head, name, body, name, body...]\n  const [head, ...longParts] = text.split(/^--- (\\w+) ---$/m);\n  const f = {};\n  for (const line of head.split('\\n')) {\n    const m = line.match(/^(\\w+): ?(.*)$/);\n    if (m && !(m[1] in f)) f[m[1]] = m[2].trim();\n  }\n  // Blocks may only fill the known long fields and never override the head.\n  for (let i = 0; i < longParts.length; i += 2) {\n    const name = longParts[i];\n    if (BLOCKS.includes(name) && !(name in f)) f[name] = (longParts[i + 1] || '').trim();\n  }\n  if (!f.type || !f.id || !f.email) continue;\n  out.push({ json: f });\n}\nreturn out;"
+        "jsCode": "// Parses the plain `key: value` body written by src/lib/applications.ts (toMailBody).\n// Accepted only when the From address is exactly on SENDER_DOMAIN and the token line\n// matches APPLICATIONS_SECRET (set on Vercel). Everything else goes to the \"unparsed\"\n// branch, which posts a notice to Telegram instead of dropping the mail silently.\nconst SENDER_DOMAIN = 'send.gdgcloudmilano.it'; // keep in sync with MAIL_FROM\nconst TOKEN = 'REPLACE_WITH_APPLICATIONS_SECRET'; // same value as APPLICATIONS_SECRET on Vercel\nconst KINDS = ['speaker', 'partner', 'organizer'];\nconst BLOCKS = ['abstract', 'message'];\n\n// The IMAP node gives `from` as a header string (\"Name <a@b>\") or, in resolved\n// format, as { value: [{ address }] }. Returns the bare address, or '' if ambiguous.\nfunction fromAddress(from) {\n  if (from && typeof from === 'object') {\n    const list = Array.isArray(from.value) ? from.value : [];\n    return list.length === 1 && typeof list[0].address === 'string' ? list[0].address.trim().toLowerCase() : '';\n  }\n  const s = String(from ?? '').trim();\n  // Name <addr>: take the angle address at the very end, so a display name that\n  // looks like an address (\"a@send.gdgcloudmilano.it\" <x@evil>) does not count.\n  const angle = s.match(/<([^<>\\s]+)>$/);\n  const addr = angle ? angle[1] : s;\n  return /^[^\\s@<>(),;:\"]+@[^\\s@<>(),;:\"]+$/.test(addr) ? addr.toLowerCase() : '';\n}\n\nconst out = [];\nfor (const item of $input.all()) {\n  const j = item.json;\n  const from = fromAddress(j.from);\n  const subject = String(j.subject ?? '');\n  const skip = (reason) =>\n    out.push({ json: { parsed: false, reason, from: from || JSON.stringify(j.from ?? ''), subject } });\n\n  if (from.split('@')[1] !== SENDER_DOMAIN) {\n    skip('sender');\n    continue;\n  }\n  // IMAP bodies often use CRLF. Normalise before matching line anchors.\n  const text = String(j.textPlain || j.text || '').replace(/\\r\\n?/g, '\\n');\n  // split() with a capture group alternates [head, name, body, name, body...]\n  const [head, ...longParts] = text.split(/^--- (\\w+) ---$/m);\n  const f = {};\n  for (const line of head.split('\\n')) {\n    const m = line.match(/^(\\w+): ?(.*)$/);\n    if (m && !(m[1] in f)) f[m[1]] = m[2].trim();\n  }\n  // Blocks may only fill the known long fields and never override the head.\n  for (let i = 0; i < longParts.length; i += 2) {\n    const name = longParts[i];\n    if (BLOCKS.includes(name) && !(name in f)) f[name] = (longParts[i + 1] || '').trim();\n  }\n  if (TOKEN.startsWith('REPLACE_') || f.token !== TOKEN) {\n    skip('token');\n    continue;\n  }\n  delete f.token;\n  if (!KINDS.includes(f.type) || !f.id || !f.email) {\n    skip('format');\n    continue;\n  }\n  out.push({ json: { ...f, parsed: true } });\n}\nreturn out;"
       },
       "id": "a1000000-0000-4000-8000-000000000002",
       "name": "Parse submission",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        260,
+        240,
+        0
+      ],
+      "notesInFlow": true,
+      "notes": "Set TOKEN to the APPLICATIONS_SECRET value from Vercel."
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "b1000000-0000-4000-8000-000000000001",
+              "leftValue": "={{ $json.parsed }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a1000000-0000-4000-8000-000000000003",
+      "name": "Parsed?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        480,
         0
       ]
     },
     {
       "parameters": {
-        "jsCode": "// Telegram HTML parse mode: escape user text.\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nreturn $input.all().map((item) => {\n  const f = item.json;\n  const lines = f.type === 'speaker'\n    ? [`<b>New talk proposal</b> <code>${esc(f.id)}</code>`, `${esc(f.title)}`, `${esc(f.name)}, ${esc(f.format)}, ${esc(f.level)}`, esc(f.availability || '')]\n    : [`<b>New partnership message</b> <code>${esc(f.id)}</code>`, `${esc(f.organization)}`, `${esc(f.name)}`, esc((f.message || '').slice(0, 300))];\n  lines.push('Reply from the candidature@ mailbox: it goes straight to the sender.');\n  // Values go to Google Sheets: neutralise anything a spreadsheet would read as a formula.\n  const cell = (v) => (/^[=+\\-@\\t\\r]/.test(String(v)) ? \"'\" + v : v);\n  const safe = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, cell(v)]));\n  return { json: { ...safe, telegram: lines.filter(Boolean).join('\\n') } };\n});"
+        "jsCode": "// Builds the Sheet row and the Telegram text (HTML parse mode: escape user text).\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\n// Values go to Google Sheets: neutralise anything a spreadsheet would read as a formula,\n// also after leading whitespace. The Sheets node writes RAW values as a second guard.\nconst cell = (v) => (/^\\s*[=+\\-@]/.test(String(v)) || /^[\\t\\r\\n]/.test(String(v)) ? \"'\" + v : v);\nconst TITLES = { speaker: 'New talk proposal', partner: 'New partnership message', organizer: 'New organizer application' };\nreturn $input.all().map((item) => {\n  const f = item.json;\n  const flag = f.flag === 'suspect' ? '[suspect: honeypot filled or sent very fast] ' : '';\n  const head = `${esc(flag)}<b>${TITLES[f.type] || 'New submission'}</b> <code>${esc(f.id)}</code>`;\n  const lines =\n    f.type === 'speaker'\n      ? [head, esc(f.title), `${esc(f.name)}, ${esc(f.format)}, ${esc(f.level)}`, esc(f.availability || '')]\n      : f.type === 'partner'\n        ? [head, esc(f.organization), esc(f.name), esc((f.message || '').slice(0, 300))]\n        : [head, esc(f.name), esc((f.message || '').slice(0, 300)), esc(f.link || '')];\n  lines.push('Reply from the candidature@ mailbox: it goes straight to the sender.');\n  const safe = Object.fromEntries(Object.entries(f).map(([k, v]) => [k, typeof v === 'string' ? cell(v) : v]));\n  return { json: { ...safe, telegram: lines.filter(Boolean).join('\\n') } };\n});"
       },
-      "id": "a1000000-0000-4000-8000-000000000003",
-      "name": "Build Telegram text",
+      "id": "a1000000-0000-4000-8000-000000000004",
+      "name": "Build row",
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        520,
-        0
+        720,
+        -100
       ]
-    },
-    {
-      "parameters": {
-        "chatId": "REPLACE_WITH_ORGANIZERS_CHAT_ID",
-        "text": "={{ $json.telegram }}",
-        "additionalFields": {
-          "parse_mode": "HTML",
-          "appendAttribution": false
-        }
-      },
-      "id": "a1000000-0000-4000-8000-000000000004",
-      "name": "Telegram",
-      "type": "n8n-nodes-base.telegram",
-      "typeVersion": 1.2,
-      "position": [
-        780,
-        -80
-      ],
-      "notesInFlow": true,
-      "notes": "Credential: Telegram bot added to the organizers group. Set the group chat id."
     },
     {
       "parameters": {
@@ -83,6 +98,7 @@
             "id": "={{ $json.id }}",
             "received": "={{ $json.received }}",
             "type": "={{ $json.type }}",
+            "flag": "={{ $json.flag || '' }}",
             "name": "={{ $json.name }}",
             "email": "={{ $json.email }}",
             "organization": "={{ $json.organization || '' }}",
@@ -95,18 +111,84 @@
             "status": "new"
           }
         },
-        "options": {}
+        "options": {
+          "cellFormat": "RAW"
+        }
       },
       "id": "a1000000-0000-4000-8000-000000000005",
       "name": "Google Sheets",
       "type": "n8n-nodes-base.googleSheets",
       "typeVersion": 4.5,
       "position": [
-        780,
-        80
+        960,
+        -100
       ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput",
       "notesInFlow": true,
-      "notes": "Credential: Google Sheets OAuth. First row of the 'Applications' tab must hold the column names above."
+      "notes": "Credential: Google Sheets OAuth. First row of the 'Applications' tab must hold the column names above. Runs before Telegram; on failure Telegram still posts, with a warning."
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_ORGANIZERS_CHAT_ID",
+        "text": "={{ $('Build row').item.json.telegram + ($json.error ? '\\n\\n<b>Warning:</b> the Google Sheets append failed. Add this row by hand.' : '') }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
+      },
+      "id": "a1000000-0000-4000-8000-000000000006",
+      "name": "Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1200,
+        -100
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput",
+      "notesInFlow": true,
+      "notes": "Credential: Telegram bot added to the organizers group. Set the group chat id."
+    },
+    {
+      "parameters": {
+        "jsCode": "// Mail that did not pass the checks: tell the organizers instead of dropping it silently.\nconst esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');\nconst WHY = {\n  sender: 'the sender is not the website',\n  token: 'the token is missing or wrong',\n  format: 'the body is not in the expected format',\n};\nreturn $input.all().map((item) => ({\n  json: {\n    telegram: [\n      '<b>Unparsed mail in candidature@</b>',\n      `From: ${esc(String(item.json.from).slice(0, 200))}`,\n      `Subject: ${esc(String(item.json.subject).slice(0, 200))}`,\n      `Reason: ${esc(WHY[item.json.reason] || item.json.reason)}`,\n      'It was marked as read. Open the mailbox to check it.',\n    ].join('\\n'),\n  },\n}));"
+      },
+      "id": "a1000000-0000-4000-8000-000000000007",
+      "name": "Unparsed notice",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        720,
+        120
+      ]
+    },
+    {
+      "parameters": {
+        "chatId": "REPLACE_WITH_ORGANIZERS_CHAT_ID",
+        "text": "={{ $json.telegram }}",
+        "additionalFields": {
+          "parse_mode": "HTML",
+          "appendAttribution": false
+        }
+      },
+      "id": "a1000000-0000-4000-8000-000000000008",
+      "name": "Telegram (unparsed)",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        960,
+        120
+      ],
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 5000,
+      "notesInFlow": true,
+      "notes": "Same credential and chat id as the Telegram node."
     }
   ],
   "connections": {
@@ -125,23 +207,58 @@
       "main": [
         [
           {
-            "node": "Build Telegram text",
+            "node": "Parsed?",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Build Telegram text": {
+    "Parsed?": {
+      "main": [
+        [
+          {
+            "node": "Build row",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Unparsed notice",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build row": {
+      "main": [
+        [
+          {
+            "node": "Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Sheets": {
       "main": [
         [
           {
             "node": "Telegram",
             "type": "main",
             "index": 0
-          },
+          }
+        ]
+      ]
+    },
+    "Unparsed notice": {
+      "main": [
+        [
           {
-            "node": "Google Sheets",
+            "node": "Telegram (unparsed)",
             "type": "main",
             "index": 0
           }

@@ -1,0 +1,62 @@
+---
+// Result pages for form submissions sent without JavaScript. The endpoint redirects here:
+// /apply/sent/<kind>/ when the confirmation mail went out, /apply/received/<kind>/ when it did not.
+// noindex through X-Robots-Tag in vercel.json, and left out of the sitemap.
+import Base from '../../../layouts/Base.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+import { FORMS, type FormKind } from '../../../lib/applications';
+import { community } from '../../../lib/data';
+
+export function getStaticPaths() {
+  return (Object.keys(FORMS) as FormKind[]).flatMap((kind) =>
+    (['sent', 'received'] as const).map((status) => ({ params: { status, kind } })),
+  );
+}
+
+const { status, kind } = Astro.params as { status: 'sent' | 'received'; kind: FormKind };
+const def = FORMS[kind];
+const confirmed = status === 'sent';
+// Same accent colour as the form page (JoinLayout tone).
+const accent = { speaker: 'var(--blue)', partner: 'var(--green)', organizer: 'var(--amber)' }[kind];
+---
+
+<Base title={def.sentTitle} description="Your message reached the GDG Cloud Milano organizers.">
+  <section class="hero-band">
+    <div class="wrap page-head">
+      <h1>{def.sentTitle}</h1>
+      <p>
+        {
+          confirmed
+            ? 'We sent a confirmation to your email. Check your spam folder if it does not arrive.'
+            : 'Your message reached the team, so you do not need to send it again. A confirmation email may not arrive.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap body" style={`--accent: ${accent}`}>
+    <NextSteps steps={def.nextSteps} />
+    <p class="more">
+      Questions in the meantime? Write to <a href={`mailto:${community.links.email}`}>{community.links.email}</a>.
+    </p>
+    <div class="btn-row">
+      <a class="btn btn--ink" href={def.page}>Back to the page</a>
+      <a class="btn btn--quiet" href="/">Go to the home page</a>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .body {
+    display: grid;
+    gap: 1rem;
+    max-width: 40rem;
+    padding-block: clamp(1.75rem, 4.5vw, 3.5rem);
+  }
+  .body :global(h2) {
+    margin: 0;
+  }
+  .more {
+    margin: 0.5rem 0 0;
+  }
+</style>

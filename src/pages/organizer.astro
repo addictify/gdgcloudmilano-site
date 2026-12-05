@@ -1,17 +1,25 @@
 ---
 import JoinLayout from '../layouts/JoinLayout.astro';
-import { community } from '../lib/data';
+import ApplyForm from '../components/ApplyForm.astro';
+import NextSteps from '../components/NextSteps.astro';
+import { community, photoGroupTitle } from '../lib/data';
+
+// Events our organizers attended, from the "Out and about" galleries on /photos/.
+const trips = ['gdg-leads-summit-2022', 'io-connect-amsterdam-2023', 'io-connect-berlin-2024', 'gdg-summit-emea-2025'].map(
+  photoGroupTitle,
+);
+const tripText = `${trips.slice(0, -1).join('; ')} and ${trips.at(-1)}`;
 ---
 
 <JoinLayout
-  title="Become an organizer"
-  description="GDG Cloud Milano is looking for volunteer organizers for meetups, workshops, and DevFest Milano."
+  title="Volunteer as an organizer"
+  description="Volunteer as an organizer at GDG Cloud Milano: help run meetups, workshops and DevFest Milano."
   heading="Become an organizer"
   intro="Our events are run by a small group of volunteers. We are looking for people who want to build the community with us."
   tone="amber"
 >
   <Fragment slot="actions">
-    <a class="btn btn--light" href={`mailto:${community.links.email}`}>Email us</a>
+    <a class="btn btn--light" href="#apply">Apply to join</a>
     <a class="btn btn--ghost-dark" href={community.links.telegram} rel="noopener">Message us on Telegram</a>
   </Fragment>
 
@@ -37,20 +45,45 @@ import { community } from '../lib/data';
     <li>You decide how much time to give. We plan around what each person can offer.</li>
   </ul>
 
+  <ApplyForm
+    kind="organizer"
+    heading="Tell us about yourself"
+    lead="A few lines are enough. We will reply and set up a chat."
+    submitLabel="Send"
+    successTitle="Thank you for offering to help."
+  />
+
   <Fragment slot="aside">
-    <h2 id="how">How to apply</h2>
-    <p>
-      Email us, or write to us on Telegram or LinkedIn. Introduce yourself in a few lines and tell us what you would
-      like to do. Then we will set up a chat.
+    <NextSteps
+      steps={[
+        { title: 'You introduce yourself', text: 'A few lines in the form. You get a confirmation email.' },
+        { title: 'We reply within 7 days', text: 'An organizer writes back to set up a chat.' },
+        { title: 'We meet', text: 'We tell you how the team works and find something that fits the time you have.' },
+      ]}
+    />
+    <h2 class="later">Beyond Milan</h2>
+    <p class="small">
+      Our organizers have represented the community at GDG and Google events in Europe: {tripText}.{' '}
+      <a href="/photos/#out-and-about">See the photos</a>.
     </p>
-    <ul class="links">
-      <li><a href={`mailto:${community.links.email}`}>{community.links.email}</a></li>
-      <li><a href={community.links.telegram} rel="noopener">Telegram</a></li>
-      <li><a href={community.links.linkedin} rel="noopener">LinkedIn</a></li>
-      <li><a href={community.links.instagram} rel="noopener">Instagram</a></li>
-    </ul>
+    <h2 class="later">Prefer to talk first?</h2>
+    <p class="small">
+      Write to us on <a href={community.links.telegram} rel="noopener">Telegram</a> or at{' '}
+      <a href={`mailto:${community.links.email}`}>{community.links.email}</a>. You can also follow us on{' '}
+      <a href={community.links.linkedin} rel="noopener">LinkedIn</a> and{' '}
+      <a href={community.links.instagram} rel="noopener">Instagram</a>.
+    </p>
     <p class="muted small">
       Want to attend events instead? <a href={community.registrationUrl} rel="noopener">Register on GDG</a>.
     </p>
   </Fragment>
 </JoinLayout>
+
+<style>
+  h2.later.later {
+    margin-top: 1.75rem;
+  }
+  .small {
+    font-size: 0.88rem;
+  }
+</style>

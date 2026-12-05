@@ -22,4 +22,4 @@ jobs:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
           test -n "$HOOK" || { echo "VERCEL_DEPLOY_HOOK secret is not set"; exit 1; }
-          curl --fail --silent --show-error -X POST "$HOOK"
+          curl --retry 3 --max-time 30 --fail --silent --show-error -X POST "$HOOK"
