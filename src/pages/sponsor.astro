@@ -1,9 +1,11 @@
 ---
+import { FORMS_ENABLED } from '../lib/applications';
 import JoinLayout from '../layouts/JoinLayout.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
 import ApplyForm from '../components/ApplyForm.astro';
 import NextSteps from '../components/NextSteps.astro';
 import {
+  community,
   pastEditions,
   latestAttendedEdition,
   attendanceText,
@@ -34,9 +36,7 @@ const editionLines = pastEditions
   .filter((l): l is string => Boolean(l));
 
 const devfestReach = latest
-  ? typeof latest.checkins === 'number'
-    ? `the ${latest.checkins} developers who attended DevFest Milano ${latest.year}`
-    : `the ${latest.rsvp} developers registered for DevFest Milano ${latest.year}`
+  ? `the ${latest.rsvp} developers registered for DevFest Milano ${latest.year}`
   : 'developers at DevFest Milano';
 const meetupReach = sizes ? `, or ${sizes.min} to ${sizes.max} registered people at an evening meetup in your office` : '';
 const intro = `Put your team in front of ${devfestReach}${meetupReach}.`;
@@ -44,7 +44,7 @@ const intro = `Put your team in front of ${devfestReach}${meetupReach}.`;
 
 <JoinLayout
   title="Sponsor DevFest Milano or host a developer meetup in Milan"
-  description="Sponsor DevFest Milano or host an evening developer meetup in Milan with GDG Cloud Milano. Attendance figures, meetup sizes and past venues."
+  description="Sponsor DevFest Milano or host an evening developer meetup in Milan with GDG Cloud Milano. Registration figures, meetup sizes and past venues."
   heading="Sponsors and venues"
   intro={intro}
   tone="green"
@@ -72,7 +72,7 @@ const intro = `Put your team in front of ${devfestReach}${meetupReach}.`;
   <h2>Who you will meet</h2>
   <p>
     Developers, cloud engineers, data and AI people and students. Our community counts {members.text}; the two lists
-    overlap.
+    overlap. Our Telegram group has {community.stats.telegramMembers} members.
   </p>
   <ul>
     {editionLines.map((l) => <li>{l}</li>)}
@@ -81,14 +81,12 @@ const intro = `Put your team in front of ${devfestReach}${meetupReach}.`;
         <li>
           Evening meetups in {sizes.fromYear}–{sizes.lastYear}: {sizes.min} to {sizes.max} registrations, {sizes.median}{' '}
           at the median, across {sizes.count} events
-          {sizes.checkinsMin !== null &&
-            `; ${sizes.checkinsMin} to ${sizes.checkinsMax} people checked in where we recorded it`}
           .
         </li>
       )
     }
   </ul>
-  <p class="muted small">Registrations and check-ins as recorded on gdg.community.dev.</p>
+  <p class="muted small">Registrations as recorded on gdg.community.dev.</p>
 
   {
     hosts.length > 0 && (
@@ -127,7 +125,7 @@ const intro = `Put your team in front of ${devfestReach}${meetupReach}.`;
   <Fragment slot="aside">
     <NextSteps
       steps={[
-        { title: 'You tell us your idea', text: 'A few lines are enough. You get a confirmation email.' },
+        { title: 'You tell us your idea', text: FORMS_ENABLED ? 'A few lines are enough. You get a confirmation email.' : 'A few lines by email or on Telegram are enough.' },
         { title: 'We reply within 7 days', text: 'An organizer writes back, usually with questions or a proposed call.' },
         { title: 'We shape it together', text: 'Dates, format and what each side provides. No fixed package.' },
       ]}

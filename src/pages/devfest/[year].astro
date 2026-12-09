@@ -226,25 +226,12 @@ const jsonLd = {
                 </div>
               ) : (
                 <div class="meta-card">
-                  <dt class="mono">Attendance</dt>
+                  <dt class="mono">Registrations</dt>
                   <dd>
                     {attendance ? (
                       <>
-                        <strong class="rsvp-val">
-                          {typeof edition.checkins === 'number'
-                            ? `${edition.checkins} attended`
-                            : `${edition.rsvp} registered`}
-                        </strong>
-                        <span class="mono">
-                          {[
-                            typeof edition.checkins === 'number' && typeof edition.rsvp === 'number'
-                              ? `${edition.rsvp} registered`
-                              : '',
-                            edition.seats ? `${edition.seats} seats` : '',
-                          ]
-                            .filter(Boolean)
-                            .join(', ')}
-                        </span>
+                        <strong class="rsvp-val">{`${edition.rsvp} registered`}</strong>
+                        {edition.seats && <span class="mono">{`${edition.seats} seats`}</span>}
                       </>
                     ) : (
                       <strong>Not recorded</strong>

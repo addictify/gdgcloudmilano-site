@@ -111,6 +111,8 @@
   ],
   "stats": {
     "meetupMembers": 1149,
+    "telegramMembers": 370,
+    "telegramMembersAsOf": "2026-12-09",
     "gdgPlatformMembers": 878,
     "asOf": "2026-11-28",
     "gdgPlatformEvents": {

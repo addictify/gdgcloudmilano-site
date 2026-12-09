@@ -87,8 +87,12 @@ export interface Edition {
   speakers: Speaker[];
 }
 
-const events = eventsJson as unknown as CommunityEvent[];
-const editions = devfestJson as unknown as Edition[];
+// Owner decision (Dec 2026): show registrations only, never door check-ins.
+// The data files keep `checkins`; they are dropped here so no page can render them.
+const events = (eventsJson as unknown as CommunityEvent[]).map((e) =>
+  e.stats ? { ...e, stats: { registered: e.stats.registered } } : e,
+);
+const editions = (devfestJson as unknown as Edition[]).map(({ checkins: _checkins, ...e }) => e as Edition);
 
 /** Where people register. Every call to action points here. */
 export const REGISTRATION_URL = community.registrationUrl;
@@ -412,19 +416,16 @@ export function memberFigures() {
 /** Short community-size sentence for components that cannot compute it (e.g. OrganizerCall). */
 export const COMMUNITY_SIZE_TEXT = memberFigures().text;
 
-/** "462 registered, 276 attended (300 seats)"; parts are left out when the data is missing. */
+/** "462 registered (300 seats)", or null when the data is missing. Check-ins are never shown. */
 export function attendanceText(ed: Edition): string | null {
-  const parts: string[] = [];
-  if (typeof ed.rsvp === 'number') parts.push(`${fmtNum(ed.rsvp)} registered`);
-  if (typeof ed.checkins === 'number') parts.push(`${fmtNum(ed.checkins)} attended`);
-  if (parts.length === 0) return null;
-  return `${parts.join(', ')}${ed.seats ? ` (${fmtNum(ed.seats)} seats)` : ''}`;
+  if (typeof ed.rsvp !== 'number') return null;
+  return `${fmtNum(ed.rsvp)} registered${ed.seats ? ` (${fmtNum(ed.seats)} seats)` : ''}`;
 }
 
 const NUMBER_WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 export const numberWord = (n: number) => NUMBER_WORDS[n] ?? String(n);
 
-/** The latest DevFest that already took place and has attendance figures. */
+/** The latest DevFest that already took place and has registration figures. */
 export const latestAttendedEdition = pastEditions.find((e) => typeof e.rsvp === 'number') ?? null;
 
 /**
@@ -444,16 +445,12 @@ export function meetupSizes(fromYear: number) {
   if (regs.length === 0) return null;
   const mid = Math.floor(regs.length / 2);
   const median = regs.length % 2 ? regs[mid] : Math.round((regs[mid - 1] + regs[mid]) / 2);
-  const checkins = rows.filter((e) => typeof e.stats?.checkins === 'number').map((e) => e.stats!.checkins!);
   const lastYear = Math.max(...rows.map((e) => Number(e.date.slice(0, 4))));
   return {
     count: regs.length,
     min: regs[0],
     max: regs.at(-1)!,
     median,
-    checkinsMin: checkins.length ? Math.min(...checkins) : null,
-    checkinsMax: checkins.length ? Math.max(...checkins) : null,
-    checkinsCount: checkins.length,
     fromYear,
     lastYear,
   };

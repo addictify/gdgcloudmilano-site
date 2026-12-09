@@ -1,4 +1,5 @@
 ---
+import { FORMS_ENABLED } from '../lib/applications';
 import JoinLayout from '../layouts/JoinLayout.astro';
 import ApplyForm from '../components/ApplyForm.astro';
 import NextSteps from '../components/NextSteps.astro';
@@ -56,7 +57,7 @@ const tripText = `${trips.slice(0, -1).join('; ')} and ${trips.at(-1)}`;
   <Fragment slot="aside">
     <NextSteps
       steps={[
-        { title: 'You introduce yourself', text: 'A few lines in the form. You get a confirmation email.' },
+        { title: 'You introduce yourself', text: FORMS_ENABLED ? 'A few lines in the form. You get a confirmation email.' : 'A few lines by email or on Telegram.' },
         { title: 'We reply within 7 days', text: 'An organizer writes back to set up a chat.' },
         { title: 'We meet', text: 'We tell you how the team works and find something that fits the time you have.' },
       ]}

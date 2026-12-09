@@ -1,18 +1,23 @@
 ---
 import Base from '../layouts/Base.astro';
 import { community } from '../lib/data';
+import { FORMS_ENABLED } from '../lib/applications';
 
 const email = community.links.email;
 ---
 
 <Base
   title="Privacy notice"
-  description="How GDG Cloud Milano handles the details you send through the website forms."
+  description="How GDG Cloud Milano handles the personal details you send us."
 >
   <section class="hero-band">
     <div class="wrap page-head">
       <h1>Privacy notice</h1>
-      <p>What happens to the details you send us through the talk, partnership and organizer forms.</p>
+      <p>
+        {FORMS_ENABLED
+          ? 'What happens to the details you send us through the talk, partnership and organizer forms.'
+          : 'What happens to the details you send us by email or on Telegram.'}
+      </p>
     </div>
   </section>
 
@@ -24,6 +29,8 @@ const email = community.links.email;
         <a href={`mailto:${email}`}>{email}</a>.
       </p>
 
+      {FORMS_ENABLED ? (
+        <>
       <h2>What this website collects</h2>
       <p>
         Browsing the site sets no cookies and runs no analytics. The only personal details we collect are the ones you
@@ -61,6 +68,32 @@ const email = community.links.email;
         partnership or your joining the organizers, we keep what is needed to run it, for example the speaker name and talk title on the event page.
       </p>
 
+        </>
+      ) : (
+        <>
+      <h2>What this website collects</h2>
+      <p>
+        Browsing the site sets no cookies and runs no analytics, and the site has no forms. Vercel, which hosts it
+        (United States, with standard contractual clauses), keeps short-lived technical logs of each request.
+      </p>
+
+      <h2>When you write to us</h2>
+      <p>
+        If you email us or write to us on Telegram to propose a talk, offer a partnership or volunteer, we use what you
+        send only to reply and to organize what you ask about. We do not sell your details and do not use them for
+        marketing. Our mailbox is hosted by Register.it (Italy).
+      </p>
+
+      <h2>How long we keep them</h2>
+      <p>
+        We delete these messages 12 months after we receive them, or earlier if you ask. If we agree on a talk, a
+        partnership or your joining the organizers, we keep what is needed to run it, for example the speaker name and
+        talk title on the event page.
+      </p>
+
+        </>
+      )}
+
       <h2>Your rights</h2>
       <p>
         You can ask us to show, correct or delete your details, to limit their use, or to send them to you in a common
@@ -68,7 +101,7 @@ const email = community.links.email;
         authority, <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.
       </p>
 
-      <p class="muted small">Last updated: 5 December 2026.</p>
+      <p class="muted small">Last updated: 9 December 2026.</p>
     </section>
   </div>
 </Base>

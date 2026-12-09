@@ -108,7 +108,6 @@ const missingYears = missingEditions.map((e) => e.year).sort((a, b) => a - b);
               </span>
               <span class="metrics mono">
                 {typeof e.rsvp === 'number' && <span>{e.rsvp} registered</span>}
-                {typeof e.checkins === 'number' && <span>{e.checkins} attended</span>}
                 {e.sessions.length > 0 && <span>{e.sessions.length} sessions</span>}
                 {e.speakers.length > 0 && <span>{e.speakers.length} speakers</span>}
               </span>

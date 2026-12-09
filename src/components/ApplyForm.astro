@@ -6,6 +6,8 @@ import {
   MESSAGES,
   SENT_ANCHOR,
   TRAP_FIELD,
+  FORMS_ENABLED,
+  mailtoFor,
   clientMessages,
   type FormKind,
 } from '../lib/applications';
@@ -25,6 +27,21 @@ const fallbackSubject = encodeURIComponent(def.subjectPrefix);
 const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}`;
 ---
 
+{!FORMS_ENABLED && (
+<section class="apply" id={SENT_ANCHOR} aria-labelledby={`${SENT_ANCHOR}-title`} data-kind={kind} data-off>
+  <h2 id={`${SENT_ANCHOR}-title`}>{heading}</h2>
+  <p class="lead">Write to us by email or on Telegram. A few lines are enough; it helps if you include:</p>
+  <ul class="include">
+    {def.fields.filter((f) => f.name !== 'email').map((f) => <li>{f.label}{f.required ? '' : ' (optional)'}</li>)}
+  </ul>
+  <div class="actions">
+    <a class="btn btn--ink" href={mailtoFor(def, community.links.email)}>Email {community.links.email}</a>
+    <a class="btn btn--quiet" href={community.links.telegram} rel="noopener">Write on Telegram</a>
+  </div>
+  <p class="alt">We reply within 7 days.</p>
+</section>
+)}
+{FORMS_ENABLED && (
 <section class="apply" id={SENT_ANCHOR} aria-labelledby={`${SENT_ANCHOR}-title`} data-kind={kind}>
   <h2 id={`${SENT_ANCHOR}-title`}>{heading}</h2>
   <p class="lead" data-lead>{lead}</p>
@@ -138,6 +155,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
     </div>
   </form>
 </section>
+)}
 
 <script>
   import { ELAPSED_FIELD, ERROR_ANCHOR } from '../lib/applications';
@@ -447,5 +465,13 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
     width: 1px;
     height: 1px;
     overflow: hidden;
+  }
+  .include {
+    margin: 0.75rem 0 1.25rem;
+    padding-left: 1.2rem;
+    list-style: disc;
+    display: grid;
+    gap: 0.3rem;
+    font-size: 0.92rem;
   }
 </style>

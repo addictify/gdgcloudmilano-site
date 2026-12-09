@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { waitUntil } from '@vercel/functions';
 import {
+  FORMS_ENABLED,
   ELAPSED_FIELD,
   ERROR_ANCHOR,
   MIN_ELAPSED_MS,
@@ -98,6 +99,8 @@ document.querySelector('[data-back]').addEventListener('click', function (e) {
 }
 
 export const POST: APIRoute = async (context) => {
+  // Forms switched off (see FORMS_ENABLED): behave as if the route did not exist.
+  if (!FORMS_ENABLED) return new Response('Not found', { status: 404 });
   const { request, redirect } = context;
   const wantsJson = (request.headers.get('accept') ?? '').includes('application/json');
   const fail = (status: number, def: FormDef | null, error: string) => {

@@ -44,6 +44,8 @@ Configurazione:
 
 ## Form di candidatura
 
+**I form sono spenti per default.** Si accendono con `PUBLIC_FORMS_ENABLED=true` nelle variabili d'ambiente di Vercel, seguito da un nuovo deploy (il valore è letto al build). Da spenti, le pagine mostrano un link email precompilato con i campi utili e il link a Telegram, `/api/apply/` risponde 404, le pagine `/apply/` non vengono generate e `/privacy/` descrive solo il contatto via email e Telegram.
+
 Tre form inviano a `src/pages/api/apply.ts` (URL `/api/apply/`, con lo slash finale): talk su `/speaker/`, partnership su `/sponsor/`, organizer su `/organizer/`. Campi, messaggi di errore (uguali nel browser e sul server) e pagine di arrivo sono in `src/lib/applications.ts`. Flusso:
 
 1. Validazione. Con JavaScript il form mostra gli errori campo per campo e riceve JSON. Senza JavaScript valida il browser; se il server trova errori risponde con una piccola pagina HTML con l'elenco e il link "Go back" (il browser conserva il testo scritto).

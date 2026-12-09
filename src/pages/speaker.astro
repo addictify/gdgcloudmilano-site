@@ -1,21 +1,19 @@
 ---
+import { FORMS_ENABLED } from '../lib/applications';
 import JoinLayout from '../layouts/JoinLayout.astro';
 import ApplyForm from '../components/ApplyForm.astro';
 import NextSteps from '../components/NextSteps.astro';
-import { devfestCfp, formatDateEn, stats, meetupSizes, latestAttendedEdition, heldEditions, FOUNDED_YEAR } from '../lib/data';
+import { devfestCfp, formatDateEn, stats, meetupSizes, latestAttendedEdition, FOUNDED_YEAR } from '../lib/data';
 
 const { speakers } = stats();
 const cfp = devfestCfp();
 const sizes = meetupSizes(2025);
 const devfest = latestAttendedEdition;
-const dinner = heldEditions.find((e) => e.speakersDinner);
 
 const audience = [
   sizes ? `${sizes.min} to ${sizes.max} registered people at an evening meetup (${sizes.fromYear}–${sizes.lastYear})` : '',
   devfest
-    ? typeof devfest.checkins === 'number'
-      ? `${devfest.checkins} people who attended DevFest Milano ${devfest.year}`
-      : `${devfest.rsvp} people registered for DevFest Milano ${devfest.year}`
+    ? `${devfest.rsvp} people registered for DevFest Milano ${devfest.year}`
     : '',
 ].filter(Boolean);
 
@@ -70,7 +68,7 @@ const formLead = cfp?.announced && cfp.open
           {cfp?.announced && cfp.closedAlready
             ? `The ${cfp.year} call closed on ${formatDateEn(cfp.closed)}. `
             : 'The next call has not been announced yet. '}
-          The next one will be announced here and on our channels. Use the form below if you want to speak at a meetup
+          The next one will be announced here and on our channels. Get in touch below if you want to speak at a meetup
           in the meantime.
         </>
       )
@@ -89,7 +87,7 @@ const formLead = cfp?.announced && cfp.open
   <Fragment slot="aside">
     <NextSteps
       steps={[
-        { title: 'You send the proposal', text: 'You get a confirmation email right away.' },
+        { title: 'You send the proposal', text: FORMS_ENABLED ? 'You get a confirmation email right away.' : 'By email or on Telegram, with a title and a short abstract.' },
         { title: 'We reply within 7 days', text: 'A first answer from an organizer, not a decision. We may ask questions.' },
         { title: 'We find a date', text: 'We match your talk to an upcoming evening meetup and agree the details with you.' },
       ]}
@@ -105,7 +103,7 @@ const formLead = cfp?.announced && cfp.open
       }
       <li>Help with your abstract and a dry run if you want one.</li>
       <li>Photos from the evening, and the recording when we have one.</li>
-      {dinner && <li>DevFest Milano {dinner.year} had a speakers' dinner the evening before the conference.</li>}
+      <li>DevFest Milano speakers are invited to a speakers' dinner every year.</li>
     </ul>
     <p class="muted small">
       Want to help review proposals? <a href="/organizer/">Become an organizer</a>.

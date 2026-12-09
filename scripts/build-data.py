@@ -153,7 +153,7 @@ EXTRA_EVENTS = [
          format="in-person", status="past", venue=dict(name="Google Porta Nuova Isola", address="Via Federico Confalonieri 4", city="Milano"),
          partners=["GDG Milano"], source="gdg:google-gdg-milano-presents-google-io-extended-2026-watch-party-milano"),
     dict(id="vibecoding-2026-12", title="Una sola strada per la produzione: vibecoding sì, ma senza scappare dalle regole aziendali",
-         date="2026-12-01", kind="meetup", format="in-person", status="upcoming",
+         date="2026-12-01", start="2026-12-01T18:30:00+01:00", kind="meetup", format="in-person", status="upcoming",
          venue=dict(name="Autogrill (Avolta)", address="Strada 5", city="Rozzano"), language="it",
          speakers=[dict(name="Lorenzo De Francesco", role="CTO @ Azimut Marketplace")], partners=["GDG Milano", "Avolta / Autogrill"],
          source="gdg:google-gdg-cloud-milano-presents-una-sola-strada-per-la-produzione-vibecoding-si-ma-senza-scappare-dalle-regole-aziendali"),

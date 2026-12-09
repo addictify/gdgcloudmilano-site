@@ -4,10 +4,11 @@
 // noindex through X-Robots-Tag in vercel.json, and left out of the sitemap.
 import Base from '../../../layouts/Base.astro';
 import NextSteps from '../../../components/NextSteps.astro';
-import { FORMS, type FormKind } from '../../../lib/applications';
+import { FORMS, FORMS_ENABLED, type FormKind } from '../../../lib/applications';
 import { community } from '../../../lib/data';
 
 export function getStaticPaths() {
+  if (!FORMS_ENABLED) return [];
   return (Object.keys(FORMS) as FormKind[]).flatMap((kind) =>
     (['sent', 'received'] as const).map((status) => ({ params: { status, kind } })),
   );
