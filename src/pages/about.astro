@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import PartnerLogos from '../components/PartnerLogos.astro';
 import PhotoGrid from '../components/PhotoGrid.astro';
 import { community, REGISTRATION_URL, photosOf } from '../lib/data';
+import { organizationNode } from '../lib/seo';
 
 const generic = photosOf('generic');
 const strip = [4, 5, 9, 2].map((i) => generic[i]).filter(Boolean);
@@ -27,8 +28,9 @@ const initialsOf = (name: string) =>
 ---
 
 <Base
-  title="About"
-  description="GDG Cloud Milano is an independent Google Cloud developer community in Milan, active since 2018."
+  title="About: a Google Developer Group for Google Cloud in Milan"
+  description="GDG Cloud Milano is an independent, volunteer-run Google Developer Group in Milan, active since 2018. Free meetups, workshops, hackathons and DevFest Milano."
+  jsonLd={organizationNode()}
 >
   <section class="hero-band">
     <div class="wrap page-head">

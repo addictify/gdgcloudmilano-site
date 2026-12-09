@@ -30,7 +30,7 @@ const formLead = cfp?.announced && cfp.open
   tone="blue"
 >
   <Fragment slot="actions">
-    <a class="btn btn--light" href="#apply">Submit a proposal</a>
+    <a class="btn btn--light" href="#apply">{FORMS_ENABLED ? 'Submit a proposal' : 'How to send a proposal'}</a>
     <a class="btn btn--ghost-dark" href="/devfest/">Past DevFest schedules</a>
   </Fragment>
 

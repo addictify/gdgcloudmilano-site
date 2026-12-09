@@ -1,4 +1,5 @@
 ---
+import { organizationNode, websiteNode } from '../lib/seo';
 import Base from '../layouts/Base.astro';
 import Timeline from '../components/Timeline.astro';
 import OrganizerCall from '../components/OrganizerCall.astro';
@@ -17,6 +18,7 @@ import {
   isHappeningNow,
   heldEditions,
   pastEditions,
+  pastEvents,
   stats,
   memberFigures,
   attendanceText,
@@ -75,6 +77,17 @@ const when = !next
 const nextDateShort = next ? formatRangeEn(next.date, next.endDate).replace(/ \d{4}$/, '') : '';
 
 const { events, speakers } = stats();
+
+// With nothing scheduled, the hero shows the latest thing we ran and how often we meet.
+const lastItems = [
+  ...pastEvents.slice(0, 1).map((e) => ({ date: e.date, title: e.title, href: eventPath(e) })),
+  ...pastEditions.slice(0, 1).map((e) => ({ date: e.date!, title: e.name, href: editionPath(e) })),
+].sort((a, b) => b.date.localeCompare(a.date));
+const lastItem = lastItems[0] ?? null;
+const lastYear = lastItem ? lastItem.date.slice(0, 4) : '';
+const lastYearCount =
+  pastEvents.filter((e) => e.date.startsWith(lastYear)).length +
+  pastEditions.filter((e) => e.date!.startsWith(lastYear)).length;
 const members = memberFigures();
 const history = devfestHistory();
 
@@ -91,23 +104,17 @@ const generic = photosOf('generic');
 const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
 
 const links = community.links;
-const orgJsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  name: community.name,
-  url: SITE_URL,
-  logo: `${SITE_URL}/icon-192.png`,
-  description: community.description,
-  email: links.email,
-  foundingDate: String(FOUNDED_YEAR),
-  sameAs: [links.gdg, links.linkedin, links.telegram, links.instagram, links.x, links.meetup].filter(Boolean),
-};
 ---
 
 <Base
   title="Home"
   description="Free meetups, workshops and DevFest Milano on Google Cloud, AI and DevOps since 2018. An independent developer community in Milan run by volunteers."
-  jsonLd={orgJsonLd}
+  jsonLd={[organizationNode(), websiteNode()]}
+  alternates={[
+    { hreflang: 'en', href: '/' },
+    { hreflang: 'it', href: '/it/' },
+    { hreflang: 'x-default', href: '/' },
+  ]}
 >
   <section class="hero-band">
     <div class="wrap hero-inner">
@@ -137,11 +144,14 @@ const orgJsonLd = {
                 </a>
               </>
             ) : (
-              <a class="btn btn--ghost-dark" href="/speaker/">Propose a talk</a>
+              <>
+                <a class="btn btn--light" href="/events/">See all {events} events</a>
+                <a class="btn btn--ghost-dark" href="/speaker/">Propose a talk</a>
+              </>
             )
           }
         </div>
-        {next && <p class="hero-hint">Registration is on gdg.community.dev and needs a Google account.</p>}
+        {next && <p class="hero-hint">Registration on gdg.community.dev is required to attend.</p>}
       </div>
 
       {
@@ -180,11 +190,17 @@ const orgJsonLd = {
               </a>
               <a class="next-details" href={next.href}>Details</a>
             </div>
-            <p class="next-hint">Registration is on gdg.community.dev and needs a Google account.</p>
+            <p class="next-hint">Registration on gdg.community.dev is required to attend.</p>
           </aside>
         ) : (
           <div class="next-empty-wrap">
             <p class="next-empty mono">No event is scheduled right now.</p>
+            {lastItem && (
+              <p class="next-last">
+                Latest: <a href={lastItem.href}>{lastItem.title}</a>, {formatDateEn(lastItem.date)}. We ran{' '}
+                {lastYearCount} events in {lastYear}.
+              </p>
+            )}
             <StayInTouch tone="dark" id="stay-hero" />
           </div>
         )
@@ -204,7 +220,7 @@ const orgJsonLd = {
       </div>
       <div class="kpi-cell">
         <strong class="mono">{members.meetupLabel}</strong>
-        <span class="kpi-desc">members on Meetup, and {members.gdgLabel} on the GDG platform</span>
+        <span class="kpi-desc">members on Meetup, and {members.gdgLabel} on the GDG platform (as of {members.asOf})</span>
       </div>
       {
         kpiEdition && (
@@ -258,7 +274,7 @@ const orgJsonLd = {
                   const hReg = Math.round(((ed.rsvp ?? 0) / maxRsvp) * 56);
                   return (
                     <g aria-hidden="true">
-                      <rect x={x + 8} y={72 - hReg} width="36" height={hReg} rx="3" fill="#aab4c3" />
+                      <rect class="bar" x={x + 8} y={72 - hReg} width="36" height={hReg} rx="3" fill="#aab4c3" />
                       <text x={x + 26} y={72 - hReg - 5} text-anchor="middle" class="bar-num">
                         {ed.rsvp}
                       </text>
@@ -481,6 +497,15 @@ const orgJsonLd = {
     font-size: 0.88rem;
     color: var(--graphite-muted);
   }
+  .next-last {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--graphite-ink);
+  }
+  .next-last a {
+    color: #ffffff;
+    font-weight: 600;
+  }
 
   /* KPI Strip */
   .kpi-strip {
@@ -573,6 +598,24 @@ const orgJsonLd = {
     font-size: 0.8rem;
     color: var(--graphite-muted);
     margin-bottom: 0.65rem;
+  }
+  /* The bars grow as the chart scrolls into view. Scroll-driven, no script: browsers without
+     animation-timeline show the finished chart, and so does reduced motion. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .chart-svg .bar {
+        transform-box: fill-box;
+        transform-origin: bottom;
+        animation: bar-grow linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 30%;
+      }
+    }
+  }
+  @keyframes bar-grow {
+    from {
+      transform: scaleY(0);
+    }
   }
   .chart-svg {
     width: 100%;

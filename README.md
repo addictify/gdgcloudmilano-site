@@ -41,6 +41,9 @@ Configurazione:
 
 - `astro.config.mjs`: `trailingSlash: 'always'` (gli URL senza slash finale ricevono un 308), adapter `@astrojs/vercel` con `maxDuration: 30`, `security.checkOrigin: true` (Astro rifiuta con 403 i POST di form da altri siti; è già il default per le route on-demand, è esplicito perché l'endpoint non ha più un controllo suo), image service passthrough (il sito non usa `astro:assets`, così `sharp` resta fuori dalla funzione: bundle da circa 20 MB a 1,3 MB).
 - `vercel.json`: header di sicurezza su tutte le pagine (`X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, Content-Security-Policy compatibile con gli script inline e il JSON-LD), cache di un giorno per `/images/`, `X-Robots-Tag: noindex` per `/apply/` e `/api/`. Se aggiungi script o risorse esterne aggiorna la CSP.
+- `vercel.json` contiene anche i redirect dai vecchi URL italiani (`/eventi/…`, `/chi-siamo/`) verso quelli nuovi in un solo salto, e una rewrite che serve `/cli.txt` a chi apre la home con `curl`. La rewrite va verificata sul primo deploy di anteprima (`curl -i https://<anteprima>/`): se Vercel dà la precedenza a `index.html`, `curl -L gdgcloudmilano.it/cli.txt` funziona comunque.
+- Pagine e file generati dai dati a ogni build: `/faq/` e `/it/` (testi in `src/lib/faq.ts`), `/llms.txt` e `/cli.txt` (`src/lib/text.ts`), `/events.ics` (ultimi dodici mesi più eventi futuri). I dati strutturati condivisi (Organization, WebSite, FAQPage, BreadcrumbList) sono in `src/lib/seo.ts`.
+- `public/robots.txt` ammette motori di ricerca, assistenti AI e crawler di addestramento AI (scelta di dicembre 2026) ed esclude solo `/api/`. Per escludere l'addestramento cambia `Allow` in `Disallow` nel terzo gruppo.
 
 ## Form di candidatura
 

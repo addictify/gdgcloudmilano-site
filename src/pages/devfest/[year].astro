@@ -23,10 +23,11 @@ import {
   numberWord,
   romeIso,
   trackColor,
-  community,
+  slugify,
   SITE_URL,
   type Session,
 } from '../../lib/data';
+import { organizersOf, breadcrumbNode } from '../../lib/seo';
 
 export function getStaticPaths() {
   return heldEditions.map((edition) => ({ params: { year: String(edition.year) }, props: { edition } }));
@@ -51,6 +52,23 @@ const agendaHint = [
 ]
   .filter(Boolean)
   .join(' and ');
+
+// One anchor per session, so a talk can be linked and cited: /devfest/2026/#talk-title.
+const usedIds = new Set<string>();
+const sessionId = new Map<Session, string>();
+for (const s of ordered) {
+  const base = slugify(s.title) || 'session';
+  let id = base;
+  for (let n = 2; usedIds.has(id); n += 1) id = `${base}-${n}`;
+  usedIds.add(id);
+  sessionId.set(s, id);
+}
+const sessionsBy = (name: string) => ordered.filter((s) => s.speakers.includes(name));
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'DevFest Milano', href: '/devfest/' },
+  { label: String(edition.year) },
+];
 
 const fmtSession = (s: Session) => {
   const a = timeOf(s.start);
@@ -94,6 +112,10 @@ const jsonLd = {
   name: edition.name,
   description,
   url: pageUrl,
+  ...(edition.name === `DevFest Milano ${edition.year}` ? {} : { alternateName: `DevFest Milano ${edition.year}` }),
+  ...(edition.links?.gdg || edition.links?.site
+    ? { sameAs: [edition.links?.site, edition.links?.gdg].filter(Boolean) }
+    : {}),
   ...(editionPhotos[0] ? { image: [`${SITE_URL}${editionPhotos[0].src}`] } : {}),
   startDate: edition.start ? romeIso(edition.date!, edition.start) : edition.date,
   ...(edition.end ? { endDate: romeIso(edition.date!, edition.end) } : {}),
@@ -114,6 +136,7 @@ const jsonLd = {
       }
     : {}),
   ...(people.length ? { performer: people.map((p) => ({ '@type': 'Person', name: p.name })) } : {}),
+  isAccessibleForFree: true,
   offers: {
     '@type': 'Offer',
     price: 0,
@@ -121,33 +144,39 @@ const jsonLd = {
     url: register,
     ...(isFuture ? { availability: 'https://schema.org/InStock' } : {}),
   },
-  organizer: edition.organizers.map((name) =>
-    name === community.name ? { '@type': 'Organization', name, url: SITE_URL } : { '@type': 'Organization', name },
-  ),
+  organizer: organizersOf(edition.organizers),
+  superEvent: { '@type': 'EventSeries', name: 'DevFest Milano', url: `${SITE_URL}/devfest/` },
+  ...(ordered.length
+    ? {
+        subEvent: ordered.map((s) => ({
+          '@type': 'Event',
+          name: s.title,
+          url: `${pageUrl}#${sessionId.get(s)}`,
+          ...(timeOf(s.start) ? { startDate: romeIso(edition.date!, timeOf(s.start)!) } : { startDate: edition.date }),
+          ...(timeOf(s.end) ? { endDate: romeIso(edition.date!, timeOf(s.end)!) } : {}),
+          ...(s.speakers.length ? { performer: s.speakers.map((name) => ({ '@type': 'Person', name })) } : {}),
+          ...(s.languages?.length === 1 ? { inLanguage: /ital/i.test(s.languages[0]) ? 'it' : 'en' } : {}),
+        })),
+      }
+    : {}),
 };
 ---
 
 <Base
   title={edition.name}
   description={description}
-  jsonLd={jsonLd}
+  jsonLd={[jsonLd, breadcrumbNode(crumbs, editionPath(edition))]}
   image={editionPhotos[0]?.src}
   ogType="article"
 >
   <article>
     <section class="hero-band">
       <div class="wrap page-head head-inner">
-        <Breadcrumbs
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'DevFest Milano', href: '/devfest/' },
-            { label: String(edition.year) },
-          ]}
-        />
+        <Breadcrumbs items={crumbs} />
 
         <div class="head-grid">
           <div class="head-copy">
-            <h1>{edition.name}</h1>
+            <h1 style={`view-transition-name: df-${edition.year}`}>{edition.name}</h1>
             {
               edition.organizers.length > 0 && (
                 <p class="lead">
@@ -191,7 +220,7 @@ const jsonLd = {
                 </a>
               )}
             </div>
-            {isFuture && <p class="hint">Registration is on gdg.community.dev and needs a Google account.</p>}
+            {isFuture && <p class="hint">Registration on gdg.community.dev is required to attend.</p>}
           </div>
 
           <dl class="meta-grid">
@@ -275,6 +304,16 @@ const jsonLd = {
           )
         }
         {edition.publicNote && <p class="pub-note">{edition.publicNote}</p>}
+        {
+          (edition.sessions.length > 0 || editionPhotos.length > 0) && (
+            <nav class="jump" aria-label="On this page">
+              <span class="mono jump-label">On this page</span>
+              {edition.sessions.length > 0 && <a href="#prog">{hasAgenda ? 'Agenda' : 'Sessions'} ({ordered.length})</a>}
+              {editionPhotos.length > 0 && <a href="#ph">Photos ({editionPhotos.length})</a>}
+              {people.length > 0 && <a href="#who">Speakers ({people.length})</a>}
+            </nav>
+          )
+        }
       </div>
     </section>
 
@@ -311,6 +350,7 @@ const jsonLd = {
                 const langs = (s.languages ?? []).join(', ');
                 return (
                   <li
+                    id={sessionId.get(s)}
                     class={s.track || hasAgenda ? `with-track ${trackColor(s.track)}` : undefined}
                     data-session-track={s.track ?? ''}
                   >
@@ -320,7 +360,12 @@ const jsonLd = {
                     </div>
                     <div class="main">
                       {s.track && <span class="track-pill desktop-only mono">{s.track}</span>}
-                      <h3 lang={titleLang}>{s.title}</h3>
+                      <h3>
+                        <span lang={titleLang}>{s.title}</span>{' '}
+                        <a class="anchor" href={`#${sessionId.get(s)}`} aria-label={`Link to this session: ${s.title}`}>
+                          #
+                        </a>
+                      </h3>
                       {s.speakers.length > 0 && <p class="by">{listText(s.speakers)}</p>}
                       {langs && <p class="lang mono">Language: {langs}</p>}
                       {s.description && (
@@ -370,6 +415,11 @@ const jsonLd = {
                   <div class="sp-info">
                     <strong>{p.name}</strong>
                     {p.tagline && <span class="muted">{p.tagline}</span>}
+                    {sessionsBy(p.name).map((s) => (
+                      <a class="sp-talk" href={`#${sessionId.get(s)}`} lang={italianLang(s.title)}>
+                        {s.title}
+                      </a>
+                    ))}
                     {p.links?.linkedin && (
                       <a href={p.links.linkedin} rel="noopener">
                         LinkedIn
@@ -427,6 +477,19 @@ const jsonLd = {
         });
       });
     });
+
+    // A link to one session (#its-title) shows it even under a track filter, and opens its abstract.
+    const reveal = () => {
+      const id = decodeURIComponent(location.hash.slice(1));
+      const li = id ? document.getElementById(id) : null;
+      if (!li || !li.matches('[data-session-track]')) return;
+      if (li.hidden) agenda.querySelector<HTMLButtonElement>('[data-track-filter="all"]')?.click();
+      const details = li.querySelector('details');
+      if (details) details.open = true;
+      li.scrollIntoView({ block: 'start' });
+    };
+    window.addEventListener('hashchange', reveal);
+    reveal();
   }
 </script>
 
@@ -458,6 +521,56 @@ const jsonLd = {
   .hint {
     font-size: 0.8rem;
     color: var(--graphite-muted);
+  }
+  .jump {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1.1rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--graphite-border);
+    font-size: 0.88rem;
+  }
+  .jump-label {
+    font-size: 0.8rem;
+    color: var(--graphite-muted);
+  }
+  .jump a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .sessions li {
+    scroll-margin-top: 5rem;
+  }
+  .sessions li:target {
+    background: var(--surface);
+    box-shadow: inset 3px 0 0 var(--blue-600);
+  }
+  .anchor {
+    color: var(--muted);
+    font-weight: 400;
+    text-decoration: none;
+    padding: 0.25rem 0.35rem;
+    opacity: 0.55;
+  }
+  .anchor:hover,
+  .anchor:focus-visible,
+  .sessions li:target .anchor {
+    opacity: 1;
+    color: var(--blue-600);
+  }
+  .sp-info .sp-talk {
+    font-size: 0.8rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+  #ph,
+  #who,
+  #prog {
+    scroll-margin-top: 5rem;
   }
   .sponsor-next {
     margin: 0;

@@ -1,7 +1,14 @@
 ---
 // "Don't miss the next event": the two ways to hear about new events, explained, plus the calendar feed.
 // Used wherever there is no upcoming event to register for.
-import { community, REGISTRATION_URL, CALENDAR_FEED_PATH } from '../lib/data';
+import {
+  community,
+  REGISTRATION_URL,
+  CALENDAR_FEED_PATH,
+  CALENDAR_WEBCAL_URL,
+  CALENDAR_GOOGLE_URL,
+  formatMonthYearEn,
+} from '../lib/data';
 
 interface Props {
   /** `dark` on the graphite bands, `light` on white pages. */
@@ -28,7 +35,10 @@ const dark = tone === 'dark';
       </a>
     </li>
     <li>
-      <p><strong>Telegram group:</strong> {community.stats.telegramMembers} members, announcements and questions between events.</p>
+      <p>
+        <strong>Telegram group:</strong> {community.stats.telegramMembers} members (as of{' '}
+        {formatMonthYearEn(community.stats.telegramMembersAsOf)}), announcements and questions between events.
+      </p>
       <a class:list={['btn', dark ? 'btn--ghost-dark' : 'btn--quiet']} href={community.links.telegram} rel="noopener">
         Join the Telegram group<span class="ext" aria-hidden="true">↗</span>
       </a>
@@ -36,11 +46,13 @@ const dark = tone === 'dark';
   </ul>
   <ul class="stay-more">
     <li>
-      <a href={CALENDAR_FEED_PATH} download="gdg-cloud-milano.ics">Add our events to your calendar</a>
-      <span class="stay-hint">(.ics feed)</span>
+      <span class="stay-cal">Subscribe to our calendar:</span>
+      <a href={CALENDAR_GOOGLE_URL} rel="noopener">Google Calendar<span class="ext" aria-hidden="true">↗</span></a>
+      <a href={CALENDAR_WEBCAL_URL}>Apple or Outlook</a>
+      <a href={CALENDAR_FEED_PATH} download="gdg-cloud-milano.ics">.ics file</a>
     </li>
     <li>
-      <a href={community.links.telegram} rel="noopener">Questions? Ask in the Telegram group</a>
+      <a href={community.links.telegram} rel="noopener">Questions? Ask in the public Telegram group</a>
     </li>
   </ul>
 </section>
@@ -118,6 +130,12 @@ const dark = tone === 'dark';
     flex-wrap: wrap;
     align-items: center;
     gap: 0 0.4rem;
+  }
+  .stay-cal {
+    font-weight: 600;
+  }
+  .stay-more li {
+    gap: 0 0.9rem;
   }
   .stay-hint {
     color: var(--muted);

@@ -211,11 +211,16 @@ export function formFor(kind: unknown): FormDef | null {
 export const FORMS_ENABLED = import.meta.env.PUBLIC_FORMS_ENABLED === 'true';
 
 /** mailto: link with the form's fields as a template, used while the forms are off. */
-export function mailtoFor(def: FormDef, email: string): string {
+/** The message template behind the mail link, also offered as text to copy. */
+export function mailTemplate(def: FormDef): string {
   const lines = def.fields
     .filter((f) => f.name !== 'email')
     .map((f) => (f.type === 'textarea' ? `${f.label}\n\n` : `${f.label}: `));
-  const body = `${lines.join('\n')}\n`;
+  return `${lines.join('\n')}\n`;
+}
+
+export function mailtoFor(def: FormDef, email: string): string {
+  const body = mailTemplate(def);
   return `mailto:${email}?subject=${encodeURIComponent(def.subjectPrefix)}&body=${encodeURIComponent(body)}`;
 }
 

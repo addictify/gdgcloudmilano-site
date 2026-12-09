@@ -1,0 +1,351 @@
+---
+// The one Italian page: what the community is, how to take part and the answers people look for,
+// for Italian searches. The rest of the site stays in English.
+import Base from '../layouts/Base.astro';
+import {
+  community,
+  REGISTRATION_URL,
+  upcomingItems,
+  pastEvents,
+  heldEditions,
+  eventPath,
+  editionPath,
+  formatDate,
+  formatMonthYearIt,
+  italianLang,
+  stats,
+  today,
+} from '../lib/data';
+import { faqIt } from '../lib/faq';
+import { faqNode } from '../lib/seo';
+
+const items = faqIt();
+const { events, speakers } = stats();
+const members = community.stats;
+
+const upcoming = upcomingItems.map((u) =>
+  u.type === 'event'
+    ? { date: u.event.date, title: u.event.title, href: eventPath(u.event) }
+    : { date: u.edition.date!, title: u.edition.name, href: editionPath(u.edition) },
+);
+const recent = [
+  ...pastEvents.slice(0, 5).map((e) => ({ date: e.date, title: e.title, href: eventPath(e) })),
+  ...heldEditions
+    .filter((e) => e.date! < today)
+    .slice(0, 1)
+    .map((e) => ({ date: e.date!, title: e.name, href: editionPath(e) })),
+]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 5);
+
+const ways = [
+  {
+    title: 'Partecipa',
+    text: 'Iscriviti al chapter su gdg.community.dev: ricevi una email quando apre un nuovo evento. Gli eventi sono gratuiti.',
+    href: REGISTRATION_URL,
+    label: 'Iscriviti su GDG',
+    external: true,
+  },
+  {
+    title: 'Proponi un talk',
+    text: "Meetup serali tutto l'anno e call for speakers annuale per il DevFest Milano. Talk, lightning talk e workshop, in italiano o in inglese.",
+    href: '/speaker/',
+    label: 'Come proporre un talk',
+  },
+  {
+    title: 'Ospita o sponsorizza',
+    text: 'Ospita un meetup serale nel tuo ufficio o sostieni il DevFest Milano. Ogni collaborazione si concorda caso per caso.',
+    href: '/sponsor/',
+    label: 'Sponsor e sedi',
+  },
+  {
+    title: 'Diventa organizer',
+    text: 'Siamo volontari. Cerchiamo persone che vogliono dare una mano con talk, sedi e comunicazione.',
+    href: '/organizer/',
+    label: 'Entra nel team',
+  },
+];
+---
+
+<Base
+  lang="it"
+  title="Community di sviluppatori Google Cloud a Milano: meetup gratuiti e DevFest"
+  description={`GDG Cloud Milano è la community indipendente di sviluppatori Google Cloud a Milano. Meetup, workshop e DevFest Milano gratuiti dal ${community.history.foundedYear}. Come partecipare, proporre un talk o ospitare un evento.`}
+  jsonLd={faqNode(items, 'it')}
+  alternates={[
+    { hreflang: 'it', href: '/it/' },
+    { hreflang: 'en', href: '/' },
+    { hreflang: 'x-default', href: '/' },
+  ]}
+>
+  <section class="hero-band">
+    <div class="wrap page-head head">
+      <h1>La community di sviluppatori Google Cloud a Milano</h1>
+      <p>
+        Meetup serali, workshop pratici, hackathon e il DevFest Milano, per chi lavora con cloud, dati e AI. Eventi
+        gratuiti, organizzati da volontari dal {community.history.foundedYear}. I talk sono in italiano o in inglese.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn--light" href={REGISTRATION_URL} rel="noopener">
+          Iscriviti su GDG<span class="ext" aria-hidden="true">↗</span>
+        </a>
+        <a class="btn btn--ghost-dark" href={community.links.telegram} rel="noopener">
+          Gruppo Telegram<span class="ext" aria-hidden="true">↗</span>
+        </a>
+      </div>
+      <p class="note">
+        Questa pagina riassume il sito in italiano. Le altre pagine sono in inglese:{' '}
+        <a href="/" lang="en" hreflang="en">English home page</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>In numeri</h2>
+      <ul class="facts">
+        <li><strong>{events}</strong> eventi organizzati o co-organizzati dal {community.history.foundedYear}</li>
+        <li><strong>{speakers}</strong> speaker</li>
+        <li>
+          <strong>{members.meetupMembers.toLocaleString('it-IT')}</strong> membri su Meetup e{' '}
+          {members.gdgPlatformMembers.toLocaleString('it-IT')} sulla piattaforma GDG ({formatMonthYearIt(members.asOf)})
+        </li>
+        <li>
+          <strong>{members.telegramMembers}</strong> nel gruppo Telegram ({formatMonthYearIt(members.telegramMembersAsOf)})
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>Come partecipare</h2>
+      <ul class="ways">
+        {
+          ways.map((w) => (
+            <li>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+              <a href={w.href} rel={w.external ? 'noopener' : undefined}>
+                {w.label}
+                {w.external && <span class="ext" aria-hidden="true"> ↗</span>}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap two">
+      <div>
+        <h2>Prossimi eventi</h2>
+        {
+          upcoming.length > 0 ? (
+            <ul class="ev">
+              {upcoming.map((e) => (
+                <li>
+                  <time class="mono" datetime={e.date}>{formatDate(e.date)}</time>
+                  <a href={e.href} lang={italianLang(e.title) ?? 'en'}>{e.title}</a>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="muted">
+              Al momento non ci sono eventi in programma. Iscriviti al chapter su GDG o entra nel gruppo Telegram per
+              sapere quando apre il prossimo.
+            </p>
+          )
+        }
+      </div>
+      <div>
+        <h2>Ultimi eventi</h2>
+        <ul class="ev">
+          {
+            recent.map((e) => (
+              <li>
+                <time class="mono" datetime={e.date}>{formatDate(e.date)}</time>
+                <a href={e.href} lang={italianLang(e.title) ?? 'en'}>{e.title}</a>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="all"><a href="/events/">Tutti gli eventi dal {community.history.foundedYear}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap faq">
+      <h2>Domande frequenti</h2>
+      {
+        items.map((f) => (
+          <section id={f.id} aria-labelledby={`${f.id}-q`}>
+            <h3 id={`${f.id}-q`}>{f.q}</h3>
+            <p>{f.a}</p>
+            {f.links && (
+              <p class="more">
+                {f.links.map((l) => (
+                  <a href={l.href} rel={l.href.startsWith('http') ? 'noopener' : undefined}>
+                    {l.label}
+                  </a>
+                ))}
+              </p>
+            )}
+          </section>
+        ))
+      }
+      <p class="muted small">
+        Manca qualcosa? Scrivi a <a href={`mailto:${community.links.email}`}>{community.links.email}</a>. Pagina
+        aggiornata il {formatDate(today)}.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .head {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+  .head p {
+    margin-top: 0;
+    max-width: 62ch;
+  }
+  .note {
+    font-size: 0.85rem;
+  }
+  .ext {
+    margin-left: 0.3rem;
+    font-size: 0.9em;
+  }
+  h2 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    gap: 0.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .facts li {
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .facts strong {
+    display: block;
+    font-size: 1.6rem;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .ways {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    gap: 0.9rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ways li {
+    display: grid;
+    gap: 0.45rem;
+    align-content: start;
+    padding: 1.1rem 1.2rem;
+    border: 1px solid var(--line);
+    border-radius: 0.85rem;
+    background: var(--surface);
+  }
+  .ways h3 {
+    font-size: 1rem;
+  }
+  .ways p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .ways a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem 3rem;
+  }
+  .two > * {
+    min-width: 0;
+  }
+  .ev {
+    display: grid;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ev li {
+    display: grid;
+    gap: 0.1rem;
+    padding: 0.7rem 0;
+    border-top: 1px solid var(--line);
+  }
+  .ev time {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .ev a {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .all {
+    margin-top: 0.75rem;
+    font-weight: 600;
+  }
+  .faq {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .faq > * {
+    max-width: var(--measure);
+  }
+  .faq h2 {
+    margin-bottom: 0;
+  }
+  .faq section {
+    display: grid;
+    gap: 0.45rem;
+    scroll-margin-top: 5rem;
+  }
+  .faq h3 {
+    font-size: 1.08rem;
+    line-height: 1.3;
+  }
+  .faq p {
+    line-height: 1.6;
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  .small {
+    font-size: 0.85rem;
+  }
+  @media (max-width: 48rem) {
+    .two {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

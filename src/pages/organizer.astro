@@ -20,8 +20,8 @@ const tripText = `${trips.slice(0, -1).join('; ')} and ${trips.at(-1)}`;
   tone="amber"
 >
   <Fragment slot="actions">
-    <a class="btn btn--light" href="#apply">Apply to join</a>
-    <a class="btn btn--ghost-dark" href={community.links.telegram} rel="noopener">Message us on Telegram</a>
+    <a class="btn btn--light" href="#apply">{FORMS_ENABLED ? 'Apply to join' : 'How to join the team'}</a>
+    <a class="btn btn--ghost-dark" href={community.links.telegram} rel="noopener">Public Telegram group</a>
   </Fragment>
 
   <h2 id="what">What an organizer does</h2>

@@ -1,5 +1,6 @@
 import communityJson from '../../data/community.json';
 import eventsJson from '../../data/events.json';
+import summariesJson from '../../data/summaries.json';
 import devfestJson from '../../data/devfest.json';
 
 export const community = communityJson;
@@ -29,6 +30,8 @@ export interface CommunityEvent {
   partners: string[];
   note?: string | null;
   description?: string | null;
+  /** One or two hand-written sentences from data/summaries.json: what the event covered, who gave it, where. */
+  summary?: string;
   source: string;
   /** The event's own page on gdg.community.dev, where people register. */
   gdgUrl?: string;
@@ -89,9 +92,11 @@ export interface Edition {
 
 // Owner decision (Dec 2026): show registrations only, never door check-ins.
 // The data files keep `checkins`; they are dropped here so no page can render them.
-const events = (eventsJson as unknown as CommunityEvent[]).map((e) =>
-  e.stats ? { ...e, stats: { registered: e.stats.registered } } : e,
-);
+const summaries = summariesJson as unknown as Record<string, string>;
+const events = (eventsJson as unknown as CommunityEvent[]).map((e) => {
+  const withSummary = summaries[e.id] ? { ...e, summary: summaries[e.id] } : e;
+  return withSummary.stats ? { ...withSummary, stats: { registered: withSummary.stats.registered } } : withSummary;
+});
 const editions = (devfestJson as unknown as Edition[]).map(({ checkins: _checkins, ...e }) => e as Edition);
 
 /** Where people register. Every call to action points here. */
@@ -119,6 +124,11 @@ export const formatWeekday = (d: string) => weekdayFmt.format(utc(d));
 export const formatDateEn = (d: string) => dateFmtEn.format(utc(d));
 export const formatShortEn = (d: string) => shortFmtEn.format(utc(d));
 export const formatWeekdayEn = (d: string) => weekdayFmtEn.format(utc(d));
+const monthYearFmtEn = new Intl.DateTimeFormat('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const monthYearFmtIt = new Intl.DateTimeFormat('it-IT', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+/** "2026-11-28" -> "November 2026", for the "as of" next to member counts. */
+export const formatMonthYearEn = (d: string) => monthYearFmtEn.format(utc(d));
+export const formatMonthYearIt = (d: string) => monthYearFmtIt.format(utc(d));
 
 export function formatRange(start: string, end?: string): string {
   if (!end || end === start) return formatDate(start);
@@ -230,6 +240,16 @@ export function slugify(text: string): string {
     .replace(/^-+|-+$/g, '')
     .slice(0, 60)
     .replace(/-+$/g, '');
+}
+
+/**
+ * Distinct lower-case words of a long text, for the search index on /events/:
+ * a description is findable by any of its words without printing it twice in the page.
+ */
+export function searchWords(text?: string | null): string {
+  if (!text) return '';
+  const words = text.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}.+#-]{2,}/gu) ?? [];
+  return [...new Set(words.map((w) => w.replace(/[.-]+$/, '')))].join(' ');
 }
 
 export const eventSlug = (e: CommunityEvent) => `${e.date}-${slugify(e.title)}`;
@@ -410,6 +430,8 @@ export function memberFigures() {
     meetupLabel: `${fmtNum(floor2(meetup))}+`,
     gdgLabel: `${fmtNum(floor2(gdg))}+`,
     largestLabel: `${fmtNum(floor2(Math.max(meetup, gdg)))}+`,
+    /** "November 2026": when the two counts were read. */
+    asOf: formatMonthYearEn(community.stats.asOf),
     text: `${fmtNum(floor2(meetup))}+ members on Meetup and ${fmtNum(floor2(gdg))}+ on the GDG platform`,
   };
 }
@@ -689,6 +711,21 @@ export function editionCalendarEntry(ed: Edition): CalendarEntry {
 export const upcomingCalendarEntries = (): CalendarEntry[] =>
   upcomingItems.map((i) => (i.type === 'event' ? eventCalendarEntry(i.event) : editionCalendarEntry(i.edition)));
 
+/**
+ * The subscription feed: the last twelve months plus everything upcoming, oldest first.
+ * Past events stay in, so the feed is never an empty file and a new subscriber sees the rhythm.
+ */
+export function feedCalendarEntries(): CalendarEntry[] {
+  const from = `${Number(today.slice(0, 4)) - 1}${today.slice(4)}`;
+  const rows: { key: string; entry: CalendarEntry }[] = [
+    ...allEvents.filter((e) => (e.endDate ?? e.date) >= from).map((e) => ({ key: startKey(e), entry: eventCalendarEntry(e) })),
+    ...heldEditions
+      .filter((e) => e.date! >= from)
+      .map((e) => ({ key: `${e.date} ${e.start ?? ''}`, entry: editionCalendarEntry(e) })),
+  ];
+  return rows.sort((a, b) => a.key.localeCompare(b.key)).map((r) => r.entry);
+}
+
 const compactDate = (d: string) => d.replaceAll('-', '');
 const compactTime = (t: string) => `${t.replace(':', '')}00`;
 const nextDay = (d: string) => new Date(utc(d).getTime() + MS_PER_DAY).toISOString().slice(0, 10);
@@ -795,5 +832,9 @@ export function googleCalendarUrl(e: CalendarEntry): string {
 }
 
 export const CALENDAR_FEED_PATH = '/events.ics';
+/** Subscription links: the calendar app keeps the feed up to date, unlike a downloaded file. */
+export const CALENDAR_WEBCAL_URL = `webcal://${community.domain}${CALENDAR_FEED_PATH}`;
+export const CALENDAR_GOOGLE_URL = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(CALENDAR_WEBCAL_URL)}`;
 export const eventIcsPath = (e: CommunityEvent) => `/events/${eventSlug(e)}.ics`;
 export const editionIcsPath = (e: Edition) => `/devfest/${e.year}.ics`;
+

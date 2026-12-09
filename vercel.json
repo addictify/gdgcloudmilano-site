@@ -1,5 +1,20 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    { "source": "/eventi", "destination": "/events/", "permanent": true },
+    { "source": "/eventi/", "destination": "/events/", "permanent": true },
+    { "source": "/eventi/:slug", "destination": "/events/:slug/", "permanent": true },
+    { "source": "/eventi/:slug/", "destination": "/events/:slug/", "permanent": true },
+    { "source": "/chi-siamo", "destination": "/about/", "permanent": true },
+    { "source": "/chi-siamo/", "destination": "/about/", "permanent": true }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "user-agent", "value": "(curl|Wget|HTTPie)/.*" }],
+      "destination": "/cli.txt"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -17,6 +32,14 @@
     {
       "source": "/images/(.*)",
       "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400, stale-while-revalidate=604800" }]
+    },
+    {
+      "source": "/(llms|cli)\\.txt",
+      "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }]
+    },
+    {
+      "source": "/events\\.ics",
+      "headers": [{ "key": "Content-Type", "value": "text/calendar; charset=utf-8" }]
     },
     {
       "source": "/apply/(.*)",

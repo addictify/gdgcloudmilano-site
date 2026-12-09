@@ -14,6 +14,7 @@ import {
   FOUNDED_YEAR,
   formatDateEn,
   timeOf,
+  searchWords,
   type CommunityEvent,
   type Edition,
 } from '../../lib/data';
@@ -97,7 +98,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
         <input
           id="events-search"
           type="search"
-          placeholder="Search by title, speaker or venue"
+          placeholder="Search title, speaker, venue or topic"
           autocomplete="off"
         />
       </label>
@@ -105,9 +106,13 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
   </section>
 
   <div class="wrap archive" data-events-archive>
+    <p class="result-line" id="events-result" hidden>
+      <span data-result-text></span>
+      <button type="button" class="clear-btn" data-clear>Clear</button>
+    </p>
     {
       upcomingItems.length === 0 && (
-        <section class="year-block" aria-labelledby="up">
+        <section class="year-block" aria-labelledby="up" data-idle-only>
           <div class="year-col">
             <h2 id="up" class="up-title">Upcoming</h2>
           </div>
@@ -151,12 +156,24 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
                   href={`/devfest/${seg.edition.year}/`}
                   data-event-item
                   data-group="devfest"
-                  data-search={`${seg.edition.name} ${seg.edition.date} ${seg.edition.venue?.name ?? ''} devfest`.toLowerCase()}
+                  data-search={[
+                    seg.edition.name,
+                    seg.edition.date,
+                    seg.edition.venue?.name,
+                    'devfest conference',
+                    seg.edition.theme,
+                    ...seg.edition.speakers.map((s) => s.name),
+                    ...seg.edition.sessions.map((s) => s.title),
+                    searchWords(seg.edition.sessions.map((s) => `${s.description ?? ''} ${(s.tags ?? []).join(' ')}`).join(' ')),
+                  ]
+                    .filter(Boolean)
+                    .join(' ')
+                    .toLowerCase()}
                 >
                   <span class="mark mark--devfest" aria-hidden="true" />
                   <span class="mono df-date">{formatDateEn(seg.edition.date!)}</span>
                   <div class="df-what">
-                    <strong>{seg.edition.name}</strong>
+                    <strong style={`view-transition-name: df-${seg.edition.year}`}>{seg.edition.name}</strong>
                     <span>
                       {[
                         'Annual conference',
@@ -179,7 +196,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
 
     <p class="sr-only" aria-live="polite" id="events-status"></p>
     <div id="events-empty" class="empty-msg" hidden>
-      <p>No events match your search.</p>
+      <p>No events match your search. Try a product name, a speaker or a venue.</p>
       <p>
         <a href={REGISTRATION_URL} rel="noopener">Follow the chapter on GDG</a> or{' '}
         <a href={community.links.telegram} rel="noopener">ask in the Telegram group</a>.
@@ -193,46 +210,66 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
   const searchInput = document.getElementById('events-search') as HTMLInputElement | null;
   const emptyMsg = document.getElementById('events-empty');
   const statusMsg = document.getElementById('events-status');
+  const resultLine = document.getElementById('events-result');
+  const resultText = resultLine?.querySelector<HTMLElement>('[data-result-text]');
   const filterBtns = document.querySelectorAll<HTMLButtonElement>('[data-ev-filter]');
 
   if (archive) {
+    const valid = new Set(Array.from(filterBtns, (b) => b.dataset.evFilter ?? ''));
     let activeFilter = 'all';
     let query = '';
 
-    const apply = () => {
+    const apply = (updateUrl = true) => {
+      const terms = query.split(/\s+/).filter(Boolean);
+      const active = activeFilter !== 'all' || terms.length > 0;
       let totalVisible = 0;
       archive.querySelectorAll<HTMLElement>('[data-year-section]').forEach((sec) => {
         let secCount = 0;
         sec.querySelectorAll<HTMLElement>('[data-event-item]').forEach((item) => {
           const g = item.dataset.group ?? '';
           const s = item.dataset.search ?? '';
-          const match = (activeFilter === 'all' || g === activeFilter) && (!query || s.includes(query));
+          // Every word must appear, in any order.
+          const match = (activeFilter === 'all' || g === activeFilter) && terms.every((t) => s.includes(t));
           item.hidden = !match;
           if (match) secCount += 1;
         });
-        // Hide empty ul wrappers cleanly
         sec.querySelectorAll<HTMLElement>('.events').forEach((ul) => {
-          const hasVisible = ul.querySelector('[data-event-item]:not([hidden])') !== null;
-          ul.hidden = !hasVisible;
+          ul.hidden = ul.querySelector('[data-event-item]:not([hidden])') === null;
         });
         const countEl = sec.querySelector<HTMLElement>('[data-year-count]');
         if (countEl) countEl.textContent = String(secCount);
         sec.hidden = secCount === 0;
         totalVisible += secCount;
       });
+
+      // The "nothing scheduled" block is not a result: it would push the matches off the first screen.
+      archive.querySelectorAll<HTMLElement>('[data-idle-only]').forEach((el) => (el.hidden = active));
+
+      const summary =
+        totalVisible === 0
+          ? 'No events match your search.'
+          : `${totalVisible} ${totalVisible === 1 ? 'event' : 'events'}${terms.length ? ` for "${query}"` : ''}`;
+      if (resultLine && resultText) {
+        resultLine.hidden = !active || totalVisible === 0;
+        resultText.textContent = summary;
+      }
       if (emptyMsg) emptyMsg.hidden = totalVisible > 0;
-      if (statusMsg) {
-        statusMsg.textContent =
-          totalVisible === 0
-            ? 'No events match your search.'
-            : `${totalVisible} ${totalVisible === 1 ? 'event' : 'events'} shown.`;
+      if (statusMsg) statusMsg.textContent = active ? summary : '';
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.evFilter === activeFilter)));
+
+      // The filter lives in the address, so a filtered list can be shared and survives Back.
+      if (updateUrl) {
+        const params = new URLSearchParams();
+        if (query) params.set('q', query);
+        if (activeFilter !== 'all') params.set('type', activeFilter);
+        const qs = params.toString();
+        history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}`);
       }
     };
 
     filterBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
         activeFilter = btn.dataset.evFilter ?? 'all';
-        filterBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
         apply();
       });
     });
@@ -241,6 +278,21 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
       query = searchInput.value.trim().toLowerCase();
       apply();
     });
+
+    resultLine?.querySelector('[data-clear]')?.addEventListener('click', () => {
+      activeFilter = 'all';
+      query = '';
+      if (searchInput) searchInput.value = '';
+      apply();
+      searchInput?.focus();
+    });
+
+    const initial = new URLSearchParams(location.search);
+    const type = initial.get('type') ?? '';
+    if (valid.has(type)) activeFilter = type;
+    query = (initial.get('q') ?? '').trim().toLowerCase().slice(0, 80);
+    if (searchInput && query) searchInput.value = query;
+    if (activeFilter !== 'all' || query) apply(false);
   }
 </script>
 
@@ -284,6 +336,26 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     outline-offset: 1px;
   }
 
+  .result-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 1rem;
+    font-weight: 600;
+  }
+  .result-line[hidden] {
+    display: none;
+  }
+  .clear-btn {
+    min-height: 2.75rem;
+    padding: 0.25rem 0.35rem;
+    border: 0;
+    background: none;
+    color: var(--blue-600);
+    font: 600 0.9rem/1.2 var(--body);
+    text-decoration: underline;
+    cursor: pointer;
+  }
   .archive {
     padding-block: clamp(1.75rem, 4vw, 3.25rem);
     display: grid;

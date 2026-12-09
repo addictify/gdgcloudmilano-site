@@ -16,6 +16,8 @@ for (const item of items) {
   const y = Number(item.date.slice(0, 4));
   byYear.set(y, [...(byYear.get(y) ?? []), item]);
 }
+// Position of each event in date order: the replay shows the dots in the order the events happened.
+const orderOf = new Map(items.map((item, i) => [item, i]));
 const cellKey = (y: number, m: number) => `${y}-${String(m + 1).padStart(2, '0')}`;
 const latestItem = items.at(-1)!;
 const GROUP_NAME: Record<string, string> = {
@@ -80,6 +82,7 @@ const GROUP_NAME: Record<string, string> = {
                           class={`dot mark mark--${item.group}`}
                           href={item.href}
                           data-group={item.group}
+                          style={`--i:${orderOf.get(item)}`}
                           aria-label={`${formatDateEn(item.date)}: ${item.title}`}
                           data-date={item.date}
                           data-date-label={formatDateEn(item.date)}
@@ -178,6 +181,33 @@ const GROUP_NAME: Record<string, string> = {
 <script>
   const root = document.querySelector<HTMLElement>('[data-timeline]');
   if (root) {
+    // Replay: when the matrix scrolls into view, the dots appear in date order, once.
+    // Skipped with reduced motion, without IntersectionObserver, and when the matrix is already on screen
+    // at load (hiding dots the visitor has already seen would flicker).
+    const matrix = root.querySelector<HTMLElement>('.tl-desktop');
+    const motionOk = window.matchMedia('(prefers-reduced-motion: no-preference)').matches;
+    if (
+      matrix &&
+      motionOk &&
+      'IntersectionObserver' in window &&
+      matrix.offsetParent !== null &&
+      matrix.getBoundingClientRect().top > window.innerHeight
+    ) {
+      root.dataset.replay = 'ready';
+      const dotCount = matrix.querySelectorAll('.dot').length;
+      const io = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((e) => e.isIntersecting)) return;
+          io.disconnect();
+          root.dataset.replay = 'run';
+          // Remove the state afterwards so hover and the filters behave as before.
+          window.setTimeout(() => delete root.dataset.replay, dotCount * 23 + 600);
+        },
+        { threshold: 0.35 },
+      );
+      io.observe(matrix);
+    }
+
     const capDot = document.getElementById('cap-dot');
     const capDate = document.getElementById('cap-date');
     const capTitle = document.getElementById('cap-title');
@@ -381,6 +411,23 @@ const GROUP_NAME: Record<string, string> = {
   }
   .dot[hidden] {
     display: none;
+  }
+  .tl-wrap[data-replay='ready'] .tl-desktop .dot {
+    opacity: 0;
+  }
+  .tl-wrap[data-replay='run'] .tl-desktop .dot {
+    animation: dot-in 0.4s cubic-bezier(0.2, 1.5, 0.4, 1) both;
+    animation-delay: calc(var(--i) * 23ms);
+  }
+  @keyframes dot-in {
+    from {
+      opacity: 0;
+      transform: scale(0.2);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
   }
   .dot::after {
     content: '';

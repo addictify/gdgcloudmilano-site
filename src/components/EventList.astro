@@ -1,5 +1,14 @@
 ---
-import { eventPath, groupOf, isUpcoming, formatDateEn, KIND_LABEL_EN, type CommunityEvent } from '../lib/data';
+import {
+  eventPath,
+  eventSlug,
+  groupOf,
+  isUpcoming,
+  formatDateEn,
+  searchWords,
+  KIND_LABEL_EN,
+  type CommunityEvent,
+} from '../lib/data';
 
 interface Props {
   events: CommunityEvent[];
@@ -27,6 +36,9 @@ const detailOf = (e: CommunityEvent) => {
         e.venue?.city,
         ...e.speakers.map((s) => s.name),
         ...e.partners,
+        KIND_LABEL_EN[e.kind],
+        searchWords(e.summary),
+        searchWords(e.description),
       ]
         .filter(Boolean)
         .join(' ')
@@ -38,7 +50,7 @@ const detailOf = (e: CommunityEvent) => {
             <span class={`mark mark--${group}`} aria-hidden="true" />
             <time class="mono" datetime={e.date}>{formatDateEn(e.date)}</time>
             <div class="what">
-              <strong>{e.title}</strong>
+              <strong style={`view-transition-name: ev-${eventSlug(e)}`}>{e.title}</strong>
               <span>{detailOf(e)}</span>
             </div>
             <div class="tail">

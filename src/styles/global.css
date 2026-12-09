@@ -260,20 +260,7 @@ ol {
   min-width: 0;
   max-width: 100%;
 }
-@media (max-width: 48rem) {
-  .filter-rail {
-    flex-wrap: nowrap;
-    width: 100%;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    white-space: nowrap;
-    padding-bottom: 0.25rem;
-    scrollbar-width: none;
-  }
-  .filter-rail::-webkit-scrollbar {
-    display: none;
-  }
-}
+/* On phones the chips wrap onto more lines: a sideways-scrolling row hid some of them with no hint. */
 
 .filter-chip {
   flex: none;
@@ -439,4 +426,25 @@ ol {
 .hero-band .mark,
 .devfest-band .mark {
   box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.85);
+}
+
+/* Page transitions (native cross-document view transitions; browsers without them navigate as before).
+   An event title in a list and the h1 of its page share a view-transition-name, so the title
+   travels from the list into the page head. Off with reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.16s;
+  }
+  ::view-transition-group(*) {
+    animation-duration: 0.3s;
+    animation-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  }
+  /* The sticky header does not take part in the cross-fade. */
+  .site-header {
+    view-transition-name: site-header;
+  }
 }

@@ -15,9 +15,13 @@ interface Props {
   ogType?: 'website' | 'article';
   /** Adds robots noindex and omits the canonical link. */
   noindex?: boolean;
+  /** Language of the page content. The site is English; /it/ is the Italian summary. */
+  lang?: 'en' | 'it';
+  /** The same content in other languages, this page included (hreflang). */
+  alternates?: { hreflang: string; href: string }[];
 }
 
-const { title, description = community.tagline, jsonLd, image, ogType = 'website', noindex = false } = Astro.props;
+const { title, description = community.tagline, jsonLd, image, ogType = 'website', noindex = false, lang = 'en', alternates = [] } = Astro.props;
 const fullTitle = Astro.url.pathname === '/' ? `${community.name} | Google Cloud developer community in Milan` : `${title} | ${community.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image ?? '/og-image.png', Astro.site);
@@ -88,7 +92,7 @@ const year = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -97,6 +101,7 @@ const year = new Date().getFullYear();
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="icon" type="image/png" sizes="512x512" href="/icon-512.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="generator" content={Astro.generator} />
     <meta property="og:type" content={ogType} />
@@ -104,7 +109,8 @@ const year = new Date().getFullYear();
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     {!noindex && <meta property="og:url" content={canonical} />}
-    <meta property="og:locale" content="en_US" />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={new URL(a.href, Astro.site)} />)}
+    <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_US'} />
     <meta property="og:image" content={ogImage} />
     {
       isDefaultImage && (
@@ -121,6 +127,8 @@ const year = new Date().getFullYear();
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#2f3540" />
+    <link rel="alternate" type="text/calendar" title={`${community.name} events`} href="/events.ics" />
+    <link rel="alternate" type="text/plain" title="Site summary for AI assistants (llms.txt)" href="/llms.txt" />
     {ldBlocks.map((json) => <script type="application/ld+json" set:html={json} />)}
   </head>
   <body>
@@ -185,6 +193,8 @@ const year = new Date().getFullYear();
                   <li><a href="/devfest/" aria-current={isCurrent('/devfest/') ? 'page' : undefined}>DevFest Milano</a></li>
                   <li><a href="/photos/" aria-current={isCurrent('/photos/') ? 'page' : undefined}>Photos</a></li>
                   <li><a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a></li>
+                  <li><a href="/faq/" aria-current={isCurrent('/faq/') ? 'page' : undefined}>FAQ</a></li>
+                  <li><a href="/it/" lang="it" hreflang="it" aria-current={isCurrent('/it/') ? 'page' : undefined}>In italiano</a></li>
                 </ul>
               </nav>
 
@@ -231,6 +241,8 @@ const year = new Date().getFullYear();
             <li><a href="/devfest/">DevFest Milano</a></li>
             <li><a href="/photos/">Photos</a></li>
             <li><a href="/about/">About</a></li>
+            <li><a href="/faq/">FAQ</a></li>
+            <li><a href="/it/" lang="it" hreflang="it">In italiano</a></li>
             {devfestSite && <li><a href={devfestSite.href} rel="noopener">{devfestSite.label}</a></li>}
           </ul>
         </nav>

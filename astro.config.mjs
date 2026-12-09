@@ -10,6 +10,9 @@ export default defineConfig({
   trailingSlash: 'always',
   // Old Italian routes, kept working after the rename to English paths.
   redirects: {
+    // Fallback only: vercel.json holds the same redirects with their final destination
+    // (trailing slash included), so an old URL reaches its new page in one hop.
+    // Astro does not accept a trailing slash on a dynamic redirect destination.
     '/eventi': '/events/',
     '/eventi/[slug]': '/events/[slug]',
     '/chi-siamo': '/about/',

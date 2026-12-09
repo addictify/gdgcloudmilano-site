@@ -29,6 +29,7 @@ import {
   SITE_URL,
   listText,
 } from '../../lib/data';
+import { orgRef, otherOrg, breadcrumbNode } from '../../lib/seo';
 
 export function getStaticPaths() {
   return allEvents.map((event) => ({ params: { slug: eventSlug(event) }, props: { event } }));
@@ -70,10 +71,17 @@ const metaBase = [
 ].join('');
 const plain = (event.description ?? '').replace(/\s+/g, ' ').trim();
 const room = 155 - metaBase.length;
+// The hand-written summary already names who, what and where, so it follows only the date.
+const clip = (text: string, max: number) =>
+  text.length > max ? `${text.slice(0, max - 1).replace(/\s+\S*$/, '')}…` : text;
+const fromSummary = event.summary
+  ? clip(`${kind} on ${formatRangeEn(event.date, event.endDate)}. ${event.summary}`, 160)
+  : null;
 const metaDescription =
-  plain && room > 40
+  fromSummary ??
+  (plain && room > 40
     ? `${metaBase} ${plain.length > room ? `${plain.slice(0, room - 1).replace(/\s+\S*$/, '')}…` : plain}`
-    : metaBase;
+    : metaBase);
 
 const pageUrl = `${SITE_URL}${eventPath(event)}`;
 const imageUrl = eventPhotos[0] ? `${SITE_URL}${eventPhotos[0].src}` : undefined;
@@ -96,12 +104,22 @@ const virtual = { '@type': 'VirtualLocation', url: register };
 const location =
   event.format === 'online' ? virtual : event.format === 'hybrid' ? [place, virtual].filter(Boolean) : place;
 
+// Events run by another chapter list that chapter first. A conference booth and Google's own summit
+// have their own ticketing, so they carry no free offer.
+const externalTicketing = event.kind === 'community-booth' || event.id === 'gdg-google-cloud-summit-milan';
+const organizer =
+  event.cohosted && event.hostChapter ? [otherOrg(event.hostChapter), orgRef()] : orgRef();
+const ldSource = event.summary ?? plain;
+const ldDescription = ldSource.length > 500 ? `${ldSource.slice(0, 499).replace(/\s+\S*$/, '')}…` : ldSource;
+const crumbs = [{ label: 'Home', href: '/' }, { label: 'Events', href: '/events/' }, { label: event.title }];
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Event',
   name: event.title,
-  ...(plain ? { description: plain.slice(0, 500) } : {}),
+  ...(ldDescription ? { description: ldDescription } : {}),
   url: pageUrl,
+  ...(event.gdgUrl ? { sameAs: [event.gdgUrl] } : {}),
   ...(imageUrl ? { image: [imageUrl] } : {}),
   startDate: isoStart,
   ...(isoEnd ? { endDate: isoEnd } : {}),
@@ -117,28 +135,27 @@ const jsonLd = {
   ...(event.speakers.length
     ? { performer: event.speakers.map((s) => ({ '@type': 'Person', name: s.name })) }
     : {}),
-  offers: {
-    '@type': 'Offer',
-    price: 0,
-    priceCurrency: 'EUR',
-    url: register,
-    ...(upcoming ? { availability: 'https://schema.org/InStock' } : {}),
-  },
-  organizer: { '@type': 'Organization', name: community.name, url: SITE_URL },
+  ...(externalTicketing
+    ? {}
+    : {
+        isAccessibleForFree: true,
+        offers: {
+          '@type': 'Offer',
+          price: 0,
+          priceCurrency: 'EUR',
+          url: register,
+          ...(upcoming ? { availability: 'https://schema.org/InStock' } : {}),
+        },
+      }),
+  organizer,
 };
 ---
 
-<Base title={event.title} description={metaDescription} jsonLd={jsonLd} image={eventPhotos[0]?.src} ogType="article">
+<Base title={event.title} description={metaDescription} jsonLd={[jsonLd, breadcrumbNode(crumbs, eventPath(event))]} image={eventPhotos[0]?.src} ogType="article">
   <article>
     <section class="hero-band">
       <div class="wrap page-head head-inner">
-        <Breadcrumbs
-          items={[
-            { label: 'Home', href: '/' },
-            { label: 'Events', href: '/events/' },
-            { label: event.title },
-          ]}
-        />
+        <Breadcrumbs items={crumbs} />
         <div class="badges">
           <span class="pill pill--dark">
             <span class={`mark mark--${group}`} aria-hidden="true"></span>
@@ -152,7 +169,8 @@ const jsonLd = {
             )
           }
         </div>
-        <h1 lang={titleLang}>{event.title}</h1>
+        <h1 lang={titleLang} style={`view-transition-name: ev-${eventSlug(event)}`}>{event.title}</h1>
+        {event.summary && <p class="summary">{event.summary}</p>}
       </div>
     </section>
 
@@ -289,7 +307,7 @@ const jsonLd = {
               <a class="btn" href={register} rel="noopener">
                 Register (free) on GDG<span class="ext" aria-hidden="true">↗</span>
               </a>
-              <p class="hint">Registration is on gdg.community.dev and needs a Google account.</p>
+              <p class="hint">Registration on gdg.community.dev is required to attend.</p>
             </div>
             <div class="cal">
               <span class="mono cal-label">Add to calendar</span>
@@ -347,6 +365,12 @@ const jsonLd = {
   .head-inner > *,
   .detail-grid > * {
     min-width: 0;
+  }
+  .summary {
+    max-width: 44rem;
+    font-size: 1.1rem;
+    line-height: 1.55;
+    text-wrap: pretty;
   }
   .badges {
     display: flex;

@@ -8,6 +8,7 @@ import {
   TRAP_FIELD,
   FORMS_ENABLED,
   mailtoFor,
+  mailTemplate,
   clientMessages,
   type FormKind,
 } from '../lib/applications';
@@ -36,10 +37,41 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
   </ul>
   <div class="actions">
     <a class="btn btn--ink" href={mailtoFor(def, community.links.email)}>Email {community.links.email}</a>
-    <a class="btn btn--quiet" href={community.links.telegram} rel="noopener">Write on Telegram</a>
+    <a class="btn btn--quiet" href={community.links.telegram} rel="noopener">
+      Write in the public Telegram group<span class="ext" aria-hidden="true">↗</span>
+    </a>
   </div>
-  <p class="alt">We reply within 7 days.</p>
+  <!-- For people without a mail app: the buttons appear only when the script can copy. -->
+  <div class="copy-row" data-copy-row hidden>
+    <span>No mail app?</span>
+    <button type="button" class="copy-btn" data-copy={community.links.email}>Copy address</button>
+    <button type="button" class="copy-btn" data-copy={`Subject: ${def.subjectPrefix}\n\n${mailTemplate(def)}`}>
+      Copy message template
+    </button>
+    <span class="copy-done" role="status" data-copy-status></span>
+  </div>
+  <p class="alt">
+    We reply within 7 days. The Telegram group is public: all {community.stats.telegramMembers} members can read what
+    you write there. Use email for anything you want to keep private.
+  </p>
 </section>
+<script>
+  const row = document.querySelector<HTMLElement>('[data-copy-row]');
+  if (row && navigator.clipboard) {
+    row.hidden = false;
+    const status = row.querySelector<HTMLElement>('[data-copy-status]');
+    row.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+          if (status) status.textContent = 'Copied.';
+        } catch {
+          if (status) status.textContent = 'Could not copy. Select the address and copy it by hand.';
+        }
+      });
+    });
+  }
+</script>
 )}
 {FORMS_ENABLED && (
 <section class="apply" id={SENT_ANCHOR} aria-labelledby={`${SENT_ANCHOR}-title`} data-kind={kind}>
@@ -402,6 +434,30 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
     margin: 0;
     font-size: 0.88rem;
     font-weight: 600;
+  }
+  .copy-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .copy-row[hidden] {
+    display: none;
+  }
+  .copy-btn {
+    min-height: 2.75rem;
+    padding: 0.35rem 0.2rem;
+    border: 0;
+    background: none;
+    color: var(--blue-600);
+    font: 600 0.85rem/1.2 var(--body);
+    text-decoration: underline;
+    cursor: pointer;
+  }
+  .copy-done {
+    color: var(--ink);
   }
   .alt {
     flex-basis: 100%;
