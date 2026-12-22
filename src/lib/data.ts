@@ -38,7 +38,7 @@ export interface CommunityEvent {
   /** True when another chapter ran the event and we co-hosted it. */
   cohosted?: boolean;
   hostChapter?: string;
-  stats?: { registered?: number; checkins?: number };
+  stats?: { registered?: number };
 }
 export interface Session {
   title: string;
@@ -80,7 +80,6 @@ export interface Edition {
   /** Registrations on gdg.community.dev. */
   rsvp?: number;
   /** People checked in at the door, from gdg.community.dev. */
-  checkins?: number;
   seats?: number;
   speakersDinner?: { date: string; time: string; venue: string };
   links?: { site?: string; gdg?: string; meetup?: string; linkedin?: string };
@@ -91,13 +90,12 @@ export interface Edition {
 }
 
 // Owner decision (Dec 2026): show registrations only, never door check-ins.
-// The data files keep `checkins`; they are dropped here so no page can render them.
 const summaries = summariesJson as unknown as Record<string, string>;
 const events = (eventsJson as unknown as CommunityEvent[]).map((e) => {
   const withSummary = summaries[e.id] ? { ...e, summary: summaries[e.id] } : e;
-  return withSummary.stats ? { ...withSummary, stats: { registered: withSummary.stats.registered } } : withSummary;
+  return withSummary;
 });
-const editions = (devfestJson as unknown as Edition[]).map(({ checkins: _checkins, ...e }) => e as Edition);
+const editions = devfestJson as unknown as Edition[];
 
 /** Where people register. Every call to action points here. */
 export const REGISTRATION_URL = community.registrationUrl;

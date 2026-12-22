@@ -35,9 +35,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -71,9 +69,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -107,9 +103,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -144,9 +138,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -182,9 +174,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -219,9 +209,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -257,9 +245,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -294,9 +280,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 13,
-        "checkins": 0
+        "registered": 13
       }
     },
     {
@@ -332,9 +316,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 4,
-        "checkins": 0
+        "registered": 4
       }
     },
     {
@@ -369,9 +351,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -406,9 +386,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 16,
-        "checkins": 0
+        "registered": 16
       }
     },
     {
@@ -443,9 +421,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 9,
-        "checkins": 0
+        "registered": 9
       }
     },
     {
@@ -480,9 +456,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 8,
-        "checkins": 0
+        "registered": 8
       }
     },
     {
@@ -524,9 +498,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 0,
-        "attendees": 1,
-        "checkins": 0
+        "registered": 1
       }
     },
     {
@@ -567,9 +539,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 28,
-        "checkins": 0
+        "registered": 28
       }
     },
     {
@@ -611,9 +581,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 19,
-        "attendees": 20,
-        "checkins": 0
+        "registered": 20
       }
     },
     {
@@ -655,9 +623,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 22,
-        "attendees": 24,
-        "checkins": 0
+        "registered": 24
       }
     },
     {
@@ -699,9 +665,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 6,
-        "attendees": 8,
-        "checkins": 0
+        "registered": 8
       }
     },
     {
@@ -743,9 +707,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 19,
-        "attendees": 28,
-        "checkins": 0
+        "registered": 28
       }
     },
     {
@@ -877,9 +839,7 @@
       ],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 83,
-        "attendees": 101,
-        "checkins": 51
+        "registered": 101
       }
     },
     {
@@ -936,9 +896,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 26,
-        "attendees": 47,
-        "checkins": 30
+        "registered": 47
       }
     },
     {
@@ -991,9 +949,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 18,
-        "attendees": 33,
-        "checkins": 13
+        "registered": 33
       }
     },
     {
@@ -1045,9 +1001,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 20,
-        "attendees": 28,
-        "checkins": 13
+        "registered": 28
       }
     },
     {
@@ -1095,9 +1049,7 @@
       ],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 41,
-        "attendees": 60,
-        "checkins": 40
+        "registered": 60
       }
     },
     {
@@ -1173,9 +1125,7 @@
       ],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 68,
-        "attendees": 90,
-        "checkins": 61
+        "registered": 90
       }
     },
     {
@@ -1235,9 +1185,7 @@
       ],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 16,
-        "attendees": 30,
-        "checkins": 16
+        "registered": 30
       }
     },
     {
@@ -1290,9 +1238,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 24,
-        "attendees": 31,
-        "checkins": 0
+        "registered": 31
       }
     },
     {
@@ -1353,9 +1299,7 @@
       ],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 139,
-        "attendees": 181,
-        "checkins": 83
+        "registered": 181
       }
     },
     {
@@ -1397,9 +1341,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 1,
-        "checkins": 0
+        "registered": 1
       }
     },
     {
@@ -1452,9 +1394,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 27,
-        "attendees": 42,
-        "checkins": 10
+        "registered": 42
       }
     },
     {
@@ -1538,9 +1478,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 38,
-        "attendees": 45,
-        "checkins": 33
+        "registered": 45
       }
     },
     {
@@ -1598,9 +1536,7 @@
       ],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 12,
-        "attendees": 14,
-        "checkins": 8
+        "registered": 14
       }
     },
     {
@@ -1661,9 +1597,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": 39,
-        "attendees": 39,
-        "checkins": 15
+        "registered": 39
       }
     },
     {
@@ -1736,9 +1670,7 @@
       ],
       "stats": {
         "rsvps": 53,
-        "ticketsSold": 0,
-        "attendees": 86,
-        "checkins": 70
+        "registered": 86
       }
     },
     {
@@ -1795,9 +1727,7 @@
       "partners": [],
       "stats": {
         "rsvps": 96,
-        "ticketsSold": 0,
-        "attendees": 105,
-        "checkins": 49
+        "registered": 105
       }
     },
     {
@@ -1848,9 +1778,7 @@
       "partners": [],
       "stats": {
         "rsvps": 250,
-        "ticketsSold": 0,
-        "attendees": 276,
-        "checkins": 135
+        "registered": 276
       }
     },
     {
@@ -1906,9 +1834,7 @@
       "partners": [],
       "stats": {
         "rsvps": 78,
-        "ticketsSold": 0,
-        "attendees": 80,
-        "checkins": 37
+        "registered": 80
       }
     },
     {
@@ -1967,9 +1893,7 @@
       "partners": [],
       "stats": {
         "rsvps": 49,
-        "ticketsSold": 0,
-        "attendees": 50,
-        "checkins": 19
+        "registered": 50
       }
     },
     {
@@ -2013,9 +1937,7 @@
       "partners": [],
       "stats": {
         "rsvps": 45,
-        "ticketsSold": 0,
-        "attendees": 47,
-        "checkins": 0
+        "registered": 47
       }
     },
     {
@@ -2062,9 +1984,7 @@
       "partners": [],
       "stats": {
         "rsvps": 45,
-        "ticketsSold": 0,
-        "attendees": 49,
-        "checkins": 24
+        "registered": 49
       }
     },
     {
@@ -2126,9 +2046,7 @@
       "partners": [],
       "stats": {
         "rsvps": 101,
-        "ticketsSold": 0,
-        "attendees": 134,
-        "checkins": 92
+        "registered": 134
       }
     },
     {
@@ -2181,9 +2099,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -2232,9 +2148,7 @@
       "partners": [],
       "stats": {
         "rsvps": 73,
-        "ticketsSold": 0,
-        "attendees": 90,
-        "checkins": 22
+        "registered": 90
       }
     },
     {
@@ -2289,9 +2203,7 @@
       "partners": [],
       "stats": {
         "rsvps": 80,
-        "ticketsSold": 0,
-        "attendees": 80,
-        "checkins": 2
+        "registered": 80
       }
     },
     {
@@ -2556,9 +2468,7 @@
       "partners": [],
       "stats": {
         "rsvps": 351,
-        "ticketsSold": 0,
-        "attendees": 365,
-        "checkins": 162
+        "registered": 365
       }
     },
     {
@@ -2602,9 +2512,7 @@
       "partners": [],
       "stats": {
         "rsvps": 40,
-        "ticketsSold": 0,
-        "attendees": 57,
-        "checkins": 20
+        "registered": 57
       }
     },
     {
@@ -2664,9 +2572,7 @@
       ],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -2734,9 +2640,7 @@
       ],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -2797,9 +2701,7 @@
       "partners": [],
       "stats": {
         "rsvps": 33,
-        "ticketsSold": 0,
-        "attendees": 35,
-        "checkins": 16
+        "registered": 35
       }
     },
     {
@@ -2841,9 +2743,7 @@
       "partners": [],
       "stats": {
         "rsvps": 62,
-        "ticketsSold": 0,
-        "attendees": 104,
-        "checkins": 41
+        "registered": 104
       }
     },
     {
@@ -2903,9 +2803,7 @@
       ],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -2947,9 +2845,7 @@
       "partners": [],
       "stats": {
         "rsvps": 10,
-        "ticketsSold": 0,
-        "attendees": 17,
-        "checkins": 0
+        "registered": 17
       }
     },
     {
@@ -2994,9 +2890,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 1,
-        "checkins": 0
+        "registered": 1
       }
     },
     {
@@ -3043,9 +2937,7 @@
       "partners": [],
       "stats": {
         "rsvps": 0,
-        "ticketsSold": false,
-        "attendees": 0,
-        "checkins": 0
+        "registered": 0
       }
     },
     {
@@ -3087,9 +2979,7 @@
       "partners": [],
       "stats": {
         "rsvps": 120,
-        "ticketsSold": 0,
-        "attendees": 123,
-        "checkins": 65
+        "registered": 123
       }
     },
     {
@@ -3134,9 +3024,7 @@
       "partners": [],
       "stats": {
         "rsvps": 399,
-        "ticketsSold": 0,
-        "attendees": 462,
-        "checkins": 276
+        "registered": 462
       }
     },
     {
@@ -3178,9 +3066,7 @@
       "partners": [],
       "stats": {
         "rsvps": 36,
-        "ticketsSold": 0,
-        "attendees": 42,
-        "checkins": 0
+        "registered": 42
       }
     }
   ]

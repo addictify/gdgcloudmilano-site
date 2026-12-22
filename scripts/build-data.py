@@ -326,10 +326,8 @@ def merge_gdg(events, export):
 def apply_stats(item, g):
     """RSVP counts from the platform. Meetup-era counts of 0 or 1 are placeholders, so they are left out."""
     s = g["stats"]
-    if s["attendees"] > 1:
-        item["stats"] = {"registered": s["attendees"]}
-        if s["checkins"] > 0:
-            item["stats"]["checkins"] = s["checkins"]
+    if s["registered"] > 1:
+        item["stats"] = {"registered": s["registered"]}
 
 
 def merge_gdg_editions(editions, export):
@@ -338,9 +336,7 @@ def merge_gdg_editions(editions, export):
         g = by_date.get(ed.get("date"))
         if not g:
             continue
-        ed["rsvp"] = g["stats"]["attendees"]
-        if g["stats"]["checkins"] > 0:
-            ed["checkins"] = g["stats"]["checkins"]
+        ed["rsvp"] = g["stats"]["registered"]
         if g["isCohosted"]:
             ed["hostChapter"] = chapter(g["hostChapter"])
 
@@ -349,12 +345,11 @@ def gdg_totals(export):
     done = [g for g in export["events"] if g["completed"]]
     own = [g for g in done if not g["isCohosted"]]
     # Registrations count only finished events with a real attendee list (placeholders of 0 or 1 are skipped).
-    total = lambda rows, key: sum(g["stats"][key] for g in rows if g["stats"]["attendees"] > 1)
+    total = lambda rows: sum(g["stats"]["registered"] for g in rows if g["stats"]["registered"] > 1)
     return {
         "own": len(own), "cohosted": sum(1 for g in export["events"] if g["isCohosted"]),
-        "registrationsOwn": total(own, "attendees"), "checkinsOwn": total(own, "checkins"),
-        "registrationsAll": total(done, "attendees"), "checkinsAll": total(done, "checkins"),
-        "note": "Da gdg.community.dev (registrati e check-in). Check-in registrati sulla piattaforma solo dal 2023 circa.",
+        "registrationsOwn": total(own), "registrationsAll": total(done),
+        "note": "Da gdg.community.dev (registrati).",
         "asOf": export["exportedAt"][:10],
     }
 
@@ -578,8 +573,7 @@ def build_devfest():
         dict(year=2026, id="devfest-2026", name="DevFest Milano 2026", date="2026-10-10", start="09:00", end="19:00",
              timezone="Europe/Rome", status="past", tracks=["Nexus", "Coworking", "Workshop", "Secret Track"],
              theme="Dalla generative AI agli agenti",
-             todo=("Partecipanti: il sito ufficiale riporta '300+' nelle statistiche e 'più di 250' nella nota post-evento; "
-                   "da allineare. Chiusura CFP: 30 lug su Sessionize, 31 lug sul sito; da allineare."),
+             todo=("Chiusura CFP: 30 lug su Sessionize, 31 lug sul sito; da allineare."),
              venue=RANDSTAD, organizers=["GDG Cloud Milano", "GDG Milano"], rsvp=462, seats=300,
              sponsors=[dict(name="Google", tier="Platinum"), dict(name="Datwave", tier="Gold"),
                        dict(name="Randstad Box", tier="Location Partner"), dict(name="Bizzynow", tier="Community Partner")],

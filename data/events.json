@@ -602,8 +602,7 @@
     "source": "meetup:292127561",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-prepare-and-manage-your-datasets-with-vertex-ai-datasets/",
     "stats": {
-      "registered": 47,
-      "checkins": 30
+      "registered": 47
     }
   },
   {
@@ -633,8 +632,7 @@
     "source": "meetup:292133416",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-creazione-di-un-back-end-serverless-utilizzando-firebase-cloud-functions/",
     "stats": {
-      "registered": 33,
-      "checkins": 13
+      "registered": 33
     }
   },
   {
@@ -664,8 +662,7 @@
     "source": "meetup:292894384",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-organize-store-and-serve-your-ml-features-with-vertex-ai-feature-store/",
     "stats": {
-      "registered": 28,
-      "checkins": 13
+      "registered": 28
     }
   },
   {
@@ -692,8 +689,7 @@
     "source": "meetup:293062449",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-io-extended-2023-watch-party-gdg-cloud-milano/",
     "stats": {
-      "registered": 60,
-      "checkins": 40
+      "registered": 60
     }
   },
   {
@@ -733,8 +729,7 @@
     "source": "meetup:294345651",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-building-genai-applications-with-langchain-on-google-cloud/",
     "stats": {
-      "registered": 90,
-      "checkins": 61
+      "registered": 90
     }
   },
   {
@@ -770,8 +765,7 @@
     "source": "meetup:294267997",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-exploring-nodejs-test-runner/",
     "stats": {
-      "registered": 30,
-      "checkins": 16
+      "registered": 30
     }
   },
   {
@@ -854,8 +848,7 @@
     "source": "meetup:300290546",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-continuous-delivery-on-google-cloud/",
     "stats": {
-      "registered": 42,
-      "checkins": 10
+      "registered": 42
     }
   },
   {
@@ -884,8 +877,7 @@
     "cohosted": true,
     "hostChapter": "GDG Milano",
     "stats": {
-      "registered": 45,
-      "checkins": 33
+      "registered": 45
     }
   },
   {
@@ -917,8 +909,7 @@
     "source": "meetup:301600355",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-ethics-the-human-touch-in-artificial-intelligence/",
     "stats": {
-      "registered": 14,
-      "checkins": 8
+      "registered": 14
     }
   },
   {
@@ -952,8 +943,7 @@
     "cohosted": true,
     "hostChapter": "GDG Milano",
     "stats": {
-      "registered": 39,
-      "checkins": 15
+      "registered": 39
     }
   },
   {
@@ -990,8 +980,7 @@
     "source": "meetup:303658000",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-cloud-genai-and-mongodb-a-perfect-match/",
     "stats": {
-      "registered": 86,
-      "checkins": 70
+      "registered": 86
     }
   },
   {
@@ -1025,8 +1014,7 @@
     "cohosted": true,
     "hostChapter": "GDG Cloud Torino",
     "stats": {
-      "registered": 105,
-      "checkins": 49
+      "registered": 105
     }
   },
   {
@@ -1051,8 +1039,7 @@
     "cohosted": true,
     "hostChapter": "GDG Cloud Torino",
     "stats": {
-      "registered": 80,
-      "checkins": 37
+      "registered": 80
     }
   },
   {
@@ -1086,8 +1073,7 @@
     "cohosted": true,
     "hostChapter": "GDG Milano",
     "stats": {
-      "registered": 50,
-      "checkins": 19
+      "registered": 50
     }
   },
   {
@@ -1144,8 +1130,7 @@
     "cohosted": true,
     "hostChapter": "GDG on Campus PoliMi",
     "stats": {
-      "registered": 49,
-      "checkins": 24
+      "registered": 49
     }
   },
   {
@@ -1175,8 +1160,7 @@
     "source": "meetup:307354122",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-road-to-hack-workshop-agent-development-kit-a-quickstart/",
     "stats": {
-      "registered": 134,
-      "checkins": 92
+      "registered": 134
     }
   },
   {
@@ -1225,8 +1209,7 @@
     "source": "meetup:307343228",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-io-2025-extended-watch-party/",
     "stats": {
-      "registered": 90,
-      "checkins": 22
+      "registered": 90
     }
   },
   {
@@ -1260,8 +1243,7 @@
     "cohosted": true,
     "hostChapter": "GDG Cloud Modena",
     "stats": {
-      "registered": 80,
-      "checkins": 2
+      "registered": 80
     }
   },
   {
@@ -1314,8 +1296,7 @@
     "source": "meetup:311539345",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-reducing-manual-tasks-with-ai-how-mollie-automated-domain-certificate-validation-using-google-vertex-ai/",
     "stats": {
-      "registered": 57,
-      "checkins": 20
+      "registered": 57
     }
   },
   {
@@ -1411,8 +1392,7 @@
     "cohosted": true,
     "hostChapter": "GDG Milano",
     "stats": {
-      "registered": 35,
-      "checkins": 16
+      "registered": 35
     }
   },
   {
@@ -1439,8 +1419,7 @@
     "source": "meetup:313542928",
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-cloud-milano-presents-google-developer-groups-milan-meetup-build-with-ai/",
     "stats": {
-      "registered": 104,
-      "checkins": 41
+      "registered": 104
     }
   },
   {
@@ -1569,8 +1548,7 @@
     "speakers": [],
     "gdgUrl": "https://gdg.community.dev/events/details/google-gdg-milano-presents-google-io-extended-2026-watch-party-milano/",
     "stats": {
-      "registered": 123,
-      "checkins": 65
+      "registered": 123
     },
     "cohosted": true,
     "hostChapter": "GDG Milano",
