@@ -8,13 +8,6 @@
     { "source": "/chi-siamo", "destination": "/about/", "permanent": true },
     { "source": "/chi-siamo/", "destination": "/about/", "permanent": true }
   ],
-  "rewrites": [
-    {
-      "source": "/",
-      "has": [{ "type": "header", "key": "user-agent", "value": "(curl|Wget|HTTPie)/.*" }],
-      "destination": "/cli.txt"
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
