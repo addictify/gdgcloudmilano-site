@@ -143,12 +143,26 @@ const tabs = [
   .how :global(.small) {
     font-size: 0.8rem;
   }
+  /* On short viewports a sticky aside taller than the screen would be cut off. */
+  @media (max-height: 44rem) {
+    .how {
+      position: static;
+    }
+  }
+  @media (min-width: 48.0625rem) and (min-height: 44.0625rem) {
+    .how {
+      max-height: calc(100dvh - 6rem);
+      overflow-y: auto;
+    }
+  }
   @media (max-width: 48rem) {
     .body {
       grid-template-columns: 1fr;
     }
+    /* Single column: "What happens next" is read before the form. */
     .how {
       position: static;
+      order: -1;
     }
   }
 </style>

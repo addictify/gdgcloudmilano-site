@@ -25,3 +25,9 @@ pnpm-debug.log*
 
 # local snapshots made before regenerating data
 data/raw/backup-*/
+
+# vercel
+.vercel/
+
+# agent worktrees
+.claude/worktrees/

@@ -1,4 +1,31 @@
+# gdgcloudmilano.it - crawl policy
+# Public community content. Search engines, AI answer engines and AI training
+# crawlers are all welcome (owner decision, December 2026). Only the form
+# endpoint is excluded. /apply/ is not listed on purpose: those pages carry an
+# X-Robots-Tag noindex header, which a blocked crawler could not read.
+
 User-agent: *
 Allow: /
+Disallow: /api/
+
+# AI search and answer fetchers
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# AI training crawlers (allowed on purpose; change Allow to Disallow to opt out)
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
 
 Sitemap: https://gdgcloudmilano.it/sitemap-index.xml

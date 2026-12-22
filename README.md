@@ -1,6 +1,6 @@
 # gdgcloudmilano.it
 
-Sito della community GDG Cloud Milano. Astro, sito statico, ospitato su GitHub Pages.
+Sito della community GDG Cloud Milano. Astro, sito statico ospitato su Vercel. Solo `/api/apply/` gira come funzione serverless.
 
 ## Comandi
 
@@ -12,7 +12,7 @@ npm run preview   # serve dist/
 npm run data      # rigenera data/events.json e data/devfest.json dai file in data/raw/
 ```
 
-Serve Node 22.23.4 o più recente.
+Serve Node 24 (`engines.node` è `24.x`, lo stesso runtime della funzione su Vercel).
 
 ## Dati
 
@@ -30,13 +30,55 @@ Per aggiungere un'edizione di DevFest: aggiorna `data/raw/sessionize-devfest-mil
 
 Ogni pulsante di iscrizione porta alla pagina GDG: <https://gdg.community.dev/gdg-cloud-milano/>. L'URL è in `data/community.json` (`registrationUrl`).
 
-## Pubblicazione su GitHub Pages
+## Pubblicazione su Vercel
 
-1. Su GitHub: Settings, Pages, Source = GitHub Actions.
-2. Settings, Pages, Custom domain = `gdgcloudmilano.it`, poi attiva "Enforce HTTPS".
-3. Nel DNS del dominio: quattro record `A` verso `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` e un `CNAME` per `www` verso `<utente>.github.io`.
+1. Importa il repo su Vercel (framework Astro, rilevato in automatico). Ogni push su `main` pubblica. Node 24.
+2. Project Settings, Domains: aggiungi `gdgcloudmilano.it`. Nel DNS su Register.it cambia i record `A`/`CNAME` come indicato da Vercel. I record `MX` e `TXT` della posta non si toccano.
+3. Project Settings, Git, Deploy Hooks: crea un hook e salvalo come secret `VERCEL_DEPLOY_HOOK` del repo GitHub. Il workflow `.github/workflows/rebuild.yml` ("Daily rebuild") lo chiama ogni giorno alle 04:00 UTC (con `--retry 3 --max-time 30`), così "prossimo evento" e gli elenchi passato/futuro restano aggiornati.
+4. Disattiva GitHub Pages (Settings, Pages) dopo il passaggio del dominio. I file `CNAME` non servono più e sono stati rimossi.
 
-Il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main` e ogni giorno alle 04:00 UTC, così "prossimo evento" e gli elenchi passato/futuro restano aggiornati.
+Configurazione:
+
+- `astro.config.mjs`: `trailingSlash: 'always'` (gli URL senza slash finale ricevono un 308), adapter `@astrojs/vercel` con `maxDuration: 30`, `security.checkOrigin: true` (Astro rifiuta con 403 i POST di form da altri siti; è già il default per le route on-demand, è esplicito perché l'endpoint non ha più un controllo suo), image service passthrough (il sito non usa `astro:assets`, così `sharp` resta fuori dalla funzione: bundle da circa 20 MB a 1,3 MB).
+- `vercel.json`: header di sicurezza su tutte le pagine (`X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, Content-Security-Policy compatibile con gli script inline e il JSON-LD), cache di un giorno per `/images/`, `X-Robots-Tag: noindex` per `/apply/` e `/api/`. Se aggiungi script o risorse esterne aggiorna la CSP.
+- `vercel.json` contiene anche i redirect dai vecchi URL italiani (`/eventi/…`, `/chi-siamo/`) verso quelli nuovi in un solo salto.
+- `middleware.ts` (Routing Middleware di Vercel, nella radice) serve `/cli.txt` a chi apre la home con `curl`, `wget` o HTTPie. Una rewrite in `vercel.json` non basta, perché `index.html` ha la precedenza. Si verifica solo su un deploy Vercel: `curl -i https://<anteprima>/`.
+- Pagine e file generati dai dati a ogni build: `/faq/` e `/it/` (testi in `src/lib/faq.ts`), `/llms.txt` e `/cli.txt` (`src/lib/text.ts`), `/events.ics` (ultimi dodici mesi più eventi futuri). I dati strutturati condivisi (Organization, WebSite, FAQPage, BreadcrumbList) sono in `src/lib/seo.ts`.
+- `public/robots.txt` ammette motori di ricerca, assistenti AI e crawler di addestramento AI (scelta di dicembre 2026) ed esclude solo `/api/`. Per escludere l'addestramento cambia `Allow` in `Disallow` nel terzo gruppo.
+
+## Form di candidatura
+
+**I form sono spenti per default.** Si accendono con `PUBLIC_FORMS_ENABLED=true` nelle variabili d'ambiente di Vercel, seguito da un nuovo deploy (il valore è letto al build). Da spenti, le pagine mostrano un link email precompilato con i campi utili e il link a Telegram, `/api/apply/` risponde 404, le pagine `/apply/` non vengono generate e `/privacy/` descrive solo il contatto via email e Telegram.
+
+Tre form inviano a `src/pages/api/apply.ts` (URL `/api/apply/`, con lo slash finale): talk su `/speaker/`, partnership su `/sponsor/`, organizer su `/organizer/`. Campi, messaggi di errore (uguali nel browser e sul server) e pagine di arrivo sono in `src/lib/applications.ts`. Flusso:
+
+1. Validazione. Con JavaScript il form mostra gli errori campo per campo e riceve JSON. Senza JavaScript valida il browser; se il server trova errori risponde con una piccola pagina HTML con l'elenco e il link "Go back" (il browser conserva il testo scritto).
+2. Antispam: campo nascosto `xq_note` (nome senza significato, così l'autofill non lo riempie) e tempo di compilazione misurato nel browser (`elapsed`, meno di 2 secondi è sospetto). Un invio sospetto **non viene scartato**: la mail al team parte con `[suspect]` nell'oggetto e la riga `flag: suspect`, solo la conferma al mittente viene saltata.
+3. Limite: 5 invii accettati ogni 10 minuti per IP (`clientAddress`, best effort per istanza calda). Gli invii con errori non contano.
+4. Resend manda la mail a `candidature@` (corpo `chiave: valore`, con la riga `token:`). Solo se questa riesce l'invio è valido. La conferma al candidato parte subito dopo: l'endpoint aspetta al massimo 4 secondi per sapere se è partita (`confirmed` nella risposta JSON) e `waitUntil` di `@vercel/functions` la porta a termine in ogni caso.
+5. Risposta: JSON `{ ok, confirmed }` per il form con JavaScript; senza JavaScript redirect a `/apply/sent/<tipo>/` (conferma inviata) o `/apply/received/<tipo>/` (conferma fallita o non ancora partita), pagine statiche noindex. In caso di errore di invio o limite superato il redirect porta a `/<pagina>/#apply-error`, dove il box di errore compare anche senza JavaScript (CSS `:target`).
+6. n8n legge `candidature@` via IMAP. Workflow importabile: `ops/n8n-applications.json`.
+
+Variabili d'ambiente (vedi `.env.example`, da impostare su Vercel): `RESEND_API_KEY`, `APPLICATIONS_TO`, `MAIL_FROM`, `REPLY_TO`, `APPLICATIONS_SECRET`. Senza le prime tre o senza `APPLICATIONS_SECRET` l'endpoint risponde con errore. `RESEND_API_URL` serve solo ai test, per puntare a un mock locale di Resend.
+
+Workflow n8n:
+
+- "Parse submission" normalizza i ritorni a capo (`\r\n`), accetta solo mail il cui indirizzo From ha esattamente il dominio `send.gdgcloudmilano.it` **e** la riga `token:` uguale a `APPLICATIONS_SECRET` (imposta la costante `TOKEN` nel nodo). Il token non finisce nel foglio.
+- Le mail che non passano i controlli non vengono ignorate: il ramo "Unparsed notice" manda al gruppo Telegram un avviso "Unparsed mail in candidature@" con mittente, oggetto e motivo.
+- Le candidature valide vanno prima su Google Sheets (valori RAW, celle che iniziano con `=`, `+`, `-`, `@` prefissate da `'`), poi su Telegram. Entrambi i nodi riprovano 3 volte e continuano in caso di errore; se il foglio fallisce il messaggio Telegram lo segnala.
+- Imposta in Workflow settings un Error workflow (`settings.errorWorkflow`) che avvisi gli organizzatori se un'esecuzione fallisce.
+
+Se cambi il formato del corpo mail (`toMailBody`), aggiorna anche il nodo "Parse submission".
+
+Setup una tantum:
+
+- Resend: verifica il dominio `send.gdgcloudmilano.it` (sottodominio, così SPF e MX di Register.it restano intatti) aggiungendo i record DNS che Resend indica. Crea una API key con permesso di solo invio.
+- Register.it: crea la casella `candidature@gdgcloudmilano.it` con accesso IMAP.
+- Segreto: genera `APPLICATIONS_SECRET` (per esempio `openssl rand -hex 24`), mettilo su Vercel e nella costante `TOKEN` del nodo "Parse submission".
+- n8n: importa `ops/n8n-applications.json`, collega credenziali IMAP, Telegram (bot nel gruppo organizzatori, imposta il chat id in entrambi i nodi Telegram) e Google Sheets (foglio `Applications` con le colonne `id, received, type, flag, name, email, organization, title, abstract_or_message, format, level, availability, link, status`).
+- Retention: le candidature si cancellano dopo 12 mesi (vedi `/privacy/`). Ricordati di ripulire casella e foglio.
+
+Test locale dell'endpoint: avvia un mock HTTP che risponde 200 a `POST /emails`, poi `npm run build` e servi la funzione con `RESEND_API_URL=http://127.0.0.1:<porta>/emails` e le altre variabili impostate.
 
 ## Da completare
 

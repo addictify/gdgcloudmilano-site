@@ -1,82 +1,132 @@
 ---
-// Justified rows: every photo keeps its own aspect ratio, rows stretch to fill the width.
-// With `linkTo` the tiles are plain links (home page); otherwise they open the lightbox.
+// Photo tiles on a 12-column grid. Every tile in a row has the same height (object-fit: cover), and the
+// last rows are rebalanced so no photo sits alone with an empty row beside it.
+// With `linkTo` the tiles link there (home, About). Otherwise each tile links to the full image, and the
+// Lightbox script, when present, opens it in the viewer instead.
 import type { PhotoItem } from '../lib/data';
 
 interface Props {
   photos: PhotoItem[];
   linkTo?: string;
+  /** Kept for compatibility with existing callers: tile height now follows the column width. */
   rowHeight?: number;
+  /** Tiles per row on wide screens. Defaults to 4 for large galleries, 3 otherwise. */
+  columns?: 3 | 4;
 }
-const { photos, linkTo, rowHeight = 11 } = Astro.props;
+const { photos, linkTo, columns = photos.length >= 8 ? 4 : 3 } = Astro.props;
 ---
 
-<ul class="grid" data-gallery={linkTo ? undefined : ''} style={`--row:${rowHeight}rem`}>
+<ul class={`grid grid--${columns}`} data-gallery={linkTo ? undefined : ''}>
   {
     photos.map((p) => {
-      const ratio = p.width / p.height;
-      const style = `--ar:${ratio.toFixed(3)}`;
       const img = <img src={p.thumb} width={p.width} height={p.height} alt={p.alt} loading="lazy" decoding="async" />;
       return (
-        <li style={style}>
+        <li>
           {linkTo ? (
             <a href={linkTo}>{img}</a>
           ) : (
-            <button type="button" data-photo data-src={p.src} data-alt={p.alt} data-w={p.width} data-h={p.height}>
+            <a href={p.src} data-photo data-src={p.src} data-alt={p.alt} data-w={p.width} data-h={p.height}>
               {img}
-            </button>
+            </a>
           )}
         </li>
       );
     })
   }
-  <li class="filler" aria-hidden="true"></li>
 </ul>
 
 <style>
   .grid {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 0.5rem;
   }
   .grid li {
-    flex: calc(var(--ar) * 100) 1 calc(var(--ar) * var(--row));
+    grid-column: span var(--span);
+    aspect-ratio: var(--span) / var(--h);
     min-width: 0;
-    max-width: 100%;
   }
-  .grid .filler {
-    flex: 1000 1 0;
-    height: 0;
+  .grid li:only-child {
+    --span: 12;
   }
-  .grid a,
-  .grid button {
+
+  /* Wide screens. --h is the tile height in column units, so tiles of any span share one row height. */
+  @media (min-width: 40.0625rem) {
+    .grid--3 {
+      --h: 3;
+    }
+    .grid--3 > li {
+      --span: 4;
+    }
+    /* 3 per row, one left over: the last four photos become two rows of two. */
+    .grid--3:has(> li:last-child:nth-child(3n + 1)) > li:nth-last-child(-n + 4),
+    /* two left over: they share the last row. */
+    .grid--3:has(> li:last-child:nth-child(3n + 2)) > li:nth-last-child(-n + 2) {
+      --span: 6;
+    }
+
+    .grid--4 {
+      --h: 2.25;
+    }
+    .grid--4 > li {
+      --span: 3;
+    }
+    /* 4 per row, one left over: the last five become a row of three and a row of two. */
+    .grid--4:has(> li:last-child:nth-child(4n + 1)) > li:nth-last-child(-n + 5),
+    .grid--4:has(> li:last-child:nth-child(4n + 3)) > li:nth-last-child(-n + 3) {
+      --span: 4;
+    }
+    .grid--4:has(> li:last-child:nth-child(4n + 1)) > li:nth-last-child(-n + 2),
+    .grid--4:has(> li:last-child:nth-child(4n + 2)) > li:nth-last-child(-n + 2) {
+      --span: 6;
+    }
+    .grid > li:only-child {
+      --span: 12;
+    }
+  }
+
+  /* Phones: two per row; an odd count ends with a row of three. */
+  @media (max-width: 40rem) {
+    .grid {
+      --h: 4.5;
+      gap: 0.35rem;
+    }
+    .grid > li {
+      --span: 6;
+    }
+    .grid:has(> li:last-child:nth-child(odd)) > li:nth-last-child(-n + 3) {
+      --span: 4;
+    }
+    .grid > li:only-child {
+      --span: 12;
+    }
+  }
+
+  .grid a {
     display: block;
     width: 100%;
-    max-width: 100%;
-    padding: 0;
-    border: 0;
+    height: 100%;
     border-radius: 0.5rem;
     overflow: hidden;
     background: var(--surface);
-    cursor: pointer;
     line-height: 0;
+  }
+  .grid a:focus-visible {
+    outline-offset: 2px;
   }
   .grid img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
     transition: transform 0.25s ease;
   }
-  .grid a:hover img,
-  .grid button:hover img {
+  .grid a:hover img {
     transform: scale(1.03);
   }
-  @media (max-width: 40rem) {
-    .grid {
-      gap: 0.35rem;
-    }
-    .grid li {
-      flex-basis: calc(var(--ar) * 7rem);
+  @media (prefers-reduced-motion: reduce) {
+    .grid a:hover img {
+      transform: none;
     }
   }
 </style>

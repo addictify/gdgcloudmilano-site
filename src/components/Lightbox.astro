@@ -1,6 +1,7 @@
 ---
-// One viewer per page. It opens from any [data-gallery] [data-photo] button and
-// moves between the photos of that gallery only.
+// One viewer per page. It opens from any [data-gallery] [data-photo] link and
+// moves between the photos of that gallery only. Arrow keys, swipe and the browser's Back button all work.
+// It has no animation, so reduced motion needs nothing extra.
 ---
 
 <dialog id="lightbox" aria-label="Photo viewer">
@@ -21,30 +22,71 @@
   const cap = document.getElementById('lb-cap');
 
   if (dialog && img && cap) {
-    let items: HTMLButtonElement[] = [];
+    let items: HTMLElement[] = [];
     let index = 0;
+
+    const srcOf = (el: HTMLElement) => el.dataset.src || el.getAttribute('href') || '';
 
     const show = (i: number) => {
       index = (i + items.length) % items.length;
       const el = items[index];
-      img.src = el.dataset.src ?? '';
+      // Dim the previous photo until the new one has loaded, so a slow connection does not look frozen.
+      dialog.setAttribute('aria-busy', 'true');
+      img.src = srcOf(el);
       img.alt = el.dataset.alt ?? '';
       img.width = Number(el.dataset.w) || 0;
       img.height = Number(el.dataset.h) || 0;
       cap.textContent = `${(el.dataset.alt ?? '').replace(/, photo \d+ of \d+$/, '')} (${index + 1} of ${items.length})`;
       const next = items[(index + 1) % items.length];
-      if (next?.dataset.src) new Image().src = next.dataset.src;
+      if (next) new Image().src = srcOf(next);
     };
 
+    // Tiles are links to the full image, so they work without JavaScript. A plain click opens the
+    // viewer instead; Ctrl/Cmd/Shift/middle clicks keep the browser's own behaviour.
     document.addEventListener('click', (e) => {
-      const btn = (e.target as Element).closest<HTMLButtonElement>('[data-gallery] [data-photo]');
-      if (!btn) return;
-      const gallery = btn.closest('[data-gallery]')!;
-      items = Array.from(gallery.querySelectorAll<HTMLButtonElement>('[data-photo]'));
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const tile = (e.target as Element).closest<HTMLElement>('[data-gallery] [data-photo]');
+      if (!tile) return;
+      e.preventDefault();
+      const gallery = tile.closest('[data-gallery]')!;
+      items = Array.from(gallery.querySelectorAll<HTMLElement>('[data-photo]'));
       dialog.showModal();
-      show(items.indexOf(btn));
+      show(items.indexOf(tile));
       document.documentElement.style.overflow = 'hidden';
+      // A history entry for the open viewer: Back closes it instead of leaving the page.
+      history.pushState({ lightbox: true }, '');
     });
+
+    const done = () => dialog.removeAttribute('aria-busy');
+    img.addEventListener('load', done);
+    img.addEventListener('error', done);
+
+    window.addEventListener('popstate', () => {
+      if (dialog.open) dialog.close();
+    });
+
+    // Horizontal swipe moves between photos.
+    let touchX = 0;
+    let touchY = 0;
+    dialog.addEventListener(
+      'touchstart',
+      (e) => {
+        touchX = e.changedTouches[0].clientX;
+        touchY = e.changedTouches[0].clientY;
+      },
+      { passive: true },
+    );
+    dialog.addEventListener(
+      'touchend',
+      (e) => {
+        if (e.touches.length > 0) return;
+        const dx = e.changedTouches[0].clientX - touchX;
+        const dy = e.changedTouches[0].clientY - touchY;
+        if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
+        show(dx < 0 ? index + 1 : index - 1);
+      },
+      { passive: true },
+    );
 
     dialog.querySelector('[data-lb-prev]')?.addEventListener('click', () => show(index - 1));
     dialog.querySelector('[data-lb-next]')?.addEventListener('click', () => show(index + 1));
@@ -55,10 +97,17 @@
     dialog.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowLeft') show(index - 1);
       if (e.key === 'ArrowRight') show(index + 1);
+      if (e.key === 'Home') show(0);
+      if (e.key === 'End') show(items.length - 1);
     });
     dialog.addEventListener('close', () => {
       document.documentElement.style.overflow = '';
       img.removeAttribute('src');
+      done();
+      // Closed with the button, Escape or a click outside: drop the history entry we added.
+      if (history.state?.lightbox) history.back();
+      // Return focus to the photo last shown, so keyboard users keep their place in the gallery.
+      items[index]?.focus();
     });
   }
 </script>
@@ -102,6 +151,13 @@
     height: auto;
     object-fit: contain;
     border-radius: 0.4rem;
+    transition: opacity 0.15s;
+  }
+  dialog[aria-busy='true'] figure img {
+    opacity: 0.35;
+  }
+  dialog[aria-busy='true'] figcaption::after {
+    content: ' Loading…';
   }
   figcaption {
     max-width: 60ch;
@@ -114,6 +170,8 @@
     background: rgb(255 255 255 / 0.08);
     color: #ffffff;
     border-radius: 999px;
+    min-height: 2.75rem;
+    min-width: 2.75rem;
     padding: 0.55rem 1rem;
     font: 600 0.9rem/1.1 var(--body);
     cursor: pointer;

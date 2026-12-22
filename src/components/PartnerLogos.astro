@@ -7,9 +7,12 @@ interface SponsorItem {
 interface Props {
   mode: 'ecosystem' | 'sponsors';
   sponsors?: SponsorItem[];
+  /** Invitation to /sponsor/ under the wall. On by default for the ecosystem wall, except on /sponsor/ itself. */
+  cta?: boolean;
 }
 
 const { mode, sponsors = [] } = Astro.props;
+const cta = Astro.props.cta ?? (mode === 'ecosystem' && !Astro.url.pathname.startsWith('/sponsor'));
 
 const LOGO_MAP: Record<string, { src: string; alt: string; heightClass: string; width: number; height: number }> = {
   google: { src: '/images/logos/google.svg', alt: 'Google', heightClass: 'h-sm', width: 1000, height: 329 },
@@ -80,6 +83,12 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
           ))}
         </div>
       </div>
+
+      {cta && (
+        <p class="eco-cta">
+          <a href="/sponsor/">Join them: host a meetup or sponsor DevFest</a>
+        </p>
+      )}
     </div>
   ) : (
     <div class="sponsor-strip" aria-label="Event sponsors">
@@ -117,6 +126,18 @@ const communityPartners = ['GDG Milano', 'GDG on Campus PoliMi', 'Data Science M
   }
   .eco-group {
     min-width: 0;
+  }
+  .eco-cta a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    font-weight: 600;
+    font-size: 0.9rem;
+  }
+  .eco-cta a::after {
+    content: '\2192';
+    content: '\2192' / '';
+    margin-left: 0.35rem;
   }
   .eco-group h3 {
     margin-bottom: 0.75rem;

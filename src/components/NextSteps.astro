@@ -1,0 +1,59 @@
+---
+interface Props {
+  title?: string;
+  steps: { title: string; text: string }[];
+}
+const { title = 'What happens next', steps } = Astro.props;
+---
+
+<h2>{title}</h2>
+<ol class="steps">
+  {
+    steps.map((s) => (
+      <li>
+        <strong>{s.title}</strong>
+        <span>{s.text}</span>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 0.25rem 0 0;
+    display: grid;
+    gap: 0.9rem;
+    counter-reset: step;
+  }
+  .steps li {
+    position: relative;
+    display: grid;
+    gap: 0.15rem;
+    padding-left: 2.4rem;
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 0.05rem;
+    display: grid;
+    place-items: center;
+    width: 1.65rem;
+    height: 1.65rem;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #ffffff;
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .steps strong {
+    font-size: 0.92rem;
+  }
+  .steps span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+</style>
