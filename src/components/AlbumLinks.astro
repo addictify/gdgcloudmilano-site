@@ -1,0 +1,43 @@
+---
+// Links to the complete Google Photos albums of a photo group, as compact quiet buttons.
+// Renders nothing when the group has no album.
+import { photoAlbumsOf } from '../lib/data';
+
+interface Props {
+  group: string;
+  /** Names the event for screen readers, on pages that list the albums of several events. */
+  context?: string;
+}
+const { group, context } = Astro.props;
+const albums = photoAlbumsOf(group);
+---
+
+{
+  albums.length > 0 && (
+    <span class="album-links">
+      {albums.map((a) => (
+        <a class="btn btn--quiet album-link" href={a.url} rel="noopener">
+          <span>
+            {a.label} on Google Photos{context && <span class="sr-only">, {context}</span>}
+          </span>
+        </a>
+      ))}
+    </span>
+  )
+}
+
+<style>
+  .album-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* Compact size, like the other small buttons that sit in a heading row. */
+  .album-link {
+    min-height: 2.4rem;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.8rem;
+  }
+</style>

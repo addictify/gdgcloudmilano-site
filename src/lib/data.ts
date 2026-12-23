@@ -836,3 +836,16 @@ export const CALENDAR_GOOGLE_URL = `https://calendar.google.com/calendar/r?cid=$
 export const eventIcsPath = (e: CommunityEvent) => `/events/${eventSlug(e)}.ics`;
 export const editionIcsPath = (e: Edition) => `/devfest/${e.year}.ics`;
 
+// ---- full albums on Google Photos ------------------------------------------
+
+import photoAlbumsJson from '../../data/photo-albums.json';
+
+export interface PhotoAlbumLink {
+  label: string;
+  url: string;
+}
+
+/** Links to the complete albums for a photo group. Empty when there are none. */
+export const photoAlbumsOf = (group: string): PhotoAlbumLink[] =>
+  (photoAlbumsJson as { group: string; albums: PhotoAlbumLink[] }[]).find((a) => a.group === group)?.albums ?? [];
+

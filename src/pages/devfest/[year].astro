@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import PartnerLogos from '../../components/PartnerLogos.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
+import AlbumLinks from '../../components/AlbumLinks.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import StayInTouch from '../../components/StayInTouch.astro';
@@ -392,7 +393,10 @@ const jsonLd = {
           <div class="wrap">
             <div class="ph-head">
               <h2 id="ph">Photos</h2>
-              <a href="/photos/">All photos</a>
+              <span class="ph-links">
+                <a href="/photos/">All photos</a>
+                <AlbumLinks group={edition.id} />
+              </span>
             </div>
             <PhotoGrid photos={editionPhotos} />
           </div>
@@ -494,14 +498,31 @@ const jsonLd = {
 </script>
 
 <style>
+  /* Wraps: on narrow screens the links move under the heading instead of overflowing. */
   .ph-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 0.5rem 1rem;
     margin-bottom: 1.25rem;
   }
-  .ph-head a {
+  .ph-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    min-width: 0;
+    max-width: 100%;
+  }
+  /* The album buttons flow in the same row as the link, so they wrap one at a time. */
+  .ph-links :global(.album-links) {
+    display: contents;
+  }
+  .ph-links > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.4rem;
     font-weight: 600;
     font-size: 0.9rem;
   }

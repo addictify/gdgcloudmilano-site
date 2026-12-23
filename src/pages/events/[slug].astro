@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
+import AlbumLinks from '../../components/AlbumLinks.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import StayInTouch from '../../components/StayInTouch.astro';
@@ -257,7 +258,10 @@ const jsonLd = {
         {
           eventPhotos.length > 0 && (
             <section class="event-photos" aria-labelledby="ph">
-              <h2 id="ph">Photos</h2>
+              <div class="ph-head">
+                <h2 id="ph">Photos</h2>
+                <AlbumLinks group={event.id} />
+              </div>
               <PhotoGrid photos={eventPhotos} />
               <Lightbox />
             </section>
@@ -354,8 +358,17 @@ const jsonLd = {
   .event-photos {
     margin-top: 2.5rem;
   }
+  /* Heading on the left, album buttons on the right; the buttons wrap under the heading when they do not fit. */
+  .ph-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.85rem;
+  }
   .event-photos h2 {
-    margin-bottom: 1rem;
+    font-size: 1.25rem;
   }
   .head-inner {
     display: grid;

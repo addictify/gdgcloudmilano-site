@@ -1,0 +1,24 @@
+[
+  { "group": "devfest-2026", "albums": [{ "label": "Full album", "url": "https://photos.app.goo.gl/PKXjbyxdjz8GCuW86" }] },
+  { "group": "gdg-gemini-mcp-chrome-devtools", "albums": [{ "label": "Full album", "url": "https://photos.app.goo.gl/xkaafiwyyeohYFPZ9" }] },
+  {
+    "group": "devfest-2025",
+    "albums": [
+      { "label": "Full album", "url": "https://photos.app.goo.gl/WnaqHR3vqFpZGCwK7" },
+      { "label": "Speakers' dinner album", "url": "https://photos.app.goo.gl/78AU7DRcfbb2xm3V8" }
+    ]
+  },
+  { "group": "gdg-summit-emea-2025", "albums": [{ "label": "Full album", "url": "https://photos.app.goo.gl/9cGGB3hKuug3r68s5" }] },
+  { "group": "devfest-2024", "albums": [{ "label": "Full album", "url": "https://photos.app.goo.gl/qFq6MWBtnA6Zb15P6" }] },
+  { "group": "io-connect-berlin-2024", "albums": [{ "label": "Full album", "url": "https://photos.app.goo.gl/cAXuzULqSpBAvHHFA" }] },
+  { "group": "devfest-2023", "albums": [{ "label": "Full album", "url": "https://photos.app.goo.gl/AdvMKF8CeAoPpXQi8" }] },
+  { "group": "io-connect-amsterdam-2023", "albums": [{ "label": "Full album", "url": "https://photos.app.goo.gl/GPU6D3f2ATymLhbZA" }] },
+  {
+    "group": "devfest-2022",
+    "albums": [
+      { "label": "Full album", "url": "https://photos.app.goo.gl/zVnKt5K9jqPW1Usk8" },
+      { "label": "Organizers' album", "url": "https://photos.app.goo.gl/q7JSq3BArLh665YW9" }
+    ]
+  },
+  { "group": "gdg-leads-summit-2022", "albums": [{ "label": "Full album", "url": "https://photos.app.goo.gl/fBFQW3jZPwCX78Lx7" }] }
+]

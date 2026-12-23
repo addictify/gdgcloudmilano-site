@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
+import AlbumLinks from '../../components/AlbumLinks.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import StayInTouch from '../../components/StayInTouch.astro';
 import {
@@ -64,11 +65,16 @@ const blocks = PHOTO_SECTIONS.map((s) => ({
               <div class="album" id={a.group === 'generic' ? undefined : a.group}>
                 {a.group !== 'generic' && (
                   <div class="album-head">
-                    <h3>{photoGroupTitle(a.group)}</h3>
-                    <span class="muted">
-                      {date && formatDateEn(date)} · {a.photos.length} photos
+                    <div class="album-title">
+                      <h3>{photoGroupTitle(a.group)}</h3>
+                      <span class="muted">
+                        {date && formatDateEn(date)} · {a.photos.length} photos
+                      </span>
+                    </div>
+                    <span class="head-links">
+                      {link && <a class="page-link" href={link.href}>{link.label}</a>}
+                      <AlbumLinks group={a.group} context={photoGroupTitle(a.group)} />
                     </span>
-                    {link && <a href={link.href}>{link.label}</a>}
                   </div>
                 )}
                 <PhotoGrid photos={a.photos} />
@@ -158,20 +164,52 @@ const blocks = PHOTO_SECTIONS.map((s) => ({
   .album + .album {
     margin-top: 2.25rem;
   }
+  /* Title and date on the left, links on the right. When the links are wide, the date wraps
+     under the title instead of the links dropping to a row of their own. */
   .album-head {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(12rem, 1fr) auto;
     align-items: baseline;
     gap: 0.35rem 1rem;
     margin-bottom: 0.75rem;
   }
+  .album-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.15rem 1rem;
+    min-width: 0;
+  }
   .album-head h3 {
     font-size: 1.15rem;
   }
-  .album-head a {
-    margin-left: auto;
+  .head-links {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem 0.75rem;
+    min-width: 0;
+  }
+  /* The album buttons flow in the same row as the page link, so they wrap one at a time. */
+  .head-links :global(.album-links) {
+    display: contents;
+  }
+  .page-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.4rem;
     font-weight: 600;
     font-size: 0.9rem;
+  }
+  @media (max-width: 48rem) {
+    /* One column: the links sit under the title and start at the left. */
+    .album-head {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .head-links {
+      justify-content: flex-start;
+    }
   }
   .notice {
     padding: 1.25rem 1.5rem;
