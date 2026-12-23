@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+// Same file that global.css names in its @font-face rule, so the preload below and the stylesheet share one URL.
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import Logo from '../components/Logo.astro';
 import { community, REGISTRATION_URL, upcomingEvents, upcomingEdition, allEditions } from '../lib/data';
 
@@ -96,6 +98,8 @@ const year = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The text font is needed on every page: fetch it before the stylesheet is parsed. Fonts are always fetched in CORS mode, hence crossorigin. -->
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}

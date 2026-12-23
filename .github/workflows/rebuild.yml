@@ -8,18 +8,34 @@ name: Daily rebuild
 
 on:
   schedule:
-    - cron: '0 4 * * *'
+    # 23:17 UTC is 00:17 in Milan in winter and 01:17 in summer: just after the date changes on the site.
+    # Minute 17 and not 0: GitHub starts scheduled runs late when many are queued, most of all at the
+    # start of an hour. With '0 4 * * *' the runs of December 2026 started 6 to 20 hours late.
+    - cron: '17 23 * * *'
   workflow_dispatch:
 
 permissions: {}
 
+# A manual run and a scheduled run never overlap.
+concurrency:
+  group: daily-rebuild
+  cancel-in-progress: false
+
 jobs:
   rebuild:
     runs-on: ubuntu-latest
+    timeout-minutes: 3
     steps:
       - name: Trigger Vercel deploy hook
         env:
           HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
         run: |
           test -n "$HOOK" || { echo "VERCEL_DEPLOY_HOOK secret is not set"; exit 1; }
-          curl --retry 3 --max-time 30 --fail --silent --show-error -X POST "$HOOK"
+          # The hook URL is the credential. Send it to Vercel only, over TLS only,
+          # and keep the answer out of the public log.
+          case "$HOOK" in
+            https://api.vercel.com/*) ;;
+            *) echo "VERCEL_DEPLOY_HOOK is not a https://api.vercel.com/ URL"; exit 1 ;;
+          esac
+          curl --proto '=https' --tlsv1.2 --retry 3 --max-time 30 \
+            --fail --silent --show-error --output /dev/null -X POST "$HOOK"

@@ -88,11 +88,7 @@ a{color:#1a56c4}
 <p>Use the button below or your browser's back button: what you typed is still in the form.</p>
 <a class="back" href="${def.page}#apply" data-back>Go back to the form</a>
 </main>
-<script>
-document.querySelector('[data-back]').addEventListener('click', function (e) {
-  if (history.length > 1) { e.preventDefault(); history.back(); }
-});
-</script>
+<script src="/apply-back.js" defer></script>
 </body>
 </html>`;
   return new Response(html, { status: 422, headers: { 'Content-Type': 'text/html; charset=utf-8' } });
