@@ -307,7 +307,7 @@ Compact and squared-off, never pill-shaped. All variants share 0.65rem corners, 
 - **Ink** (`.btn--ink`): Ink fill, white text; #0f172a on hover. Form submit and the timeline "Details" action.
 - **Light** (`.btn--light`): white fill, Ink text; #f1f5f9 on hover. The primary action on graphite.
 - **Ghost on graphite** (`.btn--ghost-dark`): transparent, white border at 60%, Graphite Ink text; white at 10% fill and 85% border on hover. The secondary action on graphite.
-- **Quiet** (`.btn--quiet`): Paper fill, Rule border, Ink text; Mist on hover. The secondary action on paper, and at compact size the link to a full photo album.
+- **Quiet** (`.btn--quiet`): Paper fill, Rule border, Ink text; Mist fill and a Cobalt Deep border on hover, so the hover still reads on a mist panel. The secondary action on paper, and at compact size the link to a full photo album.
 - **Compact** (`.btn--compact`): a size modifier for any variant. 2.25rem tall (2.4rem under 48rem), 0.4rem × 0.85rem padding, 0.8rem text. Used for the header call to action, the next-event card, the timeline caption and the album links.
 - **Disabled**: 65% opacity with a progress cursor while a form submits.
 - Links that leave the site get a small ↗ arrow, added by CSS and silent for screen readers.

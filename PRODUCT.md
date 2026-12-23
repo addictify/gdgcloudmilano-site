@@ -72,7 +72,7 @@ Undecided or unconfirmed:
 - Name: GDG Cloud Milano. Domain: gdgcloudmilano.it. Tagline in use: "The Google Cloud developer community in Milan."
 - The community takes part in the Google Developer Groups program and is independent. The disclaimer "GDG Cloud Milano is an independent group and is not affiliated with Google, the company" must stay visible where the relationship could be misread.
 - English is the primary language of the site. Italian exists only as the FAQ page at `/it/`.
-- Voice (inferred from existing copy, not separately confirmed): plain, factual, first person plural, no hype. Statements are specific and checkable.
+- Voice: plain, factual, no hype. The community speaks as "we" and addresses the reader as "you". Statements are specific and checkable.
 - Official logo and icon assets are in `public/images/brand/`, with favicons and `og-image.png` in `public/`. Partner and host logos are in `public/images/logos/`.
 
 ## Evidence on Hand

@@ -360,6 +360,8 @@ ol {
 }
 .btn--quiet:hover {
   background: var(--surface);
+  /* The cobalt edge is the hover signal: the fill change alone disappears on a surface-grey panel. */
+  border-color: var(--blue-700);
   color: var(--ink);
 }
 /* Compact size for buttons that sit in the header, a heading row or a card. Combine with any variant. */

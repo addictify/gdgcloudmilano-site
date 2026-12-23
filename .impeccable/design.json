@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T13:18:33+00:00",
+  "generatedAt": "2026-12-23T15:32:31+00:00",
   "title": "Design System: GDG Cloud Milano",
   "extensions": {
     "colorMeta": {
@@ -592,7 +592,7 @@
       "refersTo": "button-quiet",
       "description": "Secondary action on paper.",
       "html": "<a class=\"ds-btn ds-btn--quiet\" href=\"#\">See all 68 photos</a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.65rem 1.15rem; border-radius: 0.65rem; border: 1px solid var(--blue-600, #2563eb); background: var(--blue-600, #2563eb); color: #fff; font: 600 0.875rem/1.2 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-btn:hover { background: var(--blue-700, #1d4ed8); border-color: var(--blue-700, #1d4ed8); } .ds-btn:active { background: var(--blue-700, #1d4ed8); } .ds-btn:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: 3px; } .ds-btn--quiet { background: var(--paper, #ffffff); border-color: var(--line, #e2e5ea); color: var(--ink, #181c24); } .ds-btn--quiet:hover, .ds-btn--quiet:active { background: var(--surface, #f6f7f9); border-color: var(--line, #e2e5ea); color: var(--ink, #181c24); }"
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.65rem 1.15rem; border-radius: 0.65rem; border: 1px solid var(--blue-600, #2563eb); background: var(--blue-600, #2563eb); color: #fff; font: 600 0.875rem/1.2 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-btn:hover { background: var(--blue-700, #1d4ed8); border-color: var(--blue-700, #1d4ed8); } .ds-btn:active { background: var(--blue-700, #1d4ed8); } .ds-btn:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: 3px; } .ds-btn--quiet { background: var(--paper, #ffffff); border-color: var(--line, #e2e5ea); color: var(--ink, #181c24); } .ds-btn--quiet:hover, .ds-btn--quiet:active { background: var(--surface, #f6f7f9); border-color: var(--blue-700, #1d4ed8); color: var(--ink, #181c24); }"
     },
     {
       "name": "Filter Chips",
@@ -693,6 +693,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "9ddd51027937cbbaa41e93d876ee56f8ce2beff98ec0ec1a653a613156c3731c"
+    "digest": "f77154c8594581ba5ce035e53dc7d6dbb8d4da052754b4fe15240b368950be5e"
   }
 }
