@@ -324,12 +324,12 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     max-width: 100%;
     min-height: 2.35rem;
     padding: 0.45rem 0.85rem;
-    border-radius: 0.65rem;
+    border-radius: var(--radius-control);
     /* At least 3:1 against the white field and the grey bar. */
-    border: 1px solid #7c8592;
+    border: 1px solid var(--control-line);
     background: var(--paper);
     color: var(--ink);
-    font: 400 0.85rem/1.2 var(--body);
+    font: 400 var(--text-sm)/1.2 var(--body);
   }
   .search-box input:focus {
     outline: 2px solid var(--blue-600);
@@ -352,7 +352,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     border: 0;
     background: none;
     color: var(--blue-600);
-    font: 600 0.9rem/1.2 var(--body);
+    font: 600 var(--text-sm)/1.2 var(--body);
     text-decoration: underline;
     cursor: pointer;
   }
@@ -388,7 +388,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     color: var(--green-ink);
   }
   .year-count {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .list-col {
@@ -405,7 +405,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     gap: 0.35rem 1rem;
     align-items: center;
     padding: 0.95rem 1.25rem;
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     border: 1px solid var(--line);
     border-left: 4px solid var(--red);
     background: var(--paper);
@@ -423,7 +423,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     --size: 0.7rem;
   }
   .df-date {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .df-what {
@@ -432,17 +432,17 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     min-width: 0;
   }
   .df-what strong {
-    font-size: 0.95rem;
+    font-size: var(--text-md);
     overflow-wrap: anywhere;
   }
   .df-what span {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
     overflow-wrap: anywhere;
   }
   .arrow {
     color: var(--muted);
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
   }
   .empty-msg[hidden] {
     display: none;
@@ -451,14 +451,14 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     margin-top: 0.35rem;
   }
   .up-empty {
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     color: var(--muted);
   }
   .empty-msg {
     padding: 2rem;
     text-align: center;
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     color: var(--muted);
     max-width: none;
   }
@@ -491,7 +491,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     }
     .df-date {
       grid-column: 2;
-      font-size: 0.8rem;
+      font-size: var(--text-xs);
     }
     .df-what {
       grid-column: 2;

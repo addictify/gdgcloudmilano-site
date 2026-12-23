@@ -79,7 +79,7 @@ const next = upcomingEvents[0] ?? null;
     height: 100%;
     padding: 0.9rem 1.1rem;
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-panel);
     background: var(--paper);
     color: var(--ink);
     text-decoration: none;
@@ -101,11 +101,11 @@ const next = upcomingEvents[0] ?? null;
     color: var(--blue-ink);
   }
   .exits strong {
-    font-size: 0.95rem;
+    font-size: var(--text-md);
     line-height: 1.35;
   }
   .exits span {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     color: var(--muted);
   }
 </style>

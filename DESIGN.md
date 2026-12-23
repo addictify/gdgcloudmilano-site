@@ -51,9 +51,14 @@ typography:
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.6
+  item-title:
+    fontFamily: "'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.35
   body-small:
     fontFamily: "'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif"
-    fontSize: "0.88rem"
+    fontSize: "0.875rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
@@ -213,7 +218,7 @@ The GDG signals. Each has a fill value for marks and edges, an ink value for tex
 - **Ink** (#181c24): text, the pressed filter chip, the ink button, the skip link.
 - **Ink Muted** (#525a66): secondary text, dates, captions, placeholder text.
 - **Rule** (#e2e5ea): every hairline: section dividers, card borders, row separators.
-- **Control Rule** (#7c8491): outline of interactive controls (filter chips, text inputs, search). Darker than Rule so the boundary reaches 3:1 on paper and on mist. Inputs and the search field currently use #7b8490 and #7c8592, one step away from this value.
+- **Control Rule** (#7c8491, `--control-line`): outline of interactive controls (filter chips, text inputs, search). Darker than Rule so the boundary reaches 3:1 on paper and on mist.
 
 ### Named Rules
 **The 90/8/2 Rule.** Roughly 90% of any screen is architectural neutral (graphite, paper, mist, ink, rule), 8% is cobalt action, 2% is GDG signal. If a screen looks colorful, a signal has been promoted to decoration.
@@ -233,9 +238,12 @@ One family does everything. Hierarchy comes from weight and size, not from a sec
 - **Headline** (700, clamp(1.35rem, 1.05rem + 1.2vw, 2rem), line-height 1.1, tracking -0.025em): section titles. Fixed at 1.25rem under 48rem so it stays a clear step below Display.
 - **Title** (700, 1.125rem, line-height 1.28, tracking -0.01em): card and group titles. Panel headings inside asides use 1.15rem.
 - **Body** (400, 1rem, line-height 1.6, max 64ch, pretty wrap): running text. Hero lead text is 1.05rem at line-height 1.55.
-- **Body Small** (400, 0.88rem, line-height 1.5): text inside cards, panels and lists. Neighbouring values 0.85rem and 0.9rem are also in use for the same job.
-- **Label** (600, 0.8rem, line-height 1.2): pills, tags, table heads, dates, captions, badges. 0.8rem is the floor; nothing is smaller except chart axis text.
+- **Item Title** (600, 0.9375rem, line-height 1.35, `--text-md`): the title of a row, card or pager link, one step below Body. Definition values (weight 500) and the DevFest lead on the home page (weight 400) use the same size.
+- **Body Small** (400, 0.875rem, line-height 1.5, `--text-sm`): text inside cards, panels and lists, form labels, the footer.
+- **Label** (600, 0.8rem, line-height 1.2, `--text-xs`): pills, tags, table heads, dates, captions, badges and the detail line under an item title. 0.8rem is the floor; nothing is smaller except chart axis text.
 - **Button** (600, 0.875rem, line-height 1.2): all button variants; compact buttons drop to 0.8rem.
+
+Text below 1rem has three steps only (0.9375rem, 0.875rem, 0.8rem), set through `--text-md`, `--text-sm` and `--text-xs`. The arrow after an external link is sized in em, relative to its text.
 - **Figure** (700, 2.15rem, line-height 1.05, tracking -0.03em, tabular numerals): KPI numbers. DevFest edition years use the same treatment at 1.45rem.
 
 ### Named Rules
@@ -273,7 +281,15 @@ Two surfaces blur what is behind them: the sticky header (10px) and the next-eve
 
 ## Shapes
 
-Corners are gently rounded and step with size: tags and badges 0.35rem, photo tiles and menu items 0.5rem, buttons, inputs and logo tiles 0.65rem, cards, lists and panels 0.85rem. Pills, filter chips and tab pills are fully rounded (999px). Values between these steps (0.4rem, 0.45rem, 0.55rem, 0.6rem, 0.75rem, 0.9rem) exist in a few places and belong to the nearest step.
+Corners are gently rounded and step with size. Every radius comes from one of five tokens:
+
+- **Tag** (0.35rem, `--radius-tag`): tags, badges, counts.
+- **Tile** (0.5rem, `--radius-tile`): photo tiles, avatars, menu items, small note boxes.
+- **Control** (0.65rem, `--radius-control`): buttons, inputs, logo tiles and chips, link cards in the drawer.
+- **Panel** (0.85rem, `--radius-panel`): cards, lists, panels, the dropdown, pager links.
+- **Pill** (999px, `--radius-pill`): pills, filter chips, tab pills, lightbox controls.
+
+Circles (marks, step numbers) use 50%, the diamond mark keeps a 2px corner, and the focus ring its own 4px.
 
 Containers are bordered, not filled: a 1px Rule border on paper, or a Graphite Border on graphite. Lists are a single rounded container with hairline separators between rows. The container does not clip its content; the first and last rows round their own corners, so keyboard focus rings are never cut off.
 
@@ -321,16 +337,16 @@ Four ruled cells directly under the hero. Each has a Figure number and a Label-s
 - **Step list**: numbered circles (1.65rem) in the page's accent color with a title and a muted line.
 
 ### Inputs and forms
-Plain, full-width fields. Paper fill, 1px outline near Control Rule, 0.6rem corners, 2.75rem minimum height, 1rem text. Labels are 0.88rem at weight 600 above the field; hints are Label size in Ink Muted.
+Plain, full-width fields. Paper fill, 1px Control Rule outline, 0.65rem corners, 2.75rem minimum height, 1rem text. Labels are Body Small at weight 600 above the field; hints are Label size in Ink Muted.
 - **Focus**: 3px GDG Blue outline at 1px offset and a Cobalt border.
 - **Invalid**: 2px GDG Red Ink border, with padding reduced by 1px so the text does not move, and an error line in GDG Red Ink below the field.
 - **Checkbox**: 1.5rem, Ink accent color.
 - **Status boxes**: success is #effaf3 with a #86d3a0 border; error is #fef2f2 with a GDG Red Soft border and can be shown without JavaScript through `:target`.
-- **Search** (events page): the same field at 2.35rem height and 0.85rem text.
+- **Search** (events page): the same field at 2.35rem height with Body Small text.
 
 ### Navigation
-- **Header**: Graphite at 95% over a 10px blur, 4rem tall, sticky. The wordmark sits on a white chip (0.55rem corners) because its grey text would not reach contrast on graphite. Links are Graphite Muted at weight 500; white on hover; the current page is white with a 2px Sky on Graphite underline. A Light button on the right carries the main call to action.
-- **Dropdown**: Paper panel, 0.75rem corners, Floating menu shadow. Each item has a title and a muted hint; hover and current page turn Mist. Built on `<details>`, so it opens without JavaScript.
+- **Header**: Graphite at 95% over a 10px blur, 4rem tall, sticky. The wordmark sits on a white chip (0.65rem corners) because its grey text would not reach contrast on graphite. Links are Graphite Muted at weight 500; white on hover; the current page is white with a 2px Sky on Graphite underline. A Light button on the right carries the main call to action.
+- **Dropdown**: Paper panel, 0.85rem corners, Floating menu shadow. Each item has a title and a muted hint; hover and current page turn Mist. Built on `<details>`, so it opens without JavaScript.
 - **Mobile drawer**: full-width Graphite sheet under the header. Ruled link list, then outlined cards for the join pages, then a Ghost button.
 - **Breadcrumbs**: Label size, Graphite Muted, slash separators, current page in Graphite Ink at weight 600.
 - **Footer**: Paper, three columns (1.5fr, 1fr, 1fr), Ink Muted links without underline until hover, a ruled legal line at the bottom.
@@ -351,7 +367,8 @@ A small bar chart inside a Graphite Card panel on the DevFest band: one neutral 
 - **Do** use Cobalt Ink (#1a56db) for link text on light surfaces and Sky on Graphite (#93c5fd) for blue on dark bands.
 - **Do** set every date, year, count and time in tabular numerals with `.mono`.
 - **Do** put the page title on a graphite band and the content on paper or mist below it.
-- **Do** outline filter chips and form fields with Control Rule (#7c8491) or darker. Rule (#e2e5ea) is for containers, dividers and the Quiet button.
+- **Do** outline filter chips and form fields with Control Rule (#7c8491, `--control-line`) or darker. Rule (#e2e5ea) is for containers, dividers and the Quiet button.
+- **Do** take every radius and every text size below 1rem from the tokens in `global.css` (`--radius-*`, `--text-xs`, `--text-sm`, `--text-md`) instead of writing a new value.
 - **Do** keep standard controls 2.5rem to 2.75rem tall, and use `.btn--compact` (2.25rem, 2.4rem on phones) for buttons in the header, heading rows and cards.
 - **Do** round the first and last row of a list instead of clipping the container, so focus rings stay visible.
 - **Do** use photographs from the community's own events and the official logos of hosts and partners.

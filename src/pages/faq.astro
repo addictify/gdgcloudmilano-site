@@ -87,7 +87,7 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
     top: 5rem;
     max-height: calc(100dvh - 6rem);
     overflow-y: auto;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
   }
   .toc ol {
     display: grid;
@@ -128,7 +128,7 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   .more a {
@@ -142,7 +142,7 @@ const crumbs = [{ label: 'Home', href: '/' }, { label: 'FAQ' }];
     font-weight: 600;
   }
   .small {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
   }
   @media (max-width: 56rem) {
     .body {

@@ -320,7 +320,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
     background: #ffffff;
     border: 1px solid var(--line);
     border-top: 4px solid var(--accent);
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     scroll-margin-top: 5rem;
   }
   .apply h2 {
@@ -342,7 +342,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
   }
   label {
     font-weight: 600;
-    font-size: 0.88rem;
+    font-size: var(--text-sm);
   }
   .req {
     color: var(--red-ink);
@@ -353,7 +353,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
   }
   .hint {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   input[type='text'],
@@ -365,9 +365,8 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
     min-width: 0;
     min-height: 2.75rem;
     padding: 0.6rem 0.8rem;
-    /* #7b8490 on white is 3.7:1, above the 3:1 needed for input borders. */
-    border: 1px solid #7b8490;
-    border-radius: 0.6rem;
+    border: 1px solid var(--control-line);
+    border-radius: var(--radius-control);
     background: var(--paper);
     color: var(--ink);
     font: 400 1rem/1.4 var(--body);
@@ -403,7 +402,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
   }
   .err {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     font-weight: 600;
     color: var(--red-ink);
   }
@@ -413,7 +412,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
     gap: 0.65rem;
     align-items: start;
     font-weight: 400;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
   }
   .check input {
     width: 1.5rem;
@@ -432,7 +431,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
   }
   .sla {
     margin: 0;
-    font-size: 0.88rem;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   .copy-row {
@@ -440,7 +439,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
     flex-wrap: wrap;
     align-items: center;
     gap: 0.4rem 0.75rem;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     color: var(--muted);
   }
   .copy-row[hidden] {
@@ -452,7 +451,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
     border: 0;
     background: none;
     color: var(--blue-600);
-    font: 600 0.85rem/1.2 var(--body);
+    font: 600 var(--text-sm)/1.2 var(--body);
     text-decoration: underline;
     cursor: pointer;
   }
@@ -462,7 +461,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
   .alt {
     flex-basis: 100%;
     margin: 0;
-    font-size: 0.82rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .alt a {
@@ -476,7 +475,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
   .status {
     margin-top: 1.25rem;
     padding: 1rem 1.15rem;
-    border-radius: 0.65rem;
+    border-radius: var(--radius-control);
     border: 1px solid var(--line);
     scroll-margin-top: 6rem;
   }
@@ -490,7 +489,7 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
   }
   .status p {
     margin: 0.35rem 0 0;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
   }
   .status--ok {
     border-color: #86d3a0;
@@ -528,6 +527,6 @@ const fallbackHref = `mailto:${community.links.email}?subject=${fallbackSubject}
     list-style: disc;
     display: grid;
     gap: 0.3rem;
-    font-size: 0.92rem;
+    font-size: var(--text-md);
   }
 </style>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T08:51:12+00:00",
+  "generatedAt": "2026-12-23T13:18:33+00:00",
   "title": "Design System: GDG Cloud Milano",
   "extensions": {
     "colorMeta": {
@@ -445,13 +445,17 @@
         "displayName": "Body",
         "purpose": "Running text, capped at 64ch."
       },
+      "item-title": {
+        "displayName": "Item Title",
+        "purpose": "Title of a row, card or pager link (--text-md)."
+      },
       "body-small": {
         "displayName": "Body Small",
-        "purpose": "Text inside cards, panels and lists."
+        "purpose": "Text inside cards, panels and lists (--text-sm)."
       },
       "label": {
         "displayName": "Label",
-        "purpose": "Pills, tags, table heads, dates, captions. 0.8rem is the floor."
+        "purpose": "Pills, tags, table heads, dates, captions (--text-xs). 0.8rem is the floor."
       },
       "button": {
         "displayName": "Button",
@@ -604,7 +608,7 @@
       "refersTo": "list-row",
       "description": "Ruled list of events: mark, date, title with detail line, status.",
       "html": "<ul class=\"ds-events\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-mark\"></span><time>1 Dec 2026</time><span class=\"ds-what\"><strong>Evening meetup title</strong><span>Meetup, venue name, Milan</span></span><span class=\"ds-up\">Upcoming</span></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-mark ds-mark--devfest\"></span><time>10 Oct 2026</time><span class=\"ds-what\"><strong>DevFest Milano 2026</strong><span>Conference, Randstad Box, Milano</span></span><span></span></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-mark ds-mark--other\"></span><time>8 May 2026</time><span class=\"ds-what\"><strong>Hackathon title</strong><span>Hackathon, venue name, Milan</span></span><span></span></a></li></ul>",
-      "css": ".ds-mark { display: inline-block; flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--blue, #1a73e8); } .ds-mark--devfest { background: var(--red, #d93025); } .ds-mark--online { background: transparent; border: 2.5px solid var(--green, #188038); } .ds-mark--other { background: var(--amber, #f9ab00); border: 1.5px solid var(--ink, #181c24); border-radius: 2px; transform: rotate(45deg) scale(0.86); } .ds-events { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line, #e2e5ea); border-radius: 0.85rem; background: var(--paper, #ffffff); font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; } .ds-events li + li { border-top: 1px solid var(--line, #e2e5ea); } .ds-row { display: grid; grid-template-columns: 0.85rem 6.25rem 1fr auto; gap: 0.35rem 1rem; align-items: center; padding: 0.95rem 1.25rem; color: var(--ink, #181c24); text-decoration: none; transition: background-color 0.14s; } .ds-events li:first-child .ds-row { border-radius: calc(0.85rem - 1px) calc(0.85rem - 1px) 0 0; } .ds-events li:last-child .ds-row { border-radius: 0 0 calc(0.85rem - 1px) calc(0.85rem - 1px); } .ds-row .ds-mark { width: 0.65rem; height: 0.65rem; } .ds-row time { font-size: 0.8rem; color: var(--muted, #525a66); font-variant-numeric: tabular-nums; } .ds-what { display: grid; gap: 0.15rem; min-width: 0; } .ds-what strong { font-size: 0.94rem; font-weight: 600; line-height: 1.35; } .ds-what span { font-size: 0.8rem; color: var(--muted, #525a66); } .ds-up { font-size: 0.8rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 0.35rem; background: rgb(24 128 56 / 0.14); color: var(--green-ink, #137333); } .ds-row:hover, .ds-row:active { background: var(--surface, #f6f7f9); } .ds-row:hover strong { color: var(--blue-ink, #1a56db); } .ds-row:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: -3px; }"
+      "css": ".ds-mark { display: inline-block; flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--blue, #1a73e8); } .ds-mark--devfest { background: var(--red, #d93025); } .ds-mark--online { background: transparent; border: 2.5px solid var(--green, #188038); } .ds-mark--other { background: var(--amber, #f9ab00); border: 1.5px solid var(--ink, #181c24); border-radius: 2px; transform: rotate(45deg) scale(0.86); } .ds-events { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line, #e2e5ea); border-radius: 0.85rem; background: var(--paper, #ffffff); font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; } .ds-events li + li { border-top: 1px solid var(--line, #e2e5ea); } .ds-row { display: grid; grid-template-columns: 0.85rem 6.25rem 1fr auto; gap: 0.35rem 1rem; align-items: center; padding: 0.95rem 1.25rem; color: var(--ink, #181c24); text-decoration: none; transition: background-color 0.14s; } .ds-events li:first-child .ds-row { border-radius: calc(0.85rem - 1px) calc(0.85rem - 1px) 0 0; } .ds-events li:last-child .ds-row { border-radius: 0 0 calc(0.85rem - 1px) calc(0.85rem - 1px); } .ds-row .ds-mark { width: 0.65rem; height: 0.65rem; } .ds-row time { font-size: 0.8rem; color: var(--muted, #525a66); font-variant-numeric: tabular-nums; } .ds-what { display: grid; gap: 0.15rem; min-width: 0; } .ds-what strong { font-size: 0.9375rem; font-weight: 600; line-height: 1.35; } .ds-what span { font-size: 0.8rem; color: var(--muted, #525a66); } .ds-up { font-size: 0.8rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 0.35rem; background: rgb(24 128 56 / 0.14); color: var(--green-ink, #137333); } .ds-row:hover, .ds-row:active { background: var(--surface, #f6f7f9); } .ds-row:hover strong { color: var(--blue-ink, #1a56db); } .ds-row:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: -3px; }"
     },
     {
       "name": "Pillar Card",
@@ -620,7 +624,7 @@
       "refersTo": "input",
       "description": "Form field with label, hint and error state.",
       "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-talk\">Talk title <span class=\"ds-req\">*</span></label><p class=\"ds-hint\">One line is enough.</p><input class=\"ds-input\" id=\"ds-talk\" type=\"text\" placeholder=\"Title of your talk\" /></div>",
-      "css": ".ds-field { display: grid; gap: 0.35rem; max-width: 26rem; font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; } .ds-label { font-weight: 600; font-size: 0.88rem; color: var(--ink, #181c24); } .ds-req { color: var(--red-ink, #b91c1c); } .ds-hint { margin: 0; font-size: 0.8rem; color: var(--muted, #525a66); } .ds-input { width: 100%; min-height: 2.75rem; padding: 0.6rem 0.8rem; border: 1px solid #7b8490; border-radius: 0.6rem; background: var(--paper, #ffffff); color: var(--ink, #181c24); font: 400 1rem/1.4 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; box-sizing: border-box; } .ds-input::placeholder { color: var(--muted, #525a66); opacity: 1; } .ds-input:focus-visible { outline: 3px solid var(--blue, #1a73e8); outline-offset: 1px; border-color: var(--blue-600, #2563eb); } .ds-input[aria-invalid='true'] { border: 2px solid var(--red-ink, #b91c1c); padding: calc(0.6rem - 1px) calc(0.8rem - 1px); }"
+      "css": ".ds-field { display: grid; gap: 0.35rem; max-width: 26rem; font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; } .ds-label { font-weight: 600; font-size: 0.875rem; color: var(--ink, #181c24); } .ds-req { color: var(--red-ink, #b91c1c); } .ds-hint { margin: 0; font-size: 0.8rem; color: var(--muted, #525a66); } .ds-input { width: 100%; min-height: 2.75rem; padding: 0.6rem 0.8rem; border: 1px solid #7c8491; border-radius: 0.65rem; background: var(--paper, #ffffff); color: var(--ink, #181c24); font: 400 1rem/1.4 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; box-sizing: border-box; } .ds-input::placeholder { color: var(--muted, #525a66); opacity: 1; } .ds-input:focus-visible { outline: 3px solid var(--blue, #1a73e8); outline-offset: 1px; border-color: var(--blue-600, #2563eb); } .ds-input[aria-invalid='true'] { border: 2px solid var(--red-ink, #b91c1c); padding: calc(0.6rem - 1px) calc(0.8rem - 1px); }"
     },
     {
       "name": "Header Navigation",
@@ -670,7 +674,8 @@
       "Do use Cobalt Ink (#1a56db) for link text on light surfaces and Sky on Graphite (#93c5fd) for blue on dark bands.",
       "Do set every date, year, count and time in tabular numerals with `.mono`.",
       "Do put the page title on a graphite band and the content on paper or mist below it.",
-      "Do outline filter chips and form fields with Control Rule (#7c8491) or darker. Rule (#e2e5ea) is for containers, dividers and the Quiet button.",
+      "Do outline filter chips and form fields with Control Rule (#7c8491, `--control-line`) or darker. Rule (#e2e5ea) is for containers, dividers and the Quiet button.",
+      "Do take every radius and every text size below 1rem from the tokens in `global.css` (`--radius-*`, `--text-xs`, `--text-sm`, `--text-md`) instead of writing a new value.",
       "Do keep standard controls 2.5rem to 2.75rem tall, and use `.btn--compact` (2.25rem, 2.4rem on phones) for buttons in the header, heading rows and cards.",
       "Do round the first and last row of a list instead of clipping the container, so focus rings stay visible.",
       "Do use photographs from the community's own events and the official logos of hosts and partners.",
@@ -688,6 +693,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "a905855c7e5ae52cbc664e9af5463a14bbaac70724247e57916fe66cf8e6db04"
+    "digest": "9ddd51027937cbbaa41e93d876ee56f8ce2beff98ec0ec1a653a613156c3731c"
   }
 }

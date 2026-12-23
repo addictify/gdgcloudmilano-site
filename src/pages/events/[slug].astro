@@ -420,7 +420,7 @@ const jsonLd = {
   .facts {
     margin: 0;
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     background: var(--paper);
     overflow: hidden;
     min-width: 0;
@@ -436,13 +436,13 @@ const jsonLd = {
     border-top: 1px solid var(--line);
   }
   dt {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
     padding-top: 0.15rem;
   }
   dd {
     margin: 0;
-    font-size: 0.92rem;
+    font-size: var(--text-md);
     font-weight: 500;
     min-width: 0;
     overflow-wrap: anywhere;
@@ -452,8 +452,8 @@ const jsonLd = {
     padding: 0.85rem 1rem;
     border-left: 3px solid var(--amber);
     background: var(--surface);
-    border-radius: 0 0.5rem 0.5rem 0;
-    font-size: 0.88rem;
+    border-radius: 0 var(--radius-tile) var(--radius-tile) 0;
+    font-size: var(--text-sm);
     overflow-wrap: anywhere;
   }
   .speakers {
@@ -466,7 +466,7 @@ const jsonLd = {
   }
   .speakers ul {
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     overflow: hidden;
   }
   .speakers li {
@@ -475,7 +475,7 @@ const jsonLd = {
     justify-content: space-between;
     gap: 0.25rem 1rem;
     padding: 0.8rem 1.15rem;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     overflow-wrap: anywhere;
   }
   .speakers li + li {
@@ -489,10 +489,10 @@ const jsonLd = {
     white-space: pre-line;
     padding: 1rem 1.15rem;
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     background: var(--surface);
     color: var(--ink);
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     line-height: 1.6;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -513,7 +513,7 @@ const jsonLd = {
     align-content: start;
     padding: 0.85rem 1rem;
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-panel);
     color: var(--ink);
     text-decoration: none;
     min-width: 0;
@@ -526,12 +526,12 @@ const jsonLd = {
     grid-column: 2;
   }
   .pager-dir {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .pager-title {
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: var(--text-md);
     overflow-wrap: anywhere;
   }
 
@@ -539,7 +539,7 @@ const jsonLd = {
     position: sticky;
     top: 5rem;
     padding: 1.4rem;
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     border: 1px solid var(--line);
     display: grid;
     gap: 0.85rem;
@@ -559,7 +559,7 @@ const jsonLd = {
     font-size: 1rem;
   }
   .side-card p {
-    font-size: 0.86rem;
+    font-size: var(--text-sm);
   }
   .side-actions {
     display: grid;
@@ -567,7 +567,7 @@ const jsonLd = {
   }
   .hint {
     color: var(--muted);
-    font-size: 0.8rem !important;
+    font-size: var(--text-xs) !important;
   }
   .cal {
     display: grid;
@@ -576,7 +576,7 @@ const jsonLd = {
     border-top: 1px solid var(--line);
   }
   .cal-label {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .cal-links {
@@ -590,7 +590,7 @@ const jsonLd = {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    font-size: 0.88rem;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   .side-list li + li {

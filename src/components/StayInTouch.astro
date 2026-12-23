@@ -62,7 +62,7 @@ const dark = tone === 'dark';
     display: grid;
     gap: 0.9rem;
     padding: 1.25rem 1.35rem;
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     border: 1px solid var(--line);
     background: var(--surface);
     min-width: 0;
@@ -90,7 +90,7 @@ const dark = tone === 'dark';
     min-width: 0;
   }
   .stay-options p {
-    font-size: 0.88rem;
+    font-size: var(--text-sm);
     line-height: 1.5;
     margin: 0;
   }
@@ -111,7 +111,7 @@ const dark = tone === 'dark';
     list-style: none;
     padding: 0.5rem 0 0;
     border-top: 1px solid var(--line);
-    font-size: 0.84rem;
+    font-size: var(--text-xs);
   }
   .stay--dark .stay-more {
     border-top-color: rgb(255 255 255 / 0.14);
