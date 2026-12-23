@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-23T01:08:57+00:00",
+  "generatedAt": "2026-12-23T08:51:12+00:00",
   "title": "Design System: GDG Cloud Milano",
   "extensions": {
     "colorMeta": {
@@ -628,7 +628,7 @@
       "refersTo": "button-light",
       "description": "Graphite header: muted links, current page underlined in sky, light call to action.",
       "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#\" aria-current=\"page\">Events</a><a href=\"#\">DevFest</a><a href=\"#\">Photos</a><a href=\"#\">About</a><a class=\"ds-nav-cta\" href=\"#\">Join on GDG</a></nav>",
-      "css": ".ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 4rem; padding-inline: 1.25rem; background: var(--graphite, #2f3540); border-bottom: 1px solid rgb(255 255 255 / 0.18); font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; } .ds-nav a { display: inline-flex; align-items: center; color: var(--graphite-muted, #cbd2dc); text-decoration: none; font: 500 0.875rem/1 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; padding-block: 0.45rem; border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; } .ds-nav a:hover, .ds-nav a:active { color: #ffffff; } .ds-nav a[aria-current='page'] { color: #ffffff; border-bottom-color: #93c5fd; } .ds-nav a:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; border-radius: 4px; } .ds-nav .ds-nav-cta { margin-left: auto; min-height: 2.25rem; padding: 0.45rem 0.95rem; border-radius: 0.65rem; border: 1px solid #ffffff; background: #ffffff; color: var(--ink, #181c24); font-weight: 600; font-size: 0.8rem; } .ds-nav .ds-nav-cta:hover, .ds-nav .ds-nav-cta:active { background: #f1f5f9; border-color: #f1f5f9; color: var(--ink, #181c24); }"
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 4rem; padding-inline: 1.25rem; background: var(--graphite, #2f3540); border-bottom: 1px solid rgb(255 255 255 / 0.18); font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; } .ds-nav a { display: inline-flex; align-items: center; color: var(--graphite-muted, #cbd2dc); text-decoration: none; font: 500 0.875rem/1 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; padding-block: 0.45rem; border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; } .ds-nav a:hover, .ds-nav a:active { color: #ffffff; } .ds-nav a[aria-current='page'] { color: #ffffff; border-bottom-color: #93c5fd; } .ds-nav a:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; border-radius: 4px; } .ds-nav .ds-nav-cta { margin-left: auto; min-height: 2.25rem; padding: 0.4rem 0.85rem; border-radius: 0.65rem; border: 1px solid #ffffff; background: #ffffff; color: var(--ink, #181c24); font-weight: 600; font-size: 0.8rem; } .ds-nav .ds-nav-cta:hover, .ds-nav .ds-nav-cta:active { background: #f1f5f9; border-color: #f1f5f9; color: var(--ink, #181c24); }"
     }
   ],
   "narrative": {
@@ -671,7 +671,7 @@
       "Do set every date, year, count and time in tabular numerals with `.mono`.",
       "Do put the page title on a graphite band and the content on paper or mist below it.",
       "Do outline filter chips and form fields with Control Rule (#7c8491) or darker. Rule (#e2e5ea) is for containers, dividers and the Quiet button.",
-      "Do keep standard controls 2.5rem to 2.75rem tall. Compact buttons in heading rows may go down to 2rem.",
+      "Do keep standard controls 2.5rem to 2.75rem tall, and use `.btn--compact` (2.25rem, 2.4rem on phones) for buttons in the header, heading rows and cards.",
       "Do round the first and last row of a list instead of clipping the container, so focus rings stay visible.",
       "Do use photographs from the community's own events and the official logos of hosts and partners.",
       "Do wrap every animation so it is off under `prefers-reduced-motion: reduce`."
@@ -688,6 +688,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "690303bcfdf11cb90f58df0afc20ecee0fe076dad2117b170819ecd882fe6e01"
+    "digest": "a905855c7e5ae52cbc664e9af5463a14bbaac70724247e57916fe66cf8e6db04"
   }
 }

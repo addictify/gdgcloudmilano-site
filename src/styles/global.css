@@ -350,6 +350,17 @@ ol {
   background: var(--surface);
   color: var(--ink);
 }
+/* Compact size for buttons that sit in the header, a heading row or a card. Combine with any variant. */
+.btn--compact {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  font-size: 0.8rem;
+}
+@media (max-width: 48rem) {
+  .btn--compact {
+    min-height: 2.4rem;
+  }
+}
 .btn-row {
   display: flex;
   flex-wrap: wrap;

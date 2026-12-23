@@ -172,7 +172,7 @@ const year = new Date().getFullYear();
           </ul>
         </nav>
 
-        <a class="btn btn--light join-cta" href={cta.href} rel="noopener">
+        <a class="btn btn--light btn--compact join-cta" href={cta.href} rel="noopener">
           {cta.label}{cta.srExtra && <span class="sr-only">{cta.srExtra}</span>}
         </a>
 
@@ -432,9 +432,6 @@ const year = new Date().getFullYear();
   }
   .join-cta {
     flex: none;
-    min-height: 2.25rem;
-    padding: 0.45rem 0.95rem;
-    font-size: 0.8rem;
     white-space: nowrap;
   }
 

@@ -16,7 +16,7 @@ const albums = photoAlbumsOf(group);
   albums.length > 0 && (
     <span class="album-links">
       {albums.map((a) => (
-        <a class="btn btn--quiet album-link" href={a.url} rel="noopener">
+        <a class="btn btn--quiet btn--compact" href={a.url} rel="noopener">
           <span>
             {a.label} on Google Photos{context && <span class="sr-only">, {context}</span>}
           </span>
@@ -33,11 +33,5 @@ const albums = photoAlbumsOf(group);
     gap: 0.5rem;
     min-width: 0;
     max-width: 100%;
-  }
-  /* Compact size, like the other small buttons that sit in a heading row. */
-  .album-link {
-    min-height: 2.4rem;
-    padding: 0.4rem 0.85rem;
-    font-size: 0.8rem;
   }
 </style>

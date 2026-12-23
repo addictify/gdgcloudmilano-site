@@ -121,6 +121,9 @@ components:
     padding: "0.65rem 1.15rem"
   button-quiet-hover:
     backgroundColor: "{colors.mist}"
+  button-compact:
+    padding: "0.4rem 0.85rem"
+    height: "2.25rem"
   filter-chip:
     backgroundColor: "{colors.paper}"
     textColor: "{colors.ink-muted}"
@@ -253,7 +256,7 @@ Breakpoints, as max-widths:
 - **40rem**: photo grid goes to two per row; lightbox controls move below the photo.
 - **26rem**: the header call to action moves into the drawer.
 
-Standard controls are 2.5rem to 2.75rem tall, and standalone text links grow to 2.75rem on phones. Compact buttons that sit inside heading rows and cards are 2rem to 2.4rem. The header is sticky; anchors compensate with `scroll-padding-top: 4.5rem`.
+Standard controls are 2.5rem to 2.75rem tall, and standalone text links grow to 2.75rem on phones. Compact buttons (`.btn--compact`) in the header, heading rows and cards are 2.25rem tall, 2.4rem on phones. The header is sticky; anchors compensate with `scroll-padding-top: 4.5rem`.
 
 ## Elevation & Depth
 
@@ -289,6 +292,7 @@ Compact and squared-off, never pill-shaped. All variants share 0.65rem corners, 
 - **Light** (`.btn--light`): white fill, Ink text; #f1f5f9 on hover. The primary action on graphite.
 - **Ghost on graphite** (`.btn--ghost-dark`): transparent, white border at 60%, Graphite Ink text; white at 10% fill and 85% border on hover. The secondary action on graphite.
 - **Quiet** (`.btn--quiet`): Paper fill, Rule border, Ink text; Mist on hover. The secondary action on paper, and at compact size the link to a full photo album.
+- **Compact** (`.btn--compact`): a size modifier for any variant. 2.25rem tall (2.4rem under 48rem), 0.4rem × 0.85rem padding, 0.8rem text. Used for the header call to action, the next-event card, the timeline caption and the album links.
 - **Disabled**: 65% opacity with a progress cursor while a form submits.
 - Links that leave the site get a small ↗ arrow, added by CSS and silent for screen readers.
 
@@ -348,7 +352,7 @@ A small bar chart inside a Graphite Card panel on the DevFest band: one neutral 
 - **Do** set every date, year, count and time in tabular numerals with `.mono`.
 - **Do** put the page title on a graphite band and the content on paper or mist below it.
 - **Do** outline filter chips and form fields with Control Rule (#7c8491) or darker. Rule (#e2e5ea) is for containers, dividers and the Quiet button.
-- **Do** keep standard controls 2.5rem to 2.75rem tall. Compact buttons in heading rows may go down to 2rem.
+- **Do** keep standard controls 2.5rem to 2.75rem tall, and use `.btn--compact` (2.25rem, 2.4rem on phones) for buttons in the header, heading rows and cards.
 - **Do** round the first and last row of a list instead of clipping the container, so focus rings stay visible.
 - **Do** use photographs from the community's own events and the official logos of hosts and partners.
 - **Do** wrap every animation so it is off under `prefers-reduced-motion: reduce`.
