@@ -17,7 +17,8 @@
     "speakers": [
       {
         "name": "Andrea Ulisse",
-        "role": "Solutions Engineer @ Google"
+        "role": "Solutions Engineer @ Google",
+        "talk": "Cloud AutoML deep dive"
       }
     ],
     "partners": [],
@@ -44,19 +45,23 @@
     "speakers": [
       {
         "name": "Francesco Paolo Albano",
-        "role": "AI Engineer @ Accenture"
+        "role": "AI Engineer @ Accenture",
+        "talk": "Artificial Intelligence Solutions for Enterprise"
       },
       {
         "name": "Benedetta Francesca Allocca",
-        "role": "Data Scientist @ Accenture"
+        "role": "Data Scientist @ Accenture",
+        "talk": "Artificial Intelligence Solutions for Enterprise"
       },
       {
         "name": "Matteo Calabrese",
-        "role": "AI Engineer @ Accenture"
+        "role": "AI Engineer @ Accenture",
+        "talk": "Artificial Intelligence Solutions for Enterprise"
       },
       {
         "name": "Andrea Ulisse",
-        "role": "Solutions Engineer @ Google"
+        "role": "Solutions Engineer @ Google",
+        "talk": "Security and Compliance in the Cloud"
       }
     ],
     "partners": [],
@@ -113,11 +118,13 @@
     "speakers": [
       {
         "name": "Alessandro Ferrari",
-        "role": "CEO, co-Founder @ ARGO Vision"
+        "role": "CEO, co-Founder @ ARGO Vision",
+        "talk": "At The Gate Of The 3rd Neural Age"
       },
       {
         "name": "Gabriele Lombardi",
-        "role": "CTO, co-Founder @ ARGO Vision"
+        "role": "CTO, co-Founder @ ARGO Vision",
+        "talk": "Google ML-Kit e il machine learning 4 mobile"
       }
     ],
     "partners": [],
@@ -144,11 +151,13 @@
     "speakers": [
       {
         "name": "Simone Schiano",
-        "role": "Politecnico di Milano, co-organizer"
+        "role": "Politecnico di Milano, co-organizer",
+        "talk": "Tales from San Francisco: Google Cloud news"
       },
       {
         "name": "Eddie Jaoude",
-        "role": "Open source contributor"
+        "role": "Open source contributor",
+        "talk": "Open source best practices and CI/CD"
       }
     ],
     "partners": [],
@@ -175,7 +184,8 @@
     "speakers": [
       {
         "name": "Elena Gagliardoni",
-        "role": "Deep Learning Scientist @ HARMAN International"
+        "role": "Deep Learning Scientist @ HARMAN International",
+        "talk": "L'AI Conversazionale con Google: DialogFlow"
       }
     ],
     "partners": [
@@ -205,11 +215,13 @@
     "speakers": [
       {
         "name": "Marco Siviero",
-        "role": "Application team leader"
+        "role": "Application team leader",
+        "talk": "Transizione a infrastruttura pay per use sfruttando l'elasticità del cloud"
       },
       {
         "name": "Gianluca Moretti",
-        "role": "Senior software engineer"
+        "role": "Senior software engineer",
+        "talk": "Infrastructure as code su GCP"
       }
     ],
     "partners": [
@@ -754,7 +766,8 @@
       },
       {
         "name": "Davide Messia",
-        "role": "Unit testing"
+        "role": null,
+        "talk": "Introduction to unit testing"
       }
     ],
     "partners": [
@@ -964,11 +977,13 @@
     "speakers": [
       {
         "name": "Davide Malagoli",
-        "role": "Customer Engineer, Analytics and AI @ Google Cloud"
+        "role": "Customer Engineer, Analytics and AI @ Google Cloud",
+        "talk": "Google Gen AI platform: what is needed to bring a GenAI pilot into production"
       },
       {
         "name": "Luca Bianchi",
-        "role": "CTO @ Neosperience"
+        "role": "CTO @ Neosperience",
+        "talk": "RAG from the trenches"
       }
     ],
     "partners": [
@@ -997,11 +1012,13 @@
     "speakers": [
       {
         "name": "Nicola Guglielmi",
-        "role": "Principal Cloud & AI Strategist | Fractional CTO"
+        "role": "Principal Cloud & AI Strategist | Fractional CTO",
+        "talk": "Evoluzione delle architetture cloud scalando da 100 a 100M utenti!"
       },
       {
         "name": "Letícia Pires",
-        "role": "Data Scientist, Google Certified ML Engineer, WTM Ambassador"
+        "role": "Data Scientist, Google Certified ML Engineer, WTM Ambassador",
+        "talk": "Getting Started with BigQuery ML"
       }
     ],
     "partners": [
@@ -1028,7 +1045,18 @@
     "status": "past",
     "venue": null,
     "language": "it",
-    "speakers": [],
+    "speakers": [
+      {
+        "name": "Sattar Falahati",
+        "role": null,
+        "talk": "The Humans Among Us"
+      },
+      {
+        "name": "Federica Pasini",
+        "role": null,
+        "talk": "You're not alone"
+      }
+    ],
     "partners": [
       "GDG Cloud Torino"
     ],
@@ -1091,7 +1119,12 @@
       "city": "Milano"
     },
     "language": "en",
-    "speakers": [],
+    "speakers": [
+      {
+        "name": "Davide Tresoldi",
+        "role": "GDG Cloud Milano organizer"
+      }
+    ],
     "partners": [
       "GDG on Campus PoliMi"
     ],
@@ -1230,7 +1263,8 @@
     "speakers": [
       {
         "name": "Maurizio Ipsale",
-        "role": "Lead Google Cloud Instructor @ Datatonic"
+        "role": "Lead Google Cloud Instructor @ Datatonic",
+        "talk": "Salvo Siculo: Sviluppare Potenti Insights sui Dati con un SQL Potenziato dall'AI"
       }
     ],
     "partners": [
@@ -1410,7 +1444,12 @@
       "city": "Milano"
     },
     "language": "it",
-    "speakers": [],
+    "speakers": [
+      {
+        "name": "Maurizio Ipsale",
+        "role": null
+      }
+    ],
     "partners": [
       "GDG Milano"
     ],
@@ -1468,7 +1507,12 @@
       "city": "Rozzano"
     },
     "language": "en",
-    "speakers": [],
+    "speakers": [
+      {
+        "name": "Zelda Ailine Luconi",
+        "role": null
+      }
+    ],
     "partners": [
       "Avolta / Autogrill"
     ],

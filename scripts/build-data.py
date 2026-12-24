@@ -51,27 +51,30 @@ DEVFEST_MEETUP_IDS = {"290574135", "296126618", "315993610"}
 DUPLICATE_MEETUP_IDS = {"286281529", "287282551", "288969016", "274209952"}
 
 # kind: meetup | webinar | study-jam | hackathon | watch-party | cross-community
+# speakers: (name, role) or (name, role, talk). Give the talk when the announcement credits it to that person and
+# it is not the title of the event; without it the site shows the event title as the talk.
 OVERRIDES = {
-    "251010080": dict(kind="meetup", speakers=[("Andrea Ulisse", "Solutions Engineer @ Google")],
+    "251010080": dict(kind="meetup", speakers=[("Andrea Ulisse", "Solutions Engineer @ Google", "Cloud AutoML deep dive")],
                       note="First meetup of the community, then called Google Cloud Developer Community Milano."),
     "255398632": dict(kind="meetup", speakers=[
-        ("Francesco Paolo Albano", "AI Engineer @ Accenture"),
-        ("Benedetta Francesca Allocca", "Data Scientist @ Accenture"),
-        ("Matteo Calabrese", "AI Engineer @ Accenture"),
-        ("Andrea Ulisse", "Solutions Engineer @ Google")]),
+        ("Francesco Paolo Albano", "AI Engineer @ Accenture", "Artificial Intelligence Solutions for Enterprise"),
+        ("Benedetta Francesca Allocca", "Data Scientist @ Accenture", "Artificial Intelligence Solutions for Enterprise"),
+        ("Matteo Calabrese", "AI Engineer @ Accenture", "Artificial Intelligence Solutions for Enterprise"),
+        ("Andrea Ulisse", "Solutions Engineer @ Google", "Security and Compliance in the Cloud")]),
     "256623990": dict(kind="meetup", speakers=[("Michel Murabito", "Developer Senior @ Spindox")],
                       partners=["Aperitech by Codemotion", "Milano LUISS Hub"]),
     "259120692": dict(kind="meetup", speakers=[
-        ("Alessandro Ferrari", "CEO, co-Founder @ ARGO Vision"),
-        ("Gabriele Lombardi", "CTO, co-Founder @ ARGO Vision")]),
+        ("Alessandro Ferrari", "CEO, co-Founder @ ARGO Vision", "At The Gate Of The 3rd Neural Age"),
+        ("Gabriele Lombardi", "CTO, co-Founder @ ARGO Vision", "Google ML-Kit e il machine learning 4 mobile")]),
     "261514838": dict(kind="meetup", language="en", speakers=[
-        ("Simone Schiano", "Politecnico di Milano, co-organizer"),
-        ("Eddie Jaoude", "Open source contributor")]),
-    "262549819": dict(kind="meetup", speakers=[("Elena Gagliardoni", "Deep Learning Scientist @ HARMAN International")],
+        ("Simone Schiano", "Politecnico di Milano, co-organizer", "Tales from San Francisco: Google Cloud news"),
+        ("Eddie Jaoude", "Open source contributor", "Open source best practices and CI/CD")]),
+    "262549819": dict(kind="meetup", speakers=[("Elena Gagliardoni", "Deep Learning Scientist @ HARMAN International", "L'AI Conversazionale con Google: DialogFlow")],
                       partners=["Aperitech by Codemotion", "Milano LUISS Hub"]),
     "264781541": dict(kind="meetup", speakers=[
-        ("Marco Siviero", "Application team leader"),
-        ("Gianluca Moretti", "Senior software engineer")],
+        ("Marco Siviero", "Application team leader",
+         "Transizione a infrastruttura pay per use sfruttando l'elasticità del cloud"),
+        ("Gianluca Moretti", "Senior software engineer", "Infrastructure as code su GCP")],
         partners=["Aperitech by Codemotion", "Milano LUISS Hub"]),
     "265741083": dict(kind="meetup", language="en", speakers=[("Jordan Tigani", "Director of Product Management, Google BigQuery")]),
     "266905731": dict(kind="meetup", speakers=[("Michel Murabito", "Deputy CTO")]),
@@ -109,16 +112,18 @@ OVERRIDES = {
     "294267997": dict(kind="cross-community", format="hybrid", language="en", partners=["Oracolo del Test"],
                       venue=dict(name="UNGUESS", address="Via San Gregorio 34", city="Milano"),
                       speakers=[("Marco Ippolito", "Developer Experience Engineer @ NearForm, Node.js maintainer"),
-                                ("Davide Messia", "Unit testing")]),
+                                ("Davide Messia", None, "Introduction to unit testing")]),
     "296790484": dict(kind="meetup", speakers=[("Lorenzo De Francesco", "IT Manager @ Step4Business")]),
     "300278277": dict(kind="hackathon", language="en", note="24-hour AI hackathon for university students (EdTech and FinTech), with prizes up to 1,200 euros."),
     "300290546": dict(kind="meetup", language="en", speakers=[("Giovanni Galloro", "Customer Engineer @ Google Italy")]),
     "301600355": dict(kind="meetup", language="en", speakers=[("Giovanna Reggina Galleno Malaga", "IT Delivery/Project Manager, Soft Skills Specialist")],
                       partners=["Improove"]),
     "303658000": dict(kind="cross-community", language="en", partners=["MongoDB User Group Milano", "GenAI Italy"], speakers=[
-        ("Davide Malagoli", "Customer Engineer, Analytics and AI @ Google Cloud"),
-        ("Luca Bianchi", "CTO @ Neosperience")]),
+        ("Davide Malagoli", "Customer Engineer, Analytics and AI @ Google Cloud",
+         "Google Gen AI platform: what is needed to bring a GenAI pilot into production"),
+        ("Luca Bianchi", "CTO @ Neosperience", "RAG from the trenches")]),
     "306431301": dict(kind="meetup", language="en", partners=["GDG on Campus PoliMi"],
+                      speakers=[("Davide Tresoldi", "GDG Cloud Milano organizer")],
                       venue=dict(name="Datwave HQ (BIP)", address="Galleria de Cristoforis 1", city="Milano")),
     "307354122": dict(kind="hackathon", format="hybrid", language="en",
                       venue=dict(name="Google Milan", address="Via Federico Confalonieri 4", city="Milano"),
@@ -130,9 +135,23 @@ OVERRIDES = {
                       venue=dict(name="Talent Garden Isola", address="Piazza Città di Lombardia 1", city="Milano")),
     "311539345": dict(kind="meetup", language="en", partners=["Mollie"],
                       title="Reducing Manual Tasks with AI: How Mollie Automated Domain Certificate Validation using Google Vertex AI", speakers=[("Marco Roggerini", "Platform Engineer @ Mollie")]),
-    "313542928": dict(kind="meetup", language="it", partners=["GDG Milano"]),
+    "313542928": dict(kind="meetup", language="it", partners=["GDG Milano"], speakers=[("Maurizio Ipsale", None)]),
     "314539540": dict(kind="meetup", language="en", partners=["Avolta / Autogrill"],
+                      speakers=[("Zelda Ailine Luconi", None)],
                       venue=dict(name="Autogrill HQ, Innovation Hub", address="Strada 5", city="Rozzano")),
+}
+
+# The same for events that come from gdg.community.dev: event id -> {speaker: talk}. A speaker the platform does not
+# list is added, when the announcement names them.
+GDG_TALKS = {
+    "gdg-tech-aperitif-scalability-amp-machine-learning-with-the-experts": {
+        "Letícia Pires": "Getting Started with BigQuery ML",
+        "Nicola Guglielmi": "Evoluzione delle architetture cloud scalando da 100 a 100M utenti!"},
+    "gdg-tech-aperitif-il-cuore-dietro-la-professionalita": {
+        "Sattar Falahati": "The Humans Among Us",
+        "Federica Pasini": "You're not alone"},
+    "gdg-google-cloud-summit-milan": {
+        "Maurizio Ipsale": "Salvo Siculo: Sviluppare Potenti Insights sui Dati con un SQL Potenziato dall'AI"},
 }
 
 # Events that exist on gdg.community.dev but not in the Meetup export.
@@ -161,6 +180,10 @@ EXTRA_EVENTS = [
 
 
 EMOJI = re.compile("[\U0001F000-\U0001FFFF\u2600-\u27BF\uFE0F\u200d]+")
+
+
+def person(name, role=None, talk=None):
+    return {"name": name, "role": role, **({"talk": talk} if talk else {})}
 
 
 def tidy_title(title):
@@ -379,7 +402,7 @@ def build_events():
             "status": "past",
             "venue": venue,
             "language": ov.get("language", "it"),
-            "speakers": [dict(name=n, role=r) for n, r in ov.get("speakers", [])],
+            "speakers": [person(*sp) for sp in ov.get("speakers", [])],
             "partners": ov.get("partners", []),
             "note": ov.get("note"),
             "description": clean_text(ev["description"]),
@@ -398,6 +421,14 @@ def build_events():
     export = load_gdg()
     if export:
         merge_gdg(events, export)
+    for eid, talks in GDG_TALKS.items():
+        event = next(e for e in events if e["id"] == eid)
+        for name, talk in talks.items():
+            known = next((sp for sp in event["speakers"] if sp["name"] == name), None)
+            if known:
+                known["talk"] = talk
+            else:
+                event["speakers"].append(person(name, talk=talk))
     events.sort(key=lambda e: e["date"])
     return events
 
@@ -420,7 +451,13 @@ NAME_MAP = {
     "Haz": "Harry Zhang",
 }
 
-TITLE_FIX = {"Coffe Break": "Coffee Break", "Ceck In": "Check In"}
+TITLE_FIX = {
+    "Coffe Break": "Coffee Break",
+    "Ceck In": "Check In",
+    # Cut off in the export.
+    "Understand how to use and reuse GCP's Cloud Foundation Fabric templates for quick and replicable dep":
+        "Understand how to use and reuse GCP's Cloud Foundation Fabric templates for quick and replicable deployments",
+}
 
 
 def norm_name(name):

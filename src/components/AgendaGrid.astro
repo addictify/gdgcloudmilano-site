@@ -29,9 +29,17 @@ const pauses = schedule
   .map((p) => ({ title: p.title, start: minutes(p.start), end: minutes(p.end) }))
   .filter((p) => cells.every((c) => c.end <= p.start || c.start >= p.end));
 
-const blocks = [...cells, ...pauses];
+// Editions without a published schedule: an empty stretch between sessions is still a break, not a jump in time.
+const busy = [...cells, ...pauses];
+const edges = [...new Set(busy.flatMap((b) => [b.start, b.end]))].sort((a, b) => a - b);
+const gaps = edges
+  .slice(0, -1)
+  .map((start, i) => ({ title: 'Break', start, end: edges[i + 1] }))
+  .filter((g) => busy.every((b) => b.end <= g.start || b.start >= g.end));
+
+const blocks = [...busy, ...gaps];
 const bounds = [...new Set(blocks.flatMap((b) => [b.start, b.end]))].sort((a, b) => a - b);
-// Row 1 is the header. A slot in which nothing runs gets no row.
+// Row 1 is the header.
 const rowAt = new Map<number, number>();
 let row = 2;
 bounds.forEach((t, i) => {
@@ -54,7 +62,7 @@ const place = (b: { start: number; end: number }) => `grid-row:${rowAt.get(b.sta
   }
   {starts.map((t) => <span class="at mono" style={`grid-row:${rowAt.get(t)}`} aria-hidden="true">{clock(t)}</span>)}
   {
-    pauses.map((p) => (
+    [...pauses, ...gaps].map((p) => (
       <span class="pause" style={place(p)}>
         {p.title}
       </span>

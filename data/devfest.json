@@ -590,7 +590,7 @@
         ]
       },
       {
-        "title": "Understand how to use and reuse GCP's Cloud Foundation Fabric templates for quick and replicable dep",
+        "title": "Understand how to use and reuse GCP's Cloud Foundation Fabric templates for quick and replicable deployments",
         "description": "Cloud Foundation Fabric (https://github.com/GoogleCloudPlatform/cloud-foundation-fabric) is a set of Terraform templates provided by GCP to facilitate the deployment and re-deployment of GCP resources quickly and in a standardized manner.\n\nIn this session, we will take a look at some of these templates, look into how they work, and deploy a couple of them in a demo environment.",
         "speakers": [
           "Ankur Roy"

@@ -44,8 +44,12 @@ const timed = edition.sessions.filter((s) => s.start && s.track);
 const hasAgenda = timed.length === edition.sessions.length && timed.length > 0;
 const trackOrder = edition.tracks ?? [];
 const ordered = orderedSessions(edition);
-// The grid needs an end time and a known track for every session.
-const hasGrid = hasAgenda && trackOrder.length > 1 && ordered.every((s) => s.end && trackOrder.includes(s.track!));
+// The grid needs an end time and a known track for every session, and one session at a time in each track.
+const hasGrid =
+  hasAgenda &&
+  trackOrder.length > 1 &&
+  ordered.every((s) => s.end && trackOrder.includes(s.track!)) &&
+  new Set(ordered.map((s) => `${s.track} ${s.start}`)).size === ordered.length;
 const hasAbstracts = edition.sessions.some((s) => s.description);
 const agendaHint = [
   trackOrder.length > 0 ? 'Filter by track' : '',

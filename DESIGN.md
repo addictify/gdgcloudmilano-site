@@ -328,10 +328,10 @@ A ruled ledger of events. One bordered container (0.85rem corners); each row is 
 Every event since 2018 on one sheet. On desktop it is a matrix: one ruled row per year, twelve month columns, a total at the right, with each event a mark placed in its month. Empty months show a faint dot; a year with no events stays visible as a mist row reading "No events recorded". Hovering or focusing a mark scales it (1.38×) and updates the caption bar below with date, title, venue and a "Details" button. Marks enter with a staggered pop (0.4s each, 23ms apart) the first time the matrix is seen. Filter chips above hide and show marks by type and update the yearly totals. Under 48rem the matrix is replaced by a year accordion: year, a row of mini marks, a count, and the events as rows.
 
 ### Speaker matrix
-The timeline's grammar applied to people, on `/talks/`: one ruled row per speaker with three or more appearances, one column per year, each appearance a mark linking to its event. Marks sit in 1.5rem targets. Under 48rem the name moves above its row and years shorten to two digits.
+The timeline's grammar applied to people, on `/talks/` below the directory: one ruled row per speaker with three or more appearances, one column per year, each appearance a mark linking to its event. Marks sit in 1.5rem targets. Under 48rem the name moves above its row and years shorten to two digits.
 
 ### Speaker directory
-A ruled ledger, A to Z by first name, with a sticky letter on the left: name and role, then each talk with its mark, title and event. The topic chips carry a count. On phones the list starts folded after two letters, with a Quiet button to show the rest.
+A ruled ledger, A to Z by first name, with a sticky letter on the left: name and role, then each talk with its mark, title and event. The topic chips carry a count. On phones the list starts folded after two letters, with a Quiet button to show the rest. A search or a topic replaces the directory with one row per talk (title, speakers, event), matches in the title or name first, then newest first.
 
 ### Agenda grid
 The DevFest day at a glance: a column per track (swatch and name), a row per time slot, each session a bordered Paper cell with 0.5rem corners that jumps to its entry in the session list. Breaks are full-width Mist rows. Shown above 56rem only; phones get the list.
