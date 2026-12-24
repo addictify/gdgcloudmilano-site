@@ -242,16 +242,6 @@ export function slugify(text: string): string {
     .replace(/-+$/g, '');
 }
 
-/**
- * Distinct lower-case words of a long text, for the search index on /events/:
- * a description is findable by any of its words without printing it twice in the page.
- */
-export function searchWords(text?: string | null): string {
-  if (!text) return '';
-  const words = text.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}.+#-]{2,}/gu) ?? [];
-  return [...new Set(words.map((w) => w.replace(/[.-]+$/, '')))].join(' ');
-}
-
 export const eventSlug = (e: CommunityEvent) => `${e.date}-${slugify(e.title)}`;
 export const eventPath = (e: CommunityEvent) => `/events/${eventSlug(e)}/`;
 export const editionPath = (e: Edition) => `/devfest/${e.year}/`;

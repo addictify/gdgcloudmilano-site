@@ -14,7 +14,6 @@ import {
   FOUNDED_YEAR,
   formatDateEn,
   timeOf,
-  searchWords,
   type CommunityEvent,
   type Edition,
 } from '../../lib/data';
@@ -165,7 +164,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
                     seg.edition.theme,
                     ...seg.edition.speakers.map((s) => s.name),
                     ...seg.edition.sessions.map((s) => s.title),
-                    searchWords(seg.edition.sessions.map((s) => `${s.description ?? ''} ${(s.tags ?? []).join(' ')}`).join(' ')),
+                    ...seg.edition.sessions.flatMap((s) => [s.description, ...(s.tags ?? [])]),
                   )}
                 >
                   <span class="mark mark--devfest" aria-hidden="true" />
@@ -274,7 +273,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     });
 
     searchInput?.addEventListener('input', () => {
-      query = searchInput.value.trim().toLowerCase();
+      query = searchInput.value.trim();
       apply();
     });
 
@@ -289,7 +288,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     const initial = new URLSearchParams(location.search);
     const type = initial.get('type') ?? '';
     if (valid.has(type)) activeFilter = type;
-    query = (initial.get('q') ?? '').trim().toLowerCase().slice(0, 80);
+    query = (initial.get('q') ?? '').trim().slice(0, 80);
     if (searchInput && query) searchInput.value = query;
     if (activeFilter !== 'all' || query) apply(false);
   }

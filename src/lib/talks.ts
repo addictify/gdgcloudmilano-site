@@ -12,7 +12,6 @@ import {
   groupOf,
   slugify,
   speakerName,
-  searchWords,
   KIND_LABEL_EN,
   type Group,
 } from './data';
@@ -61,6 +60,8 @@ const TOPICS: (Topic & { re: RegExp })[] = [
 export interface Talk {
   title: string;
   href: string;
+  /** The event or edition page it belongs to: href without the session anchor. */
+  page: string;
   date: string;
   year: number;
   group: Group;
@@ -80,6 +81,8 @@ export interface Appearance {
   group: Group;
   label: string;
   href: string;
+  /** The event or edition page, one per appearance. */
+  page: string;
 }
 
 export interface SpeakerRecord {
@@ -100,24 +103,24 @@ const topicsOf = (title: string, tags = '') =>
   filed[title] ?? TOPICS.filter((t) => t.re.test(`${title} ${tags}`)).map((t) => t.id);
 const clean = (names: string[]) => [...new Set(names.map(speakerName))];
 
-const eventTalks: Talk[] = pastEvents.flatMap((e) =>
+const eventTalks: Talk[] = pastEvents.flatMap((e) => {
   // One talk per title, with everyone credited with it.
-  [...new Set(e.speakers.map((s) => s.talk ?? e.title))].map((title) => ({
+  const byTitle = Map.groupBy(e.speakers, (s) => s.talk ?? e.title);
+  // The announcement covers the whole evening, so it is searched only when the evening was one talk.
+  const announcement = byTitle.size === 1 ? [e.summary, e.description] : [];
+  return [...byTitle].map(([title, people]) => ({
     title,
     href: eventPath(e),
+    page: eventPath(e),
     date: e.date,
     year: Number(e.date.slice(0, 4)),
     group: groupOf(e.kind, e.format),
     context: [KIND_LABEL_EN[e.kind] ?? e.kind, e.venue?.name].filter(Boolean).join(', '),
-    speakers: clean(e.speakers.filter((s) => (s.talk ?? e.title) === title).map((s) => s.name)),
+    speakers: clean(people.map((s) => s.name)),
     topics: topicsOf(title),
-    // The announcement covers the whole evening, so it is searched only when the evening was one talk.
-    search:
-      title === e.title
-        ? wordIndex(title, e.venue?.name, searchWords(e.summary), searchWords(e.description))
-        : wordIndex(title, e.title, e.venue?.name),
-  })),
-);
+    search: wordIndex(title, e.title, e.venue?.name, ...announcement),
+  }));
+});
 
 const sessionTalks: Talk[] = pastEditions.flatMap((ed) => {
   const ids = sessionIds(ed);
@@ -126,13 +129,14 @@ const sessionTalks: Talk[] = pastEditions.flatMap((ed) => {
     return {
       title: s.title,
       href: `${editionPath(ed)}#${ids.get(s)}`,
+      page: editionPath(ed),
       date: ed.date!,
       year: ed.year,
       group: 'devfest' as const,
       context: ed.name,
       speakers: clean(s.speakers),
       topics: topicsOf(s.title, tags),
-      search: wordIndex(s.title, ed.name, tags, searchWords(s.description)),
+      search: wordIndex(s.title, ed.name, tags, s.description),
     };
   });
 });
@@ -161,7 +165,7 @@ function buildSpeakers(): SpeakerRecord[] {
       year: Number(e.date.slice(0, 4)),
       group: groupOf(e.kind, e.format),
       label: e.title,
-      href: eventPath(e),
+      page: eventPath(e),
       people: e.speakers.map((s) => ({ name: s.name, role: s.role })),
     })),
     ...pastEditions.map((ed) => ({
@@ -170,7 +174,7 @@ function buildSpeakers(): SpeakerRecord[] {
       year: ed.year,
       group: 'devfest' as const,
       label: ed.name,
-      href: editionPath(ed),
+      page: editionPath(ed),
       people: ed.speakers.map((s) => ({ name: s.name, role: s.tagline })),
     })),
   ].sort((a, b) => b.date.localeCompare(a.date));
@@ -181,11 +185,11 @@ function buildSpeakers(): SpeakerRecord[] {
       const name = speakerName(person.name);
       const rec = map.get(name) ?? { id: slugify(name), name, talks: [], appearances: [] };
       if (!rec.role && person.role?.trim()) rec.role = person.role.trim();
-      if (!rec.appearances.some((a) => a.date === src.date && a.label === src.label)) {
+      if (!rec.appearances.some((a) => a.page === src.page)) {
         // Straight to the person's own session at a DevFest, to the event page otherwise.
-        const own = allTalks.find((t) => t.href.startsWith(src.href) && t.speakers.includes(name));
-        const { date, year, group, label } = src;
-        rec.appearances.push({ date, year, group, label, href: own?.href ?? src.href });
+        const own = allTalks.find((t) => t.page === src.page && t.speakers.includes(name));
+        const { date, year, group, label, page } = src;
+        rec.appearances.push({ date, year, group, label, page, href: own?.href ?? page });
       }
       map.set(name, rec);
     }

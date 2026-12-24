@@ -5,7 +5,6 @@ import {
   groupOf,
   isUpcoming,
   formatDateEn,
-  searchWords,
   KIND_LABEL_EN,
   type CommunityEvent,
 } from '../lib/data';
@@ -38,8 +37,9 @@ const detailOf = (e: CommunityEvent) => {
         ...e.speakers.map((s) => s.name),
         ...e.partners,
         KIND_LABEL_EN[e.kind],
-        searchWords(e.summary),
-        searchWords(e.description),
+        ...e.speakers.map((s) => s.talk),
+        e.summary,
+        e.description,
       );
 
       return (

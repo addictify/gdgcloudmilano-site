@@ -34,6 +34,7 @@ const count = (n: number) => {
   const w = numberWord(n);
   return w[0].toUpperCase() + w.slice(1);
 };
+const missingMeetups = `${count(meetupsWithoutSpeakers.length)} ${meetupsWithoutSpeakers.length === 1 ? 'meetup is' : 'meetups are'}`;
 
 const letterOf = (s: SpeakerRecord) => slugify(s.name)[0]?.toUpperCase() ?? '#';
 const byLetter = new Map<string, SpeakerRecord[]>();
@@ -63,7 +64,7 @@ const firstRow = new Map(allSpeakers.flatMap((s) => s.talks.map((t) => [t, s] as
         )}
         {meetupsWithoutSpeakers.length > 0 && (
           <>
-            <a href="#gaps">{count(meetupsWithoutSpeakers.length)} {meetupsWithoutSpeakers.length === 1 ? 'meetup is' : 'meetups are'} still missing</a>.
+            <a href="#gaps">{missingMeetups} still missing</a>.
           </>
         )}
       </p>
@@ -157,7 +158,7 @@ const firstRow = new Map(allSpeakers.flatMap((s) => s.talks.map((t) => [t, s] as
     {
       meetupsWithoutSpeakers.length > 0 && (
         <p class="fix muted" id="gaps">
-          {count(meetupsWithoutSpeakers.length)} {meetupsWithoutSpeakers.length === 1 ? 'meetup is' : 'meetups are'} missing
+          {missingMeetups} missing
           here, because the announcement names no speaker:{' '}
           {meetupsWithoutSpeakers.map((e, i) => (
             <>
@@ -307,7 +308,6 @@ const firstRow = new Map(allSpeakers.flatMap((s) => s.talks.map((t) => [t, s] as
       folded = false;
       delete dir.dataset.folded;
     };
-    if (showAll) showAll.hidden = false;
     showAll?.addEventListener('click', () => {
       const firstNew = dir.querySelector<HTMLElement>('[data-letter]:nth-of-type(n + 3) a');
       unfold();
@@ -336,7 +336,7 @@ const firstRow = new Map(allSpeakers.flatMap((s) => s.talks.map((t) => [t, s] as
       const text = `${found.length} ${found.length === 1 ? 'talk' : 'talks'} ${parts.join(' ')}`;
       const none = active && found.length === 0;
       if (line && lineText) {
-        line.hidden = !active || none;
+        line.hidden = found.length === 0;
         lineText.textContent = text;
       }
       if (status) status.textContent = !active ? '' : none ? 'No talks match.' : text;
@@ -390,12 +390,20 @@ const firstRow = new Map(allSpeakers.flatMap((s) => s.talks.map((t) => [t, s] as
     };
     window.addEventListener('hashchange', reveal);
 
-    const initial = new URLSearchParams(location.search);
-    const wanted = initial.get('topic') ?? '';
-    if (labels.has(wanted)) topic = wanted;
-    query = (initial.get('q') ?? '').trim().slice(0, 80);
-    input.value = query;
-    apply(false);
+    const readAddress = () => {
+      const params = new URLSearchParams(location.search);
+      const asked = params.get('topic') ?? '';
+      // The topic was called "gemini" at first: links to it still work.
+      const wanted = asked === 'gemini' ? 'genai' : asked;
+      topic = labels.has(wanted) ? wanted : '';
+      query = (params.get('q') ?? '').trim().slice(0, 80);
+      input.value = query;
+      apply(false);
+    };
+    // Back from a speaker opened in the results: the address has the filter again, so the page must too.
+    window.addEventListener('popstate', readAddress);
+
+    readAddress();
     if (location.hash) reveal();
     else if (topic || query) document.getElementById('directory')?.scrollIntoView({ block: 'start' });
   }
@@ -603,11 +611,7 @@ const firstRow = new Map(allSpeakers.flatMap((s) => s.talks.map((t) => [t, s] as
   .person > * {
     min-width: 0;
   }
-  .person[hidden] {
-    display: none;
-  }
-  /* Separators sit between visible rows only, so a filtered list has no line above its first row. */
-  .person:not([hidden]) ~ .person:not([hidden]) {
+  .person + .person {
     border-top: 1px solid var(--line);
   }
   .person:target {
@@ -649,9 +653,6 @@ const firstRow = new Map(allSpeakers.flatMap((s) => s.talks.map((t) => [t, s] as
     grid-template-columns: auto 1fr 12.5rem;
     gap: 0 0.75rem;
     overflow-wrap: anywhere;
-  }
-  .talks li[hidden] {
-    display: none;
   }
   .talks li > * {
     min-width: 0;

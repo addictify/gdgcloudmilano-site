@@ -38,15 +38,8 @@ const gaps = edges
   .filter((g) => busy.every((b) => b.end <= g.start || b.start >= g.end));
 
 const blocks = [...busy, ...gaps];
-const bounds = [...new Set(blocks.flatMap((b) => [b.start, b.end]))].sort((a, b) => a - b);
 // Row 1 is the header.
-const rowAt = new Map<number, number>();
-let row = 2;
-bounds.forEach((t, i) => {
-  rowAt.set(t, row);
-  const until = bounds[i + 1];
-  if (until !== undefined && blocks.some((b) => b.start < until && b.end > t)) row += 1;
-});
+const rowAt = new Map(edges.map((t, i) => [t, i + 2]));
 const starts = [...new Set(blocks.map((b) => b.start))].sort((a, b) => a - b);
 const place = (b: { start: number; end: number }) => `grid-row:${rowAt.get(b.start)} / ${rowAt.get(b.end)}`;
 ---

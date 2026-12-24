@@ -11,6 +11,7 @@ import html
 import json
 import pathlib
 import re
+import sys
 from html.parser import HTMLParser
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -330,7 +331,7 @@ def merge_gdg(events, export):
             "status": "past" if g["completed"] else "upcoming",
             "venue": None if g["audience"] == "VIRTUAL" else venue,
             "language": guess_language(title, description),
-            "speakers": [dict(name=sp["name"], role=" @ ".join(x for x in (sp.get("title"), sp.get("company")) if x) or None)
+            "speakers": [person(sp["name"], " @ ".join(x for x in (sp.get("title"), sp.get("company")) if x) or None)
                          for sp in g["speakers"]],
             "partners": [host] if g["isCohosted"] else [],
             "note": f"Co-organized with {host}." if g["isCohosted"] else None,
@@ -421,7 +422,10 @@ def build_events():
     if export:
         merge_gdg(events, export)
     for eid, talks in GDG_TALKS.items():
-        event = next(e for e in events if e["id"] == eid)
+        event = next((e for e in events if e["id"] == eid), None)
+        if event is None:
+            print(f"warning: GDG_TALKS names {eid}, which is not in the events: its talks are left out", file=sys.stderr)
+            continue
         for name, talk in talks.items():
             known = next((sp for sp in event["speakers"] if sp["name"] == name), None)
             if known:
