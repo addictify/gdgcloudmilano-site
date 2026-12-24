@@ -159,18 +159,22 @@ const initialsOf = (name: string) =>
   }
   .activity-list li {
     padding: 0.75rem 0.95rem;
-    border-radius: 0.65rem;
+    border-radius: var(--radius-control);
     border: 1px solid var(--line);
     background: var(--surface);
-    font-size: 0.88rem;
+    font-size: var(--text-sm);
   }
   .cta {
     margin-top: 1.25rem;
   }
 
   .small {
-    font-size: 0.84rem;
+    font-size: var(--text-sm);
     margin-bottom: 0.85rem;
+  }
+  /* Keep the short link in one piece when the note wraps. */
+  .small a {
+    white-space: nowrap;
   }
   .people {
     display: grid;
@@ -183,7 +187,7 @@ const initialsOf = (name: string) =>
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.85rem 1rem;
-    border-radius: 0.75rem;
+    border-radius: var(--radius-panel);
     border: 1px solid var(--line);
     background: var(--paper);
     min-width: 0;
@@ -197,21 +201,21 @@ const initialsOf = (name: string) =>
   .avatar {
     width: 2.4rem;
     height: 2.4rem;
-    border-radius: 0.55rem;
+    border-radius: var(--radius-tile);
     background: var(--surface);
     border: 1px solid var(--line);
     display: grid;
     place-items: center;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     font-weight: 700;
   }
   .org-left strong {
     display: block;
-    font-size: 0.92rem;
+    font-size: var(--text-md);
   }
   .org-left span {
     display: block;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
   }
   .join-team {
     margin-top: 0.6rem;
@@ -220,14 +224,14 @@ const initialsOf = (name: string) =>
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     font-weight: 600;
     text-decoration: none;
   }
 
   .history {
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     background: var(--paper);
     overflow: hidden;
   }
@@ -236,13 +240,13 @@ const initialsOf = (name: string) =>
     grid-template-columns: 6.5rem 1fr;
     gap: 0.75rem 1rem;
     padding: 0.9rem 1.1rem;
-    font-size: 0.86rem;
+    font-size: var(--text-sm);
   }
   .history li + li {
     border-top: 1px solid var(--line);
   }
   .history b {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--blue-ink);
     padding-top: 0.15rem;
   }

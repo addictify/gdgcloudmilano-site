@@ -24,6 +24,7 @@ import {
   today,
   type Edition,
 } from './data';
+import { allSpeakers, sessionCount, topicCounts } from './talks';
 
 const fmt = (n: number) => n.toLocaleString('en-US');
 const abs = (path: string) => `${SITE_URL}${path}`;
@@ -122,6 +123,7 @@ ${facts.map((f) => `- ${f}`).join('\n')}
 
 ## Events
 - [All events since ${community.history.foundedYear}](${abs('/events/')}): every meetup, workshop, hackathon and watch party, one page each with date, venue, language, speakers and description
+- [Talks and speakers](${abs('/talks/')}): ${allSpeakers.length} speakers and their talks, including ${sessionCount} DevFest Milano sessions, by speaker and by topic (${topicCounts.map((t) => t.label).join(', ')})
 - [Calendar feed](${abs(CALENDAR_FEED_PATH)}): iCalendar, the last twelve months and upcoming events
 
 ## DevFest Milano

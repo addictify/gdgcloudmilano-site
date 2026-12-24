@@ -152,7 +152,7 @@ const missingYears = missingEditions.map((e) => e.year).sort((a, b) => a - b);
   }
   .hint {
     margin: 0 !important;
-    font-size: 0.8rem !important;
+    font-size: var(--text-xs) !important;
   }
   .stay-hero {
     margin-top: 1.25rem;
@@ -164,15 +164,15 @@ const missingYears = missingEditions.map((e) => e.year).sort((a, b) => a - b);
   /* No overflow: hidden, so focus rings are not clipped; rows round their own corners. */
   .editions {
     border: 1px solid var(--line);
-    border-radius: 0.9rem;
+    border-radius: var(--radius-panel);
     background: var(--paper);
     min-width: 0;
   }
   .editions li:first-child a {
-    border-radius: 0.9rem 0.9rem 0 0;
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
   }
   .editions li:last-child a {
-    border-radius: 0 0 0.9rem 0.9rem;
+    border-radius: 0 0 var(--radius-panel) var(--radius-panel);
   }
   .editions li + li {
     border-top: 1px solid var(--line);
@@ -210,18 +210,18 @@ const missingYears = missingEditions.map((e) => e.year).sort((a, b) => a - b);
     overflow-wrap: anywhere;
   }
   .info span {
-    font-size: 0.84rem;
+    font-size: var(--text-xs);
     overflow-wrap: anywhere;
   }
   .metrics {
     display: flex;
     flex-wrap: wrap;
     gap: 0.4rem;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
   }
   .metrics span {
     padding: 0.25rem 0.55rem;
-    border-radius: 0.4rem;
+    border-radius: var(--radius-tag);
     border: 1px solid var(--line);
     background: var(--surface);
     color: var(--muted);
@@ -232,7 +232,7 @@ const missingYears = missingEditions.map((e) => e.year).sort((a, b) => a - b);
     background: var(--surface);
     border: 1px solid var(--line);
     border-left: 4px solid var(--amber);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-panel);
     max-width: 44rem;
   }
   .memory h2 {
@@ -240,7 +240,7 @@ const missingYears = missingEditions.map((e) => e.year).sort((a, b) => a - b);
     margin-bottom: 0.45rem;
   }
   .memory p {
-    font-size: 0.88rem;
+    font-size: var(--text-sm);
   }
 
   @media (max-width: 48rem) {

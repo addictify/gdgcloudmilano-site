@@ -297,64 +297,8 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
 </script>
 
 <style>
-  .filter-bar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    padding-block: 1rem;
-  }
-  .filter-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.25rem;
-  }
   .filter-rail .mark {
     --size: 0.55rem;
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .search-box input {
-    width: 18rem;
-    max-width: 100%;
-    min-height: 2.35rem;
-    padding: 0.45rem 0.85rem;
-    border-radius: 0.65rem;
-    /* At least 3:1 against the white field and the grey bar. */
-    border: 1px solid #7c8592;
-    background: var(--paper);
-    color: var(--ink);
-    font: 400 0.85rem/1.2 var(--body);
-  }
-  .search-box input:focus {
-    outline: 2px solid var(--blue-600);
-    outline-offset: 1px;
-  }
-
-  .result-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 1rem;
-    font-weight: 600;
-  }
-  .result-line[hidden] {
-    display: none;
-  }
-  .clear-btn {
-    min-height: 2.75rem;
-    padding: 0.25rem 0.35rem;
-    border: 0;
-    background: none;
-    color: var(--blue-600);
-    font: 600 0.9rem/1.2 var(--body);
-    text-decoration: underline;
-    cursor: pointer;
   }
   .archive {
     padding-block: clamp(1.75rem, 4vw, 3.25rem);
@@ -388,7 +332,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     color: var(--green-ink);
   }
   .year-count {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .list-col {
@@ -405,7 +349,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     gap: 0.35rem 1rem;
     align-items: center;
     padding: 0.95rem 1.25rem;
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     border: 1px solid var(--line);
     border-left: 4px solid var(--red);
     background: var(--paper);
@@ -423,7 +367,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     --size: 0.7rem;
   }
   .df-date {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .df-what {
@@ -432,46 +376,23 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     min-width: 0;
   }
   .df-what strong {
-    font-size: 0.95rem;
+    font-size: var(--text-md);
     overflow-wrap: anywhere;
   }
   .df-what span {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
     overflow-wrap: anywhere;
   }
   .arrow {
     color: var(--muted);
-    font-size: 0.85rem;
-  }
-  .empty-msg[hidden] {
-    display: none;
-  }
-  .empty-msg p + p {
-    margin-top: 0.35rem;
+    font-size: var(--text-sm);
   }
   .up-empty {
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     color: var(--muted);
   }
-  .empty-msg {
-    padding: 2rem;
-    text-align: center;
-    border: 1px solid var(--line);
-    border-radius: 0.85rem;
-    color: var(--muted);
-    max-width: none;
-  }
-
   @media (max-width: 48rem) {
-    .filter-inner {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .search-box,
-    .search-box input {
-      width: 100%;
-    }
     .year-block {
       grid-template-columns: 1fr;
     }
@@ -491,7 +412,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     }
     .df-date {
       grid-column: 2;
-      font-size: 0.8rem;
+      font-size: var(--text-xs);
     }
     .df-what {
       grid-column: 2;

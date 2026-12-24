@@ -113,7 +113,7 @@ OVERRIDES = {
     "296790484": dict(kind="meetup", speakers=[("Lorenzo De Francesco", "IT Manager @ Step4Business")]),
     "300278277": dict(kind="hackathon", language="en", note="24-hour AI hackathon for university students (EdTech and FinTech), with prizes up to 1,200 euros."),
     "300290546": dict(kind="meetup", language="en", speakers=[("Giovanni Galloro", "Customer Engineer @ Google Italy")]),
-    "301600355": dict(kind="meetup", language="en", speakers=[("Giovanna Galleno Malaga", "IT Delivery/Project Manager, Soft Skills Specialist")],
+    "301600355": dict(kind="meetup", language="en", speakers=[("Giovanna Reggina Galleno Malaga", "IT Delivery/Project Manager, Soft Skills Specialist")],
                       partners=["Improove"]),
     "303658000": dict(kind="cross-community", language="en", partners=["MongoDB User Group Milano", "GenAI Italy"], speakers=[
         ("Davide Malagoli", "Customer Engineer, Analytics and AI @ Google Cloud"),
@@ -519,7 +519,7 @@ S2023 = [
      [("Cesare Bassu", "Data Engineering Manager")]),
     ("How do you navigate an accessible site?", None, None,
      [("Sebastien Aucanot", None), ("Lisa Zerbin", None), ("Anna Lynn Henny Linkage", None)]),
-    ("FinOps: The key factor to succeed", None, None, [("Giovanna Galleno", "IT Project Manager & Soft Skills specialist")]),
+    ("FinOps: The key factor to succeed", None, None, [("Giovanna Reggina Galleno Malaga", "IT Project Manager & Soft Skills specialist")]),
 ]
 
 RANDSTAD = dict(name="Randstad Box", address="Via San Vigilio 5", city="Milano", transit="M2 Famagosta")

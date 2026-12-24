@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+// Same file that global.css names in its @font-face rule, so the preload below and the stylesheet share one URL.
+import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import Logo from '../components/Logo.astro';
 import { community, REGISTRATION_URL, upcomingEvents, upcomingEdition, allEditions } from '../lib/data';
 
@@ -10,8 +12,10 @@ interface Props {
   description?: string;
   /** One JSON-LD object or several; each becomes its own script tag. */
   jsonLd?: JsonLdObject | JsonLdObject[];
-  /** Root-relative or absolute URL for og:image and twitter:image. Defaults to /og-image.png. */
+  /** Root-relative URL of a 1200x630 PNG for og:image and twitter:image. Defaults to /og-image.png. */
   image?: string;
+  /** Alt text for `image`. Defaults to the page title. */
+  imageAlt?: string;
   ogType?: 'website' | 'article';
   /** Adds robots noindex and omits the canonical link. */
   noindex?: boolean;
@@ -21,11 +25,13 @@ interface Props {
   alternates?: { hreflang: string; href: string }[];
 }
 
-const { title, description = community.tagline, jsonLd, image, ogType = 'website', noindex = false, lang = 'en', alternates = [] } = Astro.props;
+const { title, description = community.tagline, jsonLd, image, imageAlt, ogType = 'website', noindex = false, lang = 'en', alternates = [] } = Astro.props;
 const fullTitle = Astro.url.pathname === '/' ? `${community.name} | Google Cloud developer community in Milan` : `${title} | ${community.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image ?? '/og-image.png', Astro.site);
-const isDefaultImage = !image;
+const ogAlt = image
+  ? (imageAlt ?? title)
+  : 'GDG Cloud Milano logo with the Castello Sforzesco, the Duomo and the Milan skyline';
 const here = Astro.url.pathname;
 
 // JSON-LD: `<` is escaped so a title containing "</script>" cannot close the tag early.
@@ -70,6 +76,7 @@ const devfestSite = devfestSiteEdition
 const nav = [
   { href: '/events/', label: 'Events' },
   { href: '/devfest/', label: 'DevFest' },
+  { href: '/talks/', label: 'Talks' },
   { href: '/photos/', label: 'Photos' },
   { href: '/about/', label: 'About' },
 ];
@@ -96,6 +103,8 @@ const year = new Date().getFullYear();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- The text font is needed on every page: fetch it before the stylesheet is parsed. Fonts are always fetched in CORS mode, hence crossorigin. -->
+    <link rel="preload" as="font" type="font/woff2" href={interLatin} crossorigin />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
@@ -112,18 +121,10 @@ const year = new Date().getFullYear();
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={new URL(a.href, Astro.site)} />)}
     <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_US'} />
     <meta property="og:image" content={ogImage} />
-    {
-      isDefaultImage && (
-        <>
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta
-            property="og:image:alt"
-            content="GDG Cloud Milano logo with the Castello Sforzesco, the Duomo and the Milan skyline"
-          />
-        </>
-      )
-    }
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#2f3540" />
@@ -172,7 +173,7 @@ const year = new Date().getFullYear();
           </ul>
         </nav>
 
-        <a class="btn btn--light join-cta" href={cta.href} rel="noopener">
+        <a class="btn btn--light btn--compact join-cta" href={cta.href} rel="noopener">
           {cta.label}{cta.srExtra && <span class="sr-only">{cta.srExtra}</span>}
         </a>
 
@@ -191,6 +192,7 @@ const year = new Date().getFullYear();
                   <li><a href="/" aria-current={here === '/' ? 'page' : undefined}>Home</a></li>
                   <li><a href="/events/" aria-current={isCurrent('/events/') ? 'page' : undefined}>Events</a></li>
                   <li><a href="/devfest/" aria-current={isCurrent('/devfest/') ? 'page' : undefined}>DevFest Milano</a></li>
+                  <li><a href="/talks/" aria-current={isCurrent('/talks/') ? 'page' : undefined}>Talks and speakers</a></li>
                   <li><a href="/photos/" aria-current={isCurrent('/photos/') ? 'page' : undefined}>Photos</a></li>
                   <li><a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a></li>
                   <li><a href="/faq/" aria-current={isCurrent('/faq/') ? 'page' : undefined}>FAQ</a></li>
@@ -239,6 +241,7 @@ const year = new Date().getFullYear();
           <ul>
             <li><a href="/events/">Events</a></li>
             <li><a href="/devfest/">DevFest Milano</a></li>
+            <li><a href="/talks/">Talks and speakers</a></li>
             <li><a href="/photos/">Photos</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/faq/">FAQ</a></li>
@@ -357,7 +360,7 @@ const year = new Date().getFullYear();
     gap: 0.3rem;
     color: var(--graphite-muted);
     text-decoration: none;
-    font: 500 0.875rem/1 var(--body);
+    font: 500 var(--text-sm)/1 var(--body);
     white-space: nowrap;
     padding-block: 0.45rem;
     border: 0;
@@ -394,7 +397,7 @@ const year = new Date().getFullYear();
     top: calc(100% + 0.5rem);
     width: 15.5rem;
     padding: 0.45rem;
-    border-radius: 0.75rem;
+    border-radius: var(--radius-panel);
     border: 1px solid var(--line);
     background: var(--paper);
     color: var(--ink);
@@ -405,7 +408,7 @@ const year = new Date().getFullYear();
     display: grid;
     gap: 0.15rem;
     padding: 0.55rem 0.75rem;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-tile);
     border: 0;
     color: var(--ink);
     text-decoration: none;
@@ -422,19 +425,16 @@ const year = new Date().getFullYear();
     outline-offset: -3px;
   }
   .dropdown strong {
-    font-size: 0.82rem;
+    font-size: var(--text-xs);
     font-weight: 600;
   }
   .dropdown span {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     line-height: 1.35;
     color: var(--muted);
   }
   .join-cta {
     flex: none;
-    min-height: 2.25rem;
-    padding: 0.45rem 0.95rem;
-    font-size: 0.8rem;
     white-space: nowrap;
   }
 
@@ -448,11 +448,11 @@ const year = new Date().getFullYear();
     list-style: none;
     min-height: 2.4rem;
     padding: 0.4rem 0.85rem;
-    border-radius: 0.5rem;
+    border-radius: var(--radius-control);
     border: 1px solid rgb(255 255 255 / 0.26);
     background: transparent;
     color: #ffffff;
-    font: 600 0.8rem/1 var(--body);
+    font: 600 var(--text-xs)/1 var(--body);
     cursor: pointer;
     user-select: none;
   }
@@ -488,7 +488,7 @@ const year = new Date().getFullYear();
     color: #f8fafc;
     text-decoration: none;
     font-weight: 600;
-    font-size: 0.92rem;
+    font-size: var(--text-md);
   }
   .drawer-links a[aria-current='page'] {
     color: #93c5fd;
@@ -507,12 +507,12 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     min-height: 2.75rem;
     padding: 0.5rem 0.85rem;
-    border-radius: 0.55rem;
+    border-radius: var(--radius-control);
     border: 1px solid var(--graphite-border);
     background: var(--graphite-card);
     color: #f8fafc;
     text-decoration: none;
-    font-size: 0.84rem;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   .drawer-cards a[aria-current='page'] {
@@ -577,7 +577,7 @@ const year = new Date().getFullYear();
   .site-footer {
     background: var(--paper);
     padding-block: clamp(2rem, 5vw, 3.5rem) 1.5rem;
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
     color: var(--muted);
   }
   .grid {
@@ -599,11 +599,11 @@ const year = new Date().getFullYear();
   }
   .about .disclaimer {
     opacity: 0.85;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
   }
   .foot-label {
     font-family: var(--mono);
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     font-weight: 600;
     color: var(--ink);
     margin-bottom: 0.75rem;
@@ -637,7 +637,7 @@ const year = new Date().getFullYear();
     justify-content: space-between;
     align-items: center;
     gap: 0.5rem 1.5rem;
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
   }
   @media (max-width: 48rem) {
     .grid {

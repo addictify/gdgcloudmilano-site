@@ -35,4 +35,12 @@ export default defineConfig({
     // instead of its own Origin check. Cross-site form posts get a 403.
     checkOrigin: true,
   },
+  vite: {
+    build: {
+      // Page scripts are written as files under /_astro/, never as inline code: the Content Security
+      // Policy in vercel.json refuses every inline script. Each file is cached for a year and shared by
+      // the pages that use it. Other assets keep the default rule (inline below 4 kB).
+      assetsInlineLimit: (filePath) => (filePath.endsWith('.js') ? false : undefined),
+    },
+  },
 });

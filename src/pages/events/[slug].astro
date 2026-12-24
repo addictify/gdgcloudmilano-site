@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
+import AlbumLinks from '../../components/AlbumLinks.astro';
 import Lightbox from '../../components/Lightbox.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import StayInTouch from '../../components/StayInTouch.astro';
@@ -30,6 +31,7 @@ import {
   listText,
 } from '../../lib/data';
 import { orgRef, otherOrg, breadcrumbNode } from '../../lib/seo';
+import { speakerRecord, speakerPath } from '../../lib/talks';
 
 export function getStaticPaths() {
   return allEvents.map((event) => ({ params: { slug: eventSlug(event) }, props: { event } }));
@@ -84,7 +86,8 @@ const metaDescription =
     : metaBase);
 
 const pageUrl = `${SITE_URL}${eventPath(event)}`;
-const imageUrl = eventPhotos[0] ? `${SITE_URL}${eventPhotos[0].src}` : undefined;
+const card = `/og/events/${eventSlug(event)}.png`;
+const imageUrl = `${SITE_URL}${eventPhotos[0]?.src ?? card}`;
 const isoStart = start ? romeIso(event.date, start) : event.date;
 const lastDay = event.end?.includes('T') ? event.end.slice(0, 10) : (event.endDate ?? event.date);
 const isoEnd = end ? romeIso(lastDay, end) : event.endDate ? event.endDate : undefined;
@@ -120,7 +123,7 @@ const jsonLd = {
   ...(ldDescription ? { description: ldDescription } : {}),
   url: pageUrl,
   ...(event.gdgUrl ? { sameAs: [event.gdgUrl] } : {}),
-  ...(imageUrl ? { image: [imageUrl] } : {}),
+  image: [imageUrl],
   startDate: isoStart,
   ...(isoEnd ? { endDate: isoEnd } : {}),
   eventStatus: 'https://schema.org/EventScheduled',
@@ -151,7 +154,7 @@ const jsonLd = {
 };
 ---
 
-<Base title={event.title} description={metaDescription} jsonLd={[jsonLd, breadcrumbNode(crumbs, eventPath(event))]} image={eventPhotos[0]?.src} ogType="article">
+<Base title={event.title} description={metaDescription} jsonLd={[jsonLd, breadcrumbNode(crumbs, eventPath(event))]} image={card} imageAlt={`${event.title}, ${formatRangeEn(event.date, event.endDate)}`} ogType="article">
   <article>
     <section class="hero-band">
       <div class="wrap page-head head-inner">
@@ -233,12 +236,20 @@ const jsonLd = {
             <section class="speakers" aria-labelledby="sp">
               <h2 id="sp">{event.speakers.length > 1 ? 'Speakers' : 'Speaker'}</h2>
               <ul>
-                {event.speakers.map((s) => (
-                  <li>
-                    <strong>{s.name}</strong>
-                    {s.role && <span class="muted">{s.role}</span>}
-                  </li>
-                ))}
+                {event.speakers.map((s) => {
+                  const record = speakerRecord(s.name);
+                  return (
+                    <li>
+                      <strong>{s.name}</strong>
+                      {s.role && <span class="muted">{s.role}</span>}
+                      {record && record.appearances.length > 1 && (
+                        <a class="sp-more" href={speakerPath(record)}>
+                          All {record.appearances.length} appearances<span class="sr-only"> by {s.name}</span>
+                        </a>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </section>
           )
@@ -257,7 +268,10 @@ const jsonLd = {
         {
           eventPhotos.length > 0 && (
             <section class="event-photos" aria-labelledby="ph">
-              <h2 id="ph">Photos</h2>
+              <div class="ph-head">
+                <h2 id="ph">Photos</h2>
+                <AlbumLinks group={event.id} />
+              </div>
               <PhotoGrid photos={eventPhotos} />
               <Lightbox />
             </section>
@@ -354,8 +368,17 @@ const jsonLd = {
   .event-photos {
     margin-top: 2.5rem;
   }
+  /* Heading on the left, album buttons on the right; the buttons wrap under the heading when they do not fit. */
+  .ph-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.85rem;
+  }
   .event-photos h2 {
-    margin-bottom: 1rem;
+    font-size: 1.25rem;
   }
   .head-inner {
     display: grid;
@@ -407,7 +430,7 @@ const jsonLd = {
   .facts {
     margin: 0;
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     background: var(--paper);
     overflow: hidden;
     min-width: 0;
@@ -423,13 +446,13 @@ const jsonLd = {
     border-top: 1px solid var(--line);
   }
   dt {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
     padding-top: 0.15rem;
   }
   dd {
     margin: 0;
-    font-size: 0.92rem;
+    font-size: var(--text-md);
     font-weight: 500;
     min-width: 0;
     overflow-wrap: anywhere;
@@ -439,8 +462,8 @@ const jsonLd = {
     padding: 0.85rem 1rem;
     border-left: 3px solid var(--amber);
     background: var(--surface);
-    border-radius: 0 0.5rem 0.5rem 0;
-    font-size: 0.88rem;
+    border-radius: 0 var(--radius-tile) var(--radius-tile) 0;
+    font-size: var(--text-sm);
     overflow-wrap: anywhere;
   }
   .speakers {
@@ -453,8 +476,7 @@ const jsonLd = {
   }
   .speakers ul {
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
-    overflow: hidden;
+    border-radius: var(--radius-panel);
   }
   .speakers li {
     display: flex;
@@ -462,8 +484,13 @@ const jsonLd = {
     justify-content: space-between;
     gap: 0.25rem 1rem;
     padding: 0.8rem 1.15rem;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     overflow-wrap: anywhere;
+  }
+  .sp-more {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    padding-block: 0.2rem;
   }
   .speakers li + li {
     border-top: 1px solid var(--line);
@@ -476,10 +503,10 @@ const jsonLd = {
     white-space: pre-line;
     padding: 1rem 1.15rem;
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     background: var(--surface);
     color: var(--ink);
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     line-height: 1.6;
     overflow-wrap: anywhere;
     word-break: break-word;
@@ -500,7 +527,7 @@ const jsonLd = {
     align-content: start;
     padding: 0.85rem 1rem;
     border: 1px solid var(--line);
-    border-radius: 0.75rem;
+    border-radius: var(--radius-panel);
     color: var(--ink);
     text-decoration: none;
     min-width: 0;
@@ -513,12 +540,12 @@ const jsonLd = {
     grid-column: 2;
   }
   .pager-dir {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .pager-title {
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: var(--text-md);
     overflow-wrap: anywhere;
   }
 
@@ -526,7 +553,7 @@ const jsonLd = {
     position: sticky;
     top: 5rem;
     padding: 1.4rem;
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     border: 1px solid var(--line);
     display: grid;
     gap: 0.85rem;
@@ -546,7 +573,7 @@ const jsonLd = {
     font-size: 1rem;
   }
   .side-card p {
-    font-size: 0.86rem;
+    font-size: var(--text-sm);
   }
   .side-actions {
     display: grid;
@@ -554,7 +581,7 @@ const jsonLd = {
   }
   .hint {
     color: var(--muted);
-    font-size: 0.8rem !important;
+    font-size: var(--text-xs) !important;
   }
   .cal {
     display: grid;
@@ -563,7 +590,7 @@ const jsonLd = {
     border-top: 1px solid var(--line);
   }
   .cal-label {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .cal-links {
@@ -577,7 +604,7 @@ const jsonLd = {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    font-size: 0.88rem;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   .side-list li + li {

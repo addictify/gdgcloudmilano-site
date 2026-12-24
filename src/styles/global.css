@@ -1,4 +1,28 @@
-@import '@fontsource-variable/inter/index.css';
+/* Inter Variable, self-hosted, Latin and Latin Extended only. The site text uses no other script, and the
+   package's own stylesheet adds five more subsets (five more font files in every deploy).
+   The rules and ranges are copied from @fontsource-variable/inter/index.css.
+   Base.astro preloads the Latin file. */
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
+    U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
+    U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
   /* The design is light only: keep native form controls and scrollbars light on dark-mode systems. */
@@ -9,6 +33,8 @@
   --ink: #181c24;
   --muted: #525a66;
   --line: #e2e5ea;
+  /* Outline of chips, inputs and search: darker than --line, so it stays above 3:1 on paper and on surface. */
+  --control-line: #7c8491;
 
   --graphite: #2f3540;
   --graphite-showcase: #383f4c;
@@ -38,7 +64,18 @@
   --measure: 64ch;
   --wrap: 65rem;
   --gutter: clamp(1rem, 3.5vw, 2.5rem);
-  --radius: 0.75rem;
+
+  /* Small text has three steps. Body copy is 1rem and nothing is smaller than --text-xs. */
+  --text-xs: 0.8rem; /* labels, dates, captions, badges */
+  --text-sm: 0.875rem; /* text inside cards, panels and lists; buttons */
+  --text-md: 0.9375rem; /* item titles inside rows, cards and pagers */
+
+  /* Corners step with the size of the element. */
+  --radius-tag: 0.35rem; /* tags, badges, counts */
+  --radius-tile: 0.5rem; /* photo tiles, avatars, menu items */
+  --radius-control: 0.65rem; /* buttons, inputs, logo tiles */
+  --radius-panel: 0.85rem; /* cards, lists, panels */
+  --radius-pill: 999px; /* pills, filter chips, tab pills */
 }
 
 *,
@@ -175,7 +212,7 @@ ol {
 
 .eyebrow,
 .subhead {
-  font-size: 0.9rem;
+  font-size: var(--text-sm);
   font-weight: 600;
   color: var(--muted);
 }
@@ -188,7 +225,7 @@ ol {
   background: var(--ink);
   color: #fff;
   padding: 0.6rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: var(--radius-tile);
   text-decoration: none;
 }
 .skip-link:focus {
@@ -238,9 +275,9 @@ ol {
   gap: 0.45rem;
   max-width: 100%;
   padding: 0.28rem 0.7rem;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: var(--text-xs);
   font-weight: 600;
   border: 1px solid var(--line);
   background: var(--surface);
@@ -262,6 +299,93 @@ ol {
 }
 /* On phones the chips wrap onto more lines: a sideways-scrolling row hid some of them with no hint. */
 
+/* Filter bar and result line, shared by /events/ and /talks/. */
+.filter-bar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.filter-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+}
+.search-box input {
+  width: 18rem;
+  max-width: 100%;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.85rem;
+  border-radius: var(--radius-control);
+  /* At least 3:1 against the white field and the grey bar. */
+  border: 1px solid var(--control-line);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--text-sm)/1.2 var(--body);
+}
+.search-box input:focus {
+  outline: 2px solid var(--blue-600);
+  outline-offset: 1px;
+}
+.search-box input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.result-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  font-weight: 600;
+}
+.clear-btn {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.35rem;
+  border: 0;
+  background: none;
+  color: var(--blue-600);
+  font: 600 var(--text-sm)/1.2 var(--body);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.empty-msg {
+  padding: 2rem;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  color: var(--muted);
+}
+.empty-msg p {
+  margin-inline: auto;
+}
+.empty-msg p + p {
+  margin-top: 0.35rem;
+}
+.result-line[hidden],
+.empty-msg[hidden] {
+  display: none;
+}
+@media (max-width: 48rem) {
+  .filter-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-box input {
+    width: 100%;
+    min-height: 2.75rem;
+    /* Below 1rem, iOS zooms the page when the field gets focus. */
+    font-size: 1rem;
+  }
+}
+/* Filters need a script. Without one the full lists are shown, so the controls step aside. */
+@media (scripting: none) {
+  .filter-bar,
+  .filter-rail {
+    display: none;
+  }
+}
+
 .filter-chip {
   flex: none;
   display: inline-flex;
@@ -269,12 +393,11 @@ ol {
   gap: 0.4rem;
   min-height: 2.5rem;
   padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  /* #7c8491 keeps the chip outline above 3:1 on white and on the light surface grey. */
-  border: 1px solid #7c8491;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--control-line);
   background: var(--paper);
   color: var(--muted);
-  font: 500 0.8rem/1 var(--body);
+  font: 500 var(--text-xs)/1 var(--body);
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
 }
@@ -297,11 +420,11 @@ ol {
   min-width: 0;
   min-height: 2.6rem;
   padding: 0.65rem 1.15rem;
-  border-radius: 0.65rem;
+  border-radius: var(--radius-control);
   border: 1px solid var(--blue-600);
   background: var(--blue-600);
   color: #fff;
-  font: 600 0.875rem/1.2 var(--body);
+  font: 600 var(--text-sm)/1.2 var(--body);
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s, color 0.15s, border-color 0.15s;
@@ -348,7 +471,20 @@ ol {
 }
 .btn--quiet:hover {
   background: var(--surface);
+  /* The cobalt edge is the hover signal: the fill change alone disappears on a surface-grey panel. */
+  border-color: var(--blue-700);
   color: var(--ink);
+}
+/* Compact size for buttons that sit in the header, a heading row or a card. Combine with any variant. */
+.btn--compact {
+  min-height: 2.25rem;
+  padding: 0.4rem 0.85rem;
+  font-size: var(--text-xs);
+}
+@media (max-width: 48rem) {
+  .btn--compact {
+    min-height: 2.4rem;
+  }
 }
 .btn-row {
   display: flex;
@@ -386,7 +522,7 @@ ol {
 .page-head p {
   margin-top: 0.75rem;
   color: var(--graphite-muted);
-  font-size: clamp(0.88rem, 0.85rem + 0.35vw, 1.05rem);
+  font-size: clamp(var(--text-sm), 0.85rem + 0.35vw, 1.05rem);
 }
 
 .section {

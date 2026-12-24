@@ -215,7 +215,7 @@ const ways = [
     max-width: 62ch;
   }
   .note {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
   }
   .ext {
     margin-left: 0.3rem;
@@ -236,8 +236,8 @@ const ways = [
   .facts li {
     padding: 1rem 1.1rem;
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
-    font-size: 0.88rem;
+    border-radius: var(--radius-panel);
+    font-size: var(--text-sm);
     line-height: 1.45;
     color: var(--muted);
   }
@@ -261,14 +261,14 @@ const ways = [
     align-content: start;
     padding: 1.1rem 1.2rem;
     border: 1px solid var(--line);
-    border-radius: 0.85rem;
+    border-radius: var(--radius-panel);
     background: var(--surface);
   }
   .ways h3 {
     font-size: 1rem;
   }
   .ways p {
-    font-size: 0.88rem;
+    font-size: var(--text-sm);
     line-height: 1.5;
     color: var(--muted);
   }
@@ -277,7 +277,7 @@ const ways = [
     align-items: center;
     min-height: 2.75rem;
     font-weight: 600;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
   }
   .two {
     display: grid;
@@ -300,7 +300,7 @@ const ways = [
     border-top: 1px solid var(--line);
   }
   .ev time {
-    font-size: 0.8rem;
+    font-size: var(--text-xs);
     color: var(--muted);
   }
   .ev a {
@@ -337,11 +337,11 @@ const ways = [
     display: flex;
     flex-wrap: wrap;
     gap: 0.25rem 1.25rem;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     font-weight: 600;
   }
   .small {
-    font-size: 0.85rem;
+    font-size: var(--text-sm);
   }
   @media (max-width: 48rem) {
     .two {

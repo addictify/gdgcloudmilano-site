@@ -386,6 +386,36 @@ export function timelineItems(): TimelineItem[] {
   return items.sort((a, b) => a.date.localeCompare(b.date));
 }
 
+// ---- speakers --------------------------------------------------------------
+
+/** The key a speaker is counted by. One person needs one spelling: correct it in data/ and scripts/build-data.py. */
+export const speakerName = (name: string) => name.trim();
+
+/** Sessions by start time, then in the edition's track order. */
+export function orderedSessions(ed: Edition): Session[] {
+  const tracks = ed.tracks ?? [];
+  return [...ed.sessions].sort(
+    (a, b) =>
+      (a.start ?? '').localeCompare(b.start ?? '') ||
+      tracks.indexOf(a.track ?? '') - tracks.indexOf(b.track ?? '') ||
+      a.title.localeCompare(b.title),
+  );
+}
+
+/** One anchor per session, so a talk can be linked and cited: /devfest/2026/#talk-title. */
+export function sessionIds(ed: Edition): Map<Session, string> {
+  const used = new Set<string>();
+  const ids = new Map<Session, string>();
+  for (const s of orderedSessions(ed)) {
+    const base = slugify(s.title) || 'session';
+    let id = base;
+    for (let n = 2; used.has(id); n += 1) id = `${base}-${n}`;
+    used.add(id);
+    ids.set(s, id);
+  }
+  return ids;
+}
+
 // ---- numbers ---------------------------------------------------------------
 
 export const FOUNDED_YEAR = community.history.foundedYear;
@@ -393,13 +423,13 @@ export const FOUNDED_YEAR = community.history.foundedYear;
 /**
  * Events held so far, counting DevFest editions. `events` includes the ones another chapter
  * ran with us (`cohosted`), so copy must say "organized or co-organized".
- * `speakers` is the exact number of distinct speaker names.
+ * `speakers` is the exact number of distinct people, see speakerName().
  */
 export function stats() {
   const past = allEvents.filter((e) => !isUpcoming(e));
   const speakerNames = new Set<string>();
-  for (const e of past) e.speakers.forEach((s) => speakerNames.add(s.name.trim()));
-  for (const ed of pastEditions) ed.speakers.forEach((s) => speakerNames.add(s.name.trim()));
+  for (const e of past) e.speakers.forEach((s) => speakerNames.add(speakerName(s.name)));
+  for (const ed of pastEditions) ed.speakers.forEach((s) => speakerNames.add(speakerName(s.name)));
   return {
     events: past.length + pastEditions.length,
     cohosted: past.filter((e) => e.cohosted).length,
@@ -835,4 +865,17 @@ export const CALENDAR_WEBCAL_URL = `webcal://${community.domain}${CALENDAR_FEED_
 export const CALENDAR_GOOGLE_URL = `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(CALENDAR_WEBCAL_URL)}`;
 export const eventIcsPath = (e: CommunityEvent) => `/events/${eventSlug(e)}.ics`;
 export const editionIcsPath = (e: Edition) => `/devfest/${e.year}.ics`;
+
+// ---- full albums on Google Photos ------------------------------------------
+
+import photoAlbumsJson from '../../data/photo-albums.json';
+
+export interface PhotoAlbumLink {
+  label: string;
+  url: string;
+}
+
+/** Links to the complete albums for a photo group. Empty when there are none. */
+export const photoAlbumsOf = (group: string): PhotoAlbumLink[] =>
+  (photoAlbumsJson as { group: string; albums: PhotoAlbumLink[] }[]).find((a) => a.group === group)?.albums ?? [];
 

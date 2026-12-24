@@ -1,0 +1,698 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-23T15:32:31+00:00",
+  "title": "Design System: GDG Cloud Milano",
+  "extensions": {
+    "colorMeta": {
+      "graphite": {
+        "role": "neutral",
+        "displayName": "Graphite",
+        "purpose": "Header, page-head bands, mobile drawer, theme color.",
+        "canonical": "oklch(32.8% 0.021 262.6)",
+        "hex": "#2f3540",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 262.6)",
+          "oklch(27.0% 0.012 262.6)",
+          "oklch(39.0% 0.018 262.6)",
+          "oklch(51.0% 0.021 262.6)",
+          "oklch(63.0% 0.020 262.6)",
+          "oklch(75.0% 0.016 262.6)",
+          "oklch(86.0% 0.011 262.6)",
+          "oklch(95.0% 0.006 262.6)"
+        ]
+      },
+      "graphite-showcase": {
+        "role": "neutral",
+        "displayName": "Graphite Showcase",
+        "purpose": "DevFest Milano band on the home page.",
+        "canonical": "oklch(36.6% 0.024 262.8)",
+        "hex": "#383f4c",
+        "tonalRamp": [
+          "oklch(15.0% 0.007 262.8)",
+          "oklch(27.0% 0.014 262.8)",
+          "oklch(39.0% 0.020 262.8)",
+          "oklch(51.0% 0.024 262.8)",
+          "oklch(63.0% 0.023 262.8)",
+          "oklch(75.0% 0.018 262.8)",
+          "oklch(86.0% 0.013 262.8)",
+          "oklch(95.0% 0.007 262.8)"
+        ]
+      },
+      "graphite-ink": {
+        "role": "neutral",
+        "displayName": "Graphite Ink",
+        "purpose": "Text on graphite.",
+        "canonical": "oklch(98.4% 0.003 247.9)",
+        "hex": "#f8fafc",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 247.9)",
+          "oklch(27.0% 0.002 247.9)",
+          "oklch(39.0% 0.003 247.9)",
+          "oklch(51.0% 0.003 247.9)",
+          "oklch(63.0% 0.003 247.9)",
+          "oklch(75.0% 0.003 247.9)",
+          "oklch(86.0% 0.002 247.9)",
+          "oklch(95.0% 0.001 247.9)"
+        ]
+      },
+      "graphite-muted": {
+        "role": "neutral",
+        "displayName": "Graphite Muted",
+        "purpose": "Secondary text and inactive navigation on graphite.",
+        "canonical": "oklch(86.1% 0.016 257.2)",
+        "hex": "#cbd2dc",
+        "tonalRamp": [
+          "oklch(15.0% 0.004 257.2)",
+          "oklch(27.0% 0.009 257.2)",
+          "oklch(39.0% 0.013 257.2)",
+          "oklch(51.0% 0.016 257.2)",
+          "oklch(63.0% 0.015 257.2)",
+          "oklch(75.0% 0.012 257.2)",
+          "oklch(86.0% 0.008 257.2)",
+          "oklch(95.0% 0.004 257.2)"
+        ]
+      },
+      "graphite-card": {
+        "role": "neutral",
+        "displayName": "Graphite Card",
+        "purpose": "Panel fill on graphite (white at 8%).",
+        "canonical": "rgb(255 255 255 / 0.08)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(27.0% 0.000 89.9)",
+          "oklch(39.0% 0.000 89.9)",
+          "oklch(51.0% 0.000 89.9)",
+          "oklch(63.0% 0.000 89.9)",
+          "oklch(75.0% 0.000 89.9)",
+          "oklch(86.0% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "graphite-border": {
+        "role": "neutral",
+        "displayName": "Graphite Border",
+        "purpose": "Outline on graphite (white at 18%).",
+        "canonical": "rgb(255 255 255 / 0.18)",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(27.0% 0.000 89.9)",
+          "oklch(39.0% 0.000 89.9)",
+          "oklch(51.0% 0.000 89.9)",
+          "oklch(63.0% 0.000 89.9)",
+          "oklch(75.0% 0.000 89.9)",
+          "oklch(86.0% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "sky-on-graphite": {
+        "role": "primary",
+        "displayName": "Sky on Graphite",
+        "purpose": "Current-page underline and kicker text on graphite.",
+        "canonical": "oklch(80.9% 0.096 251.8)",
+        "hex": "#93c5fd",
+        "tonalRamp": [
+          "oklch(15.0% 0.026 251.8)",
+          "oklch(27.0% 0.056 251.8)",
+          "oklch(39.0% 0.080 251.8)",
+          "oklch(51.0% 0.094 251.8)",
+          "oklch(63.0% 0.090 251.8)",
+          "oklch(75.0% 0.073 251.8)",
+          "oklch(86.0% 0.049 251.8)",
+          "oklch(95.0% 0.026 251.8)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "purpose": "Page background, cards, rows, inputs.",
+        "canonical": "oklch(100.0% 0.000 89.9)",
+        "hex": "#ffffff",
+        "tonalRamp": [
+          "oklch(15.0% 0.000 89.9)",
+          "oklch(27.0% 0.000 89.9)",
+          "oklch(39.0% 0.000 89.9)",
+          "oklch(51.0% 0.000 89.9)",
+          "oklch(63.0% 0.000 89.9)",
+          "oklch(75.0% 0.000 89.9)",
+          "oklch(86.0% 0.000 89.9)",
+          "oklch(95.0% 0.000 89.9)"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "purpose": "Alternate section background, table heads, row hover.",
+        "canonical": "oklch(97.6% 0.003 264.5)",
+        "hex": "#f6f7f9",
+        "tonalRamp": [
+          "oklch(15.0% 0.001 264.5)",
+          "oklch(27.0% 0.002 264.5)",
+          "oklch(39.0% 0.002 264.5)",
+          "oklch(51.0% 0.003 264.5)",
+          "oklch(63.0% 0.003 264.5)",
+          "oklch(75.0% 0.002 264.5)",
+          "oklch(86.0% 0.001 264.5)",
+          "oklch(95.0% 0.001 264.5)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "purpose": "Text, pressed chip, ink button.",
+        "canonical": "oklch(22.6% 0.017 264.2)",
+        "hex": "#181c24",
+        "tonalRamp": [
+          "oklch(15.0% 0.005 264.2)",
+          "oklch(27.0% 0.010 264.2)",
+          "oklch(39.0% 0.014 264.2)",
+          "oklch(51.0% 0.016 264.2)",
+          "oklch(63.0% 0.016 264.2)",
+          "oklch(75.0% 0.013 264.2)",
+          "oklch(86.0% 0.009 264.2)",
+          "oklch(95.0% 0.005 264.2)"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Ink Muted",
+        "purpose": "Secondary text, dates, captions.",
+        "canonical": "oklch(46.5% 0.022 258.4)",
+        "hex": "#525a66",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 258.4)",
+          "oklch(27.0% 0.013 258.4)",
+          "oklch(39.0% 0.018 258.4)",
+          "oklch(51.0% 0.022 258.4)",
+          "oklch(63.0% 0.021 258.4)",
+          "oklch(75.0% 0.017 258.4)",
+          "oklch(86.0% 0.011 258.4)",
+          "oklch(95.0% 0.006 258.4)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "purpose": "Hairlines: dividers, card borders, row separators.",
+        "canonical": "oklch(92.1% 0.008 260.7)",
+        "hex": "#e2e5ea",
+        "tonalRamp": [
+          "oklch(15.0% 0.002 260.7)",
+          "oklch(27.0% 0.004 260.7)",
+          "oklch(39.0% 0.006 260.7)",
+          "oklch(51.0% 0.007 260.7)",
+          "oklch(63.0% 0.007 260.7)",
+          "oklch(75.0% 0.006 260.7)",
+          "oklch(86.0% 0.004 260.7)",
+          "oklch(95.0% 0.002 260.7)"
+        ]
+      },
+      "control-rule": {
+        "role": "neutral",
+        "displayName": "Control Rule",
+        "purpose": "Outline of interactive controls, at least 3:1.",
+        "canonical": "oklch(61.1% 0.022 260.2)",
+        "hex": "#7c8491",
+        "tonalRamp": [
+          "oklch(15.0% 0.006 260.2)",
+          "oklch(27.0% 0.013 260.2)",
+          "oklch(39.0% 0.018 260.2)",
+          "oklch(51.0% 0.021 260.2)",
+          "oklch(63.0% 0.021 260.2)",
+          "oklch(75.0% 0.017 260.2)",
+          "oklch(86.0% 0.011 260.2)",
+          "oklch(95.0% 0.006 260.2)"
+        ]
+      },
+      "cobalt": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "purpose": "Action color: default button and focus ring.",
+        "canonical": "oklch(54.6% 0.215 262.9)",
+        "hex": "#2563eb",
+        "tonalRamp": [
+          "oklch(15.0% 0.058 262.9)",
+          "oklch(27.0% 0.127 262.9)",
+          "oklch(39.0% 0.179 262.9)",
+          "oklch(51.0% 0.211 262.9)",
+          "oklch(63.0% 0.203 262.9)",
+          "oklch(75.0% 0.163 262.9)",
+          "oklch(86.0% 0.111 262.9)",
+          "oklch(95.0% 0.058 262.9)"
+        ]
+      },
+      "cobalt-deep": {
+        "role": "primary",
+        "displayName": "Cobalt Deep",
+        "purpose": "Hover state of Cobalt buttons and links.",
+        "canonical": "oklch(48.8% 0.217 264.4)",
+        "hex": "#1d4ed8",
+        "tonalRamp": [
+          "oklch(15.0% 0.059 264.4)",
+          "oklch(27.0% 0.128 264.4)",
+          "oklch(39.0% 0.181 264.4)",
+          "oklch(51.0% 0.213 264.4)",
+          "oklch(63.0% 0.205 264.4)",
+          "oklch(75.0% 0.165 264.4)",
+          "oklch(86.0% 0.112 264.4)",
+          "oklch(95.0% 0.059 264.4)"
+        ]
+      },
+      "cobalt-ink": {
+        "role": "primary",
+        "displayName": "Cobalt Ink",
+        "purpose": "Link text on light surfaces.",
+        "canonical": "oklch(50.5% 0.212 262.9)",
+        "hex": "#1a56db",
+        "tonalRamp": [
+          "oklch(15.0% 0.058 262.9)",
+          "oklch(27.0% 0.125 262.9)",
+          "oklch(39.0% 0.177 262.9)",
+          "oklch(51.0% 0.208 262.9)",
+          "oklch(63.0% 0.200 262.9)",
+          "oklch(75.0% 0.161 262.9)",
+          "oklch(86.0% 0.109 262.9)",
+          "oklch(95.0% 0.058 262.9)"
+        ]
+      },
+      "gdg-blue": {
+        "role": "secondary",
+        "displayName": "GDG Blue",
+        "purpose": "Meetup mark and blue accent edges.",
+        "canonical": "oklch(57.4% 0.195 257.9)",
+        "hex": "#1a73e8",
+        "tonalRamp": [
+          "oklch(15.0% 0.053 257.9)",
+          "oklch(27.0% 0.114 257.9)",
+          "oklch(39.0% 0.162 257.9)",
+          "oklch(51.0% 0.191 257.9)",
+          "oklch(63.0% 0.184 257.9)",
+          "oklch(75.0% 0.148 257.9)",
+          "oklch(86.0% 0.100 257.9)",
+          "oklch(95.0% 0.053 257.9)"
+        ]
+      },
+      "gdg-red": {
+        "role": "secondary",
+        "displayName": "GDG Red",
+        "purpose": "DevFest mark and the peak KPI figure.",
+        "canonical": "oklch(57.8% 0.206 29.0)",
+        "hex": "#d93025",
+        "tonalRamp": [
+          "oklch(15.0% 0.056 29.0)",
+          "oklch(27.0% 0.121 29.0)",
+          "oklch(39.0% 0.172 29.0)",
+          "oklch(51.0% 0.202 29.0)",
+          "oklch(63.0% 0.195 29.0)",
+          "oklch(75.0% 0.157 29.0)",
+          "oklch(86.0% 0.106 29.0)",
+          "oklch(95.0% 0.056 29.0)"
+        ]
+      },
+      "gdg-red-ink": {
+        "role": "secondary",
+        "displayName": "GDG Red Ink",
+        "purpose": "Error text, required asterisks, invalid borders.",
+        "canonical": "oklch(50.5% 0.190 27.5)",
+        "hex": "#b91c1c",
+        "tonalRamp": [
+          "oklch(15.0% 0.052 27.5)",
+          "oklch(27.0% 0.112 27.5)",
+          "oklch(39.0% 0.158 27.5)",
+          "oklch(51.0% 0.187 27.5)",
+          "oklch(63.0% 0.180 27.5)",
+          "oklch(75.0% 0.145 27.5)",
+          "oklch(86.0% 0.098 27.5)",
+          "oklch(95.0% 0.052 27.5)"
+        ]
+      },
+      "gdg-red-soft": {
+        "role": "secondary",
+        "displayName": "GDG Red Soft",
+        "purpose": "Red text on graphite; error box border.",
+        "canonical": "oklch(80.8% 0.103 19.6)",
+        "hex": "#fca5a5",
+        "tonalRamp": [
+          "oklch(15.0% 0.028 19.6)",
+          "oklch(27.0% 0.061 19.6)",
+          "oklch(39.0% 0.086 19.6)",
+          "oklch(51.0% 0.102 19.6)",
+          "oklch(63.0% 0.098 19.6)",
+          "oklch(75.0% 0.079 19.6)",
+          "oklch(86.0% 0.053 19.6)",
+          "oklch(95.0% 0.028 19.6)"
+        ]
+      },
+      "gdg-green": {
+        "role": "secondary",
+        "displayName": "GDG Green",
+        "purpose": "Online-event ring and green accent edge.",
+        "canonical": "oklch(52.7% 0.141 148.4)",
+        "hex": "#188038",
+        "tonalRamp": [
+          "oklch(15.0% 0.038 148.4)",
+          "oklch(27.0% 0.083 148.4)",
+          "oklch(39.0% 0.117 148.4)",
+          "oklch(51.0% 0.138 148.4)",
+          "oklch(63.0% 0.133 148.4)",
+          "oklch(75.0% 0.107 148.4)",
+          "oklch(86.0% 0.073 148.4)",
+          "oklch(95.0% 0.038 148.4)"
+        ]
+      },
+      "gdg-green-ink": {
+        "role": "secondary",
+        "displayName": "GDG Green Ink",
+        "purpose": "Upcoming badge text and green call to action.",
+        "canonical": "oklch(48.8% 0.130 149.0)",
+        "hex": "#137333",
+        "tonalRamp": [
+          "oklch(15.0% 0.035 149.0)",
+          "oklch(27.0% 0.076 149.0)",
+          "oklch(39.0% 0.108 149.0)",
+          "oklch(51.0% 0.127 149.0)",
+          "oklch(63.0% 0.122 149.0)",
+          "oklch(75.0% 0.098 149.0)",
+          "oklch(86.0% 0.067 149.0)",
+          "oklch(95.0% 0.035 149.0)"
+        ]
+      },
+      "gdg-green-soft": {
+        "role": "secondary",
+        "displayName": "GDG Green Soft",
+        "purpose": "Live dot and countdown badge on graphite.",
+        "canonical": "oklch(87.1% 0.136 154.4)",
+        "hex": "#86efac",
+        "tonalRamp": [
+          "oklch(15.0% 0.037 154.4)",
+          "oklch(27.0% 0.080 154.4)",
+          "oklch(39.0% 0.113 154.4)",
+          "oklch(51.0% 0.134 154.4)",
+          "oklch(63.0% 0.129 154.4)",
+          "oklch(75.0% 0.104 154.4)",
+          "oklch(86.0% 0.070 154.4)",
+          "oklch(95.0% 0.037 154.4)"
+        ]
+      },
+      "gdg-amber": {
+        "role": "secondary",
+        "displayName": "GDG Amber",
+        "purpose": "Hackathon mark and amber accent edge.",
+        "canonical": "oklch(79.6% 0.167 76.0)",
+        "hex": "#f9ab00",
+        "tonalRamp": [
+          "oklch(15.0% 0.045 76.0)",
+          "oklch(27.0% 0.098 76.0)",
+          "oklch(39.0% 0.139 76.0)",
+          "oklch(51.0% 0.164 76.0)",
+          "oklch(63.0% 0.158 76.0)",
+          "oklch(75.0% 0.127 76.0)",
+          "oklch(86.0% 0.086 76.0)",
+          "oklch(95.0% 0.045 76.0)"
+        ]
+      },
+      "gdg-amber-ink": {
+        "role": "secondary",
+        "displayName": "GDG Amber Ink",
+        "purpose": "Amber text on light surfaces.",
+        "canonical": "oklch(55.5% 0.146 49.0)",
+        "hex": "#b45309",
+        "tonalRamp": [
+          "oklch(15.0% 0.039 49.0)",
+          "oklch(27.0% 0.086 49.0)",
+          "oklch(39.0% 0.121 49.0)",
+          "oklch(51.0% 0.143 49.0)",
+          "oklch(63.0% 0.137 49.0)",
+          "oklch(75.0% 0.111 49.0)",
+          "oklch(86.0% 0.075 49.0)",
+          "oklch(95.0% 0.039 49.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page title, one per page, on a graphite band."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles; 1.25rem under 48rem."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and group titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, capped at 64ch."
+      },
+      "item-title": {
+        "displayName": "Item Title",
+        "purpose": "Title of a row, card or pager link (--text-md)."
+      },
+      "body-small": {
+        "displayName": "Body Small",
+        "purpose": "Text inside cards, panels and lists (--text-sm)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills, tags, table heads, dates, captions (--text-xs). 0.8rem is the floor."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "All button variants."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "KPI numbers, tabular numerals."
+      }
+    },
+    "shadows": [
+      {
+        "name": "floating-menu",
+        "value": "0 18px 36px rgb(15 23 42 / 0.22)",
+        "purpose": "The Get involved dropdown."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 10px 24px rgb(15 23 42 / 0.06)",
+        "purpose": "Hover state of the Get involved cards, with a 2px rise."
+      },
+      {
+        "name": "mark-edge-on-graphite",
+        "value": "0 0 0 1.5px rgb(255 255 255 / 0.85)",
+        "purpose": "Contrast ring around event marks on dark bands."
+      },
+      {
+        "name": "future-event-ring",
+        "value": "0 0 0 2px #ffffff, 0 0 0 4px #181c24",
+        "purpose": "Timeline dot for an event that has not happened yet."
+      },
+      {
+        "name": "target-edge",
+        "value": "inset 3px 0 0 #2563eb",
+        "purpose": "Session row addressed by the URL fragment."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-fast",
+        "value": "0.15s",
+        "purpose": "Color, background and border changes on buttons, chips and links (0.12s to 0.16s in use)."
+      },
+      {
+        "name": "photo-zoom",
+        "value": "0.25s ease",
+        "purpose": "3% zoom of a photo tile on hover."
+      },
+      {
+        "name": "dot-in",
+        "value": "0.4s cubic-bezier(0.2, 1.5, 0.4, 1), 23ms stagger",
+        "purpose": "Entrance of timeline marks the first time the matrix is seen."
+      },
+      {
+        "name": "bar-grow",
+        "value": "scroll-driven, animation-timeline: view(), entry 0% to cover 30%",
+        "purpose": "Registration bars grow as the chart scrolls into view."
+      },
+      {
+        "name": "view-transition-root",
+        "value": "0.16s",
+        "purpose": "Cross-fade between pages."
+      },
+      {
+        "name": "view-transition-group",
+        "value": "0.3s cubic-bezier(0.2, 0, 0, 1)",
+        "purpose": "An event title travels from a list into its page head."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation: none; transition: none",
+        "purpose": "All motion is off under prefers-reduced-motion: reduce."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "nav-tight",
+        "value": "64rem"
+      },
+      {
+        "name": "nav-collapse",
+        "value": "56rem"
+      },
+      {
+        "name": "main",
+        "value": "48rem"
+      },
+      {
+        "name": "photo",
+        "value": "40rem"
+      },
+      {
+        "name": "header-cta",
+        "value": "26rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Default action on paper and mist.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Join on GDG</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.65rem 1.15rem; border-radius: 0.65rem; border: 1px solid var(--blue-600, #2563eb); background: var(--blue-600, #2563eb); color: #fff; font: 600 0.875rem/1.2 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-btn:hover { background: var(--blue-700, #1d4ed8); border-color: var(--blue-700, #1d4ed8); } .ds-btn:active { background: var(--blue-700, #1d4ed8); } .ds-btn:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: 3px; } "
+    },
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Form submit and the timeline Details action.",
+      "html": "<button class=\"ds-btn ds-btn--ink\" type=\"button\">Send proposal</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.65rem 1.15rem; border-radius: 0.65rem; border: 1px solid var(--blue-600, #2563eb); background: var(--blue-600, #2563eb); color: #fff; font: 600 0.875rem/1.2 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-btn:hover { background: var(--blue-700, #1d4ed8); border-color: var(--blue-700, #1d4ed8); } .ds-btn:active { background: var(--blue-700, #1d4ed8); } .ds-btn:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: 3px; } .ds-btn--ink { background: var(--ink, #181c24); border-color: var(--ink, #181c24); } .ds-btn--ink:hover, .ds-btn--ink:active { background: #0f172a; border-color: #0f172a; }"
+    },
+    {
+      "name": "Light Button",
+      "kind": "button",
+      "refersTo": "button-light",
+      "description": "Primary action on graphite bands.",
+      "html": "<span class=\"ds-dark\"><a class=\"ds-btn ds-btn--light\" href=\"#\">Register (free)</a></span>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.65rem 1.15rem; border-radius: 0.65rem; border: 1px solid var(--blue-600, #2563eb); background: var(--blue-600, #2563eb); color: #fff; font: 600 0.875rem/1.2 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-btn:hover { background: var(--blue-700, #1d4ed8); border-color: var(--blue-700, #1d4ed8); } .ds-btn:active { background: var(--blue-700, #1d4ed8); } .ds-btn:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: 3px; } .ds-dark { display: inline-flex; padding: 1rem; border-radius: 0.5rem; background-color: var(--graphite, #2f3540); background-image: radial-gradient(rgb(203 213 225 / 0.16) 1px, transparent 1px); background-size: 20px 20px; } .ds-dark .ds-btn:focus-visible { outline-color: #ffffff; } .ds-btn--light { background: #ffffff; border-color: #ffffff; color: var(--ink, #181c24); } .ds-btn--light:hover, .ds-btn--light:active { background: #f1f5f9; border-color: #f1f5f9; color: var(--ink, #181c24); }"
+    },
+    {
+      "name": "Ghost Button on Graphite",
+      "kind": "button",
+      "refersTo": "button-ghost-dark",
+      "description": "Secondary action on graphite bands.",
+      "html": "<span class=\"ds-dark\"><a class=\"ds-btn ds-btn--ghost\" href=\"#\">Join the Telegram group</a></span>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.65rem 1.15rem; border-radius: 0.65rem; border: 1px solid var(--blue-600, #2563eb); background: var(--blue-600, #2563eb); color: #fff; font: 600 0.875rem/1.2 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-btn:hover { background: var(--blue-700, #1d4ed8); border-color: var(--blue-700, #1d4ed8); } .ds-btn:active { background: var(--blue-700, #1d4ed8); } .ds-btn:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: 3px; } .ds-dark { display: inline-flex; padding: 1rem; border-radius: 0.5rem; background-color: var(--graphite, #2f3540); background-image: radial-gradient(rgb(203 213 225 / 0.16) 1px, transparent 1px); background-size: 20px 20px; } .ds-dark .ds-btn:focus-visible { outline-color: #ffffff; } .ds-btn--ghost { background: transparent; border-color: rgb(255 255 255 / 0.6); color: #f8fafc; } .ds-btn--ghost:hover, .ds-btn--ghost:active { background: rgb(255 255 255 / 0.1); border-color: rgb(255 255 255 / 0.85); color: #ffffff; }"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action on paper.",
+      "html": "<a class=\"ds-btn ds-btn--quiet\" href=\"#\">See all 68 photos</a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem; min-height: 2.6rem; padding: 0.65rem 1.15rem; border-radius: 0.65rem; border: 1px solid var(--blue-600, #2563eb); background: var(--blue-600, #2563eb); color: #fff; font: 600 0.875rem/1.2 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; text-decoration: none; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-btn:hover { background: var(--blue-700, #1d4ed8); border-color: var(--blue-700, #1d4ed8); } .ds-btn:active { background: var(--blue-700, #1d4ed8); } .ds-btn:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: 3px; } .ds-btn--quiet { background: var(--paper, #ffffff); border-color: var(--line, #e2e5ea); color: var(--ink, #181c24); } .ds-btn--quiet:hover, .ds-btn--quiet:active { background: var(--surface, #f6f7f9); border-color: var(--blue-700, #1d4ed8); color: var(--ink, #181c24); }"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "Toggle buttons that filter events by type; the pressed chip is ink.",
+      "html": "<div class=\"ds-rail\"><button type=\"button\" class=\"ds-chip\" aria-pressed=\"true\">All (57)</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-mark ds-mark--devfest\"></span>DevFest</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-mark\"></span>Meetups</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-mark ds-mark--online\"></span>Online</button><button type=\"button\" class=\"ds-chip\" aria-pressed=\"false\"><span class=\"ds-mark ds-mark--other\"></span>Hackathons and more</button></div>",
+      "css": ".ds-mark { display: inline-block; flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--blue, #1a73e8); } .ds-mark--devfest { background: var(--red, #d93025); } .ds-mark--online { background: transparent; border: 2.5px solid var(--green, #188038); } .ds-mark--other { background: var(--amber, #f9ab00); border: 1.5px solid var(--ink, #181c24); border-radius: 2px; transform: rotate(45deg) scale(0.86); } .ds-rail { display: flex; flex-wrap: wrap; gap: 0.45rem; } .ds-rail .ds-mark { width: 0.55rem; height: 0.55rem; } .ds-chip { display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.5rem; padding: 0.35rem 0.85rem; border-radius: 999px; border: 1px solid #7c8491; background: var(--paper, #ffffff); color: var(--muted, #525a66); font: 500 0.8rem/1 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; cursor: pointer; transition: background-color 0.15s, color 0.15s, border-color 0.15s; } .ds-chip:hover { color: var(--ink, #181c24); border-color: var(--ink, #181c24); } .ds-chip:active, .ds-chip[aria-pressed='true'] { background: var(--ink, #181c24); border-color: var(--ink, #181c24); color: #ffffff; } .ds-chip:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: 3px; }"
+    },
+    {
+      "name": "Event List",
+      "kind": "custom",
+      "refersTo": "list-row",
+      "description": "Ruled list of events: mark, date, title with detail line, status.",
+      "html": "<ul class=\"ds-events\"><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-mark\"></span><time>1 Dec 2026</time><span class=\"ds-what\"><strong>Evening meetup title</strong><span>Meetup, venue name, Milan</span></span><span class=\"ds-up\">Upcoming</span></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-mark ds-mark--devfest\"></span><time>10 Oct 2026</time><span class=\"ds-what\"><strong>DevFest Milano 2026</strong><span>Conference, Randstad Box, Milano</span></span><span></span></a></li><li><a class=\"ds-row\" href=\"#\"><span class=\"ds-mark ds-mark--other\"></span><time>8 May 2026</time><span class=\"ds-what\"><strong>Hackathon title</strong><span>Hackathon, venue name, Milan</span></span><span></span></a></li></ul>",
+      "css": ".ds-mark { display: inline-block; flex: none; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--blue, #1a73e8); } .ds-mark--devfest { background: var(--red, #d93025); } .ds-mark--online { background: transparent; border: 2.5px solid var(--green, #188038); } .ds-mark--other { background: var(--amber, #f9ab00); border: 1.5px solid var(--ink, #181c24); border-radius: 2px; transform: rotate(45deg) scale(0.86); } .ds-events { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line, #e2e5ea); border-radius: 0.85rem; background: var(--paper, #ffffff); font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; } .ds-events li + li { border-top: 1px solid var(--line, #e2e5ea); } .ds-row { display: grid; grid-template-columns: 0.85rem 6.25rem 1fr auto; gap: 0.35rem 1rem; align-items: center; padding: 0.95rem 1.25rem; color: var(--ink, #181c24); text-decoration: none; transition: background-color 0.14s; } .ds-events li:first-child .ds-row { border-radius: calc(0.85rem - 1px) calc(0.85rem - 1px) 0 0; } .ds-events li:last-child .ds-row { border-radius: 0 0 calc(0.85rem - 1px) calc(0.85rem - 1px); } .ds-row .ds-mark { width: 0.65rem; height: 0.65rem; } .ds-row time { font-size: 0.8rem; color: var(--muted, #525a66); font-variant-numeric: tabular-nums; } .ds-what { display: grid; gap: 0.15rem; min-width: 0; } .ds-what strong { font-size: 0.9375rem; font-weight: 600; line-height: 1.35; } .ds-what span { font-size: 0.8rem; color: var(--muted, #525a66); } .ds-up { font-size: 0.8rem; font-weight: 700; padding: 0.18rem 0.5rem; border-radius: 0.35rem; background: rgb(24 128 56 / 0.14); color: var(--green-ink, #137333); } .ds-row:hover, .ds-row:active { background: var(--surface, #f6f7f9); } .ds-row:hover strong { color: var(--blue-ink, #1a56db); } .ds-row:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: -3px; }"
+    },
+    {
+      "name": "Pillar Card",
+      "kind": "card",
+      "refersTo": "pillar-card",
+      "description": "Get involved card with a 3px GDG accent edge and a text call to action.",
+      "html": "<a class=\"ds-pillar\" href=\"#\"><span><strong class=\"ds-pillar-title\">Propose a talk or workshop</strong><span class=\"ds-pillar-text\">Share what you have built: real architectures, trade-offs and what went wrong.</span></span><span class=\"ds-pillar-cta\">Propose a talk</span></a>",
+      "css": ".ds-pillar { display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; max-width: 20rem; padding: 1.5rem; border-radius: 0.85rem; border: 1px solid var(--line, #e2e5ea); border-top: 3px solid var(--blue, #1a73e8); background: var(--paper, #ffffff); color: var(--ink, #181c24); text-decoration: none; font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; transition: box-shadow 0.16s, transform 0.16s; } .ds-pillar:hover, .ds-pillar:active { box-shadow: 0 10px 24px rgb(15 23 42 / 0.06); transform: translateY(-2px); } .ds-pillar:focus-visible { outline: 3px solid var(--blue-600, #2563eb); outline-offset: 3px; } .ds-pillar-title { display: block; margin-bottom: 0.5rem; font-size: 1.125rem; font-weight: 700; line-height: 1.28; letter-spacing: -0.01em; } .ds-pillar-text { display: block; font-size: 0.875rem; line-height: 1.55; color: var(--muted, #525a66); } .ds-pillar-cta { font-size: 0.8rem; font-weight: 600; color: var(--blue-ink, #1a56db); }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Form field with label, hint and error state.",
+      "html": "<div class=\"ds-field\"><label class=\"ds-label\" for=\"ds-talk\">Talk title <span class=\"ds-req\">*</span></label><p class=\"ds-hint\">One line is enough.</p><input class=\"ds-input\" id=\"ds-talk\" type=\"text\" placeholder=\"Title of your talk\" /></div>",
+      "css": ".ds-field { display: grid; gap: 0.35rem; max-width: 26rem; font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; } .ds-label { font-weight: 600; font-size: 0.875rem; color: var(--ink, #181c24); } .ds-req { color: var(--red-ink, #b91c1c); } .ds-hint { margin: 0; font-size: 0.8rem; color: var(--muted, #525a66); } .ds-input { width: 100%; min-height: 2.75rem; padding: 0.6rem 0.8rem; border: 1px solid #7c8491; border-radius: 0.65rem; background: var(--paper, #ffffff); color: var(--ink, #181c24); font: 400 1rem/1.4 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; box-sizing: border-box; } .ds-input::placeholder { color: var(--muted, #525a66); opacity: 1; } .ds-input:focus-visible { outline: 3px solid var(--blue, #1a73e8); outline-offset: 1px; border-color: var(--blue-600, #2563eb); } .ds-input[aria-invalid='true'] { border: 2px solid var(--red-ink, #b91c1c); padding: calc(0.6rem - 1px) calc(0.8rem - 1px); }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "button-light",
+      "description": "Graphite header: muted links, current page underlined in sky, light call to action.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#\" aria-current=\"page\">Events</a><a href=\"#\">DevFest</a><a href=\"#\">Photos</a><a href=\"#\">About</a><a class=\"ds-nav-cta\" href=\"#\">Join on GDG</a></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; gap: 1.75rem; height: 4rem; padding-inline: 1.25rem; background: var(--graphite, #2f3540); border-bottom: 1px solid rgb(255 255 255 / 0.18); font-family: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; } .ds-nav a { display: inline-flex; align-items: center; color: var(--graphite-muted, #cbd2dc); text-decoration: none; font: 500 0.875rem/1 'Inter Variable', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif; padding-block: 0.45rem; border-bottom: 2px solid transparent; transition: color 0.15s, border-color 0.15s; } .ds-nav a:hover, .ds-nav a:active { color: #ffffff; } .ds-nav a[aria-current='page'] { color: #ffffff; border-bottom-color: #93c5fd; } .ds-nav a:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; border-radius: 4px; } .ds-nav .ds-nav-cta { margin-left: auto; min-height: 2.25rem; padding: 0.4rem 0.85rem; border-radius: 0.65rem; border: 1px solid #ffffff; background: #ffffff; color: var(--ink, #181c24); font-weight: 600; font-size: 0.8rem; } .ds-nav .ds-nav-cta:hover, .ds-nav .ds-nav-cta:active { background: #f1f5f9; border-color: #f1f5f9; color: var(--ink, #181c24); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Architectural Graphite",
+    "overview": "The site is built like a drawing set: graphite sheets carry the titles, white sheets carry the record, and thin rules organize everything in between. Graphite appears in three places only: the sticky header, the band behind every page title (with a faint 20px dot grid, like drafting paper), and the DevFest Milano showcase. Everything else is white paper and a pale mist grey, divided by hairlines.\n\nThe proportions are the thesis: about 90% architectural neutrals, 8% cobalt for actions, 2% GDG colors as signals. Cobalt marks what can be clicked. The four GDG colors never decorate; each one says what kind of event something is, and each is paired with a shape so the meaning survives without color. Figures are set in tabular numerals and sit in ruled cells, so counts, dates and years read as data.\n\nImagery is the community itself: photographs taken at events and the official logos of hosts and partners. Motion is brief and functional (state changes in 0.12s to 0.16s, a staggered entrance for the timeline dots, bars that grow as the chart scrolls into view, a title that travels from a list into its page) and is switched off entirely under reduced motion.\n\nThis system rejects two things. GDG colors used as fills, gradients or rainbow decoration. Stock photography, illustration and generated images.",
+    "keyCharacteristics": [
+      "Graphite bands for header, page heads and the DevFest showcase; white and mist for everything else.",
+      "Hairline rules and rounded, bordered containers instead of free-floating blocks.",
+      "One typeface, Inter Variable, with tabular numerals for every figure.",
+      "Cobalt for actions; GDG blue, red, green and amber only as event-type signals.",
+      "Marks that pair shape with color: filled circle, larger red circle, hollow ring, rotated square.",
+      "Real event photographs and official logos only."
+    ],
+    "rules": [
+      {
+        "name": "The 90/8/2 Rule",
+        "body": "Roughly 90% of any screen is architectural neutral (graphite, paper, mist, ink, rule), 8% is cobalt action, 2% is GDG signal. If a screen looks colorful, a signal has been promoted to decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal Rule",
+        "body": "GDG blue, red, green and amber appear only as event-type marks, thin accent edges (3px to 4px), status badges and one peak figure. They are never fills, gradients or rainbow decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Shape and Color Rule",
+        "body": "A mark never relies on color alone. Meetup is a filled circle, DevFest a larger filled circle, online a hollow ring, hackathons and other events a rotated square. On graphite every mark gets a 1.5px white edge so it stays above 3:1.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Every date, year, count and time carries `.mono` so its digits are tabular. Numbers are the evidence; they line up.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do keep to the 90/8/2 proportion: neutrals first, Cobalt (#2563eb) for actions, GDG colors as the last 2%.",
+      "Do pair every GDG color with its mark shape, and add the 1.5px white edge when a mark sits on graphite.",
+      "Do use Cobalt Ink (#1a56db) for link text on light surfaces and Sky on Graphite (#93c5fd) for blue on dark bands.",
+      "Do set every date, year, count and time in tabular numerals with `.mono`.",
+      "Do put the page title on a graphite band and the content on paper or mist below it.",
+      "Do outline filter chips and form fields with Control Rule (#7c8491, `--control-line`) or darker. Rule (#e2e5ea) is for containers, dividers and the Quiet button.",
+      "Do take every radius and every text size below 1rem from the tokens in `global.css` (`--radius-*`, `--text-xs`, `--text-sm`, `--text-md`) instead of writing a new value.",
+      "Do keep standard controls 2.5rem to 2.75rem tall, and use `.btn--compact` (2.25rem, 2.4rem on phones) for buttons in the header, heading rows and cards.",
+      "Do round the first and last row of a list instead of clipping the container, so focus rings stay visible.",
+      "Do use photographs from the community's own events and the official logos of hosts and partners.",
+      "Do wrap every animation so it is off under `prefers-reduced-motion: reduce`."
+    ],
+    "donts": [
+      "Don't use GDG blue, red, green or amber as fills, gradients or rainbow decoration.",
+      "Don't use stock photography, illustration or generated images.",
+      "Don't rely on color alone to tell event types apart.",
+      "Don't use GDG Blue (#1a73e8) for buttons or link text; actions are Cobalt.",
+      "Don't set text below 0.8rem.",
+      "Don't let filter chips scroll sideways on phones; they wrap."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "f77154c8594581ba5ce035e53dc7d6dbb8d4da052754b4fe15240b368950be5e"
+  }
+}

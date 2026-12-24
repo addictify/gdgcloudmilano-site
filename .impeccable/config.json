@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-23T20:53:14.904Z",
+        "reason": "Inter Variable is the documented typeface of the existing design system (DESIGN.md); this change only moved its @font-face rules"
+      }
+    ]
+  }
+}

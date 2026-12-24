@@ -1,0 +1,684 @@
+---
+import Base from '../layouts/Base.astro';
+import { FOUNDED_YEAR, GROUPS_EN, community, formatDateEn, italianLang, numberWord, slugify, today } from '../lib/data';
+import {
+  allSpeakers,
+  allTalks,
+  returningSpeakers,
+  topicCounts,
+  sessionCount,
+  eventsWithSpeakers,
+  speakerPath,
+  type SpeakerRecord,
+} from '../lib/talks';
+
+// The matrix shows the regulars: three appearances or more.
+const REGULAR = 3;
+const regulars = returningSpeakers.filter((s) => s.appearances.length >= REGULAR);
+const firstYear = Number(allTalks.at(-1)!.date.slice(0, 4));
+const years = Array.from({ length: Number(today.slice(0, 4)) - firstYear + 1 }, (_, i) => firstYear + i);
+const usedGroups = GROUPS_EN.filter((g) => regulars.some((s) => s.appearances.some((a) => a.group === g.id)));
+const count = (n: number) => {
+  const w = numberWord(n);
+  return w[0].toUpperCase() + w.slice(1);
+};
+
+const letterOf = (s: SpeakerRecord) => slugify(s.name)[0]?.toUpperCase() ?? '#';
+const byLetter = new Map<string, SpeakerRecord[]>();
+for (const s of allSpeakers) byLetter.set(letterOf(s), [...(byLetter.get(letterOf(s)) ?? []), s]);
+const letters = [...byLetter.keys()].sort();
+---
+
+<Base
+  title="Talks and speakers"
+  description={`${allSpeakers.length} people have spoken at GDG Cloud Milano since ${FOUNDED_YEAR}: every DevFest Milano session and meetup talk, by speaker and by topic.`}
+  image="/og/talks.png"
+>
+  <section class="hero-band">
+    <div class="wrap page-head">
+      <h1>Talks and speakers</h1>
+      <p>
+        {allSpeakers.length} people have spoken at our events since {FOUNDED_YEAR}, in {sessionCount} DevFest Milano sessions
+        and {eventsWithSpeakers} meetups, workshops and other events. All of them are here.
+      </p>
+      <div class="btn-row head-actions">
+        <a class="btn btn--light" href="/speaker/">Propose a talk</a>
+        <a class="btn btn--ghost-dark" href="#directory">Find a speaker or a topic</a>
+      </div>
+    </div>
+  </section>
+
+  {
+    regulars.length > 1 && (
+      <section class="section" aria-labelledby="regulars">
+        <div class="wrap reg-grid">
+          <div class="reg-intro">
+            <h2 id="regulars">Speakers who came back</h2>
+            <p class="muted">
+              {returningSpeakers.length} of our {allSpeakers.length} speakers have spoken more than once.{' '}
+              {count(regulars.length)} of them were on stage at {numberWord(REGULAR)} events or more.
+            </p>
+            <ul class="legend">
+              {usedGroups.map((g) => (
+                <li>
+                  <span class={`mark mark--${g.id}`} aria-hidden="true" />
+                  {g.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="matrix" style={`--years:${years.length}`}>
+            <div class="m-row m-head mono" aria-hidden="true">
+              <span class="m-name">Speaker</span>
+              <span class="m-years">
+                {years.map((y) => (
+                  <span>
+                    <span class="y-long">{y}</span>
+                    <span class="y-short">{`’${String(y).slice(2)}`}</span>
+                  </span>
+                ))}
+              </span>
+            </div>
+            <ul>
+              {regulars.map((s) => (
+                <li class="m-row">
+                  <a class="m-name" href={speakerPath(s)}>
+                    {s.name}
+                  </a>
+                  <span class="m-years">
+                    {years.map((y) => {
+                      const here = s.appearances.filter((a) => a.year === y).reverse();
+                      return (
+                        <span class="m-cell">
+                          {here.length === 0 && <span class="empty" aria-hidden="true" />}
+                          {here.map((a) => (
+                            <a class="m-dot" href={a.href} title={`${formatDateEn(a.date)}: ${a.label}`}>
+                              <span class={`mark mark--${a.group}`} aria-hidden="true" />
+                              <span class="sr-only">
+                                {formatDateEn(a.date)}: {a.label}
+                              </span>
+                            </a>
+                          ))}
+                        </span>
+                      );
+                    })}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="filter-bar" id="directory" aria-label="Filter talks">
+    <div class="wrap filter-inner">
+      <label class="search-box">
+        <span class="search-label">Search</span>
+        <input
+          id="talks-search"
+          type="search"
+          placeholder="Speaker, title or technology"
+          autocomplete="off"
+          aria-controls="talks-directory"
+        />
+      </label>
+      <div class="filter-rail" role="group" aria-label="Filter talks by topic">
+        <button type="button" class="filter-chip" data-topic="" aria-pressed="true">All topics</button>
+        {
+          topicCounts.map((t) => (
+            <button type="button" class="filter-chip" data-topic={t.id} data-label={t.label} aria-pressed="false">
+              {t.label}
+              <span class="mono chip-count">{t.count}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap directory" id="talks-directory" data-directory>
+    <h2 class="sr-only">All speakers, A to Z by first name</h2>
+    <nav class="letters" aria-label="Jump to a letter" data-letters>
+      {letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}
+    </nav>
+    <p class="result-line" data-result hidden>
+      <span data-result-text></span>
+      <button type="button" class="clear-btn" data-clear>Clear</button>
+    </p>
+
+    {
+      letters.map((l) => (
+        <section class="letter-block" aria-labelledby={`letter-${l}`} data-letter>
+          <h3 class="letter" id={`letter-${l}`}>{l}</h3>
+          <ul class="people">
+            {byLetter.get(l)!.map((s) => (
+              <li class="person" id={s.id} data-speaker data-search={`${s.name} ${s.role ?? ''}`.toLowerCase()}>
+                <div class="who">
+                  <strong>{s.name}</strong>
+                  {s.role && <span>{s.role}</span>}
+                </div>
+                <ul class="talks">
+                  {s.talks.map((t) => (
+                    <li data-talk data-key={t.href} data-topics={t.topics.join(' ')} data-search={t.search}>
+                      <span class={`mark mark--${t.group}`} aria-hidden="true" />
+                      <a href={t.href} lang={italianLang(t.title)}>{t.title}</a>
+                      <span class="ctx mono">{t.group === 'devfest' ? t.context : `${t.context}, ${t.year}`}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <button type="button" class="btn btn--quiet show-all" data-show-all hidden>
+      Show all {allSpeakers.length} speakers
+    </button>
+
+    <p class="sr-only" aria-live="polite" data-status></p>
+    <div class="empty-msg" data-empty hidden>
+      <p>Nobody has given that talk here yet.</p>
+      <p><a href="/speaker/">Propose it</a>, or try a product name or a speaker.</p>
+    </div>
+
+    <p class="fix muted">
+      Roles are the ones speakers gave for their latest talk. If something about you is wrong, write to <a href={`mailto:${community.links.email}`}>{community.links.email}</a>.
+    </p>
+  </div>
+</Base>
+
+<script>
+  const dir = document.querySelector<HTMLElement>('[data-directory]');
+  const input = document.getElementById('talks-search') as HTMLInputElement | null;
+  const chips = document.querySelectorAll<HTMLButtonElement>('[data-topic]');
+
+  if (dir && input) {
+    const line = dir.querySelector<HTMLElement>('[data-result]');
+    const lineText = dir.querySelector<HTMLElement>('[data-result-text]');
+    const status = dir.querySelector<HTMLElement>('[data-status]');
+    const empty = dir.querySelector<HTMLElement>('[data-empty]');
+    const letterNav = dir.querySelector<HTMLElement>('[data-letters]');
+    const labels = new Map(Array.from(chips, (c) => [c.dataset.topic ?? '', c.dataset.label ?? '']));
+    // Accents do not matter: "kunneth" finds "Künneth".
+    const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
+
+    // Read the page once; typing then only compares strings.
+    const blocks = Array.from(dir.querySelectorAll<HTMLElement>('[data-letter]'), (el) => ({
+      el,
+      people: Array.from(el.querySelectorAll<HTMLElement>('[data-speaker]'), (person) => ({
+        el: person,
+        text: fold(person.dataset.search ?? ''),
+        talks: Array.from(person.querySelectorAll<HTMLElement>('[data-talk]'), (talk) => ({
+          el: talk,
+          key: talk.dataset.key ?? '',
+          topics: (talk.dataset.topics ?? '').split(' '),
+          text: fold(talk.dataset.search ?? ''),
+        })),
+      })),
+    }));
+
+    let topic = '';
+    let query = '';
+
+    // On phones the full list is about 25 screens long: it starts with the first letters and a button.
+    // The style sheet applies this below 48rem only, and never without a script.
+    const showAll = dir.querySelector<HTMLButtonElement>('[data-show-all]');
+    let folded = true;
+    const unfold = () => {
+      folded = false;
+      delete dir.dataset.folded;
+    };
+    if (showAll) showAll.hidden = false;
+    showAll?.addEventListener('click', () => {
+      const firstNew = dir.querySelector<HTMLElement>('[data-letter]:nth-of-type(n + 3) a');
+      unfold();
+      firstNew?.focus({ preventScroll: true });
+    });
+    letterNav?.addEventListener('click', unfold);
+
+    const apply = (updateUrl = true) => {
+      const terms = fold(query).split(/\s+/).filter(Boolean);
+      const active = topic !== '' || terms.length > 0;
+      dir.toggleAttribute('data-folded', folded && !active);
+      const keys = new Set<string>();
+      let people = 0;
+
+      for (const block of blocks) {
+        let inBlock = 0;
+        for (const person of block.people) {
+          let shown = 0;
+          for (const talk of person.talks) {
+            // Every word must appear in the talk or in its speaker's name and role, in any order.
+            const match =
+              (topic === '' || talk.topics.includes(topic)) &&
+              terms.every((t) => person.text.includes(t) || talk.text.includes(t));
+            talk.el.hidden = !match;
+            if (match) {
+              shown += 1;
+              keys.add(talk.key);
+            }
+          }
+          person.el.hidden = shown === 0;
+          if (shown) inBlock += 1;
+        }
+        block.el.hidden = inBlock === 0;
+        people += inBlock;
+      }
+
+      const parts = [
+        topic ? `on ${labels.get(topic)}` : '',
+        query ? `for "${query}"` : '',
+      ].filter(Boolean);
+      const text = `${keys.size} ${keys.size === 1 ? 'talk' : 'talks'} by ${people} ${people === 1 ? 'speaker' : 'speakers'} ${parts.join(' ')}`;
+      if (line && lineText) {
+        line.hidden = !active || people === 0;
+        lineText.textContent = text;
+      }
+      if (status) status.textContent = !active ? '' : people === 0 ? 'No talks match.' : text;
+      if (empty) empty.hidden = people > 0;
+      if (letterNav) letterNav.hidden = active;
+      chips.forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.topic ?? '') === topic)));
+
+      // The filter lives in the address, so a filtered list can be shared and survives Back.
+      if (updateUrl) {
+        const params = new URLSearchParams();
+        if (query) params.set('q', query);
+        if (topic) params.set('topic', topic);
+        const qs = params.toString();
+        history.replaceState(history.state, '', `${location.pathname}${qs ? `?${qs}` : ''}`);
+      }
+    };
+
+    const clear = () => {
+      topic = '';
+      query = '';
+      input.value = '';
+      apply();
+    };
+
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const id = chip.dataset.topic ?? '';
+        topic = id === topic ? '' : id;
+        apply();
+      }),
+    );
+    input.addEventListener('input', () => {
+      query = input.value.trim();
+      apply();
+    });
+    dir.querySelector('[data-clear]')?.addEventListener('click', () => {
+      clear();
+      input.focus();
+    });
+
+    // A link to one speaker (#name) must show them even when a filter hides them.
+    const reveal = () => {
+      const el = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      if (!el || !dir.contains(el) || el.offsetParent !== null) return;
+      const { hash } = location;
+      unfold();
+      clear();
+      history.replaceState(history.state, '', hash);
+      el.scrollIntoView({ block: 'start' });
+    };
+    window.addEventListener('hashchange', reveal);
+
+    const initial = new URLSearchParams(location.search);
+    const wanted = initial.get('topic') ?? '';
+    if (labels.has(wanted)) topic = wanted;
+    query = (initial.get('q') ?? '').trim().slice(0, 80);
+    input.value = query;
+    apply(false);
+    if (location.hash) reveal();
+    else if (topic || query) document.getElementById('directory')?.scrollIntoView({ block: 'start' });
+  }
+</script>
+
+<style>
+  .page-head .head-actions {
+    margin-top: 1.25rem;
+  }
+
+  /* Speakers by year */
+  .reg-grid {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .reg-grid > * {
+    min-width: 0;
+  }
+  .reg-intro {
+    display: grid;
+    gap: 0.75rem;
+  }
+  .reg-intro p {
+    font-size: var(--text-sm);
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.1rem;
+    margin-top: 0.25rem;
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .legend .mark {
+    --size: 0.6rem;
+  }
+  .matrix {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+  }
+  .m-row {
+    display: grid;
+    grid-template-columns: 11.5rem 1fr;
+    align-items: center;
+    padding-inline: 1.25rem 0.75rem;
+  }
+  .m-row + .m-row {
+    border-top: 1px solid var(--line);
+  }
+  .m-head {
+    padding-block: 0.6rem;
+    border-bottom: 1px solid var(--line);
+    border-radius: var(--radius-panel) var(--radius-panel) 0 0;
+    background: var(--surface);
+    font-size: var(--text-xs);
+    color: var(--muted);
+  }
+  .m-years {
+    display: grid;
+    grid-template-columns: repeat(var(--years), minmax(0, 1fr));
+    text-align: center;
+  }
+  .y-short {
+    display: none;
+  }
+  a.m-name {
+    display: flex;
+    align-items: center;
+    min-height: 2.9rem;
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  a.m-name:hover {
+    color: var(--blue-ink);
+    text-decoration: underline;
+  }
+  .m-cell {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.9rem;
+  }
+  .empty {
+    width: 0.22rem;
+    height: 0.22rem;
+    border-radius: 50%;
+    background: var(--line);
+  }
+  /* The link is a 24px target around a smaller mark. */
+  .m-dot {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .m-dot .mark {
+    --size: 0.8rem;
+    transition: transform 0.12s;
+  }
+  .m-dot .mark--devfest {
+    --size: 1rem;
+  }
+  .m-dot:hover .mark:not(.mark--other) {
+    transform: scale(1.3);
+  }
+  .m-dot:hover .mark--other {
+    transform: rotate(45deg) scale(1.15);
+  }
+  .m-dot:focus-visible {
+    outline-offset: 0;
+  }
+
+  /* Directory */
+  .filter-bar {
+    scroll-margin-top: 4rem;
+  }
+  .filter-inner {
+    display: grid;
+    gap: 0.85rem;
+  }
+  .chip-count {
+    font-weight: 600;
+  }
+  .search-box {
+    display: grid;
+    gap: 0.3rem;
+    justify-self: start;
+  }
+  .search-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .search-box input {
+    width: 26rem;
+  }
+  .directory {
+    padding-block: 1.25rem clamp(2.25rem, 5vw, 4.75rem);
+    display: grid;
+    gap: 1.25rem;
+  }
+  .show-all {
+    display: none;
+  }
+  .directory > * {
+    min-width: 0;
+  }
+  .directory > [hidden] {
+    display: none;
+  }
+  .letters {
+    display: flex;
+    flex-wrap: wrap;
+    margin-left: -0.6rem;
+  }
+  .letters a {
+    display: grid;
+    place-items: center;
+    min-width: 2.1rem;
+    min-height: 2.75rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .letters a:hover {
+    text-decoration: underline;
+  }
+  .letter-block {
+    display: grid;
+    grid-template-columns: 3rem 1fr;
+    align-items: start;
+  }
+  .letter {
+    position: sticky;
+    top: 5rem;
+    font-size: 1.5rem;
+    line-height: 1.1;
+    padding-top: 0.55rem;
+    scroll-margin-top: 5rem;
+  }
+  .people {
+    min-width: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+  }
+  .person {
+    display: grid;
+    grid-template-columns: 15rem 1fr;
+    gap: 0.4rem 1.75rem;
+    padding: 0.6rem 1.25rem;
+    scroll-margin-top: 5rem;
+  }
+  .person > * {
+    min-width: 0;
+  }
+  .person[hidden] {
+    display: none;
+  }
+  /* Separators sit between visible rows only, so a filtered list has no line above its first row. */
+  .person:not([hidden]) ~ .person:not([hidden]) {
+    border-top: 1px solid var(--line);
+  }
+  .person:target {
+    background: var(--surface);
+    box-shadow: inset 0 0 0 2px var(--blue-600);
+    border-radius: var(--radius-tile);
+  }
+  .who {
+    display: grid;
+    gap: 0.15rem;
+    align-content: start;
+    overflow-wrap: anywhere;
+  }
+  .who strong {
+    font-size: var(--text-md);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .who span {
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .talks {
+    display: grid;
+    gap: 0.4rem;
+    align-content: start;
+  }
+  .talks li {
+    display: grid;
+    grid-template-columns: auto 1fr 12.5rem;
+    gap: 0 0.75rem;
+    overflow-wrap: anywhere;
+  }
+  .talks li[hidden] {
+    display: none;
+  }
+  .talks li > * {
+    min-width: 0;
+  }
+  .talks .mark {
+    --size: 0.65rem;
+    margin-top: 0.35rem;
+  }
+  .talks a {
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    line-height: 1.45;
+    text-decoration-color: var(--control-line);
+  }
+  .talks a:hover {
+    color: var(--blue-ink);
+    text-decoration-color: currentColor;
+  }
+  .talks li > a {
+    justify-self: start;
+  }
+  .ctx {
+    padding-top: 0.12rem;
+    font-size: var(--text-xs);
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  .fix {
+    font-size: var(--text-sm);
+  }
+
+  @media (max-width: 56rem) {
+    .reg-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  }
+  @media (max-width: 48rem) {
+    .search-box,
+    .search-box input {
+      width: 100%;
+      justify-self: stretch;
+    }
+    .m-row {
+      grid-template-columns: 1fr;
+      padding-inline: 0.75rem;
+    }
+    .m-head .m-name {
+      display: none;
+    }
+    li.m-row {
+      padding-block: 0.35rem 0.5rem;
+    }
+    a.m-name {
+      min-height: 2.25rem;
+      padding-left: 0.25rem;
+    }
+    .m-cell {
+      min-height: 1.75rem;
+    }
+    .y-long {
+      display: none;
+    }
+    .y-short {
+      display: inline;
+    }
+    .letters a {
+      min-width: 2.4rem;
+    }
+    .letter-block {
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    .letter {
+      position: static;
+      padding-top: 0;
+    }
+    .person {
+      grid-template-columns: 1fr;
+      padding: 0.9rem 1rem;
+    }
+    .talks li {
+      grid-template-columns: auto 1fr;
+    }
+    .talks .ctx {
+      grid-column: 2;
+    }
+    .talks a {
+      padding-block: 0.15rem;
+    }
+    .directory[data-folded] .letter-block:nth-of-type(n + 3) {
+      display: none;
+    }
+    .directory[data-folded] .show-all:not([hidden]) {
+      display: inline-flex;
+    }
+  }
+</style>

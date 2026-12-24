@@ -150,7 +150,7 @@
     width: auto;
     height: auto;
     object-fit: contain;
-    border-radius: 0.4rem;
+    border-radius: var(--radius-tile);
     transition: opacity 0.15s;
   }
   dialog[aria-busy='true'] figure img {
@@ -162,18 +162,18 @@
   figcaption {
     max-width: 60ch;
     text-align: center;
-    font-size: 0.9rem;
+    font-size: var(--text-sm);
     color: #cbd2dc;
   }
   .ctl {
     border: 1px solid rgb(255 255 255 / 0.6);
     background: rgb(255 255 255 / 0.08);
     color: #ffffff;
-    border-radius: 999px;
+    border-radius: var(--radius-pill);
     min-height: 2.75rem;
     min-width: 2.75rem;
     padding: 0.55rem 1rem;
-    font: 600 0.9rem/1.1 var(--body);
+    font: 600 var(--text-sm)/1.1 var(--body);
     cursor: pointer;
   }
   .ctl:hover {
