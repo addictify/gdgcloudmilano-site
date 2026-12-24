@@ -22,6 +22,8 @@ Tutti i contenuti vengono da `data/`:
 - `events.json` e `devfest.json`: generati da `scripts/build-data.py` a partire da `data/raw/` (export di Meetup e Sessionize). I dati curati a mano (speaker dei meetup, agenda DevFest 2022 e 2023, metadati delle edizioni) stanno nello script, non nei JSON.
 - Le note interne sono nel campo `todo` e non vengono mai mostrate. Sul sito compaiono solo `note` (eventi) e `publicNote` (edizioni DevFest).
 
+Un evento annunciato ma mai tenuto va in `NOT_HELD_MEETUP_IDS`, nello stesso script: Meetup lo segna comunque come passato.
+
 Per aggiungere un evento: modifica `EXTRA_EVENTS` in `scripts/build-data.py` (o aggiorna l'export Meetup in `data/raw/`), poi `npm run data`.
 
 `/talks/` si genera dagli stessi dati (`src/lib/talks.ts`), solo per eventi passati. Due cose si aggiornano a mano:

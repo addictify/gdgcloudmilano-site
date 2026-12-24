@@ -1281,27 +1281,6 @@
     }
   },
   {
-    "id": "meetup-308757750",
-    "title": "Feedback-Directed Cross-Layer Optimization of Cloud-Based Functional Actor Applications",
-    "date": "2025-07-03",
-    "start": "2025-07-03T18:30:00+02:00",
-    "end": "2025-07-03T20:00:00+02:00",
-    "kind": "meetup",
-    "format": "in-person",
-    "status": "past",
-    "venue": {
-      "name": "Talent Garden Isola",
-      "address": "Piazza Città di Lombardia 1",
-      "city": "Milano"
-    },
-    "language": "en",
-    "speakers": [],
-    "partners": [],
-    "note": null,
-    "description": "🚀 Feedback-Directed Cross-Layer Optimization of Cloud-Based Functional Actor Applications\nEven though actor-based frameworks such as Akka have been used by thousands of companies for over a decade, it is very difficult to configure cloud-based functional actor applications in a way to minimize their response time and to utilize provisioned resources with the maximal efficacy at the computing distributed cloud cluster nodes where these applications are deployed.\nAs a result, the performance-tuning process is ad-hoc, laborious, manual, tedious and very expensive.We developed a novel low-code approach for cross-layer optimization of actor-based distributed applications.\nIn our method, runtime information is automatically collected and analyzed in parallel to the executing application using search-based genetic algorithms.\nThese algorithms generate changes to the application design, which are automatically applied to regenerate the application while it continues to service clients’ requests. We applied our approach to automatically created distributed Akka applications demonstrating its effectiveness in finding an optimal configuration.\n\n🗓 Date: 3 Jult 2025 - 6:30 PM\n\n🏢 Location: TAG Isola",
-    "source": "meetup:308757750"
-  },
-  {
     "id": "meetup-311539345",
     "title": "Reducing Manual Tasks with AI: How Mollie Automated Domain Certificate Validation using Google Vertex AI",
     "date": "2025-11-07",

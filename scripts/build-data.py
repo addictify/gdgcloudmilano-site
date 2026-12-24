@@ -49,6 +49,8 @@ def clean_text(text):
 DEVFEST_MEETUP_IDS = {"290574135", "296126618", "315993610"}
 # Duplicates created when the GDG platform mirrored an event onto Meetup.
 DUPLICATE_MEETUP_IDS = {"286281529", "287282551", "288969016", "274209952"}
+# Announced but never held. Meetup marks every past date as done, so these are listed by hand.
+NOT_HELD_MEETUP_IDS = {"308757750"}
 
 # kind: meetup | webinar | study-jam | hackathon | watch-party | cross-community
 # speakers: (name, role) or (name, role, talk). Give the talk when the announcement credits it to that person and
@@ -130,9 +132,6 @@ OVERRIDES = {
                       speakers=[("Maurizio Ipsale", "Lead Google Cloud Instructor @ Datatonic")],
                       note="Road to HACK workshop, preparing for GDG AI HACK 2025. In person by invitation only, online open to everyone."),
     "307343228": dict(kind="watch-party", language="en", partners=["GDG Milano"]),
-    "308757750": dict(kind="meetup", language="en",
-                      title="Feedback-Directed Cross-Layer Optimization of Cloud-Based Functional Actor Applications",
-                      venue=dict(name="Talent Garden Isola", address="Piazza Città di Lombardia 1", city="Milano")),
     "311539345": dict(kind="meetup", language="en", partners=["Mollie"],
                       title="Reducing Manual Tasks with AI: How Mollie Automated Domain Certificate Validation using Google Vertex AI", speakers=[("Marco Roggerini", "Platform Engineer @ Mollie")]),
     "313542928": dict(kind="meetup", language="it", partners=["GDG Milano"], speakers=[("Maurizio Ipsale", None)]),
@@ -382,7 +381,7 @@ def build_events():
     events = []
     for ev in raw["events"]:
         eid = ev["id"]
-        if eid in DEVFEST_MEETUP_IDS or eid in DUPLICATE_MEETUP_IDS:
+        if eid in DEVFEST_MEETUP_IDS | DUPLICATE_MEETUP_IDS | NOT_HELD_MEETUP_IDS:
             continue
         ov = OVERRIDES.get(eid, {})
         venue = ov.get("venue", ev["venue"])
