@@ -43,7 +43,9 @@ Confirmed functionality:
 
 - Home with the next event or DevFest edition, community figures, an interactive timeline of every event, DevFest Milano history, photos, hosts and partners.
 - Event archive (`/events/`) and a page per event; DevFest Milano index and a page per edition with sessions and speakers.
+- Talks and speakers (`/talks/`): everyone who spoke at a past event, with their talks, search and topic filters.
 - Photo gallery with lightbox (`/photos/`).
+- A share card (1200×630 PNG) for every event, every edition and `/talks/`, drawn from the data at build time.
 - About, FAQ in English (`/faq/`) and Italian (`/it/`), privacy page.
 - Join pages for speakers, sponsors and venue hosts, and organizers.
 - Calendar feeds (`/events.ics`, per-event and per-edition `.ics`), `/llms.txt`, `/cli.txt`, structured data.
@@ -52,7 +54,7 @@ Constraints:
 
 - Static site built with Astro. Only `/api/apply/` runs as a server function.
 - No cookies, no analytics, no tracking scripts, no cookie banner. A strict Content-Security-Policy is in place; any new script or external resource needs a CSP change.
-- The site does not use an image pipeline (`astro:assets`); photos are pre-sized WebP files with thumbnails under `public/images/photos/`.
+- The site does not use an image pipeline (`astro:assets`): `satori` and `sharp` only draw the share cards at build time. Photos are pre-sized WebP files with thumbnails under `public/images/photos/`.
 - Internal notes (`todo` fields in the data) are never shown. Only `note` and `publicNote` are public.
 - Attendance, check-in and ticket figures are not published. Registration counts are.
 - Only organizers who agreed to appear are named on the public site.

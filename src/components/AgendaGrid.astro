@@ -1,0 +1,177 @@
+---
+// The day at a glance: one column per track, one row per time slot, each session a link to its entry in the
+// list below. Shown on wide screens, where the parallel tracks fit side by side. Phones get the list alone.
+import { italianLang, listText, timeOf, trackColor, type Edition, type Session } from '../lib/data';
+
+interface Props {
+  sessions: Session[];
+  tracks: string[];
+  ids: Map<Session, string>;
+  schedule?: Edition['schedule'];
+}
+const { sessions, tracks, ids, schedule = [] } = Astro.props;
+
+const minutes = (v?: string) => {
+  const [h, m] = (timeOf(v) ?? '0:0').split(':').map(Number);
+  return h * 60 + m;
+};
+const clock = (min: number) => `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+
+const cells = sessions.map((s) => {
+  const start = minutes(s.start);
+  // Two sessions of one track can overlap by a few minutes in the source. The cell ends where the next one
+  // starts; the time printed in it stays the published one.
+  const nextStart = Math.min(...sessions.filter((o) => o.track === s.track).map((o) => minutes(o.start)).filter((m) => m > start));
+  return { session: s, start, end: Math.min(minutes(s.end), nextStart), col: tracks.indexOf(s.track!) + 2 };
+});
+// Check-in, breaks and lunch: only the ones that no session runs through.
+const pauses = schedule
+  .map((p) => ({ title: p.title, start: minutes(p.start), end: minutes(p.end) }))
+  .filter((p) => cells.every((c) => c.end <= p.start || c.start >= p.end));
+
+const blocks = [...cells, ...pauses];
+const bounds = [...new Set(blocks.flatMap((b) => [b.start, b.end]))].sort((a, b) => a - b);
+// Row 1 is the header. A slot in which nothing runs gets no row.
+const rowAt = new Map<number, number>();
+let row = 2;
+bounds.forEach((t, i) => {
+  rowAt.set(t, row);
+  const until = bounds[i + 1];
+  if (until !== undefined && blocks.some((b) => b.start < until && b.end > t)) row += 1;
+});
+const starts = [...new Set(blocks.map((b) => b.start))].sort((a, b) => a - b);
+const place = (b: { start: number; end: number }) => `grid-row:${rowAt.get(b.start)} / ${rowAt.get(b.end)}`;
+---
+
+<div class="agenda" style={`--tracks:${tracks.length}`}>
+  {
+    tracks.map((t, i) => (
+      <span class="track" style={`grid-column:${i + 2}`} aria-hidden="true">
+        <span class={`swatch ${trackColor(t)}`} />
+        {t}
+      </span>
+    ))
+  }
+  {starts.map((t) => <span class="at mono" style={`grid-row:${rowAt.get(t)}`} aria-hidden="true">{clock(t)}</span>)}
+  {
+    pauses.map((p) => (
+      <span class="pause" style={place(p)}>
+        {p.title}
+      </span>
+    ))
+  }
+  <ol>
+    {
+      cells.map(({ session, start, end, col }) => (
+        <li style={`${place({ start, end })};grid-column:${col}`}>
+          <a href={`#${ids.get(session)}`}>
+            <span class="when mono">
+              {timeOf(session.start)}–{timeOf(session.end)}
+              <span class="sr-only">, {session.track}</span>
+            </span>
+            <strong lang={italianLang(session.title)}>{session.title}</strong>
+            {session.speakers.length > 0 && <span class="by">{listText(session.speakers)}</span>}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<style>
+  .agenda {
+    display: grid;
+    grid-template-columns: 3.25rem repeat(var(--tracks), minmax(0, 1fr));
+    gap: 0.4rem;
+    margin-bottom: 2.5rem;
+  }
+  /* The list keeps its meaning for screen readers while its items sit on the grid. */
+  .agenda ol {
+    display: contents;
+  }
+  .track {
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.35rem 0.75rem;
+    font-size: var(--text-sm);
+    font-weight: 700;
+  }
+  .swatch {
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: var(--c, var(--blue));
+  }
+  .swatch.green {
+    --c: var(--green);
+  }
+  .swatch.amber {
+    --c: var(--amber);
+  }
+  .swatch.violet {
+    --c: #8430ce;
+  }
+  .swatch.teal {
+    --c: #00897b;
+  }
+  .at {
+    grid-column: 1;
+    padding-top: 0.6rem;
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  .pause {
+    grid-column: 2 / -1;
+    padding: 0.55rem 0.8rem;
+    border-radius: var(--radius-tile);
+    background: var(--surface);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--muted);
+  }
+  li {
+    display: grid;
+    min-width: 0;
+  }
+  li a {
+    display: grid;
+    align-content: start;
+    gap: 0.2rem;
+    padding: 0.6rem 0.8rem 0.7rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-tile);
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background-color 0.14s, border-color 0.14s;
+  }
+  li a:hover {
+    background: var(--surface);
+    border-color: var(--control-line);
+  }
+  li a:hover strong {
+    color: var(--blue-ink);
+  }
+  .when,
+  .by {
+    font-size: var(--text-xs);
+    line-height: 1.35;
+    color: var(--muted);
+  }
+  li strong {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  @media (max-width: 56rem) {
+    .agenda {
+      display: none;
+    }
+  }
+</style>

@@ -386,6 +386,40 @@ export function timelineItems(): TimelineItem[] {
   return items.sort((a, b) => a.date.localeCompare(b.date));
 }
 
+// ---- speakers --------------------------------------------------------------
+
+/** The same person under different spellings in the Meetup and Sessionize exports, so each is counted once. */
+const SPEAKER_ALIAS: Record<string, string> = {
+  'Giovanna Galleno': 'Giovanna Galleno Malaga',
+  'Giovanna Reggina Galleno Malaga': 'Giovanna Galleno Malaga',
+};
+export const speakerName = (name: string) => SPEAKER_ALIAS[name.trim()] ?? name.trim();
+
+/** Sessions by start time, then in the edition's track order. */
+export function orderedSessions(ed: Edition): Session[] {
+  const tracks = ed.tracks ?? [];
+  return [...ed.sessions].sort(
+    (a, b) =>
+      (a.start ?? '').localeCompare(b.start ?? '') ||
+      tracks.indexOf(a.track ?? '') - tracks.indexOf(b.track ?? '') ||
+      a.title.localeCompare(b.title),
+  );
+}
+
+/** One anchor per session, so a talk can be linked and cited: /devfest/2026/#talk-title. */
+export function sessionIds(ed: Edition): Map<Session, string> {
+  const used = new Set<string>();
+  const ids = new Map<Session, string>();
+  for (const s of orderedSessions(ed)) {
+    const base = slugify(s.title) || 'session';
+    let id = base;
+    for (let n = 2; used.has(id); n += 1) id = `${base}-${n}`;
+    used.add(id);
+    ids.set(s, id);
+  }
+  return ids;
+}
+
 // ---- numbers ---------------------------------------------------------------
 
 export const FOUNDED_YEAR = community.history.foundedYear;
@@ -393,13 +427,13 @@ export const FOUNDED_YEAR = community.history.foundedYear;
 /**
  * Events held so far, counting DevFest editions. `events` includes the ones another chapter
  * ran with us (`cohosted`), so copy must say "organized or co-organized".
- * `speakers` is the exact number of distinct speaker names.
+ * `speakers` is the exact number of distinct people, see speakerName().
  */
 export function stats() {
   const past = allEvents.filter((e) => !isUpcoming(e));
   const speakerNames = new Set<string>();
-  for (const e of past) e.speakers.forEach((s) => speakerNames.add(s.name.trim()));
-  for (const ed of pastEditions) ed.speakers.forEach((s) => speakerNames.add(s.name.trim()));
+  for (const e of past) e.speakers.forEach((s) => speakerNames.add(speakerName(s.name)));
+  for (const ed of pastEditions) ed.speakers.forEach((s) => speakerNames.add(speakerName(s.name)));
   return {
     events: past.length + pastEditions.length,
     cohosted: past.filter((e) => e.cohosted).length,

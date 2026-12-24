@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PartnerLogos from '../../components/PartnerLogos.astro';
+import AgendaGrid from '../../components/AgendaGrid.astro';
 import PhotoGrid from '../../components/PhotoGrid.astro';
 import AlbumLinks from '../../components/AlbumLinks.astro';
 import Lightbox from '../../components/Lightbox.astro';
@@ -22,13 +23,15 @@ import {
   italianLang,
   listText,
   numberWord,
+  orderedSessions,
+  sessionIds,
   romeIso,
   trackColor,
-  slugify,
   SITE_URL,
   type Session,
 } from '../../lib/data';
 import { organizersOf, breadcrumbNode } from '../../lib/seo';
+import { speakerRecord, speakerPath } from '../../lib/talks';
 
 export function getStaticPaths() {
   return heldEditions.map((edition) => ({ params: { year: String(edition.year) }, props: { edition } }));
@@ -40,12 +43,9 @@ const isFuture = edition.date! >= today;
 const timed = edition.sessions.filter((s) => s.start && s.track);
 const hasAgenda = timed.length === edition.sessions.length && timed.length > 0;
 const trackOrder = edition.tracks ?? [];
-const ordered = [...edition.sessions].sort(
-  (a, b) =>
-    (a.start ?? '').localeCompare(b.start ?? '') ||
-    trackOrder.indexOf(a.track ?? '') - trackOrder.indexOf(b.track ?? '') ||
-    a.title.localeCompare(b.title),
-);
+const ordered = orderedSessions(edition);
+// The grid needs an end time and a known track for every session.
+const hasGrid = hasAgenda && trackOrder.length > 1 && ordered.every((s) => s.end && trackOrder.includes(s.track!));
 const hasAbstracts = edition.sessions.some((s) => s.description);
 const agendaHint = [
   trackOrder.length > 0 ? 'Filter by track' : '',
@@ -54,16 +54,7 @@ const agendaHint = [
   .filter(Boolean)
   .join(' and ');
 
-// One anchor per session, so a talk can be linked and cited: /devfest/2026/#talk-title.
-const usedIds = new Set<string>();
-const sessionId = new Map<Session, string>();
-for (const s of ordered) {
-  const base = slugify(s.title) || 'session';
-  let id = base;
-  for (let n = 2; usedIds.has(id); n += 1) id = `${base}-${n}`;
-  usedIds.add(id);
-  sessionId.set(s, id);
-}
+const sessionId = sessionIds(edition);
 const sessionsBy = (name: string) => ordered.filter((s) => s.speakers.includes(name));
 const crumbs = [
   { label: 'Home', href: '/' },
@@ -167,7 +158,8 @@ const jsonLd = {
   title={edition.name}
   description={description}
   jsonLd={[jsonLd, breadcrumbNode(crumbs, editionPath(edition))]}
-  image={editionPhotos[0]?.src}
+  image={`/og/devfest/${edition.year}.png`}
+  imageAlt={`${edition.name}, ${formatDateEn(edition.date!)}`}
   ogType="article"
 >
   <article>
@@ -322,9 +314,19 @@ const jsonLd = {
       edition.sessions.length > 0 && (
         <section class="section" aria-labelledby="prog" data-agenda>
           <div class="wrap">
+            {hasGrid && (
+              <div class="glance">
+                <h2 id="prog">Agenda</h2>
+                <AgendaGrid sessions={ordered} tracks={trackOrder} ids={sessionId} schedule={edition.schedule} />
+              </div>
+            )}
             <div class="prog-head">
               <div>
-                <h2 id="prog">{hasAgenda ? 'Agenda' : 'Sessions'}</h2>
+                {hasGrid ? (
+                  <p class="list-title">All sessions</p>
+                ) : (
+                  <h2 id="prog">{hasAgenda ? 'Agenda' : 'Sessions'}</h2>
+                )}
                 {agendaHint && <p class="muted sub">{agendaHint}.</p>}
               </div>
 
@@ -357,18 +359,21 @@ const jsonLd = {
                   >
                     <div class="time-col">
                       {time && <span class="time mono">{time}</span>}
-                      {s.track && <span class="track-pill mobile-only mono">{s.track}</span>}
+                      {s.track && <span class="track-pill">{s.track}</span>}
                     </div>
                     <div class="main">
-                      {s.track && <span class="track-pill desktop-only mono">{s.track}</span>}
                       <h3>
                         <span lang={titleLang}>{s.title}</span>{' '}
                         <a class="anchor" href={`#${sessionId.get(s)}`} aria-label={`Link to this session: ${s.title}`}>
                           #
                         </a>
                       </h3>
-                      {s.speakers.length > 0 && <p class="by">{listText(s.speakers)}</p>}
-                      {langs && <p class="lang mono">Language: {langs}</p>}
+                      {(s.speakers.length > 0 || langs) && (
+                        <p class="by">
+                          {s.speakers.length > 0 && <span>{listText(s.speakers)}</span>}
+                          {langs && <span class="lang">{langs}</span>}
+                        </p>
+                      )}
                       {s.description && (
                         <details>
                           <summary>Abstract</summary>
@@ -411,7 +416,9 @@ const jsonLd = {
           <div class="wrap">
             <h2 id="who">Speakers ({people.length})</h2>
             <ul class="speaker-grid">
-              {people.map((p) => (
+              {people.map((p) => {
+                const record = speakerRecord(p.name);
+                return (
                 <li class="speaker-card">
                   <div class="avatar mono" aria-hidden="true">
                     {initialsOf(p.name)}
@@ -426,12 +433,18 @@ const jsonLd = {
                     ))}
                     {p.links?.linkedin && (
                       <a href={p.links.linkedin} rel="noopener">
-                        LinkedIn
+                        LinkedIn<span class="sr-only"> profile of {p.name}</span>
+                      </a>
+                    )}
+                    {record && record.appearances.length > 1 && (
+                      <a href={speakerPath(record)}>
+                        All {record.appearances.length} appearances<span class="sr-only"> by {p.name}</span>
                       </a>
                     )}
                   </div>
                 </li>
-              ))}
+                );
+              })}
             </ul>
           </div>
         </section>
@@ -604,9 +617,27 @@ const jsonLd = {
     min-height: 2.75rem;
   }
   .lang {
-    margin-top: 0.2rem;
     font-size: var(--text-xs);
-    color: var(--muted);
+  }
+  .by .lang:not(:first-child) {
+    margin-left: 0.75rem;
+    padding-left: 0.75rem;
+    border-left: 1px solid var(--line);
+  }
+  .glance h2 {
+    margin-bottom: 0.75rem;
+  }
+  .list-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+  }
+  @media (max-width: 56rem) {
+    /* The grid is hidden here, so "Agenda" already names the list. */
+    .list-title {
+      display: none;
+    }
   }
   .after {
     border-bottom: 0;
@@ -768,7 +799,7 @@ const jsonLd = {
     display: grid;
     grid-template-columns: 7rem 1fr;
     gap: 0.75rem 1.5rem;
-    padding: 1.15rem 1.25rem;
+    padding: 0.95rem 1.25rem;
     min-width: 0;
   }
   .sessions li > div {
@@ -787,10 +818,9 @@ const jsonLd = {
     border-left: 4px solid var(--c);
   }
   .time-col {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
+    display: grid;
+    justify-items: start;
+    gap: 0.4rem;
     align-self: start;
     padding-top: 0.15rem;
   }
@@ -807,11 +837,6 @@ const jsonLd = {
     color: var(--ink);
     font-size: var(--text-xs);
     font-weight: 600;
-    margin-bottom: 0.35rem;
-  }
-  .mobile-only {
-    display: none;
-    margin-bottom: 0;
   }
   .sessions h3 {
     font-size: 1rem;
@@ -918,6 +943,10 @@ const jsonLd = {
     overflow-wrap: anywhere;
   }
   .sp-info a {
+    display: flex;
+    align-items: center;
+    /* Minimum target height of WCAG 2.2. */
+    min-height: 1.5rem;
     font-size: var(--text-xs);
     font-weight: 600;
     text-decoration: none;
@@ -942,11 +971,11 @@ const jsonLd = {
       gap: 0.45rem;
       padding: 0.95rem 1rem;
     }
-    .desktop-only {
-      display: none;
-    }
-    .mobile-only {
-      display: inline-block;
+    .time-col {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0;
     }
     .speaker-grid {
       grid-template-columns: 1fr;

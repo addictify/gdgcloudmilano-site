@@ -12,8 +12,10 @@ interface Props {
   description?: string;
   /** One JSON-LD object or several; each becomes its own script tag. */
   jsonLd?: JsonLdObject | JsonLdObject[];
-  /** Root-relative or absolute URL for og:image and twitter:image. Defaults to /og-image.png. */
+  /** Root-relative URL of a 1200x630 PNG for og:image and twitter:image. Defaults to /og-image.png. */
   image?: string;
+  /** Alt text for `image`. Defaults to the page title. */
+  imageAlt?: string;
   ogType?: 'website' | 'article';
   /** Adds robots noindex and omits the canonical link. */
   noindex?: boolean;
@@ -23,11 +25,13 @@ interface Props {
   alternates?: { hreflang: string; href: string }[];
 }
 
-const { title, description = community.tagline, jsonLd, image, ogType = 'website', noindex = false, lang = 'en', alternates = [] } = Astro.props;
+const { title, description = community.tagline, jsonLd, image, imageAlt, ogType = 'website', noindex = false, lang = 'en', alternates = [] } = Astro.props;
 const fullTitle = Astro.url.pathname === '/' ? `${community.name} | Google Cloud developer community in Milan` : `${title} | ${community.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image ?? '/og-image.png', Astro.site);
-const isDefaultImage = !image;
+const ogAlt = image
+  ? (imageAlt ?? title)
+  : 'GDG Cloud Milano logo with the Castello Sforzesco, the Duomo and the Milan skyline';
 const here = Astro.url.pathname;
 
 // JSON-LD: `<` is escaped so a title containing "</script>" cannot close the tag early.
@@ -72,6 +76,7 @@ const devfestSite = devfestSiteEdition
 const nav = [
   { href: '/events/', label: 'Events' },
   { href: '/devfest/', label: 'DevFest' },
+  { href: '/talks/', label: 'Talks' },
   { href: '/photos/', label: 'Photos' },
   { href: '/about/', label: 'About' },
 ];
@@ -116,18 +121,10 @@ const year = new Date().getFullYear();
     {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={new URL(a.href, Astro.site)} />)}
     <meta property="og:locale" content={lang === 'it' ? 'it_IT' : 'en_US'} />
     <meta property="og:image" content={ogImage} />
-    {
-      isDefaultImage && (
-        <>
-          <meta property="og:image:width" content="1200" />
-          <meta property="og:image:height" content="630" />
-          <meta
-            property="og:image:alt"
-            content="GDG Cloud Milano logo with the Castello Sforzesco, the Duomo and the Milan skyline"
-          />
-        </>
-      )
-    }
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content={ogImage} />
     <meta name="theme-color" content="#2f3540" />
@@ -195,6 +192,7 @@ const year = new Date().getFullYear();
                   <li><a href="/" aria-current={here === '/' ? 'page' : undefined}>Home</a></li>
                   <li><a href="/events/" aria-current={isCurrent('/events/') ? 'page' : undefined}>Events</a></li>
                   <li><a href="/devfest/" aria-current={isCurrent('/devfest/') ? 'page' : undefined}>DevFest Milano</a></li>
+                  <li><a href="/talks/" aria-current={isCurrent('/talks/') ? 'page' : undefined}>Talks and speakers</a></li>
                   <li><a href="/photos/" aria-current={isCurrent('/photos/') ? 'page' : undefined}>Photos</a></li>
                   <li><a href="/about/" aria-current={isCurrent('/about/') ? 'page' : undefined}>About</a></li>
                   <li><a href="/faq/" aria-current={isCurrent('/faq/') ? 'page' : undefined}>FAQ</a></li>
@@ -243,6 +241,7 @@ const year = new Date().getFullYear();
           <ul>
             <li><a href="/events/">Events</a></li>
             <li><a href="/devfest/">DevFest Milano</a></li>
+            <li><a href="/talks/">Talks and speakers</a></li>
             <li><a href="/photos/">Photos</a></li>
             <li><a href="/about/">About</a></li>
             <li><a href="/faq/">FAQ</a></li>

@@ -327,8 +327,23 @@ A ruled ledger of events. One bordered container (0.85rem corners); each row is 
 ### Timeline (signature component)
 Every event since 2018 on one sheet. On desktop it is a matrix: one ruled row per year, twelve month columns, a total at the right, with each event a mark placed in its month. Empty months show a faint dot; a year with no events stays visible as a mist row reading "No events recorded". Hovering or focusing a mark scales it (1.38×) and updates the caption bar below with date, title, venue and a "Details" button. Marks enter with a staggered pop (0.4s each, 23ms apart) the first time the matrix is seen. Filter chips above hide and show marks by type and update the yearly totals. Under 48rem the matrix is replaced by a year accordion: year, a row of mini marks, a count, and the events as rows.
 
+### Speaker matrix
+The timeline's grammar applied to people, on `/talks/`: one ruled row per speaker with three or more appearances, one column per year, each appearance a mark linking to its event. Marks sit in 1.5rem targets. Under 48rem the name moves above its row and years shorten to two digits.
+
+### Speaker directory
+A ruled ledger, A to Z by first name, with a sticky letter on the left: name and role, then each talk with its mark, title and event. The topic chips carry a count. On phones the list starts folded after two letters, with a Quiet button to show the rest.
+
+### Agenda grid
+The DevFest day at a glance: a column per track (swatch and name), a row per time slot, each session a bordered Paper cell with 0.5rem corners that jumps to its entry in the session list. Breaks are full-width Mist rows. Shown above 56rem only; phones get the list.
+
+### Topic list
+Ruled two-column list on Mist (home page): topic name at weight 600, count at the right in tabular numerals. Each row opens `/talks/` filtered.
+
+### Share cards
+1200×630 pictures for link previews, drawn at build time in the same system: Graphite with the dot grid, the wordmark on its white chip, the event kind with its mark, the title in Inter 700, and up to three facts under a hairline.
+
 ### KPI strip
-Four ruled cells directly under the hero. Each has a Figure number and a Label-size description that states what was counted and as of when. One number, the latest DevFest registration count, is set in GDG Red.
+Four ruled cells directly under the hero. Each has a Figure number and a Label-size description that states what was counted and as of when. One number, the latest DevFest registration count, is set in GDG Red. A cell whose figure has a page behind it is a link to that page, with its description underlined.
 
 ### Cards and panels
 - **Pillar card** ("Get involved"): Paper, Rule border, 3px top edge in a GDG color, 1.5rem padding, title, short text and a text call to action in the matching ink color. Lifts 2px with a soft shadow on hover.

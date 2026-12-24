@@ -297,64 +297,8 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
 </script>
 
 <style>
-  .filter-bar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--line);
-    padding-block: 1rem;
-  }
-  .filter-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem 1.25rem;
-  }
   .filter-rail .mark {
     --size: 0.55rem;
-  }
-  .sr-only {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .search-box input {
-    width: 18rem;
-    max-width: 100%;
-    min-height: 2.35rem;
-    padding: 0.45rem 0.85rem;
-    border-radius: var(--radius-control);
-    /* At least 3:1 against the white field and the grey bar. */
-    border: 1px solid var(--control-line);
-    background: var(--paper);
-    color: var(--ink);
-    font: 400 var(--text-sm)/1.2 var(--body);
-  }
-  .search-box input:focus {
-    outline: 2px solid var(--blue-600);
-    outline-offset: 1px;
-  }
-
-  .result-line {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.25rem 1rem;
-    font-weight: 600;
-  }
-  .result-line[hidden] {
-    display: none;
-  }
-  .clear-btn {
-    min-height: 2.75rem;
-    padding: 0.25rem 0.35rem;
-    border: 0;
-    background: none;
-    color: var(--blue-600);
-    font: 600 var(--text-sm)/1.2 var(--body);
-    text-decoration: underline;
-    cursor: pointer;
   }
   .archive {
     padding-block: clamp(1.75rem, 4vw, 3.25rem);
@@ -444,34 +388,11 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     color: var(--muted);
     font-size: var(--text-sm);
   }
-  .empty-msg[hidden] {
-    display: none;
-  }
-  .empty-msg p + p {
-    margin-top: 0.35rem;
-  }
   .up-empty {
     font-size: var(--text-sm);
     color: var(--muted);
   }
-  .empty-msg {
-    padding: 2rem;
-    text-align: center;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-panel);
-    color: var(--muted);
-    max-width: none;
-  }
-
   @media (max-width: 48rem) {
-    .filter-inner {
-      flex-direction: column;
-      align-items: stretch;
-    }
-    .search-box,
-    .search-box input {
-      width: 100%;
-    }
     .year-block {
       grid-template-columns: 1fr;
     }

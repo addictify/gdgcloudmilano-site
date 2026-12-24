@@ -31,6 +31,7 @@ import {
   photosOf,
   photoCount,
 } from '../lib/data';
+import { topicCounts, allSpeakers } from '../lib/talks';
 
 // The next thing to register for: an event or a DevFest edition, whichever comes first.
 const nextItem = upcomingItems[0] ?? null;
@@ -122,7 +123,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
           <span class="label-mobile">Milan, since {FOUNDED_YEAR}</span>
         </span>
 
-        <h1>The Google Cloud developer community in Milan</h1>
+        <h1>The Google&nbsp;Cloud <span class="keep">developer community</span> in&nbsp;Milan</h1>
 
         <p class="hero-sub">
           Free evening meetups, hands-on workshops and the annual DevFest Milano for developers, cloud and data
@@ -149,6 +150,12 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
           }
         </div>
         {next && <p class="hero-hint">Registration on gdg.community.dev is required to attend.</p>}
+        {!next && lastItem && (
+          <p class="next-last">
+            No event is scheduled right now. The latest was <a href={lastItem.href}>{lastItem.title}</a>,{' '}
+            {formatDateEn(lastItem.date)}. We ran {lastYearCount} events in {lastYear}.
+          </p>
+        )}
       </div>
 
       {
@@ -190,16 +197,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
             <p class="next-hint">Registration on gdg.community.dev is required to attend.</p>
           </aside>
         ) : (
-          <div class="next-empty-wrap">
-            <p class="next-empty mono">No event is scheduled right now.</p>
-            {lastItem && (
-              <p class="next-last">
-                Latest: <a href={lastItem.href}>{lastItem.title}</a>, {formatDateEn(lastItem.date)}. We ran{' '}
-                {lastYearCount} events in {lastYear}.
-              </p>
-            )}
-            <StayInTouch tone="dark" id="stay-hero" />
-          </div>
+          <StayInTouch tone="dark" id="stay-hero" />
         )
       }
     </div>
@@ -207,26 +205,24 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
 
   <section class="kpi-strip" aria-label="Community numbers">
     <div class="wrap kpi-grid">
-      <div class="kpi-cell">
+      <a class="kpi-cell" href="/events/">
         <strong class="mono">{events}</strong>
         <span class="kpi-desc">events organized or co-organized since {FOUNDED_YEAR}</span>
-      </div>
-      <div class="kpi-cell">
+      </a>
+      <a class="kpi-cell" href="/talks/">
         <strong class="mono">{speakers}</strong>
         <span class="kpi-desc">speakers on our stages</span>
-      </div>
+      </a>
       <div class="kpi-cell">
         <strong class="mono">{members.meetupLabel}</strong>
         <span class="kpi-desc">members on Meetup, and {members.gdgLabel} on the GDG platform (as of {members.asOf})</span>
       </div>
       {
         kpiEdition && (
-          <div class="kpi-cell">
+          <a class="kpi-cell" href={editionPath(kpiEdition)}>
             <strong class="mono kpi-peak">{kpiEdition.rsvp}</strong>
-            <span class="kpi-desc">
-              {`registered for DevFest ${kpiEdition.year}`}
-            </span>
-          </div>
+            <span class="kpi-desc">{`registered for DevFest ${kpiEdition.year}`}</span>
+          </a>
         )
       }
     </div>
@@ -241,6 +237,32 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
         <h2 id="history-title">Every event since {FOUNDED_YEAR}</h2>
       </div>
       <Timeline />
+    </div>
+  </section>
+
+  <!-- What the talks are about: each topic opens the filtered list on /talks/ -->
+  <section class="section topics-band" aria-labelledby="topics-title">
+    <div class="wrap topics-grid">
+      <div class="topics-intro">
+        <h2 id="topics-title">What we talk about</h2>
+        <p class="muted">Talks at our meetups and at DevFest Milano, by topic. A talk can count in more than one.</p>
+        <a class="btn btn--quiet" href="/talks/">See all {allSpeakers.length} speakers</a>
+      </div>
+      <ul class="topics">
+        {
+          topicCounts.map((t) => (
+            <li>
+              <a href={`/talks/?topic=${t.id}`}>
+                <span>{t.label}</span>
+                <span class="mono topic-count">
+                  {t.count}
+                  <span class="sr-only"> {t.count === 1 ? 'talk' : 'talks'}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -363,7 +385,7 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     display: grid;
     grid-template-columns: 7fr 5fr;
     gap: 3rem;
-    align-items: end;
+    align-items: center;
     padding-block: 4.25rem;
   }
   .hero-inner > *,
@@ -399,13 +421,12 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     font-size: var(--text-sm);
     font-weight: 600;
   }
-  .next-empty-wrap {
-    display: grid;
-    gap: 0.6rem;
-    min-width: 0;
-  }
   .label-mobile {
     display: none;
+  }
+  /* Stays on one line where it fits, and still wraps on the narrowest phones. */
+  .keep {
+    display: inline-block;
   }
   .hero-sub {
     color: var(--graphite-muted);
@@ -485,14 +506,13 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     font-size: var(--text-xs);
     color: var(--graphite-muted);
   }
-  .next-empty {
-    font-size: var(--text-sm);
-    color: var(--graphite-muted);
-  }
   .next-last {
+    margin-top: 0.35rem;
+    padding-top: 1.15rem;
+    border-top: 1px solid var(--graphite-border);
     font-size: var(--text-sm);
     line-height: 1.5;
-    color: var(--graphite-ink);
+    color: var(--graphite-muted);
   }
   .next-last a {
     color: #ffffff;
@@ -510,7 +530,10 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
   }
   .kpi-cell {
     display: grid;
-    gap: 0.25rem;
+    align-content: start;
+    gap: 0.35rem;
+    color: var(--ink);
+    text-decoration: none;
     padding: 1.75rem 1.25rem;
     min-width: 0;
     overflow-wrap: break-word;
@@ -532,6 +555,17 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
   .kpi-peak {
     color: var(--red);
   }
+  a.kpi-cell .kpi-desc {
+    text-decoration: underline;
+    text-decoration-color: var(--control-line);
+  }
+  a.kpi-cell:hover .kpi-desc {
+    color: var(--blue-ink);
+    text-decoration-color: currentColor;
+  }
+  a.kpi-cell:focus-visible {
+    outline-offset: -3px;
+  }
   .kpi-desc {
     font-size: var(--text-xs);
     color: var(--muted);
@@ -543,6 +577,54 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
   }
   .sec-head h2 {
     margin-top: 0.35rem;
+  }
+
+  /* Topics */
+  .topics-band {
+    background: var(--surface);
+  }
+  .topics-grid {
+    display: grid;
+    grid-template-columns: 4fr 8fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+  .topics-grid > * {
+    min-width: 0;
+  }
+  .topics-intro {
+    display: grid;
+    gap: 0.9rem;
+    justify-items: start;
+  }
+  .topics-intro p {
+    font-size: var(--text-sm);
+  }
+  .topics {
+    columns: 2;
+    column-gap: 2.5rem;
+  }
+  .topics li {
+    break-inside: avoid;
+    border-bottom: 1px solid var(--line);
+  }
+  .topics a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.7rem;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .topics a:hover {
+    color: var(--blue-ink);
+    text-decoration: underline;
+  }
+  .topic-count {
+    font-weight: 500;
+    color: var(--muted);
   }
 
   /* DevFest Showcase Band */
@@ -782,6 +864,8 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
     }
     .kpi-cell:nth-child(odd) {
       padding-left: 0;
+    }
+    .kpi-cell + .kpi-cell:nth-child(odd) {
       border-left: 0;
     }
     .kpi-cell:nth-child(even) {
@@ -796,10 +880,14 @@ const mosaic = [5, 6, 9, 2, 0].map((i) => generic[i]).filter(Boolean);
       font-size: 1.55rem;
     }
 
+    .topics-grid,
     .df-grid,
     .eco-grid {
       grid-template-columns: 1fr;
       gap: 1.5rem;
+    }
+    .topics {
+      columns: 1;
     }
     .df-list a {
       flex-direction: column;

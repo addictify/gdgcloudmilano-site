@@ -24,7 +24,14 @@ Tutti i contenuti vengono da `data/`:
 
 Per aggiungere un evento: modifica `EXTRA_EVENTS` in `scripts/build-data.py` (o aggiorna l'export Meetup in `data/raw/`), poi `npm run data`.
 
+`/talks/` si genera dagli stessi dati (`src/lib/talks.ts`), solo per eventi passati. Due cose si aggiornano a mano:
+
+- `SPEAKER_ALIAS` in `src/lib/data.ts`: la stessa persona scritta in modi diversi in Meetup e Sessionize, così viene contata una volta sola.
+- `TOPICS` in `src/lib/talks.ts`: gli argomenti e le parole che li identificano. Il confronto usa solo il titolo e i tag di Sessionize, non le descrizioni.
+
 Per aggiungere un'edizione di DevFest: aggiorna `data/raw/sessionize-devfest-milano.json` e la lista `editions` in `build_devfest()`.
+
+La griglia oraria in cima all'agenda compare da sola quando ogni sessione ha inizio, fine e track (oggi 2025 e 2026). Le pause vengono dal campo `schedule`.
 
 ## Iscrizioni
 
@@ -46,6 +53,7 @@ Configurazione:
 - `vercel.json` contiene anche i redirect dai vecchi URL italiani (`/eventi/…`, `/chi-siamo/`) verso quelli nuovi in un solo salto.
 - `middleware.ts` (Routing Middleware di Vercel, nella radice) serve `/cli.txt` a chi apre la home con `curl`, `wget` o HTTPie. Una rewrite in `vercel.json` non basta, perché `index.html` ha la precedenza. Si verifica solo su un deploy Vercel: `curl -i https://<anteprima>/`.
 - Pagine e file generati dai dati a ogni build: `/faq/` e `/it/` (testi in `src/lib/faq.ts`), `/llms.txt` e `/cli.txt` (`src/lib/text.ts`), `/events.ics` (ultimi dodici mesi più eventi futuri). I dati strutturati condivisi (Organization, WebSite, FAQPage, BreadcrumbList) sono in `src/lib/seo.ts`.
+- Card per i social: `src/pages/og/[...card].png.ts` disegna a ogni build un PNG 1200×630 per ogni evento, ogni edizione di DevFest e `/talks/` (layout in `src/lib/og.ts`, con `satori` e `sharp`; i file woff arrivano da `@fontsource/inter`). Non c'è niente da esportare a mano. I tre pacchetti servono al build, quindi stanno in `dependencies`; non entrano nella funzione serverless perché li importa solo una route prerenderizzata.
 - `public/robots.txt` ammette motori di ricerca, assistenti AI e crawler di addestramento AI (scelta di dicembre 2026) ed esclude solo `/api/`. Per escludere l'addestramento cambia `Allow` in `Disallow` nel terzo gruppo.
 
 ## Form di candidatura
