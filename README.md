@@ -26,7 +26,7 @@ Per aggiungere un evento: modifica `EXTRA_EVENTS` in `scripts/build-data.py` (o 
 
 `/talks/` si genera dagli stessi dati (`src/lib/talks.ts`), solo per eventi passati. Due cose si aggiornano a mano:
 
-- `SPEAKER_ALIAS` in `src/lib/data.ts`: la stessa persona scritta in modi diversi in Meetup e Sessionize, così viene contata una volta sola.
+- Nomi degli speaker: gli speaker sono contati per nome, quindi la stessa persona va scritta sempre nello stesso modo. Se Meetup e Sessionize la scrivono diversamente, correggi il nome in `data/` e in `scripts/build-data.py`.
 - `TOPICS` in `src/lib/talks.ts`: gli argomenti e le parole che li identificano. Il confronto usa solo il titolo e i tag di Sessionize, non le descrizioni.
 
 Per aggiungere un'edizione di DevFest: aggiorna `data/raw/sessionize-devfest-milano.json` e la lista `editions` in `build_devfest()`.

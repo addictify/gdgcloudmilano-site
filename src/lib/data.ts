@@ -388,12 +388,8 @@ export function timelineItems(): TimelineItem[] {
 
 // ---- speakers --------------------------------------------------------------
 
-/** The same person under different spellings in the Meetup and Sessionize exports, so each is counted once. */
-const SPEAKER_ALIAS: Record<string, string> = {
-  'Giovanna Galleno': 'Giovanna Galleno Malaga',
-  'Giovanna Reggina Galleno Malaga': 'Giovanna Galleno Malaga',
-};
-export const speakerName = (name: string) => SPEAKER_ALIAS[name.trim()] ?? name.trim();
+/** The key a speaker is counted by. One person needs one spelling: correct it in data/ and scripts/build-data.py. */
+export const speakerName = (name: string) => name.trim();
 
 /** Sessions by start time, then in the edition's track order. */
 export function orderedSessions(ed: Edition): Session[] {
