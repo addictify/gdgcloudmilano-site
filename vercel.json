@@ -7,7 +7,9 @@
     { "source": "/eventi/:slug", "destination": "/events/:slug/", "permanent": true },
     { "source": "/eventi/:slug/", "destination": "/events/:slug/", "permanent": true },
     { "source": "/chi-siamo", "destination": "/about/", "permanent": true },
-    { "source": "/chi-siamo/", "destination": "/about/", "permanent": true }
+    { "source": "/chi-siamo/", "destination": "/about/", "permanent": true },
+    { "source": "/events/2025-07-03-feedback-directed-cross-layer-optimization-of-cloud-based-fu", "destination": "/events/", "permanent": true },
+    { "source": "/events/2025-07-03-feedback-directed-cross-layer-optimization-of-cloud-based-fu/", "destination": "/events/", "permanent": true }
   ],
   "headers": [
     {

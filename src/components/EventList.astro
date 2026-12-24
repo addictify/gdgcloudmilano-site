@@ -9,6 +9,7 @@ import {
   KIND_LABEL_EN,
   type CommunityEvent,
 } from '../lib/data';
+import { wordIndex } from '../lib/search';
 
 interface Props {
   events: CommunityEvent[];
@@ -29,7 +30,7 @@ const detailOf = (e: CommunityEvent) => {
     events.map((e) => {
       const group = groupOf(e.kind, e.format);
       const upcoming = isUpcoming(e);
-      const searchStr = [
+      const searchStr = wordIndex(
         e.title,
         e.date,
         e.venue?.name,
@@ -39,10 +40,7 @@ const detailOf = (e: CommunityEvent) => {
         KIND_LABEL_EN[e.kind],
         searchWords(e.summary),
         searchWords(e.description),
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
+      );
 
       return (
         <li data-event-item data-group={group} data-search={searchStr}>

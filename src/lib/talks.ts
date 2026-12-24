@@ -1,6 +1,8 @@
 // The record of who spoke, built from data/events.json and data/devfest.json for /talks/, the home page
-// and the event pages. A "talk" is one DevFest session, or one event with named speakers (for those the
-// data holds a title for the event, not for each speaker).
+// and the event pages. A "talk" is one DevFest session or one talk at another event: the one the announcement
+// credits to the speaker (`talk` in the data), or the event itself when it has a single title.
+import topicsJson from '../../data/topics.json';
+import { wordIndex } from './search';
 import {
   pastEvents,
   pastEditions,
@@ -20,13 +22,13 @@ export interface Topic {
   label: string;
 }
 
-// Matched against the title and the speaker's own Sessionize tags only. Descriptions mention too many
-// products in passing to say what a talk is about.
+// Topics are filed by hand in data/topics.json, by talk title. The expressions only guess for a talk that is not in
+// the file yet, from its title and Sessionize tags; the build then asks to file it.
 const TOPICS: (Topic & { re: RegExp })[] = [
   { id: 'agents', label: 'AI agents', re: /\bagent(s|ic|ico|i)?\b|\bmcp\b|\badk\b|minions ai|vibe ?coding/i },
   {
-    id: 'gemini',
-    label: 'Gemini and LLMs',
+    id: 'genai',
+    label: 'Generative AI',
     re: /gemini|gemma|\bllms?\b|\brag\b|\bgen(erative)? ?ai\b|langchain|ui generativa|fine-tune/i,
   },
   {
@@ -67,7 +69,7 @@ export interface Talk {
   /** Names as counted, see speakerName(). */
   speakers: string[];
   topics: string[];
-  /** Lower-case words for the search on /talks/. */
+  /** Words for the search on /talks/, see search.ts. */
   search: string;
 }
 
@@ -89,22 +91,33 @@ export interface SpeakerRecord {
   appearances: Appearance[];
 }
 
-const topicsOf = (text: string) => TOPICS.filter((t) => t.re.test(text)).map((t) => t.id);
+const filed = topicsJson as Record<string, string[]>;
+const knownTopics = new Set(TOPICS.map((t) => t.id));
+for (const [title, ids] of Object.entries(filed)) {
+  for (const id of ids) if (!knownTopics.has(id)) throw new Error(`data/topics.json: "${title}" has the unknown topic "${id}"`);
+}
+const topicsOf = (title: string, tags = '') =>
+  filed[title] ?? TOPICS.filter((t) => t.re.test(`${title} ${tags}`)).map((t) => t.id);
 const clean = (names: string[]) => [...new Set(names.map(speakerName))];
 
-const eventTalks: Talk[] = pastEvents
-  .filter((e) => e.speakers.length > 0)
-  .map((e) => ({
-    title: e.title,
+const eventTalks: Talk[] = pastEvents.flatMap((e) =>
+  // One talk per title, with everyone credited with it.
+  [...new Set(e.speakers.map((s) => s.talk ?? e.title))].map((title) => ({
+    title,
     href: eventPath(e),
     date: e.date,
     year: Number(e.date.slice(0, 4)),
     group: groupOf(e.kind, e.format),
     context: [KIND_LABEL_EN[e.kind] ?? e.kind, e.venue?.name].filter(Boolean).join(', '),
-    speakers: clean(e.speakers.map((s) => s.name)),
-    topics: topicsOf(e.title),
-    search: `${e.title} ${e.venue?.name ?? ''} ${searchWords(e.summary)} ${searchWords(e.description)}`.toLowerCase(),
-  }));
+    speakers: clean(e.speakers.filter((s) => (s.talk ?? e.title) === title).map((s) => s.name)),
+    topics: topicsOf(title),
+    // The announcement covers the whole evening, so it is searched only when the evening was one talk.
+    search:
+      title === e.title
+        ? wordIndex(title, e.venue?.name, searchWords(e.summary), searchWords(e.description))
+        : wordIndex(title, e.title, e.venue?.name),
+  })),
+);
 
 const sessionTalks: Talk[] = pastEditions.flatMap((ed) => {
   const ids = sessionIds(ed);
@@ -114,12 +127,12 @@ const sessionTalks: Talk[] = pastEditions.flatMap((ed) => {
       title: s.title,
       href: `${editionPath(ed)}#${ids.get(s)}`,
       date: ed.date!,
-      year: Number(ed.date!.slice(0, 4)),
+      year: ed.year,
       group: 'devfest' as const,
       context: ed.name,
       speakers: clean(s.speakers),
-      topics: topicsOf(`${s.title} ${tags}`),
-      search: `${s.title} ${ed.name} ${tags} ${searchWords(s.description)}`.toLowerCase(),
+      topics: topicsOf(s.title, tags),
+      search: wordIndex(s.title, ed.name, tags, searchWords(s.description)),
     };
   });
 });
@@ -129,14 +142,23 @@ export const allTalks: Talk[] = [...eventTalks, ...sessionTalks]
   .filter((t) => t.speakers.length > 0)
   .sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 
+const titles = new Set(allTalks.map((t) => t.title));
+const unfiled = [...titles].filter((t) => !(t in filed));
+if (unfiled.length) console.warn(`[talks] Topics are a guess until filed in data/topics.json: ${unfiled.join(' | ')}`);
+const orphans = Object.keys(filed).filter((t) => !titles.has(t));
+if (orphans.length) console.warn(`[talks] data/topics.json has titles of no past talk: ${orphans.join(' | ')}`);
+
 export const sessionCount = sessionTalks.length;
-export const eventsWithSpeakers = eventTalks.length;
+export const eventsWithSpeakers = pastEvents.filter((e) => e.speakers.length > 0).length;
+/** Meetups whose announcement names no speaker: people are missing from the record. */
+export const meetupsWithoutSpeakers = pastEvents.filter((e) => e.kind === 'meetup' && e.speakers.length === 0);
 
 function buildSpeakers(): SpeakerRecord[] {
   // Newest first, so the first role found is the latest one.
   const sources = [
     ...pastEvents.map((e) => ({
       date: e.date,
+      year: Number(e.date.slice(0, 4)),
       group: groupOf(e.kind, e.format),
       label: e.title,
       href: eventPath(e),
@@ -144,6 +166,8 @@ function buildSpeakers(): SpeakerRecord[] {
     })),
     ...pastEditions.map((ed) => ({
       date: ed.date!,
+      // The edition's year, as in its name: the 2022 edition was held in January 2023.
+      year: ed.year,
       group: 'devfest' as const,
       label: ed.name,
       href: editionPath(ed),
@@ -157,14 +181,11 @@ function buildSpeakers(): SpeakerRecord[] {
       const name = speakerName(person.name);
       const rec = map.get(name) ?? { id: slugify(name), name, talks: [], appearances: [] };
       if (!rec.role && person.role?.trim()) rec.role = person.role.trim();
-      if (!rec.appearances.some((a) => a.href === src.href)) {
-        rec.appearances.push({
-          date: src.date,
-          year: Number(src.date.slice(0, 4)),
-          group: src.group,
-          label: src.label,
-          href: src.href,
-        });
+      if (!rec.appearances.some((a) => a.date === src.date && a.label === src.label)) {
+        // Straight to the person's own session at a DevFest, to the event page otherwise.
+        const own = allTalks.find((t) => t.href.startsWith(src.href) && t.speakers.includes(name));
+        const { date, year, group, label } = src;
+        rec.appearances.push({ date, year, group, label, href: own?.href ?? src.href });
       }
       map.set(name, rec);
     }

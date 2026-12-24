@@ -43,7 +43,7 @@ Confirmed functionality:
 
 - Home with the next event or DevFest edition, community figures, an interactive timeline of every event, DevFest Milano history, photos, hosts and partners.
 - Event archive (`/events/`) and a page per event; DevFest Milano index and a page per edition with sessions and speakers.
-- Talks and speakers (`/talks/`): everyone who spoke at a past event, with their talks, search and topic filters.
+- Talks and speakers (`/talks/`): every speaker on record at a past event, with their own talks, search and topic filters. Meetups whose announcement names no speaker are listed as gaps.
 - Photo gallery with lightbox (`/photos/`).
 - A share card (1200×630 PNG) for every event, every edition and `/talks/`, drawn from the data at build time.
 - About, FAQ in English (`/faq/`) and Italian (`/it/`), privacy page.

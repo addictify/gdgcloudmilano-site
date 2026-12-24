@@ -22,12 +22,16 @@ Tutti i contenuti vengono da `data/`:
 - `events.json` e `devfest.json`: generati da `scripts/build-data.py` a partire da `data/raw/` (export di Meetup e Sessionize). I dati curati a mano (speaker dei meetup, agenda DevFest 2022 e 2023, metadati delle edizioni) stanno nello script, non nei JSON.
 - Le note interne sono nel campo `todo` e non vengono mai mostrate. Sul sito compaiono solo `note` (eventi) e `publicNote` (edizioni DevFest).
 
+Un evento annunciato ma mai tenuto va in `NOT_HELD_MEETUP_IDS`, nello stesso script: Meetup lo segna comunque come passato.
+
 Per aggiungere un evento: modifica `EXTRA_EVENTS` in `scripts/build-data.py` (o aggiorna l'export Meetup in `data/raw/`), poi `npm run data`.
 
 `/talks/` si genera dagli stessi dati (`src/lib/talks.ts`), solo per eventi passati. Due cose si aggiornano a mano:
 
 - Nomi degli speaker: gli speaker sono contati per nome, quindi la stessa persona va scritta sempre nello stesso modo. Se Meetup e Sessionize la scrivono diversamente, correggi il nome in `data/` e in `scripts/build-data.py`.
-- `TOPICS` in `src/lib/talks.ts`: gli argomenti e le parole che li identificano. Il confronto usa solo il titolo e i tag di Sessionize, non le descrizioni.
+- `data/topics.json`: gli argomenti di ogni talk, per titolo (`[]` se nessuno è adatto). Se un talk nuovo non c'è, il sito prova a indovinare dal titolo e la build lo segnala con `[talks]`. L'elenco degli argomenti è `TOPICS` in `src/lib/talks.ts`.
+
+Se un evento ha più talk, indica in `scripts/build-data.py` quale talk ha tenuto ogni speaker: terzo valore in `speakers` per gli eventi Meetup, `GDG_TALKS` per quelli di gdg.community.dev. Senza, il talk prende il titolo dell'evento.
 
 Per aggiungere un'edizione di DevFest: aggiorna `data/raw/sessionize-devfest-milano.json` e la lista `editions` in `build_devfest()`.
 

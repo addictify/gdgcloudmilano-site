@@ -8,6 +8,8 @@ export const community = communityJson;
 export interface Person {
   name: string;
   role?: string | null;
+  /** The person's own talk, when the event had more than one or a title of its own. */
+  talk?: string;
 }
 export interface Venue {
   name: string;

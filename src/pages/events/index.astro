@@ -18,6 +18,7 @@ import {
   type CommunityEvent,
   type Edition,
 } from '../../lib/data';
+import { wordIndex } from '../../lib/search';
 
 // A year's list mixes events and DevFest editions in date order. EventList renders runs of events;
 // each edition gets its own card between them.
@@ -156,7 +157,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
                   href={`/devfest/${seg.edition.year}/`}
                   data-event-item
                   data-group="devfest"
-                  data-search={[
+                  data-search={wordIndex(
                     seg.edition.name,
                     seg.edition.date,
                     seg.edition.venue?.name,
@@ -165,10 +166,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
                     ...seg.edition.speakers.map((s) => s.name),
                     ...seg.edition.sessions.map((s) => s.title),
                     searchWords(seg.edition.sessions.map((s) => `${s.description ?? ''} ${(s.tags ?? []).join(' ')}`).join(' ')),
-                  ]
-                    .filter(Boolean)
-                    .join(' ')
-                    .toLowerCase()}
+                  )}
                 >
                   <span class="mark mark--devfest" aria-hidden="true" />
                   <span class="mono df-date">{formatDateEn(seg.edition.date!)}</span>
@@ -206,6 +204,8 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
 </Base>
 
 <script>
+  import { matches, queryWords } from '../../lib/search';
+
   const archive = document.querySelector<HTMLElement>('[data-events-archive]');
   const searchInput = document.getElementById('events-search') as HTMLInputElement | null;
   const emptyMsg = document.getElementById('events-empty');
@@ -220,7 +220,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
     let query = '';
 
     const apply = (updateUrl = true) => {
-      const terms = query.split(/\s+/).filter(Boolean);
+      const terms = queryWords(query);
       const active = activeFilter !== 'all' || terms.length > 0;
       let totalVisible = 0;
       archive.querySelectorAll<HTMLElement>('[data-year-section]').forEach((sec) => {
@@ -228,8 +228,7 @@ const cohosted = allEvents.filter((e) => e.cohosted).length;
         sec.querySelectorAll<HTMLElement>('[data-event-item]').forEach((item) => {
           const g = item.dataset.group ?? '';
           const s = item.dataset.search ?? '';
-          // Every word must appear, in any order.
-          const match = (activeFilter === 'all' || g === activeFilter) && terms.every((t) => s.includes(t));
+          const match = (activeFilter === 'all' || g === activeFilter) && matches(s, terms);
           item.hidden = !match;
           if (match) secCount += 1;
         });

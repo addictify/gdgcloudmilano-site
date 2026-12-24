@@ -1,6 +1,17 @@
 ---
 import Base from '../layouts/Base.astro';
-import { FOUNDED_YEAR, GROUPS_EN, community, formatDateEn, italianLang, numberWord, slugify, today } from '../lib/data';
+import {
+  FOUNDED_YEAR,
+  GROUPS_EN,
+  community,
+  eventPath,
+  formatDateEn,
+  italianLang,
+  numberWord,
+  slugify,
+  today,
+} from '../lib/data';
+import { wordIndex } from '../lib/search';
 import {
   allSpeakers,
   allTalks,
@@ -8,6 +19,7 @@ import {
   topicCounts,
   sessionCount,
   eventsWithSpeakers,
+  meetupsWithoutSpeakers,
   speakerPath,
   type SpeakerRecord,
 } from '../lib/talks';
@@ -27,30 +39,144 @@ const letterOf = (s: SpeakerRecord) => slugify(s.name)[0]?.toUpperCase() ?? '#';
 const byLetter = new Map<string, SpeakerRecord[]>();
 for (const s of allSpeakers) byLetter.set(letterOf(s), [...(byLetter.get(letterOf(s)) ?? []), s]);
 const letters = [...byLetter.keys()].sort();
+
+// A talk with several speakers is listed under each of them; its words are written once.
+const talkId = new Map(allTalks.map((t, i) => [t, i]));
+const firstRow = new Map(allSpeakers.flatMap((s) => s.talks.map((t) => [t, s] as const)).reverse());
 ---
 
 <Base
   title="Talks and speakers"
-  description={`${allSpeakers.length} people have spoken at GDG Cloud Milano since ${FOUNDED_YEAR}: every DevFest Milano session and meetup talk, by speaker and by topic.`}
+  description={`${allSpeakers.length} people have spoken at GDG Cloud Milano since ${FOUNDED_YEAR}. Find DevFest Milano sessions and meetup talks by speaker, title or topic.`}
   image="/og/talks.png"
 >
   <section class="hero-band">
     <div class="wrap page-head">
       <h1>Talks and speakers</h1>
       <p>
-        {allSpeakers.length} people have spoken at our events since {FOUNDED_YEAR}, in {sessionCount} DevFest Milano sessions
-        and {eventsWithSpeakers} meetups, workshops and other events. All of them are here.
+        {allSpeakers.length} speakers on record since {FOUNDED_YEAR}, from {sessionCount} DevFest Milano sessions and{' '}
+        {eventsWithSpeakers} meetups, workshops and other events.{' '}
+        {regulars.length > 1 && (
+          <>
+            <a href="#regulars">{count(returningSpeakers.length)} of them came back</a>.{' '}
+          </>
+        )}
+        {meetupsWithoutSpeakers.length > 0 && (
+          <>
+            <a href="#gaps">{count(meetupsWithoutSpeakers.length)} {meetupsWithoutSpeakers.length === 1 ? 'meetup is' : 'meetups are'} still missing</a>.
+          </>
+        )}
       </p>
       <div class="btn-row head-actions">
         <a class="btn btn--light" href="/speaker/">Propose a talk</a>
-        <a class="btn btn--ghost-dark" href="#directory">Find a speaker or a topic</a>
       </div>
     </div>
   </section>
 
+  <section class="filter-bar" id="directory" aria-label="Filter talks">
+    <div class="wrap filter-inner">
+      <label class="search-box">
+        <span class="search-label">Search</span>
+        <input
+          id="talks-search"
+          type="search"
+          placeholder="Speaker, title or technology"
+          autocomplete="off"
+          aria-controls="talks-directory"
+        />
+      </label>
+      <div class="filter-rail" role="group" aria-label="Filter talks by topic">
+        <button type="button" class="filter-chip" data-topic="" aria-pressed="true">All topics</button>
+        {
+          topicCounts.map((t) => (
+            <button type="button" class="filter-chip" data-topic={t.id} data-label={t.label} aria-pressed="false">
+              {t.label}
+              <span class="mono chip-count">{t.count}</span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap directory" id="talks-directory" data-directory>
+    <h2 class="sr-only">All speakers, A to Z by first name</h2>
+    <nav class="letters" aria-label="Jump to a letter" data-letters>
+      {letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}
+    </nav>
+    <p class="result-line" data-result hidden>
+      <span data-result-text></span>
+      <button type="button" class="clear-btn" data-clear>Clear</button>
+    </p>
+
+    <ol class="talks results" data-results hidden></ol>
+
+    {
+      letters.map((l) => (
+        <section class="letter-block" aria-labelledby={`letter-${l}`} data-letter>
+          <h3 class="letter" id={`letter-${l}`}>{l}</h3>
+          <ul class="people">
+            {byLetter.get(l)!.map((s) => (
+              <li class="person" id={s.id} data-speaker data-search={wordIndex(s.name, s.role)}>
+                <div class="who">
+                  <strong>
+                    <a href={`#${s.id}`} title="Link to this entry">{s.name}</a>
+                  </strong>
+                  {s.role && <span>{s.role}</span>}
+                </div>
+                <ul class="talks">
+                  {s.talks.map((t) => (
+                    <li
+                      data-talk={talkId.get(t)}
+                      data-topics={firstRow.get(t) === s ? t.topics.join(' ') : undefined}
+                      data-search={firstRow.get(t) === s ? t.search : undefined}
+                    >
+                      <span class={`mark mark--${t.group}`} aria-hidden="true" />
+                      <a href={t.href} lang={italianLang(t.title)}>{t.title}</a>
+                      <span class="ctx mono">{t.group === 'devfest' ? t.context : `${t.context}, ${t.year}`}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+
+    <button type="button" class="btn btn--quiet show-all" data-show-all hidden>
+      Show all {allSpeakers.length} speakers
+    </button>
+
+    <p class="sr-only" aria-live="polite" data-status></p>
+    <div class="empty-msg" data-empty hidden>
+      <p>Nobody has given that talk here yet.</p>
+      <p><a href="/speaker/">Propose it</a>, or try a product name or a speaker.</p>
+    </div>
+
+    {
+      meetupsWithoutSpeakers.length > 0 && (
+        <p class="fix muted" id="gaps">
+          {count(meetupsWithoutSpeakers.length)} {meetupsWithoutSpeakers.length === 1 ? 'meetup is' : 'meetups are'} missing
+          here, because the announcement names no speaker:{' '}
+          {meetupsWithoutSpeakers.map((e, i) => (
+            <>
+              {i > 0 && ', '}
+              <a href={eventPath(e)}>{e.title}</a> ({formatDateEn(e.date)})
+            </>
+          ))}
+          . If you were on stage, write to us.
+        </p>
+      )
+    }
+    <p class="fix muted">
+      Roles are the ones speakers gave for their latest talk. If something about you is wrong, write to <a href={`mailto:${community.links.email}`}>{community.links.email}</a>.
+    </p>
+  </div>
+
   {
     regulars.length > 1 && (
-      <section class="section" aria-labelledby="regulars">
+      <section class="section regulars" aria-labelledby="regulars">
         <div class="wrap reg-grid">
           <div class="reg-intro">
             <h2 id="regulars">Speakers who came back</h2>
@@ -112,115 +238,63 @@ const letters = [...byLetter.keys()].sort();
       </section>
     )
   }
-
-  <section class="filter-bar" id="directory" aria-label="Filter talks">
-    <div class="wrap filter-inner">
-      <label class="search-box">
-        <span class="search-label">Search</span>
-        <input
-          id="talks-search"
-          type="search"
-          placeholder="Speaker, title or technology"
-          autocomplete="off"
-          aria-controls="talks-directory"
-        />
-      </label>
-      <div class="filter-rail" role="group" aria-label="Filter talks by topic">
-        <button type="button" class="filter-chip" data-topic="" aria-pressed="true">All topics</button>
-        {
-          topicCounts.map((t) => (
-            <button type="button" class="filter-chip" data-topic={t.id} data-label={t.label} aria-pressed="false">
-              {t.label}
-              <span class="mono chip-count">{t.count}</span>
-            </button>
-          ))
-        }
-      </div>
-    </div>
-  </section>
-
-  <div class="wrap directory" id="talks-directory" data-directory>
-    <h2 class="sr-only">All speakers, A to Z by first name</h2>
-    <nav class="letters" aria-label="Jump to a letter" data-letters>
-      {letters.map((l) => <a href={`#letter-${l}`}>{l}</a>)}
-    </nav>
-    <p class="result-line" data-result hidden>
-      <span data-result-text></span>
-      <button type="button" class="clear-btn" data-clear>Clear</button>
-    </p>
-
-    {
-      letters.map((l) => (
-        <section class="letter-block" aria-labelledby={`letter-${l}`} data-letter>
-          <h3 class="letter" id={`letter-${l}`}>{l}</h3>
-          <ul class="people">
-            {byLetter.get(l)!.map((s) => (
-              <li class="person" id={s.id} data-speaker data-search={`${s.name} ${s.role ?? ''}`.toLowerCase()}>
-                <div class="who">
-                  <strong>{s.name}</strong>
-                  {s.role && <span>{s.role}</span>}
-                </div>
-                <ul class="talks">
-                  {s.talks.map((t) => (
-                    <li data-talk data-key={t.href} data-topics={t.topics.join(' ')} data-search={t.search}>
-                      <span class={`mark mark--${t.group}`} aria-hidden="true" />
-                      <a href={t.href} lang={italianLang(t.title)}>{t.title}</a>
-                      <span class="ctx mono">{t.group === 'devfest' ? t.context : `${t.context}, ${t.year}`}</span>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))
-    }
-
-    <button type="button" class="btn btn--quiet show-all" data-show-all hidden>
-      Show all {allSpeakers.length} speakers
-    </button>
-
-    <p class="sr-only" aria-live="polite" data-status></p>
-    <div class="empty-msg" data-empty hidden>
-      <p>Nobody has given that talk here yet.</p>
-      <p><a href="/speaker/">Propose it</a>, or try a product name or a speaker.</p>
-    </div>
-
-    <p class="fix muted">
-      Roles are the ones speakers gave for their latest talk. If something about you is wrong, write to <a href={`mailto:${community.links.email}`}>{community.links.email}</a>.
-    </p>
-  </div>
 </Base>
 
 <script>
+  import { matches, plain, queryWords } from '../lib/search';
+
   const dir = document.querySelector<HTMLElement>('[data-directory]');
   const input = document.getElementById('talks-search') as HTMLInputElement | null;
   const chips = document.querySelectorAll<HTMLButtonElement>('[data-topic]');
 
   if (dir && input) {
+    const results = dir.querySelector<HTMLOListElement>('[data-results]')!;
     const line = dir.querySelector<HTMLElement>('[data-result]');
     const lineText = dir.querySelector<HTMLElement>('[data-result-text]');
     const status = dir.querySelector<HTMLElement>('[data-status]');
     const empty = dir.querySelector<HTMLElement>('[data-empty]');
     const letterNav = dir.querySelector<HTMLElement>('[data-letters]');
+    const blocks = dir.querySelectorAll<HTMLElement>('[data-letter]');
     const labels = new Map(Array.from(chips, (c) => [c.dataset.topic ?? '', c.dataset.label ?? '']));
-    // Accents do not matter: "kunneth" finds "Künneth".
-    const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 
-    // Read the page once; typing then only compares strings.
-    const blocks = Array.from(dir.querySelectorAll<HTMLElement>('[data-letter]'), (el) => ({
-      el,
-      people: Array.from(el.querySelectorAll<HTMLElement>('[data-speaker]'), (person) => ({
-        el: person,
-        text: fold(person.dataset.search ?? ''),
-        talks: Array.from(person.querySelectorAll<HTMLElement>('[data-talk]'), (talk) => ({
-          el: talk,
-          key: talk.dataset.key ?? '',
-          topics: (talk.dataset.topics ?? '').split(' '),
-          text: fold(talk.dataset.search ?? ''),
-        })),
-      })),
-    }));
+    // The directory lists people, A to Z. A search or a topic asks for talks, so it gets one row per talk, newest
+    // first, built from the rows on the page. A talk's number is its place in that order.
+    interface Row {
+      el: HTMLElement;
+      topics: string[];
+      title: string;
+      people: string;
+      text: string;
+    }
+    let rows: Row[] | null = null;
+    const readRows = (): Row[] => {
+      const byId: Row[] = [];
+      dir.querySelectorAll<HTMLElement>('[data-speaker]').forEach((person) => {
+        const name = person.querySelector('strong a')?.textContent?.trim() ?? '';
+        person.querySelectorAll<HTMLElement>('[data-talk]').forEach((talk) => {
+          const id = Number(talk.dataset.talk);
+          if (!byId[id]) {
+            const el = talk.cloneNode(true) as HTMLElement;
+            const by = document.createElement('span');
+            by.className = 'by';
+            el.querySelector('a')?.after(by);
+            byId[id] = { el, topics: [], title: plain(el.querySelector('a')?.textContent ?? ''), people: '', text: '' };
+          }
+          const row = byId[id];
+          if (talk.dataset.search) {
+            row.text = talk.dataset.search;
+            row.topics = (talk.dataset.topics ?? '').split(' ');
+          }
+          row.people += ` ${person.dataset.search}`;
+          const link = document.createElement('a');
+          link.href = `#${person.id}`;
+          link.textContent = name;
+          const by = row.el.querySelector('.by')!;
+          by.append(by.childNodes.length ? ', ' : '', link);
+        });
+      });
+      return byId.filter(Boolean);
+    };
 
     let topic = '';
     let query = '';
@@ -242,46 +316,33 @@ const letters = [...byLetter.keys()].sort();
     letterNav?.addEventListener('click', unfold);
 
     const apply = (updateUrl = true) => {
-      const terms = fold(query).split(/\s+/).filter(Boolean);
+      const terms = queryWords(query);
       const active = topic !== '' || terms.length > 0;
       dir.toggleAttribute('data-folded', folded && !active);
-      const keys = new Set<string>();
-      let people = 0;
 
-      for (const block of blocks) {
-        let inBlock = 0;
-        for (const person of block.people) {
-          let shown = 0;
-          for (const talk of person.talks) {
-            // Every word must appear in the talk or in its speaker's name and role, in any order.
-            const match =
-              (topic === '' || talk.topics.includes(topic)) &&
-              terms.every((t) => person.text.includes(t) || talk.text.includes(t));
-            talk.el.hidden = !match;
-            if (match) {
-              shown += 1;
-              keys.add(talk.key);
-            }
-          }
-          person.el.hidden = shown === 0;
-          if (shown) inBlock += 1;
-        }
-        block.el.hidden = inBlock === 0;
-        people += inBlock;
+      let found: Row[] = [];
+      if (active) {
+        rows ??= readRows();
+        found = rows.filter((r) => (topic === '' || r.topics.includes(topic)) && matches(`${r.people} ${r.text}`, terms));
+        // A match in the title or the name counts more than one in the abstract. Both groups stay newest first.
+        const strong = (r: Row) => matches(`${r.title} ${r.people}`, terms);
+        found = [...found.filter(strong), ...found.filter((r) => !strong(r))];
       }
+      results.replaceChildren(...found.map((r) => r.el));
+      results.hidden = found.length === 0;
+      blocks.forEach((b) => (b.hidden = active));
 
-      const parts = [
-        topic ? `on ${labels.get(topic)}` : '',
-        query ? `for "${query}"` : '',
-      ].filter(Boolean);
-      const text = `${keys.size} ${keys.size === 1 ? 'talk' : 'talks'} by ${people} ${people === 1 ? 'speaker' : 'speakers'} ${parts.join(' ')}`;
+      const parts = [topic ? `on ${labels.get(topic)}` : '', terms.length ? `for "${query}"` : ''].filter(Boolean);
+      const text = `${found.length} ${found.length === 1 ? 'talk' : 'talks'} ${parts.join(' ')}`;
+      const none = active && found.length === 0;
       if (line && lineText) {
-        line.hidden = !active || people === 0;
+        line.hidden = !active || none;
         lineText.textContent = text;
       }
-      if (status) status.textContent = !active ? '' : people === 0 ? 'No talks match.' : text;
-      if (empty) empty.hidden = people > 0;
+      if (status) status.textContent = !active ? '' : none ? 'No talks match.' : text;
+      if (empty) empty.hidden = !none;
       if (letterNav) letterNav.hidden = active;
+      if (showAll) showAll.hidden = active;
       chips.forEach((c) => c.setAttribute('aria-pressed', String((c.dataset.topic ?? '') === topic)));
 
       // The filter lives in the address, so a filtered list can be shared and survives Back.
@@ -565,6 +626,14 @@ const letters = [...byLetter.keys()].sort();
     font-weight: 600;
     line-height: 1.35;
   }
+  .who strong a {
+    color: inherit;
+    text-decoration: none;
+  }
+  .who strong a:hover {
+    color: var(--blue-ink);
+    text-decoration: underline;
+  }
   .who span {
     font-size: var(--text-xs);
     line-height: 1.4;
@@ -605,6 +674,36 @@ const letters = [...byLetter.keys()].sort();
   .talks li > a {
     justify-self: start;
   }
+  /* Search and topic results: one row per talk. The rows are copies made by the script. */
+  .results {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    background: var(--paper);
+    gap: 0;
+  }
+  .results li {
+    grid-template-columns: auto 1fr 14rem 12.5rem;
+    padding: 0.65rem 1.25rem;
+  }
+  .results li + li {
+    border-top: 1px solid var(--line);
+  }
+  .results :global(.by) {
+    min-width: 0;
+    font-size: var(--text-sm);
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .results :global(.by a) {
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .regulars {
+    border-top: 1px solid var(--line);
+  }
+  .regulars h2 {
+    scroll-margin-top: 6rem;
+  }
   .ctx {
     padding-top: 0.12rem;
     font-size: var(--text-xs);
@@ -612,6 +711,7 @@ const letters = [...byLetter.keys()].sort();
     color: var(--muted);
   }
   .fix {
+    scroll-margin-top: 6rem;
     font-size: var(--text-sm);
   }
 
@@ -670,6 +770,17 @@ const letters = [...byLetter.keys()].sort();
     }
     .talks .ctx {
       grid-column: 2;
+    }
+    .results li {
+      padding: 0.8rem 1rem;
+    }
+    .results :global(.by) {
+      grid-column: 2;
+    }
+    /* Under the title, so each name needs its own 24px target. */
+    .results :global(.by a) {
+      display: inline-block;
+      padding-block: 0.15rem;
     }
     .talks a {
       padding-block: 0.15rem;
